@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>가우시안 스플랫 학습</title>
+<title>[3DGS] Gaussian Splatting 학습 과정 (+ Postshot 예제)</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -171,6 +171,7 @@ footer { font-size: var(--step--1); color: var(--muted); max-width: 80ch; }
   h1 { font-size: 1.75rem; }
   .compare dl { grid-template-columns: 5.5em 1fr; }
 }
+ul.sym{margin:4px 0 10px;padding-left:1.2em}ul.sym li{margin:2px 0}
 
 /* alida 블로그식 그림 */
 .katex .colorbox{color:#1a1a1a;border-radius:3px}
@@ -187,32 +188,32 @@ figure.af figcaption{margin-top:8px}
 
 <div class="wrap">
   <header>
-    <span class="eyebrow">Postshot 학습 해설</span>
-    <h1>Gaussian이 사진에 맞춰지는 과정</h1>
+    <span class="eyebrow">Postshot training · interactive demo</span>
+    <h1>[3DGS] Gaussian Splatting 학습 과정 (+ Postshot 예제)</h1>
     <div class="prose">
-      <p class="lede">Postshot은 영상에서 고른 프레임마다 카메라 위치를 찾고, 그 위치에서 Gaussian들을 렌더링해 원본 프레임과 비교해요. 차이가 줄어드는 쪽으로 Gaussian의 위치·크기·불투명도·색을 조금씩 고치는 일을 수천 번 반복해요.</p>
-      <p class="muted">아래 데모는 이 과정을 카메라 3대와 Gaussian 수십 개로 줄여서 지금 이 브라우저에서 실제로 계산해요.</p>
+      <p class="lede">본 포스트에서는 Postshot에서 3D Gaussian Splatting을 학습하는 과정을 정리한다. Postshot은 영상에서 선택한 프레임마다 카메라 포즈를 추정하고, 해당 포즈에서 가우시안들을 렌더링하여 원본 프레임과 비교한다. 이후 차이가 줄어드는 방향으로 가우시안의 위치·크기·불투명도·색상을 업데이트하는 과정을 수천 번 반복한다.</p>
+      <p class="muted">아래 데모는 이 과정을 카메라 3대와 가우시안 수십 개로 축소하여 브라우저에서 직접 계산한다.</p>
     </div>
   </header>
 
   <section class="prose" style="max-width:none" aria-labelledby="pipe-title">
-    <h2 id="pipe-title" class="small muted" style="font-size:var(--step--1);font-weight:500">카카오톡 영상을 학습할 때 Postshot이 거친 단계</h2>
+    <h2 id="pipe-title" class="small muted" style="font-size:var(--step--1);font-weight:500">Training pipeline (KakaoTalk video)</h2>
     <ol class="pipeline">
-      <li><span class="what">프레임 고르기</span><span class="num">55초 영상 → 111장</span></li>
-      <li><span class="what">카메라 위치·희소점 추정</span><span class="num">희소점 10,239개</span></li>
-      <li><span class="what">희소점마다 Gaussian 만들기</span><span class="num">초기 크기·불투명도 정하기</span></li>
-      <li class="here"><span class="what">렌더링 → 비교 → 수정 반복</span><span class="num">15,000스텝 · 아래 데모</span></li>
+      <li><span class="what">프레임 선택</span><span class="num">55초 영상 → 111장</span></li>
+      <li><span class="what">카메라 포즈·희소점 추정</span><span class="num">희소점 10,239개</span></li>
+      <li><span class="what">희소점마다 가우시안 생성</span><span class="num">초기 크기·불투명도 설정</span></li>
+      <li class="here"><span class="what">렌더링 → 비교 → 업데이트 반복</span><span class="num">15,000스텝 · 아래 데모</span></li>
       <li><span class="what"><code>.psht</code>로 저장</span><span class="num">약 190만 개 · 437 MiB</span></li>
     </ol>
   </section>
 
   <section class="lab" aria-labelledby="lab-title">
     <div class="lab-head">
-      <h2 id="lab-title">4단계를 작게 돌려보기</h2>
+      <h2 id="lab-title">1. Optimization demo</h2>
       <div class="readout" aria-live="polite">
         <span>스텝 <b id="r-step">0</b> / <span id="r-max">200</span></span>
-        <span>Gaussian <b id="r-n">–</b>개</span>
-        <span>오차 <b id="r-err">–</b></span>
+        <span>가우시안 <b id="r-n">–</b>개</span>
+        <span>에러 <b id="r-err">–</b></span>
         <span>PSNR <b id="r-psnr">–</b></span>
       </div>
     </div>
@@ -231,7 +232,7 @@ figure.af figcaption{margin-top:8px}
     <div class="lab-body">
       <div class="views">
         <div class="view-row">
-          <h3>입력 프레임 (정답)</h3>
+          <h3>Input frames (ground truth)</h3>
           <div class="trio">
             <figure><canvas id="t0" width="270" height="360" role="img" aria-label="정면 카메라 입력 프레임"></canvas><figcaption>정면</figcaption></figure>
             <figure><canvas id="t1" width="270" height="360" role="img" aria-label="옆면 카메라 입력 프레임"></canvas><figcaption>옆면</figcaption></figure>
@@ -239,122 +240,123 @@ figure.af figcaption{margin-top:8px}
           </div>
         </div>
         <div class="view-row render">
-          <h3>지금 Gaussian으로 렌더링한 결과</h3>
+          <h3>Rendered images</h3>
           <div class="trio">
-            <figure><div class="frame"><canvas id="c0" width="270" height="360" role="img" aria-label="정면에서 렌더링한 현재 Gaussian"></canvas><span class="wait">계산 중…</span></div><figcaption>정면</figcaption></figure>
-            <figure><div class="frame"><canvas id="c1" width="270" height="360" role="img" aria-label="옆면에서 렌더링한 현재 Gaussian"></canvas><span class="wait">계산 중…</span></div><figcaption>옆면</figcaption></figure>
-            <figure><div class="frame"><canvas id="c2" width="270" height="360" role="img" aria-label="뒷면에서 렌더링한 현재 Gaussian"></canvas><span class="wait">계산 중…</span></div><figcaption>뒷면</figcaption></figure>
+            <figure><div class="frame"><canvas id="c0" width="270" height="360" role="img" aria-label="정면에서 렌더링한 현재 가우시안"></canvas><span class="wait">계산 중…</span></div><figcaption>정면</figcaption></figure>
+            <figure><div class="frame"><canvas id="c1" width="270" height="360" role="img" aria-label="옆면에서 렌더링한 현재 가우시안"></canvas><span class="wait">계산 중…</span></div><figcaption>옆면</figcaption></figure>
+            <figure><div class="frame"><canvas id="c2" width="270" height="360" role="img" aria-label="뒷면에서 렌더링한 현재 가우시안"></canvas><span class="wait">계산 중…</span></div><figcaption>뒷면</figcaption></figure>
           </div>
         </div>
       </div>
 
       <div class="side">
         <div class="top-wrap">
-          <h3 class="small" style="font-weight:500">위에서 내려다본 Gaussian과 카메라</h3>
-          <canvas id="top" role="img" aria-label="위에서 본 Gaussian 배치와 카메라 3대"></canvas>
-          <p class="small muted">타원 하나가 Gaussian 하나예요. 진할수록 불투명해요. 삼각형은 카메라예요.</p>
+          <h3 class="small" style="font-weight:500">Top view</h3>
+          <canvas id="top" role="img" aria-label="위에서 본 가우시안 배치와 카메라 3대"></canvas>
+          <ul class="small muted sym"><li>타원 : 가우시안 하나 (진할수록 불투명)</li><li>삼각형 : 카메라</li></ul>
         </div>
         <div class="tracked">
-          <h3><span class="ring" aria-hidden="true"></span>표시한 Gaussian 하나의 값</h3>
+          <h3><span class="ring" aria-hidden="true"></span>Selected Gaussian</h3>
           <dl class="kv">
             <dt>위치 x, y, z</dt><dd id="k-pos">–</dd>
             <dt>크기 x, y, z</dt><dd id="k-scale">–</dd>
             <dt>불투명도</dt><dd id="k-op">–</dd>
             <dt>색 RGB</dt><dd><span class="swatch" id="k-sw"></span><span id="k-col">–</span></dd>
           </dl>
-          <p class="small muted">오른손 소품 근처의 희소점에서 출발한 Gaussian이에요. 렌더링과 위 그림에 주황색 원으로 표시돼요.</p>
+          <p class="small muted">위 값은 오른손 소품 근처의 희소점에서 시작한 가우시안의 값이다. 렌더링 결과와 위 그림에서 주황색 원으로 표시하였다.</p>
         </div>
       </div>
     </div>
 
     <div class="chart-wrap">
-      <h3 class="small" style="font-weight:500">입력 프레임과의 오차 <span class="muted">(처음 대비, 로그 눈금 · 눌러서 해당 스텝으로 이동)</span></h3>
-      <canvas id="chart" role="img" aria-label="스텝에 따라 줄어드는 오차 그래프"></canvas>
+      <h3 class="small" style="font-weight:500">Error <span class="muted">(초기값 대비, 로그 스케일 · 클릭하면 해당 스텝으로 이동)</span></h3>
+      <canvas id="chart" role="img" aria-label="스텝에 따라 줄어드는 에러 그래프"></canvas>
     </div>
 
     <div class="notes">
       <ul>
-        <li><b>시작</b>: 희소점 <span id="n-init">13</span>개(잡음 점 3개 포함)에서 출발해요. 크기는 주변 점과의 거리로, 불투명도는 0.1로 정해요. 원조 3DGS와 같은 방식이에요.</li>
-        <li><b>매 스텝</b>: 세 카메라 위치에서 렌더링하고, 입력 프레임과의 차이를 줄이는 방향으로 모든 Gaussian의 값을 함께 고쳐요.</li>
-        <li><b>40·80·120스텝</b>: 위치 기울기가 커서 아직 덜 맞춰진 Gaussian을 둘로 나누거나 복제하고, 거의 투명해진 것은 지워요. 그래서 개수가 <span id="n-grow">13 → 32</span>개로 늘어요. Postshot에서는 10,239개가 약 190만 개가 됐어요.</li>
-        <li><b>잡음 점</b>: <span id="n-noise">배경에 잘못 잡힌 점은 투명해지면서 사라져요.</span></li>
+        <li><b>초기화</b> : 희소점 <span id="n-init">13</span>개(노이즈 점 3개 포함)에서 시작한다. 크기는 주변 점과의 거리로, 불투명도는 0.1로 설정한다. 이는 원조 3DGS와 같은 방식이다.</li>
+        <li><b>매 스텝</b> : 세 카메라 포즈에서 렌더링하고 입력 프레임과의 차이를 줄이는 방향으로 모든 가우시안의 값을 함께 업데이트한다.</li>
+        <li><b>40·80·120 스텝</b> : 위치 gradient가 커서 아직 충분히 표현되지 않은 가우시안을 분할(split)하거나 복제(clone)하고, 거의 투명해진 가우시안은 삭제(prune)한다. 따라서 가우시안 개수가 <span id="n-grow">13 → 32</span>개로 증가한다. Postshot에서는 10,239개에서 약 190만 개로 증가하였다.</li>
+        <li><b>노이즈 점</b> : <span id="n-noise">배경에 잘못 추정된 점은 투명해지면서 사라진다.</span></li>
       </ul>
-      <p>데모 단순화: 정사영 카메라, Gaussian 회전 없음, 보는 방향과 무관한 단색, L2 오차. 실제 3DGS는 원근 카메라, 회전, 보는 방향에 따라 바뀌는 색(구면 조화 함수), L1 + SSIM 오차를 써요.</p>
+      <p>이 때, 데모는 정사영 카메라, 회전 없는 가우시안, 시점과 무관한 단색, L2 loss로 단순화하였음에 유의한다. 실제 3DGS는 원근 카메라, 회전, 시점에 따라 달라지는 색상(구면 조화 함수, SH), L1 + SSIM loss를 사용한다.</p>
     </div>
   </section>
 
   <section class="prose" aria-labelledby="params-title">
-    <h2 id="params-title">Gaussian 하나에 저장되는 값</h2>
-    <p>학습이 끝나면 남는 건 이 값들의 목록이에요. 표준 3DGS 형식 기준으로 Gaussian 하나에 숫자 59개가 들어가요.</p>
+    <h2 id="params-title">2. Gaussian parameters</h2>
+    <p>학습이 끝나면 아래 값들의 목록이 결과로 남는다. 표준 3DGS 형식 기준으로 가우시안 하나는 다음과 같이 59개의 값으로 구성된다.</p>
     <div class="table-wrap">
       <table>
         <thead><tr><th>값</th><th>개수</th><th>뜻</th></tr></thead>
         <tbody>
           <tr><td>위치</td><td class="n">3</td><td>중심 좌표 x, y, z</td></tr>
           <tr><td>크기</td><td class="n">3</td><td>세 축 방향으로 퍼진 정도</td></tr>
-          <tr><td>회전</td><td class="n">4</td><td>타원체가 기울어진 방향 (쿼터니언)</td></tr>
-          <tr><td>불투명도</td><td class="n">1</td><td>얼마나 진하게 가리는지</td></tr>
-          <tr><td>색</td><td class="n">48</td><td>보는 방향에 따라 달라지는 색 (구면 조화 함수 3차, RGB 각 16개)</td></tr>
+          <tr><td>회전</td><td class="n">4</td><td>타원체의 회전 (쿼터니언)</td></tr>
+          <tr><td>불투명도</td><td class="n">1</td><td>뒤쪽을 가리는 정도</td></tr>
+          <tr><td>색</td><td class="n">48</td><td>시점에 따라 달라지는 색상 (3차 SH, RGB 각 16개)</td></tr>
           <tr class="total"><td>합계</td><td class="n">59</td><td>32비트 실수로 236바이트</td></tr>
         </tbody>
       </table>
     </div>
     <div class="calc">
       <span class="eq">1,900,000 × 236 B ≈ 428 MiB</span>
-      <span class="small">카카오톡 장면의 실제 <code>.psht</code>는 437 MiB였어요. 파일의 대부분이 이 값들이라는 뜻이에요.</span>
+      <span class="small">카카오톡 장면의 실제 <code>.psht</code> 파일은 437 MiB이므로 파일의 대부분을 이 값들이 차지한다.</span>
     </div>
-    <p class="small muted">Postshot의 내부 저장 형식은 공개되지 않아서, 표준 3DGS 형식으로 계산한 추정치예요.</p>
+    <p class="small muted">Postshot의 내부 저장 형식은 공개되지 않았으므로 위 값은 표준 3DGS 형식으로 계산한 추정치임에 유의한다.</p>
   </section>
 
   <section class="prose" style="max-width:none" aria-labelledby="nn-title">
     <div class="prose">
-      <h2 id="nn-title">학습하는 건 신경망이 아니라 Gaussian 값이에요</h2>
-      <p>‘이미지 → 신경망 → Gaussian’ 구조도 실제로 있어요. 하지만 Postshot은 신경망 없이 Gaussian 값 자체를 직접 고쳐요. 위 데모가 바로 그 방식이에요.</p>
+      <h2 id="nn-title">3. Per-scene optimization vs feed-forward</h2>
+      <p>‘이미지 → 신경망 → 가우시안’ 구조의 방법도 존재한다. 하지만 Postshot은 신경망 없이 가우시안 파라미터 자체를 직접 최적화하며 위 데모도 같은 방식이다.</p>
     </div>
-    <figure class="af" style="max-width:68rem"><svg viewBox="0 0 760 306" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="두 방식은 사진, 신경망, Gaussian, 렌더링, 오차로 이어지는 같은 사슬이고 기울기가 고치는 값만 Gaussian과 신경망으로 다르다"><rect x="14.0" y="12.0" width="354.0" height="262.0" rx="10" fill="#fff" stroke="#cfcfcf" stroke-width="1.2" /><text x="26" y="33" text-anchor="start" fill="#262626" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="13" font-weight="600">장면별 최적화</text><text x="356" y="33" text-anchor="end" fill="#7f7f7f" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="11" font-weight="400">Postshot, 원조 3DGS</text><rect x="26.0" y="104.0" width="42.0" height="48.0" rx="5" fill="#ffffff" stroke="#7a7a7a" stroke-width="1.1" /><text x="47.0" y="132.0" text-anchor="middle" fill="#262626" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="600">사진</text><rect x="80.0" y="104.0" width="62.0" height="48.0" rx="5" fill="#ffffff" stroke="#c8c8c8" stroke-width="1" stroke-dasharray="4 3"/><text x="111.0" y="132.0" text-anchor="middle" fill="#b0b0b0" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="400">없음</text><line x1="70.0" y1="128.0" x2="73.2" y2="128.0" stroke="#9a9a9a" stroke-width="1.3" /><polygon points="78.0,128.0 72.0,130.7 72.0,125.3" fill="#9a9a9a" stroke="none" stroke-width="1.2" /><rect x="150.0" y="94.0" width="78.0" height="68.0" rx="10" fill="#e4e4e4" stroke="none" stroke-width="0" /><rect x="156.0" y="104.0" width="66.0" height="48.0" rx="5" fill="#ffffff" stroke="#7a7a7a" stroke-width="1.1" /><text x="189.0" y="132.0" text-anchor="middle" fill="#262626" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="600">Gaussian</text><line x1="144.0" y1="128.0" x2="149.2" y2="128.0" stroke="#9a9a9a" stroke-width="1.3" /><polygon points="154.0,128.0 148.0,130.7 148.0,125.3" fill="#9a9a9a" stroke="none" stroke-width="1.2" /><rect x="236.0" y="104.0" width="54.0" height="48.0" rx="5" fill="#ffffff" stroke="#7a7a7a" stroke-width="1.1" /><text x="263.0" y="132.0" text-anchor="middle" fill="#262626" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="600">렌더링</text><line x1="224.0" y1="128.0" x2="229.2" y2="128.0" stroke="#9a9a9a" stroke-width="1.3" /><polygon points="234.0,128.0 228.0,130.7 228.0,125.3" fill="#9a9a9a" stroke="none" stroke-width="1.2" /><rect x="304.0" y="104.0" width="52.0" height="48.0" rx="5" fill="#ffffff" stroke="#7a7a7a" stroke-width="1.1" /><text x="330.0" y="132.0" text-anchor="middle" fill="#262626" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="600">오차</text><line x1="292.0" y1="128.0" x2="297.2" y2="128.0" stroke="#9a9a9a" stroke-width="1.3" /><polygon points="302.0,128.0 296.0,130.7 296.0,125.3" fill="#9a9a9a" stroke="none" stroke-width="1.2" /><text x="118" y="82" text-anchor="middle" fill="#7f7f7f" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="10.5" font-weight="400">희소점으로 시작</text><text x="330.0" y="70" text-anchor="middle" fill="#262626" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="11" font-weight="500">입력 사진</text><line x1="330.0" y1="76.0" x2="330.0" y2="97.2" stroke="#9a9a9a" stroke-width="1.2" /><polygon points="330.0,102.0 327.3,96.0 332.7,96.0" fill="#9a9a9a" stroke="none" stroke-width="1.2" /><path d="M330.0,152 V196 H189.0 V168" fill="none" stroke="#c55a11" stroke-width="2"/><polygon points="189.0,163.0 183.0,174.0 195.0,174.0" fill="#c55a11" stroke="none" stroke-width="1.2" /><text x="259.5" y="189" text-anchor="middle" fill="#c55a11" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="600">기울기</text><text x="191" y="232" text-anchor="middle" fill="#262626" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="12" font-weight="500">새 장면마다 처음부터 최적화</text><text x="191" y="252" text-anchor="middle" fill="#7f7f7f" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="400">카카오톡 영상 8분 30초</text><rect x="392.0" y="12.0" width="354.0" height="262.0" rx="10" fill="#fff" stroke="#cfcfcf" stroke-width="1.2" /><text x="404" y="33" text-anchor="start" fill="#262626" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="13" font-weight="600">신경망 예측</text><text x="734" y="33" text-anchor="end" fill="#7f7f7f" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="11" font-weight="400">pixelSplat 같은 방식</text><rect x="404.0" y="104.0" width="42.0" height="48.0" rx="5" fill="#ffffff" stroke="#7a7a7a" stroke-width="1.1" /><text x="425.0" y="132.0" text-anchor="middle" fill="#262626" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="600">사진</text><rect x="452.0" y="94.0" width="74.0" height="68.0" rx="10" fill="#e4e4e4" stroke="none" stroke-width="0" /><rect x="458.0" y="104.0" width="62.0" height="48.0" rx="5" fill="#ffffff" stroke="#7a7a7a" stroke-width="1.1" /><text x="489.0" y="132.0" text-anchor="middle" fill="#262626" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="600">신경망</text><line x1="448.0" y1="128.0" x2="451.2" y2="128.0" stroke="#9a9a9a" stroke-width="1.3" /><polygon points="456.0,128.0 450.0,130.7 450.0,125.3" fill="#9a9a9a" stroke="none" stroke-width="1.2" /><rect x="534.0" y="104.0" width="66.0" height="48.0" rx="5" fill="#ffffff" stroke="#7a7a7a" stroke-width="1.1" /><text x="567.0" y="132.0" text-anchor="middle" fill="#262626" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="600">Gaussian</text><line x1="522.0" y1="128.0" x2="527.2" y2="128.0" stroke="#9a9a9a" stroke-width="1.3" /><polygon points="532.0,128.0 526.0,130.7 526.0,125.3" fill="#9a9a9a" stroke="none" stroke-width="1.2" /><rect x="614.0" y="104.0" width="54.0" height="48.0" rx="5" fill="#ffffff" stroke="#7a7a7a" stroke-width="1.1" /><text x="641.0" y="132.0" text-anchor="middle" fill="#262626" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="600">렌더링</text><line x1="602.0" y1="128.0" x2="607.2" y2="128.0" stroke="#9a9a9a" stroke-width="1.3" /><polygon points="612.0,128.0 606.0,130.7 606.0,125.3" fill="#9a9a9a" stroke="none" stroke-width="1.2" /><rect x="682.0" y="104.0" width="52.0" height="48.0" rx="5" fill="#ffffff" stroke="#7a7a7a" stroke-width="1.1" /><text x="708.0" y="132.0" text-anchor="middle" fill="#262626" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="600">오차</text><line x1="670.0" y1="128.0" x2="675.2" y2="128.0" stroke="#9a9a9a" stroke-width="1.3" /><polygon points="680.0,128.0 674.0,130.7 674.0,125.3" fill="#9a9a9a" stroke="none" stroke-width="1.2" /><text x="708.0" y="70" text-anchor="middle" fill="#262626" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="11" font-weight="500">입력 사진</text><line x1="708.0" y1="76.0" x2="708.0" y2="97.2" stroke="#9a9a9a" stroke-width="1.2" /><polygon points="708.0,102.0 705.3,96.0 710.7,96.0" fill="#9a9a9a" stroke="none" stroke-width="1.2" /><path d="M708.0,152 V196 H489.0 V168" fill="none" stroke="#c55a11" stroke-width="2"/><polygon points="489.0,163.0 483.0,174.0 495.0,174.0" fill="#c55a11" stroke="none" stroke-width="1.2" /><text x="598.5" y="189" text-anchor="middle" fill="#c55a11" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="600">기울기</text><text x="569" y="232" text-anchor="middle" fill="#262626" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="12" font-weight="500">여러 장면으로 미리 학습</text><text x="569" y="252" text-anchor="middle" fill="#7f7f7f" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="400">새 장면은 신경망에 한 번 통과</text><rect x="300.0" y="286.0" width="12.0" height="12.0" rx="2" fill="#e4e4e4" stroke="#9a9a9a" stroke-width="0.8" /><text x="322" y="296" text-anchor="start" fill="#7f7f7f" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="400">학습으로 고치는 값</text></svg><figcaption class="small muted">두 방식은 같은 사슬이에요. 기울기가 고치는 값(회색)만 Gaussian이냐 신경망이냐로 달라요.</figcaption></figure>
+    <figure class="af" style="max-width:68rem"><svg viewBox="0 0 760 306" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="두 방식은 이미지, 신경망, 가우시안, 렌더링, 에러로 이어지는 같은 연산 과정이고 gradient로 업데이트하는 값만 가우시안과 신경망으로 다르다"><rect x="14.0" y="12.0" width="354.0" height="262.0" rx="10" fill="#fff" stroke="#cfcfcf" stroke-width="1.2" /><text x="26" y="33" text-anchor="start" fill="#262626" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="13" font-weight="600">Per-scene optimization</text><text x="356" y="33" text-anchor="end" fill="#7f7f7f" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="11" font-weight="400">Postshot, 원조 3DGS</text><rect x="26.0" y="104.0" width="42.0" height="48.0" rx="5" fill="#ffffff" stroke="#7a7a7a" stroke-width="1.1" /><text x="47.0" y="132.0" text-anchor="middle" fill="#262626" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="600">이미지</text><rect x="80.0" y="104.0" width="62.0" height="48.0" rx="5" fill="#ffffff" stroke="#c8c8c8" stroke-width="1" stroke-dasharray="4 3"/><text x="111.0" y="132.0" text-anchor="middle" fill="#b0b0b0" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="400">없음</text><line x1="70.0" y1="128.0" x2="73.2" y2="128.0" stroke="#9a9a9a" stroke-width="1.3" /><polygon points="78.0,128.0 72.0,130.7 72.0,125.3" fill="#9a9a9a" stroke="none" stroke-width="1.2" /><rect x="150.0" y="94.0" width="78.0" height="68.0" rx="10" fill="#e4e4e4" stroke="none" stroke-width="0" /><rect x="156.0" y="104.0" width="66.0" height="48.0" rx="5" fill="#ffffff" stroke="#7a7a7a" stroke-width="1.1" /><text x="189.0" y="132.0" text-anchor="middle" fill="#262626" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="600">Gaussian</text><line x1="144.0" y1="128.0" x2="149.2" y2="128.0" stroke="#9a9a9a" stroke-width="1.3" /><polygon points="154.0,128.0 148.0,130.7 148.0,125.3" fill="#9a9a9a" stroke="none" stroke-width="1.2" /><rect x="236.0" y="104.0" width="54.0" height="48.0" rx="5" fill="#ffffff" stroke="#7a7a7a" stroke-width="1.1" /><text x="263.0" y="132.0" text-anchor="middle" fill="#262626" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="600">렌더링</text><line x1="224.0" y1="128.0" x2="229.2" y2="128.0" stroke="#9a9a9a" stroke-width="1.3" /><polygon points="234.0,128.0 228.0,130.7 228.0,125.3" fill="#9a9a9a" stroke="none" stroke-width="1.2" /><rect x="304.0" y="104.0" width="52.0" height="48.0" rx="5" fill="#ffffff" stroke="#7a7a7a" stroke-width="1.1" /><text x="330.0" y="132.0" text-anchor="middle" fill="#262626" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="600">에러</text><line x1="292.0" y1="128.0" x2="297.2" y2="128.0" stroke="#9a9a9a" stroke-width="1.3" /><polygon points="302.0,128.0 296.0,130.7 296.0,125.3" fill="#9a9a9a" stroke="none" stroke-width="1.2" /><text x="118" y="82" text-anchor="middle" fill="#7f7f7f" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="10.5" font-weight="400">희소점으로 초기화</text><text x="330.0" y="70" text-anchor="middle" fill="#262626" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="11" font-weight="500">입력 이미지</text><line x1="330.0" y1="76.0" x2="330.0" y2="97.2" stroke="#9a9a9a" stroke-width="1.2" /><polygon points="330.0,102.0 327.3,96.0 332.7,96.0" fill="#9a9a9a" stroke="none" stroke-width="1.2" /><path d="M330.0,152 V196 H189.0 V168" fill="none" stroke="#c55a11" stroke-width="2"/><polygon points="189.0,163.0 183.0,174.0 195.0,174.0" fill="#c55a11" stroke="none" stroke-width="1.2" /><text x="259.5" y="189" text-anchor="middle" fill="#c55a11" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="600">gradient</text><text x="191" y="232" text-anchor="middle" fill="#262626" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="12" font-weight="500">새 장면마다 처음부터 최적화</text><text x="191" y="252" text-anchor="middle" fill="#7f7f7f" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="400">카카오톡 영상 기준 8분 30초</text><rect x="392.0" y="12.0" width="354.0" height="262.0" rx="10" fill="#fff" stroke="#cfcfcf" stroke-width="1.2" /><text x="404" y="33" text-anchor="start" fill="#262626" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="13" font-weight="600">Feed-forward prediction</text><text x="734" y="33" text-anchor="end" fill="#7f7f7f" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="11" font-weight="400">pixelSplat 등</text><rect x="404.0" y="104.0" width="42.0" height="48.0" rx="5" fill="#ffffff" stroke="#7a7a7a" stroke-width="1.1" /><text x="425.0" y="132.0" text-anchor="middle" fill="#262626" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="600">이미지</text><rect x="452.0" y="94.0" width="74.0" height="68.0" rx="10" fill="#e4e4e4" stroke="none" stroke-width="0" /><rect x="458.0" y="104.0" width="62.0" height="48.0" rx="5" fill="#ffffff" stroke="#7a7a7a" stroke-width="1.1" /><text x="489.0" y="132.0" text-anchor="middle" fill="#262626" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="600">신경망</text><line x1="448.0" y1="128.0" x2="451.2" y2="128.0" stroke="#9a9a9a" stroke-width="1.3" /><polygon points="456.0,128.0 450.0,130.7 450.0,125.3" fill="#9a9a9a" stroke="none" stroke-width="1.2" /><rect x="534.0" y="104.0" width="66.0" height="48.0" rx="5" fill="#ffffff" stroke="#7a7a7a" stroke-width="1.1" /><text x="567.0" y="132.0" text-anchor="middle" fill="#262626" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="600">Gaussian</text><line x1="522.0" y1="128.0" x2="527.2" y2="128.0" stroke="#9a9a9a" stroke-width="1.3" /><polygon points="532.0,128.0 526.0,130.7 526.0,125.3" fill="#9a9a9a" stroke="none" stroke-width="1.2" /><rect x="614.0" y="104.0" width="54.0" height="48.0" rx="5" fill="#ffffff" stroke="#7a7a7a" stroke-width="1.1" /><text x="641.0" y="132.0" text-anchor="middle" fill="#262626" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="600">렌더링</text><line x1="602.0" y1="128.0" x2="607.2" y2="128.0" stroke="#9a9a9a" stroke-width="1.3" /><polygon points="612.0,128.0 606.0,130.7 606.0,125.3" fill="#9a9a9a" stroke="none" stroke-width="1.2" /><rect x="682.0" y="104.0" width="52.0" height="48.0" rx="5" fill="#ffffff" stroke="#7a7a7a" stroke-width="1.1" /><text x="708.0" y="132.0" text-anchor="middle" fill="#262626" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="600">에러</text><line x1="670.0" y1="128.0" x2="675.2" y2="128.0" stroke="#9a9a9a" stroke-width="1.3" /><polygon points="680.0,128.0 674.0,130.7 674.0,125.3" fill="#9a9a9a" stroke="none" stroke-width="1.2" /><text x="708.0" y="70" text-anchor="middle" fill="#262626" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="11" font-weight="500">입력 이미지</text><line x1="708.0" y1="76.0" x2="708.0" y2="97.2" stroke="#9a9a9a" stroke-width="1.2" /><polygon points="708.0,102.0 705.3,96.0 710.7,96.0" fill="#9a9a9a" stroke="none" stroke-width="1.2" /><path d="M708.0,152 V196 H489.0 V168" fill="none" stroke="#c55a11" stroke-width="2"/><polygon points="489.0,163.0 483.0,174.0 495.0,174.0" fill="#c55a11" stroke="none" stroke-width="1.2" /><text x="598.5" y="189" text-anchor="middle" fill="#c55a11" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="600">gradient</text><text x="569" y="232" text-anchor="middle" fill="#262626" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="12" font-weight="500">여러 장면으로 사전 학습</text><text x="569" y="252" text-anchor="middle" fill="#7f7f7f" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="400">새 장면은 forward 한 번으로 예측</text><rect x="300.0" y="286.0" width="12.0" height="12.0" rx="2" fill="#e4e4e4" stroke="#9a9a9a" stroke-width="0.8" /><text x="322" y="296" text-anchor="start" fill="#7f7f7f" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="400">최적화 대상</text></svg><figcaption class="small muted">Per-scene optimization vs feed-forward</figcaption></figure>
+    <p style="max-width:68ch">위 그림과 같이 두 방식은 같은 연산 과정을 거치며 gradient로 업데이트하는 값(회색)이 가우시안인지 신경망인지만 다르다.</p>
     <div class="compare">
       <section class="ours">
-        <h3>장면별 최적화</h3>
+        <h3>Per-scene optimization</h3>
         <span class="tag">Postshot, 원조 3DGS</span>
         <dl>
-          <dt>고치는 값</dt><dd>이 장면의 Gaussian 값 (190만 개 × 59)</dd>
+          <dt>최적화 대상</dt><dd>해당 장면의 가우시안 파라미터 (190만 개 × 59)</dd>
           <dt>신경망</dt><dd>없음</dd>
-          <dt>새 장면</dt><dd>처음부터 다시 최적화 (카카오톡 영상 8분 30초)</dd>
-          <dt>결과</dt><dd>Gaussian 집합 → <code>.psht</code></dd>
+          <dt>새 장면</dt><dd>처음부터 다시 최적화 (카카오톡 영상 기준 8분 30초)</dd>
+          <dt>결과</dt><dd>가우시안 집합 → <code>.psht</code></dd>
         </dl>
       </section>
       <section>
-        <h3>신경망 예측</h3>
+        <h3>Feed-forward prediction</h3>
         <span class="tag">pixelSplat 같은 방식</span>
         <dl>
-          <dt>고치는 값</dt><dd>신경망 가중치 (여러 장면으로 미리 학습)</dd>
+          <dt>최적화 대상</dt><dd>신경망 가중치 (여러 장면으로 사전 학습)</dd>
           <dt>신경망</dt><dd>있음</dd>
-          <dt>새 장면</dt><dd>신경망에 한 번 통과시켜 바로 예측</dd>
-          <dt>결과</dt><dd>Gaussian 집합</dd>
+          <dt>새 장면</dt><dd>신경망 forward 한 번으로 바로 예측</dd>
+          <dt>결과</dt><dd>가우시안 집합</dd>
         </dl>
       </section>
     </div>
-    <p class="muted" style="max-width:68ch">어느 쪽이든 최종 결과는 Gaussian 집합이에요. Unreal은 이 집합만 읽어서 화면에 그려요.</p>
+    <p class="muted" style="max-width:68ch">두 방식 모두 최종 결과는 가우시안 집합이다. Unreal은 이 집합만 읽어서 화면에 렌더링한다.</p>
   </section>
 
   <section class="prose" aria-labelledby="psht-title">
-    <h2 id="psht-title"><code>.psht</code> 안에 든 것</h2>
+    <h2 id="psht-title">4. <code>.psht</code> file contents</h2>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>들어 있는 것</th><th>카카오톡 장면</th><th>쓰이는 곳</th></tr></thead>
+        <thead><tr><th>항목</th><th>카카오톡 장면</th><th>용도</th></tr></thead>
         <tbody>
-          <tr><td>최종 Gaussian 집합</td><td class="n">약 190만 개</td><td>Unreal이 화면에 그릴 때</td></tr>
-          <tr><td>카메라 위치·방향</td><td class="n">111개</td><td>다시 학습하거나 원본과 비교할 때</td></tr>
+          <tr><td>최종 가우시안 집합</td><td class="n">약 190만 개</td><td>Unreal 렌더링</td></tr>
+          <tr><td>카메라 포즈</td><td class="n">111개</td><td>재학습, 원본과 비교</td></tr>
           <tr><td>초기 희소점</td><td class="n">10,239개</td><td>학습 출발점</td></tr>
-          <tr><td>학습 상태</td><td>저장할 때 선택</td><td>이어서 학습할 때 (Store Training Context)</td></tr>
-          <tr><td>원본 MP4</td><td>경로만 기억</td><td>다시 학습할 때</td></tr>
+          <tr><td>학습 상태</td><td>저장 시 선택</td><td>이어서 학습 (Store Training Context)</td></tr>
+          <tr><td>원본 MP4</td><td>경로만 저장</td><td>재학습</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="muted">그래서 Unreal에서 보기만 할 때는 <code>.psht</code>와 Postshot 플러그인이면 되고, 원본 영상은 다시 학습할 때 필요해요.</p>
+    <p class="muted">따라서 Unreal에서 결과를 보기만 할 때는 <code>.psht</code> 파일과 Postshot 플러그인만 있으면 되고, 원본 영상은 재학습할 때만 필요하다.</p>
   </section>
 
-  <footer>실제 수치는 2026-12-08 이 PC(RTX 2080 Ti)에서 Postshot 1.1.1596으로 카카오톡 영상(1080×1920, 55초)을 학습한 결과예요. 데모는 페이지를 열 때마다 브라우저에서 새로 계산해요.</footer>
+  <footer>실제 수치는 2026-12-08 RTX 2080 Ti PC에서 Postshot 1.1.1596으로 카카오톡 영상(1080×1920, 55초)을 학습한 결과이다. 데모는 페이지를 열 때마다 브라우저에서 새로 계산한다.</footer>
 </div>
 
 <script>
@@ -855,7 +857,7 @@ if (typeof module !== "undefined") module.exports = GS;
       const k = lastS.ids.indexOf(id);
       if (k < 0) removed++; else if (GS.sigmoid(lastS.g[k][6]) < 0.1) faded++;
     }
-    $("n-noise").textContent = "배경에 잘못 잡힌 점 " + noiseIds.length + "개 중 " + removed + "개는 지워지고, " + faded + "개는 불투명도 10% 미만으로 거의 투명해져요.";
+    $("n-noise").textContent = "배경에 잘못 추정된 점 " + noiseIds.length + "개 중 " + removed + "개는 삭제되고, " + faded + "개는 불투명도 10% 미만으로 거의 투명해진다.";
     if (reduce) { show(R.steps); setPlaying(false); }
     else { show(0); setTimeout(() => setPlaying(true), 500); }
   }, 60);
