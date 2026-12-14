@@ -34,7 +34,7 @@ h2 { font-weight: 700 !important; }
 .lede { color: var(--gbn-text) !important; }
 
 /* 위쪽 사이트 머리글(assets/note.js가 넣는다) */
-.gbn-site { margin: 0 calc(50% - 50vw) 48px; border-bottom: 1px solid var(--gbn-line); background: #fff; font-family: var(--gbn-sans); }
+.gbn-site { display: block !important; padding: 0 !important; gap: 0 !important; margin: 0 calc(50% - 50vw) 48px; border-bottom: 1px solid var(--gbn-line); background: #fff; font-family: var(--gbn-sans); }
 .gbn-site .gbn-in { max-width: 1200px; margin: 0 auto; padding: 26px 40px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .gbn-logo { font-weight: 300; font-size: 1.5rem; letter-spacing: .3em; color: var(--gbn-fg) !important; text-decoration: none !important; text-transform: uppercase; border: 0 !important; }
 .gbn-home { font-size: .9rem; color: var(--gbn-text) !important; text-decoration: none !important; border: 0 !important; }

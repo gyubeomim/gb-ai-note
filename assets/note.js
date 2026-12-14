@@ -8,7 +8,7 @@
   var rootPath = decodeURIComponent(root.pathname);
   var file = here.indexOf(rootPath) === 0 ? here.slice(rootPath.length) : here.split('/').pop();
 
-  var site = document.createElement('header');
+  var site = document.createElement('div');   // header 태그면 노트 자체의 header 스타일을 물려받는다
   site.className = 'gbn-site';
   site.innerHTML = '<div class="gbn-in"><a class="gbn-logo" href="' + root.href + '">gb-ai-note</a>' +
                    '<a class="gbn-home" href="' + root.href + '">전체 글</a></div>';
