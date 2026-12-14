@@ -17,21 +17,40 @@
   a.card:hover { border-color: var(--link); }
   .t { font-weight: 600; color: var(--link); }
   .d { display:block; color: var(--mute); font-size: .92rem; margin-top: 2px; }
-  .m { display:block; color: var(--mute); font-size: .8rem; margin-top: 6px; font-variant-numeric: tabular-nums; }
+  .m { display:flex; flex-wrap:wrap; gap: 4px 18px; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); font-size: .85rem; }
+  .k { font-size: .7rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--mute); margin-right: 6px; }
+  time { color: var(--fg); font-variant-numeric: tabular-nums; }
+  .ago { color: var(--link); margin-left: 6px; font-size: .8rem; }
 </style>
 </head>
 <body>
 <main>
   <h1>gb-ai-note</h1>
   <ul>
-    <li><a class="card" href="monogs-code-reading.html"><span class="t">MonoGS 코드 읽기</span><span class="d">Gaussian Splatting SLAM(CVPR 2024)의 트래킹·매핑 흐름</span><span class="m">Last updated 2026-12-14 12:12 · Created 2026-12-14</span></a></li>
-    <li><a class="card" href="3dgs-code-reading.html"><span class="t">원본 3DGS 코드 읽기</span><span class="d">Inria 원본 코드와 MonoGS 래스터라이저를 단계별로 따라가기</span><span class="m">Last updated 2026-12-14 12:06 · Created 2026-12-14</span></a></li>
-    <li><a class="card" href="mast3r-equations.html"><span class="t">DUSt3R + MASt3R 수식 노트</span><span class="d">포인트맵, 신뢰도 손실, 전역 정렬, 매칭 헤드, MASt3R-SfM·SLAM</span><span class="m">Last updated 2026-12-14 09:04 · Created 2026-12-13</span></a></li>
-    <li><a class="card" href="vggt-equations.html"><span class="t">VGGT 수식 노트</span><span class="d">출력 정의, Alternating-Attention, 헤드와 손실, π³·StreamVGGT·VGGT-SLAM</span><span class="m">Last updated 2026-12-14 09:04 · Created 2026-12-13</span></a></li>
-    <li><a class="card" href="gaussian-splat.html"><span class="t">가우시안 스플랫 학습</span><span class="d">브라우저에서 작은 3DGS를 직접 학습시켜 보는 데모</span><span class="m">Last updated 2026-12-14 09:04 · Created 2026-12-08</span></a></li>
-    <li><a class="card" href="gs-pipeline.html"><span class="t">픽셀에서 가우시안까지</span><span class="d">2D 이미지의 점에서 3D 점을 만들고 Gaussian Splatting까지 가는 파이프라인</span><span class="m">Last updated 2026-12-14 09:04 · Created 2026-12-09</span></a></li>
-    <li><a class="card" href="3dgs-equations.html"><span class="t">3DGS 수식 노트</span><span class="d">원조 3D Gaussian Splatting의 수식과 후속 연구</span><span class="m">Last updated 2026-12-14 09:04 · Created 2026-12-09</span></a></li>
+    <li><a class="card" href="monogs-code-reading.html"><span class="t">MonoGS 코드 읽기</span><span class="d">Gaussian Splatting SLAM(CVPR 2024)의 트래킹·매핑 흐름</span><span class="m"><span><span class="k">Updated</span><time class="u" datetime="2026-12-14T12:12:25+09:00">2026.12.14 12:12</time></span><span><span class="k">Created</span><time datetime="2026-12-14">2026.12.14</time></span></span></a></li>
+    <li><a class="card" href="3dgs-code-reading.html"><span class="t">원본 3DGS 코드 읽기</span><span class="d">Inria 원본 코드와 MonoGS 래스터라이저를 단계별로 따라가기</span><span class="m"><span><span class="k">Updated</span><time class="u" datetime="2026-12-14T12:06:20+09:00">2026.12.14 12:06</time></span><span><span class="k">Created</span><time datetime="2026-12-14">2026.12.14</time></span></span></a></li>
+    <li><a class="card" href="mast3r-equations.html"><span class="t">DUSt3R + MASt3R 수식 노트</span><span class="d">포인트맵, 신뢰도 손실, 전역 정렬, 매칭 헤드, MASt3R-SfM·SLAM</span><span class="m"><span><span class="k">Updated</span><time class="u" datetime="2026-12-14T09:04:50+09:00">2026.12.14 09:04</time></span><span><span class="k">Created</span><time datetime="2026-12-13">2026.12.13</time></span></span></a></li>
+    <li><a class="card" href="vggt-equations.html"><span class="t">VGGT 수식 노트</span><span class="d">출력 정의, Alternating-Attention, 헤드와 손실, π³·StreamVGGT·VGGT-SLAM</span><span class="m"><span><span class="k">Updated</span><time class="u" datetime="2026-12-14T09:04:47+09:00">2026.12.14 09:04</time></span><span><span class="k">Created</span><time datetime="2026-12-13">2026.12.13</time></span></span></a></li>
+    <li><a class="card" href="gaussian-splat.html"><span class="t">가우시안 스플랫 학습</span><span class="d">브라우저에서 작은 3DGS를 직접 학습시켜 보는 데모</span><span class="m"><span><span class="k">Updated</span><time class="u" datetime="2026-12-14T09:04:45+09:00">2026.12.14 09:04</time></span><span><span class="k">Created</span><time datetime="2026-12-08">2026.12.08</time></span></span></a></li>
+    <li><a class="card" href="gs-pipeline.html"><span class="t">픽셀에서 가우시안까지</span><span class="d">2D 이미지의 점에서 3D 점을 만들고 Gaussian Splatting까지 가는 파이프라인</span><span class="m"><span><span class="k">Updated</span><time class="u" datetime="2026-12-14T09:04:43+09:00">2026.12.14 09:04</time></span><span><span class="k">Created</span><time datetime="2026-12-09">2026.12.09</time></span></span></a></li>
+    <li><a class="card" href="3dgs-equations.html"><span class="t">3DGS 수식 노트</span><span class="d">원조 3D Gaussian Splatting의 수식과 후속 연구</span><span class="m"><span><span class="k">Updated</span><time class="u" datetime="2026-12-14T09:04:40+09:00">2026.12.14 09:04</time></span><span><span class="k">Created</span><time datetime="2026-12-09">2026.12.09</time></span></span></a></li>
   </ul>
 </main>
+<script>
+// 수정 시각 옆에 "3시간 전" 같은 상대 시간을 붙인다(30일 이내만).
+(function () {
+  var now = Date.now();
+  document.querySelectorAll('time.u').forEach(function (t) {
+    var s = (now - Date.parse(t.getAttribute('datetime'))) / 1000;
+    if (!(s >= 0) || s > 30 * 86400) return;
+    var txt = s < 60 ? '방금' : s < 3600 ? Math.floor(s / 60) + '분 전'
+            : s < 86400 ? Math.floor(s / 3600) + '시간 전' : Math.floor(s / 86400) + '일 전';
+    var a = document.createElement('span');
+    a.className = 'ago';
+    a.textContent = txt;
+    t.after(a);
+  });
+})();
+</script>
 </body>
 </html>
