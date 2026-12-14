@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>gb-ai-note</title>
+<style>
+  :root { color-scheme: light dark; --fg:#1f2328; --mute:#59636e; --line:#d1d9e0; --card:#f6f8fa; --link:#0969da; }
+  @media (prefers-color-scheme: dark) { :root { --fg:#e6edf3; --mute:#9198a1; --line:#3d444d; --card:#151b23; --link:#4493f8; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: -apple-system, "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; color:var(--fg); line-height:1.6; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 60px; }
+  h1 { font-size: 1.6rem; margin: 0 0 6px; }
+  .lede { color: var(--mute); margin: 0 0 28px; }
+  h2 { font-size: 1rem; color: var(--mute); margin: 28px 0 10px; font-weight: 600; }
+  ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  a.card { display:block; padding: 14px 16px; border:1px solid var(--line); border-radius: 8px; background: var(--card); color: inherit; text-decoration: none; }
+  a.card:hover { border-color: var(--link); }
+  .t { font-weight: 600; color: var(--link); }
+  .d { display:block; color: var(--mute); font-size: .92rem; margin-top: 2px; }
+  footer { margin-top: 36px; color: var(--mute); font-size: .85rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>gb-ai-note</h1>
+  <p class="lede">3D 비전과 Gaussian Splatting을 공부하며 Claude와 함께 정리한 노트다.</p>
+
+  <h2>수식 노트</h2>
+  <ul>
+    <li><a class="card" href="3dgs-equations.html"><span class="t">3DGS 수식 노트</span><span class="d">원조 3D Gaussian Splatting의 수식과 후속 연구</span></a></li>
+    <li><a class="card" href="vggt-equations.html"><span class="t">VGGT 수식 노트</span><span class="d">출력 정의, Alternating-Attention, 헤드와 손실, π³·StreamVGGT·VGGT-SLAM</span></a></li>
+    <li><a class="card" href="mast3r-equations.html"><span class="t">DUSt3R + MASt3R 수식 노트</span><span class="d">포인트맵, 신뢰도 손실, 전역 정렬, 매칭 헤드, MASt3R-SfM·SLAM</span></a></li>
+  </ul>
+
+  <h2>그림과 데모</h2>
+  <ul>
+    <li><a class="card" href="gs-pipeline.html"><span class="t">픽셀에서 가우시안까지</span><span class="d">2D 이미지의 점에서 3D 점을 만들고 Gaussian Splatting까지 가는 파이프라인</span></a></li>
+    <li><a class="card" href="gaussian-splat.html"><span class="t">가우시안 스플랫 학습</span><span class="d">브라우저에서 작은 3DGS를 직접 학습시켜 보는 데모</span></a></li>
+  </ul>
+
+  <h2>코드 읽기</h2>
+  <ul>
+    <li><a class="card" href="3dgs-code-reading.html"><span class="t">원본 3DGS 코드 읽기</span><span class="d">Inria 원본 코드와 MonoGS 래스터라이저를 단계별로 따라가기</span></a></li>
+    <li><a class="card" href="monogs-code-reading.html"><span class="t">MonoGS 코드 읽기</span><span class="d">Gaussian Splatting SLAM(CVPR 2024)의 트래킹·매핑 흐름</span></a></li>
+  </ul>
+
+  <footer>노트를 고치면 이 페이지도 함께 갱신한다.</footer>
+</main>
+</body>
+</html>

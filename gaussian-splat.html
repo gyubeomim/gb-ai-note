@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>가우시안 스플랫 학습</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* Layout: one reading column (~68ch) around a single wide "lab bench" panel that runs the real optimization */
+:root {
+  --bg: #EDF0F3;
+  --surface: #FFFFFF;
+  --ink: #16202A;
+  --muted: #5A6671;
+  --line: #D3DAE1;
+  --accent: #B8521A;
+  --accent-soft: #F7E6DA;
+  --cam: #13707F;
+  --font-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", monospace;
+  --step--1: 0.8125rem;
+  --step-0: 1rem;
+  --step-1: 1.25rem;
+  --step-2: 1.6rem;
+  --step-3: 2.15rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0E1317;
+    --surface: #151C22;
+    --ink: #E3E8ED;
+    --muted: #96A2AE;
+    --line: #28323C;
+    --accent: #F09252;
+    --accent-soft: #3A2516;
+    --cam: #52B9CA;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0E1317;
+  --surface: #151C22;
+  --ink: #E3E8ED;
+  --muted: #96A2AE;
+  --line: #28323C;
+  --accent: #F09252;
+  --accent-soft: #3A2516;
+  --cam: #52B9CA;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.65;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 72px;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.wrap { max-width: 1040px; margin: 0 auto; display: grid; gap: 56px; }
+.prose { max-width: 68ch; display: grid; gap: 14px; }
+h1, h2, h3 { margin: 0; text-wrap: balance; line-height: 1.3; }
+h1 { font-size: var(--step-3); font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: var(--step-2); font-weight: 700; }
+h3 { font-size: var(--step-0); font-weight: 500; }
+p { margin: 0; }
+.eyebrow { font-size: var(--step--1); color: var(--accent); font-weight: 500; letter-spacing: 0.06em; }
+.lede { font-size: 1.075rem; color: var(--ink); }
+.muted { color: var(--muted); }
+.small { font-size: var(--step--1); }
+.mono, code { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+code { font-size: 0.92em; }
+header { display: grid; gap: 14px; }
+
+/* pipeline: a real sequence, so numbered */
+.pipeline { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(176px, 1fr)); gap: 10px; counter-reset: stage; }
+.pipeline li { counter-increment: stage; display: grid; gap: 4px; align-content: start; padding: 14px 14px 16px; border-top: 2px solid var(--line); }
+.pipeline li::before { content: counter(stage); font-family: var(--font-mono); font-size: var(--step--1); color: var(--muted); }
+.pipeline li.here { border-top-color: var(--accent); }
+.pipeline li.here::before { color: var(--accent); }
+.pipeline .what { font-weight: 500; }
+.pipeline .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: var(--step--1); color: var(--muted); }
+.pipeline .here .num { color: var(--accent); }
+
+/* lab panel */
+.lab { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px; display: grid; gap: 20px; }
+.lab-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+.lab-head h2 { font-size: var(--step-1); margin-right: auto; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+button.play {
+  font: inherit; font-weight: 500; font-size: var(--step--1);
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 14px; border-radius: 999px; border: 1px solid var(--accent);
+  background: var(--accent); color: var(--surface); cursor: pointer; min-width: 92px; justify-content: center;
+}
+button.play:hover { filter: brightness(1.06); }
+button.play svg { width: 12px; height: 12px; fill: currentColor; }
+button.play svg[hidden] { display: none; }
+button.play:disabled { opacity: 0.6; cursor: progress; }
+button:focus-visible, input:focus-visible, canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.scrub { flex: 1 1 260px; display: flex; align-items: center; gap: 10px; min-width: 0; }
+.scrub input { flex: 1; min-width: 0; accent-color: var(--accent); }
+.readout { display: flex; flex-wrap: wrap; gap: 6px 18px; font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: var(--step--1); color: var(--muted); }
+.readout b { color: var(--ink); font-weight: 500; }
+
+.lab-body { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 24px; }
+.views { display: grid; gap: 14px; align-content: start; }
+.view-row { display: grid; gap: 6px; }
+.view-row h3 { font-size: var(--step--1); color: var(--muted); font-weight: 500; }
+.view-row.render h3 { color: var(--ink); }
+.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.trio figure { margin: 0; display: grid; gap: 4px; }
+.trio canvas { width: 100%; height: auto; aspect-ratio: 3 / 4; display: block; border-radius: 4px; background: #E8ECF0; }
+.trio figcaption { font-size: var(--step--1); color: var(--muted); text-align: center; }
+.render .frame { position: relative; }
+.render .wait { position: absolute; inset: 0; display: grid; place-items: center; font-size: var(--step--1); color: #44505B; }
+
+.side { display: grid; gap: 16px; align-content: start; }
+.top-wrap { display: grid; gap: 6px; }
+.top-wrap canvas { width: 100%; max-width: 360px; aspect-ratio: 1; height: auto; display: block; border-radius: 6px; background: var(--bg); }
+.tracked { display: grid; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+.tracked h3 { display: flex; align-items: center; gap: 8px; font-size: var(--step--1); }
+.ring { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--accent); flex: none; }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 0; font-size: var(--step--1); }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; font-family: var(--font-mono); font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: 8px; }
+.swatch { width: 14px; height: 14px; border-radius: 3px; border: 1px solid var(--line); flex: none; }
+
+.chart-wrap { display: grid; gap: 6px; }
+.chart-wrap canvas { width: 100%; height: 180px; display: block; cursor: pointer; touch-action: pan-y; }
+.notes { display: grid; gap: 6px; font-size: var(--step--1); color: var(--muted); max-width: 80ch; }
+.notes ul { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
+.notes b { color: var(--ink); font-weight: 500; }
+
+/* tables */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+th, td { text-align: left; padding: 9px 14px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 500; color: var(--muted); font-size: var(--step--1); }
+td.n { font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.total td { border-bottom: 0; font-weight: 500; }
+.calc { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; padding: 14px 16px; background: var(--accent-soft); border-radius: 8px; }
+.calc .eq { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: var(--step-1); color: var(--ink); }
+
+.compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px 32px; }
+.compare section { display: grid; gap: 10px; align-content: start; padding-top: 14px; border-top: 2px solid var(--line); }
+.compare section.ours { border-top-color: var(--accent); }
+.compare .tag { font-size: var(--step--1); color: var(--muted); }
+.compare dl { margin: 0; display: grid; grid-template-columns: 6.5em 1fr; gap: 6px 12px; font-size: 0.95rem; }
+.compare dt { color: var(--muted); }
+.compare dd { margin: 0; }
+
+footer { font-size: var(--step--1); color: var(--muted); max-width: 80ch; }
+
+@media (max-width: 760px) {
+  .lab { padding: 16px; }
+  .lab-body { grid-template-columns: minmax(0, 1fr); }
+  .top-wrap canvas { max-width: 100%; }
+  .side { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px 24px; }
+  .tracked { border-top: 0; padding-top: 0; }
+}
+@media (max-width: 480px) {
+  h1 { font-size: 1.75rem; }
+  .compare dl { grid-template-columns: 5.5em 1fr; }
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Postshot 학습 해설</span>
+    <h1>Gaussian이 사진에 맞춰지는 과정</h1>
+    <div class="prose">
+      <p class="lede">Postshot은 영상에서 고른 프레임마다 카메라 위치를 찾고, 그 위치에서 Gaussian들을 렌더링해 원본 프레임과 비교해요. 차이가 줄어드는 쪽으로 Gaussian의 위치·크기·불투명도·색을 조금씩 고치는 일을 수천 번 반복해요.</p>
+      <p class="muted">아래 데모는 이 과정을 카메라 3대와 Gaussian 수십 개로 줄여서 지금 이 브라우저에서 실제로 계산해요.</p>
+    </div>
+  </header>
+
+  <section class="prose" style="max-width:none" aria-labelledby="pipe-title">
+    <h2 id="pipe-title" class="small muted" style="font-size:var(--step--1);font-weight:500">카카오톡 영상을 학습할 때 Postshot이 거친 단계</h2>
+    <ol class="pipeline">
+      <li><span class="what">프레임 고르기</span><span class="num">55초 영상 → 111장</span></li>
+      <li><span class="what">카메라 위치·희소점 추정</span><span class="num">희소점 10,239개</span></li>
+      <li><span class="what">희소점마다 Gaussian 만들기</span><span class="num">초기 크기·불투명도 정하기</span></li>
+      <li class="here"><span class="what">렌더링 → 비교 → 수정 반복</span><span class="num">15,000스텝 · 아래 데모</span></li>
+      <li><span class="what"><code>.psht</code>로 저장</span><span class="num">약 190만 개 · 437 MiB</span></li>
+    </ol>
+  </section>
+
+  <section class="lab" aria-labelledby="lab-title">
+    <div class="lab-head">
+      <h2 id="lab-title">4단계를 작게 돌려보기</h2>
+      <div class="readout" aria-live="polite">
+        <span>스텝 <b id="r-step">0</b> / <span id="r-max">200</span></span>
+        <span>Gaussian <b id="r-n">–</b>개</span>
+        <span>오차 <b id="r-err">–</b></span>
+        <span>PSNR <b id="r-psnr">–</b></span>
+      </div>
+    </div>
+    <div class="controls">
+      <button class="play" id="play" type="button" disabled>
+        <svg id="ico-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg>
+        <svg id="ico-pause" viewBox="0 0 12 12" aria-hidden="true" hidden><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg>
+        <span id="play-label">계산 중</span>
+      </button>
+      <div class="scrub">
+        <label for="step" class="small muted">스텝</label>
+        <input id="step" type="range" min="0" max="200" value="0" step="1" disabled>
+      </div>
+    </div>
+
+    <div class="lab-body">
+      <div class="views">
+        <div class="view-row">
+          <h3>입력 프레임 (정답)</h3>
+          <div class="trio">
+            <figure><canvas id="t0" width="270" height="360" role="img" aria-label="정면 카메라 입력 프레임"></canvas><figcaption>정면</figcaption></figure>
+            <figure><canvas id="t1" width="270" height="360" role="img" aria-label="옆면 카메라 입력 프레임"></canvas><figcaption>옆면</figcaption></figure>
+            <figure><canvas id="t2" width="270" height="360" role="img" aria-label="뒷면 카메라 입력 프레임"></canvas><figcaption>뒷면</figcaption></figure>
+          </div>
+        </div>
+        <div class="view-row render">
+          <h3>지금 Gaussian으로 렌더링한 결과</h3>
+          <div class="trio">
+            <figure><div class="frame"><canvas id="c0" width="270" height="360" role="img" aria-label="정면에서 렌더링한 현재 Gaussian"></canvas><span class="wait">계산 중…</span></div><figcaption>정면</figcaption></figure>
+            <figure><div class="frame"><canvas id="c1" width="270" height="360" role="img" aria-label="옆면에서 렌더링한 현재 Gaussian"></canvas><span class="wait">계산 중…</span></div><figcaption>옆면</figcaption></figure>
+            <figure><div class="frame"><canvas id="c2" width="270" height="360" role="img" aria-label="뒷면에서 렌더링한 현재 Gaussian"></canvas><span class="wait">계산 중…</span></div><figcaption>뒷면</figcaption></figure>
+          </div>
+        </div>
+      </div>
+
+      <div class="side">
+        <div class="top-wrap">
+          <h3 class="small" style="font-weight:500">위에서 내려다본 Gaussian과 카메라</h3>
+          <canvas id="top" role="img" aria-label="위에서 본 Gaussian 배치와 카메라 3대"></canvas>
+          <p class="small muted">타원 하나가 Gaussian 하나예요. 진할수록 불투명해요. 삼각형은 카메라예요.</p>
+        </div>
+        <div class="tracked">
+          <h3><span class="ring" aria-hidden="true"></span>표시한 Gaussian 하나의 값</h3>
+          <dl class="kv">
+            <dt>위치 x, y, z</dt><dd id="k-pos">–</dd>
+            <dt>크기 x, y, z</dt><dd id="k-scale">–</dd>
+            <dt>불투명도</dt><dd id="k-op">–</dd>
+            <dt>색 RGB</dt><dd><span class="swatch" id="k-sw"></span><span id="k-col">–</span></dd>
+          </dl>
+          <p class="small muted">오른손 소품 근처의 희소점에서 출발한 Gaussian이에요. 렌더링과 위 그림에 주황색 원으로 표시돼요.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-wrap">
+      <h3 class="small" style="font-weight:500">입력 프레임과의 오차 <span class="muted">(처음 대비, 로그 눈금 · 눌러서 해당 스텝으로 이동)</span></h3>
+      <canvas id="chart" role="img" aria-label="스텝에 따라 줄어드는 오차 그래프"></canvas>
+    </div>
+
+    <div class="notes">
+      <ul>
+        <li><b>시작</b>: 희소점 <span id="n-init">13</span>개(잡음 점 3개 포함)에서 출발해요. 크기는 주변 점과의 거리로, 불투명도는 0.1로 정해요. 원조 3DGS와 같은 방식이에요.</li>
+        <li><b>매 스텝</b>: 세 카메라 위치에서 렌더링하고, 입력 프레임과의 차이를 줄이는 방향으로 모든 Gaussian의 값을 함께 고쳐요.</li>
+        <li><b>40·80·120스텝</b>: 위치 기울기가 커서 아직 덜 맞춰진 Gaussian을 둘로 나누거나 복제하고, 거의 투명해진 것은 지워요. 그래서 개수가 <span id="n-grow">13 → 32</span>개로 늘어요. Postshot에서는 10,239개가 약 190만 개가 됐어요.</li>
+        <li><b>잡음 점</b>: <span id="n-noise">배경에 잘못 잡힌 점은 투명해지면서 사라져요.</span></li>
+      </ul>
+      <p>데모 단순화: 정사영 카메라, Gaussian 회전 없음, 보는 방향과 무관한 단색, L2 오차. 실제 3DGS는 원근 카메라, 회전, 보는 방향에 따라 바뀌는 색(구면 조화 함수), L1 + SSIM 오차를 써요.</p>
+    </div>
+  </section>
+
+  <section class="prose" aria-labelledby="params-title">
+    <h2 id="params-title">Gaussian 하나에 저장되는 값</h2>
+    <p>학습이 끝나면 남는 건 이 값들의 목록이에요. 표준 3DGS 형식 기준으로 Gaussian 하나에 숫자 59개가 들어가요.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>값</th><th>개수</th><th>뜻</th></tr></thead>
+        <tbody>
+          <tr><td>위치</td><td class="n">3</td><td>중심 좌표 x, y, z</td></tr>
+          <tr><td>크기</td><td class="n">3</td><td>세 축 방향으로 퍼진 정도</td></tr>
+          <tr><td>회전</td><td class="n">4</td><td>타원체가 기울어진 방향 (쿼터니언)</td></tr>
+          <tr><td>불투명도</td><td class="n">1</td><td>얼마나 진하게 가리는지</td></tr>
+          <tr><td>색</td><td class="n">48</td><td>보는 방향에 따라 달라지는 색 (구면 조화 함수 3차, RGB 각 16개)</td></tr>
+          <tr class="total"><td>합계</td><td class="n">59</td><td>32비트 실수로 236바이트</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="calc">
+      <span class="eq">1,900,000 × 236 B ≈ 428 MiB</span>
+      <span class="small">카카오톡 장면의 실제 <code>.psht</code>는 437 MiB였어요. 파일의 대부분이 이 값들이라는 뜻이에요.</span>
+    </div>
+    <p class="small muted">Postshot의 내부 저장 형식은 공개되지 않아서, 표준 3DGS 형식으로 계산한 추정치예요.</p>
+  </section>
+
+  <section class="prose" style="max-width:none" aria-labelledby="nn-title">
+    <div class="prose">
+      <h2 id="nn-title">학습하는 건 신경망이 아니라 Gaussian 값이에요</h2>
+      <p>‘이미지 → 신경망 → Gaussian’ 구조도 실제로 있어요. 하지만 Postshot은 신경망 없이 Gaussian 값 자체를 직접 고쳐요. 위 데모가 바로 그 방식이에요.</p>
+    </div>
+    <div class="compare">
+      <section class="ours">
+        <h3>장면별 최적화</h3>
+        <span class="tag">Postshot, 원조 3DGS</span>
+        <dl>
+          <dt>고치는 값</dt><dd>이 장면의 Gaussian 값 (190만 개 × 59)</dd>
+          <dt>신경망</dt><dd>없음</dd>
+          <dt>새 장면</dt><dd>처음부터 다시 최적화 (카카오톡 영상 8분 30초)</dd>
+          <dt>결과</dt><dd>Gaussian 집합 → <code>.psht</code></dd>
+        </dl>
+      </section>
+      <section>
+        <h3>신경망 예측</h3>
+        <span class="tag">pixelSplat 같은 방식</span>
+        <dl>
+          <dt>고치는 값</dt><dd>신경망 가중치 (여러 장면으로 미리 학습)</dd>
+          <dt>신경망</dt><dd>있음</dd>
+          <dt>새 장면</dt><dd>신경망에 한 번 통과시켜 바로 예측</dd>
+          <dt>결과</dt><dd>Gaussian 집합</dd>
+        </dl>
+      </section>
+    </div>
+    <p class="muted" style="max-width:68ch">어느 쪽이든 최종 결과는 Gaussian 집합이에요. Unreal은 이 집합만 읽어서 화면에 그려요.</p>
+  </section>
+
+  <section class="prose" aria-labelledby="psht-title">
+    <h2 id="psht-title"><code>.psht</code> 안에 든 것</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>들어 있는 것</th><th>카카오톡 장면</th><th>쓰이는 곳</th></tr></thead>
+        <tbody>
+          <tr><td>최종 Gaussian 집합</td><td class="n">약 190만 개</td><td>Unreal이 화면에 그릴 때</td></tr>
+          <tr><td>카메라 위치·방향</td><td class="n">111개</td><td>다시 학습하거나 원본과 비교할 때</td></tr>
+          <tr><td>초기 희소점</td><td class="n">10,239개</td><td>학습 출발점</td></tr>
+          <tr><td>학습 상태</td><td>저장할 때 선택</td><td>이어서 학습할 때 (Store Training Context)</td></tr>
+          <tr><td>원본 MP4</td><td>경로만 기억</td><td>다시 학습할 때</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">그래서 Unreal에서 보기만 할 때는 <code>.psht</code>와 Postshot 플러그인이면 되고, 원본 영상은 다시 학습할 때 필요해요.</p>
+  </section>
+
+  <footer>실제 수치는 2026-12-08 이 PC(RTX 2080 Ti)에서 Postshot 1.1.1596으로 카카오톡 영상(1080×1920, 55초)을 학습한 결과예요. 데모는 페이지를 열 때마다 브라우저에서 새로 계산해요.</footer>
+</div>
+
+<script>
+// Toy 3D Gaussian Splatting: per-scene optimization with sorted alpha compositing.
+// Param layout per Gaussian (10): x, y, z, log sx, log sy, log sz, logit opacity, r, g, b
+const GS = (() => {
+  const VIEWS = [
+    { name: "정면", theta: 0 },
+    { name: "옆면", theta: Math.PI / 2 },
+    { name: "뒷면", theta: Math.PI },
+  ];
+  const BG = [0.91, 0.93, 0.95];
+  const U_HALF = 0.6, V_HALF = 0.8;
+  const P = 10;
+
+  // x, y, z, sx, sy, sz, opacity, r, g, b  (a person holding two props, wearing a backpack)
+  const TARGET = [
+    [ 0.00,  0.50,  0.00, .085, .095, .085, .98, .93, .76, .62], // head
+    [ 0.00,  0.59, -0.02, .095, .045, .095, .98, .24, .16, .12], // hair
+    [ 0.00,  0.16,  0.00, .120, .190, .080, .98, .20, .40, .80], // torso
+    [-0.19,  0.15,  0.04, .045, .150, .045, .97, .20, .40, .80], // left arm
+    [ 0.19,  0.15,  0.04, .045, .150, .045, .97, .20, .40, .80], // right arm
+    [-0.20, -0.04,  0.13, .055, .060, .055, .98, .86, .22, .20], // left prop (cup)
+    [ 0.21, -0.03,  0.12, .045, .085, .045, .98, .96, .74, .14], // right prop
+    [ 0.00,  0.17, -0.12, .100, .120, .055, .98, .22, .58, .36], // backpack
+    [-0.07, -0.30,  0.00, .050, .170, .050, .98, .20, .21, .29], // left leg
+    [ 0.07, -0.30,  0.00, .050, .170, .050, .98, .20, .21, .29], // right leg
+  ];
+  const TRACK_SOURCE = 6; // follow the Gaussian seeded from the right-hand prop
+
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  const sigmoid = x => 1 / (1 + Math.exp(-x));
+  const logit = p => Math.log(p / (1 - p));
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+
+  function fromSpec(s) {
+    return [s[0], s[1], s[2], Math.log(s[3]), Math.log(s[4]), Math.log(s[5]), logit(s[6]), s[7], s[8], s[9]];
+  }
+
+  function project(gs, view) {
+    const c = Math.cos(view.theta), s = Math.sin(view.theta);
+    const out = [];
+    for (let i = 0; i < gs.length; i++) {
+      const g = gs[i];
+      const sx = Math.exp(g[3]), sy = Math.exp(g[4]), sz = Math.exp(g[5]);
+      const su = Math.sqrt((sx * c) ** 2 + (sz * s) ** 2);
+      out.push({ i, mu: g[0] * c + g[2] * s, mv: g[1], su, sv: sy, sx, sy, sz, c, s,
+        d: -g[0] * s + g[2] * c, o: sigmoid(g[6]) });
+    }
+    out.sort((a, b) => b.d - a.d); // nearest first
+    return out;
+  }
+
+  // Forward render to RGB float array (W*H*3)
+  function render(gs, view, W, H) {
+    const proj = project(gs, view);
+    const img = new Float32Array(W * H * 3);
+    for (let iy = 0; iy < H; iy++) {
+      const v = V_HALF - (iy + 0.5) / H * 2 * V_HALF;
+      for (let ix = 0; ix < W; ix++) {
+        const u = -U_HALF + (ix + 0.5) / W * 2 * U_HALF;
+        let T = 1, r = 0, gg = 0, b = 0;
+        for (const p of proj) {
+          const du = u - p.mu, dv = v - p.mv;
+          if (Math.abs(du) > 3.5 * p.su || Math.abs(dv) > 3.5 * p.sv) continue;
+          const q = (du * du) / (p.su * p.su) + (dv * dv) / (p.sv * p.sv);
+          const a = Math.min(0.99, p.o * Math.exp(-0.5 * q));
+          if (a < 1 / 255) continue;
+          const g = gs[p.i];
+          r += g[7] * a * T; gg += g[8] * a * T; b += g[9] * a * T;
+          T *= 1 - a;
+          if (T < 1e-4) break;
+        }
+        const k = (iy * W + ix) * 3;
+        img[k] = r + T * BG[0]; img[k + 1] = gg + T * BG[1]; img[k + 2] = b + T * BG[2];
+      }
+    }
+    return img;
+  }
+
+  // One forward+backward pass over all views. Returns MSE; fills grads (array of Float64Array(P)).
+  function lossAndGrad(gs, targets, W, H, grads) {
+    let sq = 0;
+    const norm = 2 / (VIEWS.length * W * H * 3);
+    const idx = [], A = [], Tk = [], G = [], DU = [], DV = [], PR = [];
+    for (let vi = 0; vi < VIEWS.length; vi++) {
+      const proj = project(gs, VIEWS[vi]);
+      const tgt = targets[vi];
+      for (let iy = 0; iy < H; iy++) {
+        const v = V_HALF - (iy + 0.5) / H * 2 * V_HALF;
+        for (let ix = 0; ix < W; ix++) {
+          const u = -U_HALF + (ix + 0.5) / W * 2 * U_HALF;
+          let T = 1, n = 0;
+          const C = [0, 0, 0];
+          for (const p of proj) {
+            const du = u - p.mu, dv = v - p.mv;
+            if (Math.abs(du) > 3.5 * p.su || Math.abs(dv) > 3.5 * p.sv) continue;
+            const q = (du * du) / (p.su * p.su) + (dv * dv) / (p.sv * p.sv);
+            const g = Math.exp(-0.5 * q);
+            const raw = p.o * g;
+            const a = Math.min(0.99, raw);
+            if (a < 1 / 255) continue;
+            const col = gs[p.i];
+            C[0] += col[7] * a * T; C[1] += col[8] * a * T; C[2] += col[9] * a * T;
+            idx[n] = raw >= 0.99 ? -1 - p.i : p.i; A[n] = a; Tk[n] = T; G[n] = g; DU[n] = du; DV[n] = dv; PR[n] = p;
+            n++;
+            T *= 1 - a;
+            if (T < 1e-4) break;
+          }
+          const k = (iy * W + ix) * 3;
+          const e0 = C[0] + T * BG[0] - tgt[k], e1 = C[1] + T * BG[1] - tgt[k + 1], e2 = C[2] + T * BG[2] - tgt[k + 2];
+          sq += e0 * e0 + e1 * e1 + e2 * e2;
+          const d0 = e0 * norm, d1 = e1 * norm, d2 = e2 * norm;
+          let S0 = T * BG[0], S1 = T * BG[1], S2 = T * BG[2];
+          for (let m = n - 1; m >= 0; m--) {
+            const clipped = idx[m] < 0;
+            const i = clipped ? -1 - idx[m] : idx[m];
+            const col = gs[i], a = A[m], t = Tk[m];
+            const gr = grads[i];
+            gr[7] += d0 * a * t; gr[8] += d1 * a * t; gr[9] += d2 * a * t;
+            const inv = 1 / (1 - a);
+            const dLda = d0 * (col[7] * t - S0 * inv) + d1 * (col[8] * t - S1 * inv) + d2 * (col[9] * t - S2 * inv);
+            S0 += col[7] * a * t; S1 += col[8] * a * t; S2 += col[9] * a * t;
+            if (clipped) continue;
+            const p = PR[m], g = G[m], du = DU[m], dv = DV[m];
+            gr[6] += dLda * g * p.o * (1 - p.o);
+            const dLdg = dLda * p.o;
+            const dmu = dLdg * g * du / (p.su * p.su);
+            const dmv = dLdg * g * dv / (p.sv * p.sv);
+            gr[0] += dmu * p.c; gr[2] += dmu * p.s; gr[1] += dmv;
+            const dsu = dLdg * g * du * du / (p.su * p.su * p.su);
+            const dsv = dLdg * g * dv * dv / (p.sv * p.sv * p.sv);
+            gr[3] += dsu * (p.sx * p.c * p.c / p.su) * p.sx;
+            gr[5] += dsu * (p.sz * p.s * p.s / p.su) * p.sz;
+            gr[4] += dsv * p.sy;
+          }
+        }
+      }
+    }
+    return sq / (VIEWS.length * W * H * 3);
+  }
+
+  // Initial Gaussians from a noisy "sparse point cloud" (as SfM would give), plus a few outliers.
+  function initial(rand) {
+    const pts = [];
+    TARGET.forEach((t, k) => {
+      const n = (s) => (rand() - 0.5) * 2 * s;
+      pts.push({ src: k, p: [t[0] + n(0.05), t[1] + n(0.05), t[2] + n(0.04)],
+        c: [clamp(t[7] + n(0.12), 0, 1), clamp(t[8] + n(0.12), 0, 1), clamp(t[9] + n(0.12), 0, 1)] });
+    });
+    for (let k = 0; k < 3; k++) {
+      const gray = 0.45 + rand() * 0.3;
+      pts.push({ src: -1, p: [(rand() - 0.5) * 0.9, (rand() - 0.5) * 1.2, (rand() - 0.5) * 0.6], c: [gray, gray * 0.95, gray * 0.9] });
+    }
+    // 3DGS: initial scale = mean distance to 3 nearest neighbours, isotropic; opacity 0.1
+    return pts.map((a) => {
+      const ds = pts.filter(b => b !== a).map(b => Math.hypot(a.p[0] - b.p[0], a.p[1] - b.p[1], a.p[2] - b.p[2])).sort((x, y) => x - y);
+      const s = Math.max(0.03, Math.min(0.12, (ds[0] + ds[1] + ds[2]) / 3 * 0.5));
+      return { src: a.src, g: [a.p[0], a.p[1], a.p[2], Math.log(s), Math.log(s), Math.log(s), logit(0.1), a.c[0], a.c[1], a.c[2]] };
+    });
+  }
+
+  function train(opts = {}) {
+    const W = opts.W || 30, H = opts.H || 40, STEPS = opts.steps || 200;
+    const DENSIFY = opts.densify || [40, 80, 120];
+    const MAX_N = opts.maxN || 32;
+    const rand = mulberry32(opts.seed || 7);
+    const targetGs = TARGET.map(fromSpec);
+    const targets = VIEWS.map(v => render(targetGs, v, W, H));
+
+    let nextId = 0;
+    const srcOf = {};
+    let items = initial(rand).map(x => ({ id: (srcOf[nextId] = x.src, nextId++), src: x.src, g: x.g, m: new Float64Array(P), v: new Float64Array(P), acc: 0 }));
+    const trackId = items.find(x => x.src === TRACK_SOURCE).id;
+
+    const lr = k => (k < 3 ? (opts.posLr || 0.005) : k < 6 ? 0.03 : k === 6 ? 0.08 : 0.03);
+    const snaps = [], losses = [], events = [];
+    const snap = () => snaps.push({ ids: items.map(x => x.id), g: items.map(x => x.g.slice()) });
+    snap();
+
+    for (let step = 1; step <= STEPS; step++) {
+      const gs = items.map(x => x.g);
+      const grads = items.map(() => new Float64Array(P));
+      losses.push(lossAndGrad(gs, targets, W, H, grads));
+      const posDecay = Math.pow(0.1, step / STEPS);
+      items.forEach((it, j) => {
+        const gr = grads[j];
+        it.acc += Math.hypot(gr[0], gr[1], gr[2]);
+        it.t = (it.t || 0) + 1;
+        for (let k = 0; k < P; k++) {
+          it.m[k] = 0.9 * it.m[k] + 0.1 * gr[k];
+          it.v[k] = 0.999 * it.v[k] + 0.001 * gr[k] * gr[k];
+          const mh = it.m[k] / (1 - Math.pow(0.9, it.t));
+          const vh = it.v[k] / (1 - Math.pow(0.999, it.t));
+          const rate = lr(k) * (k < 3 ? posDecay : 1);
+          it.g[k] -= rate * mh / (Math.sqrt(vh) + 1e-8);
+        }
+        for (let k = 7; k < 10; k++) it.g[k] = clamp(it.g[k], 0, 1);
+        for (let k = 3; k < 6; k++) it.g[k] = clamp(it.g[k], Math.log(0.01), Math.log(0.4));
+      });
+
+      if (DENSIFY.includes(step)) {
+        const before = items.length;
+        const ranked = items.slice().sort((a, b) => b.acc / b.t - a.acc / a.t);
+        const room = Math.max(0, MAX_N - items.length);
+        const pick = ranked.slice(0, Math.min(room, Math.ceil(items.length * 0.5)));
+        const born = [];
+        for (const it of pick) {
+          const s = [Math.exp(it.g[3]), Math.exp(it.g[4]), Math.exp(it.g[5])];
+          const ax = s.indexOf(Math.max(...s));
+          const child = { id: (srcOf[nextId] = it.src, nextId++), src: it.src, g: it.g.slice(), m: new Float64Array(P), v: new Float64Array(P), acc: 0, t: 0 };
+          if (s[ax] > 0.05) { // split along the longest axis, shrink both by 1.6
+            child.g[ax] += s[ax] * 0.5; it.g[ax] -= s[ax] * 0.5;
+            for (const g of [child.g, it.g]) for (let k = 3; k < 6; k++) g[k] -= Math.log(1.6);
+          } else { // clone: nudge the copy
+            child.g[ax] += 0.02;
+          }
+          it.m.fill(0); it.v.fill(0); it.t = 0;
+          born.push(child);
+        }
+        items = items.concat(born);
+        items.forEach(it => { it.acc = 0; it.t = it.t || 0; });
+        const kept = items.filter(it => sigmoid(it.g[6]) > 0.04 || it.id === trackId);
+        events.push({ step, before, split: born.length, pruned: items.length - kept.length, after: kept.length });
+        items = kept;
+      }
+      snap();
+    }
+    losses.push(lossAndGrad(items.map(x => x.g), targets, W, H, items.map(() => new Float64Array(P))));
+    return { snaps, losses, events, trackId, targetGs, srcOf, steps: STEPS, initialCount: snaps[0].g.length };
+  }
+
+  return { VIEWS, BG, U_HALF, V_HALF, TARGET, targetGs: TARGET.map(fromSpec), render, train, sigmoid };
+})();
+if (typeof module !== "undefined") module.exports = GS;
+
+</script>
+<script>
+(() => {
+  const DW = 90, DH = 120;
+  const $ = (id) => document.getElementById(id);
+  const tCanvases = [0, 1, 2].map(i => $("t" + i));
+  const cCanvases = [0, 1, 2].map(i => $("c" + i));
+  const topCanvas = $("top"), chart = $("chart");
+  const slider = $("step"), playBtn = $("play");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const scratch = document.createElement("canvas");
+  scratch.width = DW; scratch.height = DH;
+  const sctx = scratch.getContext("2d");
+
+  let R = null, step = 0, playing = false, raf = 0, last = 0, acc = 0;
+  const renderCache = new Map();
+
+  function tok(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+
+  function paint(canvas, img) {
+    const id = sctx.createImageData(DW, DH);
+    for (let i = 0; i < DW * DH; i++) {
+      id.data[i * 4] = Math.max(0, Math.min(255, img[i * 3] * 255));
+      id.data[i * 4 + 1] = Math.max(0, Math.min(255, img[i * 3 + 1] * 255));
+      id.data[i * 4 + 2] = Math.max(0, Math.min(255, img[i * 3 + 2] * 255));
+      id.data[i * 4 + 3] = 255;
+    }
+    sctx.putImageData(id, 0, 0);
+    const ctx = canvas.getContext("2d");
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(scratch, 0, 0, canvas.width, canvas.height);
+  }
+
+  function snapGs(s) { return R.snaps[s].g; }
+  function trackIndex(s) { return R.snaps[s].ids.indexOf(R.trackId); }
+
+  function drawViews() {
+    const gs = snapGs(step);
+    const ti = trackIndex(step);
+    const accent = tok("--accent");
+    GS.VIEWS.forEach((v, k) => {
+      const key = step + ":" + k;
+      let img = renderCache.get(key);
+      if (!img) { img = GS.render(gs, v, DW, DH); if (renderCache.size > 1200) renderCache.clear(); renderCache.set(key, img); }
+      const cv = cCanvases[k];
+      paint(cv, img);
+      if (ti >= 0) {
+        const g = gs[ti];
+        const c = Math.cos(v.theta), s = Math.sin(v.theta);
+        const u = g[0] * c + g[2] * s, w = g[1];
+        const x = (u + GS.U_HALF) / (2 * GS.U_HALF) * cv.width;
+        const y = (GS.V_HALF - w) / (2 * GS.V_HALF) * cv.height;
+        const ctx = cv.getContext("2d");
+        ctx.beginPath(); ctx.arc(x, y, 13, 0, Math.PI * 2);
+        ctx.lineWidth = 3; ctx.strokeStyle = "rgba(255,255,255,.85)"; ctx.stroke();
+        ctx.lineWidth = 2; ctx.strokeStyle = accent; ctx.stroke();
+      }
+    });
+  }
+
+  function sizeCanvas(cv) {
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const w = Math.max(10, Math.round(cv.clientWidth * dpr)), h = Math.max(10, Math.round(cv.clientHeight * dpr));
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+    return dpr;
+  }
+
+  function hexA(rgb, a) { return "rgba(" + rgb.map(v => Math.round(Math.max(0, Math.min(1, v)) * 255)).join(",") + "," + a + ")"; }
+
+  function drawTop() {
+    const dpr = sizeCanvas(topCanvas);
+    const ctx = topCanvas.getContext("2d");
+    const S = topCanvas.width, E = 0.8;
+    const px = x => (x + E) / (2 * E) * S, pz = z => (z + E) / (2 * E) * S;
+    ctx.clearRect(0, 0, S, S);
+    ctx.strokeStyle = tok("--line"); ctx.lineWidth = 1 * dpr;
+    for (let k = -0.6; k <= 0.61; k += 0.2) {
+      ctx.beginPath(); ctx.moveTo(px(k), 0); ctx.lineTo(px(k), S); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, pz(k)); ctx.lineTo(S, pz(k)); ctx.stroke();
+    }
+    // cameras: front at +z (bottom), side at -x (left), back at -z (top)
+    const cam = tok("--cam"), ink = tok("--muted");
+    const cams = [
+      { x: 0, z: 0.68, ang: -Math.PI / 2, label: "정면", lx: 0, lz: 0.68, align: "left", dx: 14 },
+      { x: -0.68, z: 0, ang: 0, label: "옆면", lx: -0.68, lz: 0, align: "center", dy: -16 },
+      { x: 0, z: -0.68, ang: Math.PI / 2, label: "뒷면", lx: 0, lz: -0.68, align: "left", dx: 14 },
+    ];
+    ctx.font = (11 * dpr) + "px " + tok("--font-body");
+    ctx.textBaseline = "middle";
+    for (const c of cams) {
+      const X = px(c.x), Z = pz(c.z), r = 9 * dpr;
+      ctx.save(); ctx.translate(X, Z); ctx.rotate(c.ang);
+      ctx.beginPath(); ctx.moveTo(r, 0); ctx.lineTo(-r * 0.7, -r * 0.75); ctx.lineTo(-r * 0.7, r * 0.75); ctx.closePath();
+      ctx.fillStyle = cam; ctx.fill(); ctx.restore();
+      ctx.fillStyle = ink; ctx.textAlign = c.align;
+      ctx.fillText(c.label, X + (c.dx || 0) * dpr, Z + (c.dy || 0) * dpr);
+    }
+    if (!R) return;
+    const gs = snapGs(step), ti = trackIndex(step);
+    const order = gs.map((g, i) => i).sort((a, b) => gs[a][1] - gs[b][1]);
+    for (const i of order) {
+      const g = gs[i];
+      const o = GS.sigmoid(g[6]);
+      const rx = Math.max(1.5 * dpr, Math.exp(g[3]) * 1.6 / (2 * E) * S);
+      const rz = Math.max(1.5 * dpr, Math.exp(g[5]) * 1.6 / (2 * E) * S);
+      ctx.beginPath(); ctx.ellipse(px(g[0]), pz(g[2]), rx, rz, 0, 0, Math.PI * 2);
+      ctx.fillStyle = hexA([g[7], g[8], g[9]], (0.12 + 0.8 * o).toFixed(3)); ctx.fill();
+    }
+    if (ti >= 0) {
+      const g = gs[ti];
+      ctx.beginPath(); ctx.arc(px(g[0]), pz(g[2]), 9 * dpr, 0, Math.PI * 2);
+      ctx.lineWidth = 2 * dpr; ctx.strokeStyle = tok("--accent"); ctx.stroke();
+    }
+  }
+
+  const CH = { l: 46, r: 14, t: 26, b: 26 };
+  function chartGeom() {
+    const dpr = sizeCanvas(chart);
+    const w = chart.width, h = chart.height;
+    const L = CH.l * dpr, Rr = w - CH.r * dpr, T = CH.t * dpr, B = h - CH.b * dpr;
+    return { dpr, w, h, L, Rr, T, B };
+  }
+  function drawChart() {
+    const { dpr, w, h, L, Rr, T, B } = chartGeom();
+    const ctx = chart.getContext("2d");
+    ctx.clearRect(0, 0, w, h);
+    const muted = tok("--muted"), line = tok("--line"), ink = tok("--ink"), accent = tok("--accent");
+    ctx.font = (11 * dpr) + "px " + tok("--font-mono");
+    if (!R) {
+      ctx.fillStyle = muted; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText("계산 중…", w / 2, h / 2); return;
+    }
+    const N = R.steps;
+    const ratio = R.losses.map(v => v / R.losses[0]);
+    const minR = Math.min(...ratio);
+    const lo = Math.pow(10, Math.floor(Math.log10(minR)));
+    const X = s => L + (s / N) * (Rr - L);
+    const Y = r => T + (Math.log10(1) - Math.log10(r)) / (Math.log10(1) - Math.log10(lo)) * (B - T);
+    // grid + y labels
+    ctx.textAlign = "right"; ctx.textBaseline = "middle";
+    for (let v = 1; v >= lo * 0.999; v /= 10) {
+      ctx.strokeStyle = line; ctx.lineWidth = 1 * dpr;
+      ctx.beginPath(); ctx.moveTo(L, Y(v)); ctx.lineTo(Rr, Y(v)); ctx.stroke();
+      ctx.fillStyle = muted;
+      ctx.fillText((v * 100 >= 1 ? (v * 100).toFixed(0) : (v * 100).toFixed(1)) + "%", L - 8 * dpr, Y(v));
+    }
+    // x labels
+    ctx.textAlign = "center"; ctx.textBaseline = "top";
+    for (let s = 0; s <= N; s += 50) ctx.fillText(String(s), X(s), B + 8 * dpr);
+    // densify markers
+    ctx.textBaseline = "bottom";
+    for (const ev of R.events) {
+      ctx.strokeStyle = muted; ctx.setLineDash([3 * dpr, 3 * dpr]); ctx.lineWidth = 1 * dpr;
+      ctx.beginPath(); ctx.moveTo(X(ev.step), T); ctx.lineTo(X(ev.step), B); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = muted;
+      ctx.fillText(ev.before + "→" + ev.after, X(ev.step), T - 6 * dpr);
+    }
+    // curve
+    ctx.beginPath();
+    ratio.forEach((r, s) => { s ? ctx.lineTo(X(s), Y(r)) : ctx.moveTo(X(s), Y(r)); });
+    ctx.strokeStyle = ink; ctx.lineWidth = 1.75 * dpr; ctx.stroke();
+    // current
+    ctx.strokeStyle = accent; ctx.lineWidth = 1.5 * dpr;
+    ctx.beginPath(); ctx.moveTo(X(step), T); ctx.lineTo(X(step), B); ctx.stroke();
+    ctx.beginPath(); ctx.arc(X(step), Y(ratio[step]), 4.5 * dpr, 0, Math.PI * 2);
+    ctx.fillStyle = accent; ctx.fill();
+  }
+
+  function fmt(v, d) { return (v >= 0 ? " " : "") + v.toFixed(d); }
+  function drawReadout() {
+    $("r-step").textContent = step;
+    if (!R) return;
+    const gs = snapGs(step);
+    $("r-n").textContent = gs.length;
+    const r = R.losses[step] / R.losses[0] * 100;
+    $("r-err").textContent = (r >= 10 ? r.toFixed(0) : r >= 1 ? r.toFixed(1) : r.toFixed(2)) + "%";
+    $("r-psnr").textContent = (10 * Math.log10(1 / R.losses[step])).toFixed(1) + " dB";
+    const ti = trackIndex(step);
+    if (ti >= 0) {
+      const g = gs[ti];
+      $("k-pos").textContent = [0, 1, 2].map(k => fmt(g[k], 2)).join(",");
+      $("k-scale").textContent = [3, 4, 5].map(k => Math.exp(g[k]).toFixed(3)).join(", ");
+      $("k-op").textContent = GS.sigmoid(g[6]).toFixed(2);
+      const rgb = [7, 8, 9].map(k => Math.round(Math.max(0, Math.min(1, g[k])) * 255));
+      $("k-col").textContent = rgb.join(", ");
+      $("k-sw").style.background = "rgb(" + rgb.join(",") + ")";
+    }
+  }
+
+  function show(s) {
+    step = Math.max(0, Math.min(R ? R.steps : 0, s));
+    slider.value = step;
+    if (R) drawViews();
+    drawTop(); drawChart(); drawReadout();
+  }
+
+  function setPlaying(p) {
+    playing = p;
+    $("ico-play").hidden = p; $("ico-pause").hidden = !p;
+    $("play-label").textContent = p ? "멈춤" : (step >= (R ? R.steps : 0) ? "다시 재생" : "재생");
+    cancelAnimationFrame(raf);
+    if (p) { last = performance.now(); acc = 0; raf = requestAnimationFrame(tick); }
+  }
+  function tick(now) {
+    acc += (now - last) / 1000 * 32; last = now;
+    if (acc >= 1) {
+      const next = step + Math.floor(acc); acc -= Math.floor(acc);
+      show(Math.min(R.steps, next));
+      if (step >= R.steps) { setPlaying(false); return; }
+    }
+    raf = requestAnimationFrame(tick);
+  }
+
+  playBtn.addEventListener("click", () => {
+    if (!R) return;
+    if (playing) return setPlaying(false);
+    if (step >= R.steps) show(0);
+    setPlaying(true);
+  });
+  slider.addEventListener("input", () => { if (playing) setPlaying(false); show(Number(slider.value)); $("play-label").textContent = step >= R.steps ? "다시 재생" : "재생"; });
+  function chartPick(ev) {
+    if (!R) return;
+    const rect = chart.getBoundingClientRect();
+    const x = ev.clientX - rect.left;
+    const s = Math.round((x - CH.l) / (rect.width - CH.l - CH.r) * R.steps);
+    if (playing) setPlaying(false);
+    show(s);
+    $("play-label").textContent = step >= R.steps ? "다시 재생" : "재생";
+  }
+  chart.addEventListener("pointerdown", chartPick);
+
+  const redrawThemed = () => { drawTop(); drawChart(); if (R) drawViews(); };
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", redrawThemed);
+  new MutationObserver(redrawThemed).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  let rz = 0;
+  window.addEventListener("resize", () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { drawTop(); drawChart(); }); });
+
+  // targets render right away
+  GS.VIEWS.forEach((v, k) => paint(tCanvases[k], GS.render(GS.targetGs, v, DW, DH)));
+  drawTop(); drawChart();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(redrawThemed);
+
+  setTimeout(() => {
+    R = GS.train();
+    document.querySelectorAll(".render .wait").forEach(el => el.remove());
+    $("r-max").textContent = R.steps;
+    slider.max = R.steps; slider.disabled = false; playBtn.disabled = false;
+    const first = R.snaps[0], lastS = R.snaps[R.steps];
+    $("n-init").textContent = first.g.length;
+    $("n-grow").textContent = first.g.length + " → " + lastS.g.length;
+    const noiseIds = first.ids.filter(id => R.srcOf[id] === -1);
+    let removed = 0, faded = 0;
+    for (const id of noiseIds) {
+      const k = lastS.ids.indexOf(id);
+      if (k < 0) removed++; else if (GS.sigmoid(lastS.g[k][6]) < 0.1) faded++;
+    }
+    $("n-noise").textContent = "배경에 잘못 잡힌 점 " + noiseIds.length + "개 중 " + removed + "개는 지워지고, " + faded + "개는 불투명도 10% 미만으로 거의 투명해져요.";
+    if (reduce) { show(R.steps); setPlaying(false); }
+    else { show(0); setTimeout(() => setPlaying(true), 500); }
+  }, 60);
+})();
+</script>
