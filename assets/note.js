@@ -9,7 +9,7 @@
   var rootPath = decodeURIComponent(root.pathname);
   var file = here.indexOf(rootPath) === 0 ? here.slice(rootPath.length) : here.split('/').pop();
 
-  // 3) 사이트 파비콘(키치한 반짝이 스티커)을 붙인다. 노트가 자기 아이콘을 넣었으면 그대로 둔다.
+  // 3) 사이트 파비콘(어두운 바탕에 흰 gb)을 붙인다. 노트가 자기 아이콘을 넣었으면 그대로 둔다.
   if (!document.querySelector('link[rel~="icon"]')) {
     [['icon', 'favicon.svg', 'image/svg+xml'], ['icon', 'favicon-32.png', 'image/png'], ['apple-touch-icon', 'apple-touch-icon.png']]
       .forEach(function (x) {
