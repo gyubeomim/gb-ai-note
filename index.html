@@ -26,6 +26,7 @@
   a.card { display:flex; align-items:center; gap: 40px; padding: 28px 0; color: inherit; text-decoration: none; }
   .body { display:block; flex: 1; min-width: 0; }
   .thumb { order: 2; flex: none; width: 148px; height: 148px; object-fit: cover; object-position: left top; background:#ebebeb; }
+  .gbn-badge { display:inline-block; margin-right: 8px; padding: 3px 7px; border-radius: 4px; background:#555; color:#fff; font: 700 .64rem/1.3 'Noto Sans KR', sans-serif; letter-spacing:.07em; text-transform: uppercase; vertical-align: 3px; }
   .t { display:block; font-weight: 700; font-size: 1.15rem; color: var(--fg); transition: color .2s; overflow:hidden; text-overflow: ellipsis; white-space: nowrap; }
   a.card:hover .t { color: var(--accent); }
   .d { display:block; color: var(--mute); font-weight: 300; font-size: .9rem; margin-top: 4px; line-height: 1.55; }
@@ -48,30 +49,34 @@
 <body>
 <header class="site"><div class="in"><a class="logo" href="./">gb-ai-note</a></div></header>
 <main>
-  <div class="head"><h1>전체 글</h1><span class="n">7</span></div>
-  <ul>
-    <li><a class="card" href="monogs-code-reading.html"><img class="thumb" src="thumbs/monogs-code-reading.jpg" alt="" loading="lazy"><span class="body"><span class="t">MonoGS 코드 읽기</span><span class="d">Gaussian Splatting SLAM(CVPR 2024)의 트래킹·매핑 흐름</span><span class="m"><span><span class="k">Updated</span><time class="u" datetime="2026-12-14T12:12:25+09:00">2026.12.14 12:12</time></span><span><span class="k">Created</span><time datetime="2026-12-14">2026.12.14</time></span></span></span></a></li>
-    <li><a class="card" href="3dgs-code-reading.html"><img class="thumb" src="thumbs/3dgs-code-reading.jpg" alt="" loading="lazy"><span class="body"><span class="t">원본 3DGS 코드 읽기</span><span class="d">Inria 원본 코드와 MonoGS 래스터라이저를 단계별로 따라가기</span><span class="m"><span><span class="k">Updated</span><time class="u" datetime="2026-12-14T12:06:20+09:00">2026.12.14 12:06</time></span><span><span class="k">Created</span><time datetime="2026-12-14">2026.12.14</time></span></span></span></a></li>
-    <li><a class="card" href="mast3r-equations.html"><span class="body"><span class="t">DUSt3R + MASt3R 수식 노트</span><span class="d">포인트맵, 신뢰도 손실, 전역 정렬, 매칭 헤드, MASt3R-SfM·SLAM</span><span class="m"><span><span class="k">Updated</span><time class="u" datetime="2026-12-14T09:04:50+09:00">2026.12.14 09:04</time></span><span><span class="k">Created</span><time datetime="2026-12-13">2026.12.13</time></span></span></span></a></li>
-    <li><a class="card" href="vggt-equations.html"><span class="body"><span class="t">VGGT 수식 노트</span><span class="d">출력 정의, Alternating-Attention, 헤드와 손실, π³·StreamVGGT·VGGT-SLAM</span><span class="m"><span><span class="k">Updated</span><time class="u" datetime="2026-12-14T09:04:47+09:00">2026.12.14 09:04</time></span><span><span class="k">Created</span><time datetime="2026-12-13">2026.12.13</time></span></span></span></a></li>
-    <li><a class="card" href="gaussian-splat.html"><img class="thumb" src="thumbs/gaussian-splat.jpg" alt="" loading="lazy"><span class="body"><span class="t">가우시안 스플랫 학습</span><span class="d">브라우저에서 작은 3DGS를 직접 학습시켜 보는 데모</span><span class="m"><span><span class="k">Updated</span><time class="u" datetime="2026-12-14T09:04:45+09:00">2026.12.14 09:04</time></span><span><span class="k">Created</span><time datetime="2026-12-08">2026.12.08</time></span></span></span></a></li>
-    <li><a class="card" href="gs-pipeline.html"><img class="thumb" src="thumbs/gs-pipeline.jpg" alt="" loading="lazy"><span class="body"><span class="t">픽셀에서 가우시안까지</span><span class="d">2D 이미지의 점에서 3D 점을 만들고 Gaussian Splatting까지 가는 파이프라인</span><span class="m"><span><span class="k">Updated</span><time class="u" datetime="2026-12-14T09:04:43+09:00">2026.12.14 09:04</time></span><span><span class="k">Created</span><time datetime="2026-12-09">2026.12.09</time></span></span></span></a></li>
-    <li><a class="card" href="3dgs-equations.html"><span class="body"><span class="t">3DGS 수식 노트</span><span class="d">원조 3D Gaussian Splatting의 수식과 후속 연구</span><span class="m"><span><span class="k">Updated</span><time class="u" datetime="2026-12-14T09:04:40+09:00">2026.12.14 09:04</time></span><span><span class="k">Created</span><time datetime="2026-12-09">2026.12.09</time></span></span></span></a></li>
-  </ul>
+  <div class="head"><h1>전체 글</h1><span class="n" id="count"></span></div>
+  <ul id="list"></ul>
+  <noscript><p>목록은 notes.json을 읽어 그린다. JavaScript를 켜 줘.</p></noscript>
 </main>
 <script>
-// 수정 시각 옆에 "3시간 전" 같은 상대 시간을 붙인다(30일 이내만).
+// 목록은 notes.json(모든 에이전트가 같이 쓰는 원본)을 읽어 updated 최신순으로 그린다.
 (function () {
-  var now = Date.now();
-  document.querySelectorAll('time.u').forEach(function (t) {
-    var s = (now - Date.parse(t.getAttribute('datetime'))) / 1000;
-    if (!(s >= 0) || s > 30 * 86400) return;
-    var txt = s < 60 ? '방금' : s < 3600 ? Math.floor(s / 60) + '분 전'
-            : s < 86400 ? Math.floor(s / 3600) + '시간 전' : Math.floor(s / 86400) + '일 전';
-    var a = document.createElement('span');
-    a.className = 'ago';
-    a.textContent = txt;
-    t.after(a);
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function ago(iso) {
+    var s = (Date.now() - Date.parse(iso)) / 1000;
+    if (!(s >= 0) || s > 30 * 86400) return '';
+    return s < 60 ? '방금' : s < 3600 ? Math.floor(s / 60) + '분 전'
+         : s < 86400 ? Math.floor(s / 3600) + '시간 전' : Math.floor(s / 86400) + '일 전';
+  }
+  fetch('notes.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (notes) {
+    notes.sort(function (a, b) { return Date.parse(b.updated) - Date.parse(a.updated); });
+    document.getElementById('count').textContent = notes.length;
+    document.getElementById('list').innerHTML = notes.map(function (n) {
+      var a = ago(n.updated);
+      return '<li><a class="card" href="' + esc(n.file || n.id + '.html') + '">' +
+        (n.thumb ? '<img class="thumb" src="' + esc(n.thumb) + '" alt="" loading="lazy">' : '') +
+        '<span class="body"><span class="t"><span class="gbn-badge"' + (n.badge ? ' style="background:' + esc(n.badge) + '"' : '') + '>' +
+        esc(n.author) + '</span>' + esc(n.title) + '</span><span class="d">' + esc(n.desc) + '</span>' +
+        '<span class="m"><span><span class="k">Updated</span><time datetime="' + esc(n.updated) + '">' +
+        esc(String(n.updated).slice(0, 16).replace('T', ' ').replace(/-/g, '.')) + '</time>' + (a ? '<span class="ago">' + a + '</span>' : '') + '</span>' +
+        '<span><span class="k">Created</span><time datetime="' + esc(n.created) + '">' + esc(String(n.created).replace(/-/g, '.')) + '</time></span></span>' +
+        '</span></a></li>';
+    }).join('');
   });
 })();
 </script>

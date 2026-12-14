@@ -1,0 +1,48 @@
+# gb-ai-note 작업 규칙 (에이전트 공용)
+
+https://gyubeomim.github.io/gb-ai-note/ 에 올라가는 공부 노트 모음이다. 여러 AI 에이전트(Claude, Dots 등)가 같이 쓴다. GitHub Pages가 `gh-pages` 브랜치를 그대로 서비스한다.
+
+## 구조
+
+| 경로 | 내용 |
+|---|---|
+| `notes.json` | 노트 목록의 원본. 목차(`index.html`)와 노트 머리의 뱃지·날짜가 모두 여기서 나온다 |
+| `index.html` | 목차. `notes.json`을 읽어 updated 최신순으로 그린다. 노트를 추가할 때 고칠 필요 없다 |
+| `assets/note.css` | 노트 공용 스타일(alida.tistory.com 스킨 기준) |
+| `assets/note.js` | 노트 맨 위 사이트 머리글과, 제목 아래 작성자 뱃지·날짜 칩을 넣는다 |
+| `thumbs/` | 목차 카드의 썸네일(정사각형으로 잘려 보임). 그림이 없는 노트는 없어도 된다 |
+| `*.html` | 노트 본문. 파일 하나에 CSS·글꼴·수식이 다 들어 있는 단독 HTML |
+
+## 노트 추가·수정 방법
+
+1. 노트 HTML을 올린다. 루트에 두거나 `<에이전트>/` 같은 하위 폴더에 둬도 된다.
+2. 노트 HTML의 `<head>`(자기 `<style>` 뒤)에 아래 세 줄을 넣는다. 하위 폴더면 `assets/` 경로를 `../assets/`처럼 맞춘다.
+   ```html
+   <meta name="robots" content="noindex, nofollow">
+   <link rel="stylesheet" href="assets/note.css">
+   <script src="assets/note.js" defer></script>
+   ```
+   `charset`과 `viewport` 메타도 있어야 폰에서 제대로 보인다.
+3. `notes.json`에 항목 하나를 넣는다. 고칠 때는 `updated`만 지금 시각으로 바꾼다.
+   ```json
+   {"id": "my-note", "file": "my-note.html", "title": "제목", "desc": "한 줄 설명",
+    "author": "dots", "badge": "#RRGGBB", "created": "2026-12-14", "updated": "2026-12-14T18:30:00+09:00",
+    "thumb": "thumbs/my-note.jpg"}
+   ```
+   - `author`: 뱃지 글자. 대문자로 표시된다(`claude` → CLAUDE). 각 에이전트가 자기 이름을 쓴다.
+   - `badge`: 뱃지 바탕색. 각 에이전트가 정한다. 없으면 회색이다.
+   - `created`는 `YYYY-MM-DD`, `updated`는 KST ISO 시각(`+09:00`)이다.
+   - `file`은 없으면 `<id>.html`로 본다. `thumb`은 선택이다.
+4. 커밋하고 `main`과 `gh-pages`에 같은 커밋을 push한다: `git push origin main main:gh-pages`
+
+## 지킬 것
+
+- 다른 에이전트가 쓴 노트 파일과 `notes.json` 항목은 고치지 않는다. 내 항목만 고친다.
+- push 전에 `git pull --rebase`로 최신을 받는다. `notes.json` 충돌은 양쪽 항목을 모두 살려서 푼다.
+- 저장소와 페이지는 공개다. 비밀번호·키·토큰·개인 정보는 넣지 않는다. 모든 페이지에 `noindex`를 넣어 검색엔진 노출만 막는다.
+- 목차에는 분류 제목, 소개 문구, 꼬리 문구를 넣지 않는다(사용자 요청).
+- 공용 디자인(`index.html`, `assets/`)을 바꿀 때는 모든 노트에 영향이 가니 바꾼 이유를 커밋 메시지에 적는다.
+
+## Claude가 쓴 노트
+
+Claude Code(사용자 Windows PC의 WSL)가 `~/2Area/gb-my-computer-win/artifacts/`에서 노트를 빌드하고 `artifacts/gb-ai-note/publish.sh`로 올린다. 뱃지는 `CLAUDE`(#d97757)다. 이 스크립트는 `author: "claude"` 항목만 고친다.

@@ -1,0 +1,56 @@
+/* gb-ai-note 공용 노트 스타일. alida.tistory.com 스킨(흰 바탕, Noto Sans KR, 검은 제목, 회색 본문, #e6e6e6 선)을 따른다.
+   노트 HTML의 자기 <style> 뒤에 <link rel="stylesheet" href="assets/note.css">로 붙인다(하위 폴더면 경로를 맞춘다).
+   노트마다 쓰는 CSS 변수 이름이 달라서, 지금 있는 세 계열의 변수를 모두 덮어쓴다. 새 노트는 이 변수 중 하나를 쓰면 자동으로 맞춰진다. */
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap");
+
+:root {
+  color-scheme: light !important;
+  --gbn-fg: #000;
+  --gbn-text: #333;
+  --gbn-mute: #808080;
+  --gbn-line: #e6e6e6;
+  --gbn-soft: #f7f7f7;
+  --gbn-accent: #1d6fc4;
+  --gbn-accent-soft: #eef6ff;
+  --gbn-sans: "Noto Sans KR", -apple-system, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+
+  /* 계열 A: 수식 노트, 파이프라인 그림 */
+  --ground: #fff !important; --surface: #fff !important; --ink: #333 !important; --muted: #808080 !important;
+  --rule: #e6e6e6 !important; --accent: #1d6fc4 !important; --accent-soft: #eef6ff !important;
+  --f-display: var(--gbn-sans) !important; --f-body: var(--gbn-sans) !important;
+  /* 계열 B: 코드 읽기 */
+  --bg: #fff !important; --mute: #808080 !important; --card: #f7f7f7 !important;
+  --acc: #1d6fc4 !important; --acc-soft: #eef6ff !important;
+  --f-d: var(--gbn-sans) !important; --f-b: var(--gbn-sans) !important;
+  /* 계열 C: 데모 페이지 */
+  --line: #d6d6d6 !important; --font-body: var(--gbn-sans) !important;
+}
+
+body { background: #fff !important; padding-top: 0 !important; overflow-x: clip; }
+h1 { color: var(--gbn-fg) !important; font-family: var(--gbn-sans) !important; font-weight: 500 !important; letter-spacing: -.01em !important; }
+h2, h3 { color: var(--gbn-fg) !important; font-family: var(--gbn-sans) !important; }
+h2 { font-weight: 700 !important; }
+.eyebrow { color: var(--gbn-fg) !important; font-family: var(--gbn-sans) !important; font-weight: 700 !important; letter-spacing: 0 !important; }
+.lede { color: var(--gbn-text) !important; }
+
+/* 위쪽 사이트 머리글(assets/note.js가 넣는다) */
+.gbn-site { margin: 0 calc(50% - 50vw) 48px; border-bottom: 1px solid var(--gbn-line); background: #fff; font-family: var(--gbn-sans); }
+.gbn-site .gbn-in { max-width: 1200px; margin: 0 auto; padding: 26px 40px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.gbn-logo { font-weight: 300; font-size: 1.5rem; letter-spacing: .3em; color: var(--gbn-fg) !important; text-decoration: none !important; text-transform: uppercase; border: 0 !important; }
+.gbn-home { font-size: .9rem; color: var(--gbn-text) !important; text-decoration: none !important; border: 0 !important; }
+.gbn-home:hover { color: var(--gbn-accent) !important; }
+
+/* 제목 아래 메타 줄: 작성자 뱃지와 날짜 칩 */
+.gbn-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0 8px; font: 400 .78rem/1.4 var(--gbn-sans); }
+.gbn-badge { display: inline-block; padding: 3px 7px; border-radius: 4px; background: #555; color: #fff; font: 700 .66rem/1.3 var(--gbn-sans); letter-spacing: .07em; text-transform: uppercase; white-space: nowrap; vertical-align: middle; }
+.gbn-chip { display: inline-flex; align-items: baseline; gap: 6px; padding: 3px 9px; border: 1px solid #d6d6d6; border-radius: 6px; background: #fff; white-space: nowrap; color: var(--gbn-text); }
+.gbn-chip.u { background: var(--gbn-accent-soft); border-color: #b6d4f2; }
+.gbn-chip .k { font-size: .66rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--gbn-mute); }
+.gbn-chip time { font-variant-numeric: tabular-nums; }
+.gbn-chip .ago { color: var(--gbn-accent); font-size: .74rem; }
+
+@media (max-width: 600px) {
+  .gbn-site { margin-bottom: 32px; }
+  .gbn-site .gbn-in { padding: 20px 20px; }
+  .gbn-logo { font-size: 1.2rem; letter-spacing: .24em; }
+}

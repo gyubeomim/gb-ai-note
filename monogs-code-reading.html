@@ -103,6 +103,9 @@ footer{color:var(--mute);font-size:.88rem;padding:30px 0 60px}
 .cmp td:first-child{font-weight:600}
 .cmp td{font-size:.92rem}
 </style>
+<link rel="stylesheet" href="assets/note.css">
+<script src="assets/note.js" defer></script>
+
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>

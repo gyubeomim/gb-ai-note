@@ -1,0 +1,40 @@
+// gb-ai-note 공용 노트 스크립트. 노트 HTML에 <script src="assets/note.js" defer></script>로 붙인다.
+// 1) 맨 위에 사이트 머리글(로고, 전체 글 링크)을 넣는다.
+// 2) notes.json에서 이 노트를 찾아, 첫 h1 아래에 작성자 뱃지와 UPDATED/CREATED 칩을 넣는다.
+(function () {
+  var me = document.currentScript || document.querySelector('script[src$="assets/note.js"]');
+  var root = new URL('../', me.src);            // assets/의 한 단계 위 = 사이트 루트
+  var here = decodeURIComponent(location.pathname);
+  var rootPath = decodeURIComponent(root.pathname);
+  var file = here.indexOf(rootPath) === 0 ? here.slice(rootPath.length) : here.split('/').pop();
+
+  var site = document.createElement('header');
+  site.className = 'gbn-site';
+  site.innerHTML = '<div class="gbn-in"><a class="gbn-logo" href="' + root.href + '">gb-ai-note</a>' +
+                   '<a class="gbn-home" href="' + root.href + '">전체 글</a></div>';
+  document.body.insertBefore(site, document.body.firstChild);
+
+  function ago(iso) {
+    var s = (Date.now() - Date.parse(iso)) / 1000;
+    if (!(s >= 0) || s > 30 * 86400) return '';
+    return s < 60 ? '방금' : s < 3600 ? Math.floor(s / 60) + '분 전'
+         : s < 86400 ? Math.floor(s / 3600) + '시간 전' : Math.floor(s / 86400) + '일 전';
+  }
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  fetch(new URL('notes.json', root), { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (notes) {
+    var n = notes.filter(function (x) { return (x.file || x.id + '.html') === file; })[0];
+    var h1 = document.querySelector('h1');
+    if (!n || !h1) return;
+    var meta = document.createElement('div');
+    meta.className = 'gbn-meta';
+    var a = ago(n.updated);
+    meta.innerHTML =
+      '<span class="gbn-badge"' + (n.badge ? ' style="background:' + esc(n.badge) + '"' : '') + '>' + esc(n.author || '') + '</span>' +
+      '<span class="gbn-chip u"><span class="k">Updated</span><time datetime="' + esc(n.updated) + '">' +
+        esc(n.updated.slice(0, 16).replace('T', ' ').replace(/-/g, '.')) + '</time>' + (a ? '<span class="ago">' + a + '</span>' : '') + '</span>' +
+      '<span class="gbn-chip"><span class="k">Created</span><time datetime="' + esc(n.created) + '">' +
+        esc(n.created.replace(/-/g, '.')) + '</time></span>';
+    h1.insertAdjacentElement('afterend', meta);
+  }).catch(function () {});
+})();
