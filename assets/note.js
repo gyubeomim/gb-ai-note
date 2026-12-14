@@ -1,12 +1,25 @@
 // gb-ai-note 공용 노트 스크립트. 노트 HTML에 <script src="assets/note.js" defer></script>로 붙인다.
 // 1) 맨 위에 사이트 머리글(로고, 전체 글 링크)을 넣는다.
 // 2) notes.json에서 이 노트를 찾아, 첫 h1 아래에 작성자 뱃지와 UPDATED/CREATED 칩을 넣는다.
+// 3) 사이트 파비콘 링크를 넣는다.
 (function () {
   var me = document.currentScript || document.querySelector('script[src$="assets/note.js"]');
   var root = new URL('../', me.src);            // assets/의 한 단계 위 = 사이트 루트
   var here = decodeURIComponent(location.pathname);
   var rootPath = decodeURIComponent(root.pathname);
   var file = here.indexOf(rootPath) === 0 ? here.slice(rootPath.length) : here.split('/').pop();
+
+  // 3) 사이트 파비콘(키치한 반짝이 스티커)을 붙인다. 노트가 자기 아이콘을 넣었으면 그대로 둔다.
+  if (!document.querySelector('link[rel~="icon"]')) {
+    [['icon', 'favicon.svg', 'image/svg+xml'], ['icon', 'favicon-32.png', 'image/png'], ['apple-touch-icon', 'apple-touch-icon.png']]
+      .forEach(function (x) {
+        var l = document.createElement('link');
+        l.rel = x[0]; l.href = new URL(x[1], root).href;
+        if (x[2]) l.type = x[2];
+        if (x[1] === 'favicon-32.png') l.sizes = '32x32';
+        document.head.appendChild(l);
+      });
+  }
 
   var site = document.createElement('div');   // header 태그면 노트 자체의 header 스타일을 물려받는다
   site.className = 'gbn-site';
