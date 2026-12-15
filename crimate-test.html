@@ -15,6 +15,7 @@ button,select{color:#243036;background:white;border:1px solid #a7b4b8;border-rad
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:.35em .15em;border-bottom:1px solid #d9dfe1;text-align:center}thead{background:#f3f6f6}
 a{color:#19607b}small{font-size:.9rem}
 @media(max-width:520px){main{padding-inline:14px}body{font-size:16px}.toolbar,.transport{gap:6px;padding:8px}.transport input{flex-basis:100%;order:5}table{font-size:.88rem}}
+#horn-sound{display:block;width:min(100%,340px);height:40px;margin:.8em 0 1.2em}
 </style>
 <meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="assets/note.css"><script defer src="assets/note.js"></script>
@@ -66,4 +67,22 @@ a{color:#19607b}small{font-size:.9rem}
 <figcaption>Fig. 3. A vertical loop in Cycles and Crimate.</figcaption></figure>
 <p><b>재생 설정</b>에서 시간 막대를 1.9초에 놓아 보자. 차량이 루프 바닥에 들어설 때 속력은 13.0 m/s다. 3.0초 부근에는 차체가 거꾸로 매달리고 속력은 약 6.3 m/s까지 줄어든다. 두 번째 내리막을 지나 4.2초 부근에서 같은 바닥으로 돌아오면 속력도 다시 13.0 m/s가 된다.</p>
 <p>이 예제에서는 차량을 하나의 질점으로 두고 마찰을 생략했다. 올라가는 동안 운동 에너지의 일부가 중력 위치 에너지로 바뀌고, 내려오면 다시 운동 에너지로 돌아온다. 그래서 같은 높이를 지날 때는 진행 방향이 달라도 속력이 같다.</p>
+<h2 id="car-horn">3. Electromagnetic car horn</h2>
+<p>자동차 경적(클락션) 버튼을 한 번 누른 채로 있으면 소리가 계속 난다. 배터리는 직류를 공급하는데, 진동판은 어떻게 쉬지 않고 왕복할까?</p>
+<figure>
+<video id="horn" width="864" height="860" playsinline muted controls preload="metadata"
+  poster="assets/crimate-tests/car-horn/disc-horn.webp" src="assets/crimate-tests/car-horn/disc-horn.mp4"
+  aria-label="위쪽은 전자기식 디스크 경적의 3D 단면이다. 청록색 진동판이 휘면서 오른쪽 접점이 벌어지면 아래 회로에서 주황색 전류 표시가 꺼진다. 진동판이 돌아오면 접점이 다시 닫힌다."></video>
+<figcaption>Fig. 4. A disc horn and its self-interrupting circuit.</figcaption>
+</figure>
+<p>Fig. 4의 아래쪽 회로에는 스위치가 두 개 있다. 왼쪽은 운전자가 누르는 버튼과 릴레이를 하나로 그린 전원 스위치다. 가운데는 경적 안에 있는 한 쌍의 <b>접점</b>이다. 버튼을 누르고 있는 동안 어느 쪽이 열렸다 닫히는지 살펴보자.</p>
+<ol>
+<li><b>1초.</b> 두 스위치가 모두 닫혀 주황색 경로를 따라 전류가 흐른다. 위쪽 단면의 구리 코일이 전자석으로 작용해 철심을 아래로 당긴다. 철심에 고정된 청록색 진동판의 가운데도 함께 내려간다.</li>
+<li><b>2초.</b> 철심 옆의 돌기가 오른쪽 금속판을 눌러 접점이 벌어진다. 전원 스위치는 여전히 닫혀 있지만 코일로 흐르던 전류가 끊기면서 자기력이 약해진다.</li>
+<li><b>3초.</b> 진동판의 탄성으로 철심이 올라오면 금속판이 원래 위치로 돌아가 접점이 다시 닫힌다. 그러면 코일에 전류가 흘러 철심을 또 당긴다.</li>
+</ol>
+<p>이렇게 진동판이 앞뒤로 움직이면 주변 공기의 압력이 주기적으로 변한다. 이 압력 변화가 귀까지 전달되어 소리로 들린다. 그림에서는 접점이 움직이는 순서를 볼 수 있도록 시간을 늘리고 진동판의 변위를 확대했다.</p>
+<p>예를 들어 1초에 400번 왕복하는 경적의 진동 주기는 1/400초, 즉 <b>2.5 ms</b>다. 아래는 400 Hz를 기본 주파수로 두고 배음을 더해 합성한 소리다.</p>
+<audio id="horn-sound" controls preload="none" aria-label="400 Hz 경적 합성음 듣기" src="assets/crimate-tests/car-horn/horn-400hz.wav"></audio>
+<p><small>디스크 경적의 부품 배치는 <a href="https://www.hella.com/salesapp/production/7940/1908_Broschuere_Hoerner_Fanfaren_European_HELLA_EN.pdf#page=9">HELLA 자료 9쪽의 분해도</a>를, 접점의 작동 순서와 400 Hz 예시는 <a href="https://patents.google.com/patent/GB2199685A/en">영국 특허 GB2199685A의 그림 1과 설명</a>을 참조했다.</small></p>
 </main></body></html>
