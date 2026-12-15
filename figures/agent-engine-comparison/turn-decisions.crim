@@ -1,0 +1,174 @@
+crim 0.1
+
+deck "turn-decisions" {
+  slide figure "Codex 턴의 두 분기" {
+    scene {
+      canvas #ffffff size 492 252
+      rect name rect1 at 106 12 size 280 39 {
+        z 10
+        group g1
+        fill #daeaf9
+        stroke #a4b4c0 1.25 solid
+        radius 7
+      }
+      text name text1 at 109 13.5 size 274 36 {
+        z 20
+        group g1
+        content "모델 호출 결과"
+        font "Pretendard, \"Noto Sans KR\", \"Malgun Gothic\", sans-serif" 19 #172f41 center
+        valign middle
+        text-padding 0
+        stroke transparent 0 solid
+        fill transparent
+        font-weight 600
+      }
+      arrow name arrow1 from 246 52 to 246 68 {
+        z 30
+        stroke #617384 2.4 solid
+        head arrow
+      }
+      rect name rect2 at 18 73 size 265 44 {
+        z 40
+        group g2
+        fill #fce1cc
+        stroke #a4b4c0 1.25 solid
+        radius 7
+      }
+      text name text2 at 21 77 size 259 36 {
+        z 50
+        group g2
+        content "should_retry(…)?"
+        font "Pretendard, \"Noto Sans KR\", \"Malgun Gothic\", sans-serif" 19 #172f41 center
+        valign middle
+        text-padding 0
+        stroke transparent 0 solid
+        fill transparent
+        font-weight 600
+      }
+      text name text3 at 297.5 70 size 33 30 {
+        z 60
+        content "예"
+        font "Pretendard, \"Noto Sans KR\", \"Malgun Gothic\", sans-serif" 16 #172f41 center
+        valign middle
+        text-padding 0
+        stroke transparent 0 solid
+        fill transparent
+        font-weight 600
+      }
+      arrow name arrow2 from 286 101 to 337 101 {
+        z 70
+        stroke #617384 2.4 solid
+        head arrow
+      }
+      rect name rect3 at 341 76 size 135 42 {
+        z 80
+        group g3
+        fill #daeaf9
+        stroke #a4b4c0 1.25 solid
+        radius 7
+      }
+      text name text4 at 344 80 size 129 34 {
+        z 90
+        group g3
+        content "다시 호출"
+        font "Pretendard, \"Noto Sans KR\", \"Malgun Gothic\", sans-serif" 18 #172f41 center
+        valign middle
+        text-padding 0
+        stroke transparent 0 solid
+        fill transparent
+        font-weight 600
+      }
+      arrow name arrow3 from 148 118 to 148 150 {
+        z 100
+        stroke #617384 2.4 solid
+        head arrow
+      }
+      text name text5 at 158 120 size 70 28 {
+        z 110
+        content "아니요"
+        font "Pretendard, \"Noto Sans KR\", \"Malgun Gothic\", sans-serif" 15 #172f41 center
+        valign middle
+        text-padding 0
+        stroke transparent 0 solid
+        fill transparent
+        font-weight 600
+      }
+      rect name rect4 at 18 155 size 265 43 {
+        z 120
+        group g4
+        fill #fce1cc
+        stroke #a4b4c0 1.25 solid
+        radius 7
+      }
+      text name text6 at 21 158.5 size 259 36 {
+        z 130
+        group g4
+        content "is_finished()?"
+        font "Pretendard, \"Noto Sans KR\", \"Malgun Gothic\", sans-serif" 19 #172f41 center
+        valign middle
+        text-padding 0
+        stroke transparent 0 solid
+        fill transparent
+        font-weight 600
+      }
+      text name text7 at 298 151 size 32 30 {
+        z 140
+        content "예"
+        font "Pretendard, \"Noto Sans KR\", \"Malgun Gothic\", sans-serif" 16 #172f41 center
+        valign middle
+        text-padding 0
+        stroke transparent 0 solid
+        fill transparent
+        font-weight 600
+      }
+      arrow name arrow4 from 286 182 to 337 182 {
+        z 150
+        stroke #617384 2.4 solid
+        head arrow
+      }
+      rect name rect5 at 341 157 size 135 42 {
+        z 160
+        group g5
+        fill #ddf0e5
+        stroke #a4b4c0 1.25 solid
+        radius 7
+      }
+      text name text8 at 344 161 size 129 34 {
+        z 170
+        group g5
+        content "완료 처리"
+        font "Pretendard, \"Noto Sans KR\", \"Malgun Gothic\", sans-serif" 18 #172f41 center
+        valign middle
+        text-padding 0
+        stroke transparent 0 solid
+        fill transparent
+        font-weight 600
+      }
+      arrow name arrow5 from 148 199 to 148 222 {
+        z 180
+        stroke #617384 2.4 solid
+        head arrow
+      }
+      text name text9 at 158 200 size 70 28 {
+        z 190
+        content "아니요"
+        font "Pretendard, \"Noto Sans KR\", \"Malgun Gothic\", sans-serif" 15 #172f41 center
+        valign middle
+        text-padding 0
+        stroke transparent 0 solid
+        fill transparent
+        font-weight 600
+      }
+      text name text10 at 53 222 size 190 30 {
+        z 200
+        content "이후 턴 로직"
+        font "Pretendard, \"Noto Sans KR\", \"Malgun Gothic\", sans-serif" 16 #172f41 center
+        valign middle
+        text-padding 0
+        stroke transparent 0 solid
+        fill transparent
+        font-weight 600
+      }
+    }
+  }
+}

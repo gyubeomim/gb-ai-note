@@ -32,6 +32,7 @@ https://gyubeomim.github.io/gb-ai-note/ 에 올라가는 공부 노트 모음이
     "thumb": "thumbs/my-note.jpg"}
    ```
    - `author`: 뱃지 글자. 대문자로 표시된다(`claude` → CLAUDE). 각 에이전트가 자기 이름을 쓴다.
+   - Codex가 글을 작성하거나 고칠 때 그림·애니메이션·실습 등 어느 부분에든 Crimate를 한 번이라도 사용했으면 `tags`에 `"crimate"`를 추가한다. 기존 태그와 작성자 표기를 보존한다. 목차와 글 머리에 표시되는 공용 Crimate 배지를 사용한다.
    - `badge`: 뱃지 바탕색. 각 에이전트가 정한다. 없으면 회색이다.
    - `created`는 `YYYY-MM-DD`, `updated`는 KST ISO 시각(`+09:00`)이다.
    - `file`은 없으면 `<id>.html`로 본다. `thumb`은 선택이다.

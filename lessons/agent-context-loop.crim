@@ -1,0 +1,182 @@
+crim 0.1
+
+deck "agent-context-loop" {
+  slide figure "Pi 모델 호출 사이에 쌓이는 메시지" {
+    scene {
+      canvas #ffffff size 492 325
+      text name text1 at 14 4.5 size 200 43 {
+        z 10
+        content "Pi의 대화 기록"
+        font "Pretendard, \"Noto Sans KR\", \"Malgun Gothic\", sans-serif" 23 #172f41 center
+        valign middle
+        text-padding 0
+        stroke transparent 0 solid
+        fill transparent
+        font-weight 600
+      }
+      rect name rect1 at 14 52 size 464 44 {
+        z 20
+        group g1
+        fill #daeaf9
+        stroke #acbac2 1 solid
+        radius 7
+      }
+      text name text2 at 16.5 58 size 133 32 {
+        z 30
+        group g1
+        content "사용자"
+        font "Pretendard, \"Noto Sans KR\", \"Malgun Gothic\", sans-serif" 17 #172f41 center
+        valign middle
+        text-padding 0
+        stroke transparent 0 solid
+        fill transparent
+        font-weight 600
+      }
+      arrow name line1 from 151 61 to 151 87 {
+        z 40
+        group g1
+        stroke #a4b3be 1 solid
+        head none
+      }
+      text name text3 at 166 57 size 309 34 {
+        z 50
+        group g1
+        content "빌드가 실패한 이유를 찾아줘."
+        font "Pretendard, \"Noto Sans KR\", \"Malgun Gothic\", sans-serif" 18 #172f41 left
+        valign middle
+        text-padding 0
+        stroke transparent 0 solid
+        fill transparent
+      }
+      rect name rect2 at 14 107 size 464 44 {
+        z 60
+        group g2
+        fill #fce1cc
+        stroke #acbac2 1 solid
+        radius 7
+      }
+      text name text4 at 16.5 113 size 133 32 {
+        z 70
+        group g2
+        content "모델 → 도구"
+        font "Pretendard, \"Noto Sans KR\", \"Malgun Gothic\", sans-serif" 17 #172f41 center
+        valign middle
+        text-padding 0
+        stroke transparent 0 solid
+        fill transparent
+        font-weight 600
+      }
+      arrow name line2 from 151 116 to 151 142 {
+        z 80
+        group g2
+        stroke #a4b3be 1 solid
+        head none
+      }
+      text name text5 at 166 112 size 309 34 {
+        z 90
+        group g2
+        content "빌드 로그 읽기 요청"
+        font "Pretendard, \"Noto Sans KR\", \"Malgun Gothic\", sans-serif" 18 #172f41 left
+        valign middle
+        text-padding 0
+        stroke transparent 0 solid
+        fill transparent
+      }
+      rect name rect3 at 14 162 size 464 44 {
+        z 100
+        group g3
+        fill #ddf0e5
+        stroke #acbac2 1 solid
+        radius 7
+      }
+      text name text6 at 16.5 168 size 133 32 {
+        z 110
+        group g3
+        content "도구 → 모델"
+        font "Pretendard, \"Noto Sans KR\", \"Malgun Gothic\", sans-serif" 17 #172f41 center
+        valign middle
+        text-padding 0
+        stroke transparent 0 solid
+        fill transparent
+        font-weight 600
+      }
+      arrow name line3 from 151 171 to 151 197 {
+        z 120
+        group g3
+        stroke #a4b3be 1 solid
+        head none
+      }
+      text name text7 at 166 169 size 309 30 {
+        z 130
+        group g3
+        content "undefined reference to init_node()"
+        font "Pretendard, \"Noto Sans KR\", \"Malgun Gothic\", sans-serif" 16 #172f41 left
+        valign middle
+        text-padding 0
+        stroke transparent 0 solid
+        fill transparent
+      }
+      rect name rect4 at 14 217 size 464 44 {
+        z 140
+        group g4
+        fill #fce1cc
+        stroke #acbac2 1 solid
+        radius 7
+      }
+      text name text8 at 16.5 223 size 133 32 {
+        z 150
+        group g4
+        content "모델 → 도구"
+        font "Pretendard, \"Noto Sans KR\", \"Malgun Gothic\", sans-serif" 17 #172f41 center
+        valign middle
+        text-padding 0
+        stroke transparent 0 solid
+        fill transparent
+        font-weight 600
+      }
+      arrow name line4 from 151 226 to 151 252 {
+        z 160
+        group g4
+        stroke #a4b3be 1 solid
+        head none
+      }
+      text name text9 at 166 222 size 309 34 {
+        z 170
+        group g4
+        content "CMakeLists.txt 읽기 요청"
+        font "Pretendard, \"Noto Sans KR\", \"Malgun Gothic\", sans-serif" 18 #172f41 left
+        valign middle
+        text-padding 0
+        stroke transparent 0 solid
+        fill transparent
+      }
+      text name text10 at 11.5 278 size 469 34 {
+        z 180
+        content "다음 모델 호출에는 앞의 도구 결과도 들어간다."
+        font "Pretendard, \"Noto Sans KR\", \"Malgun Gothic\", sans-serif" 18 #172f41 center
+        valign middle
+        text-padding 0
+        stroke transparent 0 solid
+        fill transparent
+        font-weight 600
+      }
+    }
+    animate {
+      @fps 30
+      @range 0f 171f
+      animate rect2.opacity 0 -> 1 from 30f to 40f ease out
+      animate text4.opacity 0 -> 1 from 30f to 40f ease out
+      animate line2.opacity 0 -> 1 from 30f to 40f ease out
+      animate text5.opacity 0 -> 1 from 30f to 40f ease out
+      animate rect3.opacity 0 -> 1 from 60f to 70f ease out
+      animate text6.opacity 0 -> 1 from 60f to 70f ease out
+      animate line3.opacity 0 -> 1 from 60f to 70f ease out
+      animate text7.opacity 0 -> 1 from 60f to 70f ease out
+      animate rect4.opacity 0 -> 1 from 90f to 100f ease out
+      animate text8.opacity 0 -> 1 from 90f to 100f ease out
+      animate line4.opacity 0 -> 1 from 90f to 100f ease out
+      animate text9.opacity 0 -> 1 from 90f to 100f ease out
+      animate text10.opacity 0 -> 1 from 109f to 119f ease out
+    }
+  }
+}

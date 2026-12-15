@@ -1,0 +1,132 @@
+crim 0.1
+
+deck "delivery-trace" {
+  slide figure "실행 완료와 채널 수신" {
+    scene {
+      canvas #ffffff size 492 190
+      text name text1 at 139.5 9 size 135 36 {
+        z 10
+        content "실행기"
+        font "Pretendard, \"Noto Sans KR\", \"Malgun Gothic\", sans-serif" 19 #172f41 center
+        valign middle
+        text-padding 0
+        stroke transparent 0 solid
+        fill transparent
+        font-weight 600
+      }
+      text name text2 at 322 9 size 150 36 {
+        z 20
+        content "원래 채팅"
+        font "Pretendard, \"Noto Sans KR\", \"Malgun Gothic\", sans-serif" 19 #172f41 center
+        valign middle
+        text-padding 0
+        stroke transparent 0 solid
+        fill transparent
+        font-weight 600
+      }
+      text name text3 at 14 59 size 94 34 {
+        z 30
+        content "요청 A"
+        font "Pretendard, \"Noto Sans KR\", \"Malgun Gothic\", sans-serif" 18 #172f41 center
+        valign middle
+        text-padding 0
+        stroke transparent 0 solid
+        fill transparent
+        font-weight 600
+      }
+      rect name rect1 at 137 54 size 141 43 {
+        z 40
+        group g1
+        fill #ddf0e5
+        stroke #a4b4c0 1.25 solid
+        radius 7
+      }
+      text name text4 at 140 58.5 size 135 34 {
+        z 50
+        group g1
+        content "실행 완료"
+        font "Pretendard, \"Noto Sans KR\", \"Malgun Gothic\", sans-serif" 18 #172f41 center
+        valign middle
+        text-padding 0
+        stroke transparent 0 solid
+        fill transparent
+        font-weight 600
+      }
+      arrow name arrow1 from 280 76 to 318 76 {
+        z 60
+        stroke #617384 2.4 solid
+        head arrow
+      }
+      rect name rect2 at 322 54 size 150 43 {
+        z 70
+        group g2
+        fill #daeaf9
+        stroke #a4b4c0 1.25 solid
+        radius 7
+      }
+      text name text5 at 325 58.5 size 144 34 {
+        z 80
+        group g2
+        content "응답 도착"
+        font "Pretendard, \"Noto Sans KR\", \"Malgun Gothic\", sans-serif" 18 #172f41 center
+        valign middle
+        text-padding 0
+        stroke transparent 0 solid
+        fill transparent
+        font-weight 600
+      }
+      text name text6 at 14 120 size 94 34 {
+        z 90
+        content "요청 B"
+        font "Pretendard, \"Noto Sans KR\", \"Malgun Gothic\", sans-serif" 18 #172f41 center
+        valign middle
+        text-padding 0
+        stroke transparent 0 solid
+        fill transparent
+        font-weight 600
+      }
+      rect name rect3 at 137 115 size 141 43 {
+        z 100
+        group g3
+        fill #ddf0e5
+        stroke #a4b4c0 1.25 solid
+        radius 7
+      }
+      text name text7 at 140 119.5 size 135 34 {
+        z 110
+        group g3
+        content "실행 완료"
+        font "Pretendard, \"Noto Sans KR\", \"Malgun Gothic\", sans-serif" 18 #172f41 center
+        valign middle
+        text-padding 0
+        stroke transparent 0 solid
+        fill transparent
+        font-weight 600
+      }
+      arrow name line1 from 280 137 to 312 137 {
+        z 120
+        stroke #617384 2 solid
+        stroke-dash 4 4
+        head none
+      }
+      rect name rect4 at 322 115 size 150 43 {
+        z 130
+        group g4
+        fill #fbefea
+        stroke #a4b4c0 1.25 solid
+        radius 7
+      }
+      text name text8 at 325 119.5 size 144 34 {
+        z 140
+        group g4
+        content "수신 미확인"
+        font "Pretendard, \"Noto Sans KR\", \"Malgun Gothic\", sans-serif" 18 #172f41 center
+        valign middle
+        text-padding 0
+        stroke transparent 0 solid
+        fill transparent
+        font-weight 600
+      }
+    }
+  }
+}

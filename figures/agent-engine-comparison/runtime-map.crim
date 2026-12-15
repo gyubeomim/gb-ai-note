@@ -1,0 +1,204 @@
+crim 0.1
+
+deck "runtime-map" {
+  slide figure "실행기와 메시지 경로" {
+    scene {
+      canvas #ffffff size 492 324
+      text name text1 at 14 5.5 size 242 39 {
+        z 10
+        content "OpenClaw를 거치는 요청"
+        font "Pretendard, \"Noto Sans KR\", \"Malgun Gothic\", sans-serif" 21 #172f41 center
+        valign middle
+        text-padding 0
+        stroke transparent 0 solid
+        fill transparent
+        font-weight 600
+      }
+      rect name rect1 at 16 54 size 115 44 {
+        z 20
+        group g1
+        fill #daeaf9
+        stroke #a4b4c0 1.25 solid
+        radius 7
+      }
+      text name text2 at 19 58 size 109 36 {
+        z 30
+        group g1
+        content "Telegram"
+        font "Pretendard, \"Noto Sans KR\", \"Malgun Gothic\", sans-serif" 19 #172f41 center
+        valign middle
+        text-padding 0
+        stroke transparent 0 solid
+        fill transparent
+        font-weight 600
+      }
+      arrow name arrow1 from 132 76 to 166 76 {
+        z 40
+        stroke #617384 2.4 solid
+        head arrow
+      }
+      rect name rect2 at 170 54 size 299 44 {
+        z 50
+        group g2
+        fill #daeaf9
+        stroke #a4b4c0 1.25 solid
+        radius 7
+      }
+      text name text3 at 173 57.5 size 293 37 {
+        z 60
+        group g2
+        content "게이트웨이 · 대화 세션"
+        font "Pretendard, \"Noto Sans KR\", \"Malgun Gothic\", sans-serif" 20 #172f41 center
+        valign middle
+        text-padding 0
+        stroke transparent 0 solid
+        fill transparent
+        font-weight 600
+      }
+      arrow name line1 from 319 100 to 319 121 {
+        z 70
+        stroke #617384 2 solid
+        head none
+      }
+      arrow name line2 from 121 121 to 376 121 {
+        z 80
+        stroke #617384 2 solid
+        head none
+      }
+      arrow name arrow2 from 121 122 to 121 144 {
+        z 90
+        stroke #617384 2.4 solid
+        head arrow
+      }
+      arrow name arrow3 from 376 122 to 376 144 {
+        z 100
+        stroke #617384 2.4 solid
+        head arrow
+      }
+      rect name rect3 at 16 147 size 210 45 {
+        z 110
+        group g3
+        fill #fce1cc
+        stroke #a4b4c0 1.25 solid
+        radius 7
+      }
+      text name text4 at 19 151.5 size 204 36 {
+        z 120
+        group g3
+        content "내장 실행기"
+        font "Pretendard, \"Noto Sans KR\", \"Malgun Gothic\", sans-serif" 19 #172f41 center
+        valign middle
+        text-padding 0
+        stroke transparent 0 solid
+        fill transparent
+        font-weight 600
+      }
+      rect name rect4 at 271 147 size 199 45 {
+        z 130
+        group g4
+        fill #fce1cc
+        stroke #a4b4c0 1.25 solid
+        radius 7
+      }
+      text name text5 at 274 151.5 size 193 36 {
+        z 140
+        group g4
+        content "Codex 실행기"
+        font "Pretendard, \"Noto Sans KR\", \"Malgun Gothic\", sans-serif" 19 #172f41 center
+        valign middle
+        text-padding 0
+        stroke transparent 0 solid
+        fill transparent
+        font-weight 600
+      }
+      text name text6 at 8 200 size 476 32 {
+        z 150
+        content "둘 중 설정된 실행기가 모델과 도구를 호출한다."
+        font "Pretendard, \"Noto Sans KR\", \"Malgun Gothic\", sans-serif" 17 #172f41 center
+        valign middle
+        text-padding 0
+        stroke transparent 0 solid
+        fill transparent
+      }
+      arrow name line3 from 16 244 to 476 244 {
+        z 160
+        stroke #d2dce1 1.2 solid
+        head none
+      }
+      text name text7 at 11.5 246.5 size 243 37 {
+        z 170
+        content "Pi를 직접 실행하는 요청"
+        font "Pretendard, \"Noto Sans KR\", \"Malgun Gothic\", sans-serif" 20 #172f41 center
+        valign middle
+        text-padding 0
+        stroke transparent 0 solid
+        fill transparent
+        font-weight 600
+      }
+      rect name rect5 at 16 287 size 116 31 {
+        z 180
+        group g5
+        fill #daeaf9
+        stroke #a4b4c0 1.25 solid
+        radius 7
+      }
+      text name text8 at 19 287.5 size 110 30 {
+        z 190
+        group g5
+        content "터미널"
+        font "Pretendard, \"Noto Sans KR\", \"Malgun Gothic\", sans-serif" 16 #172f41 center
+        valign middle
+        text-padding 0
+        stroke transparent 0 solid
+        fill transparent
+        font-weight 600
+      }
+      arrow name arrow4 from 134 302 to 163 302 {
+        z 200
+        stroke #617384 2.4 solid
+        head arrow
+      }
+      rect name rect6 at 168 287 size 116 31 {
+        z 210
+        group g6
+        fill #fce1cc
+        stroke #a4b4c0 1.25 solid
+        radius 7
+      }
+      text name text9 at 171 286.5 size 110 32 {
+        z 220
+        group g6
+        content "Pi"
+        font "Pretendard, \"Noto Sans KR\", \"Malgun Gothic\", sans-serif" 17 #172f41 center
+        valign middle
+        text-padding 0
+        stroke transparent 0 solid
+        fill transparent
+        font-weight 600
+      }
+      arrow name arrow5 from 286 302 to 311 302 {
+        z 230
+        stroke #617384 2.4 solid
+        head arrow
+      }
+      rect name rect7 at 316 287 size 154 31 {
+        z 240
+        group g7
+        fill #ddf0e5
+        stroke #a4b4c0 1.25 solid
+        radius 7
+      }
+      text name text10 at 319 287.5 size 148 30 {
+        z 250
+        group g7
+        content "모델 · 도구"
+        font "Pretendard, \"Noto Sans KR\", \"Malgun Gothic\", sans-serif" 16 #172f41 center
+        valign middle
+        text-padding 0
+        stroke transparent 0 solid
+        fill transparent
+        font-weight 600
+      }
+    }
+  }
+}
