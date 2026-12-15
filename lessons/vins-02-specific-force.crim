@@ -1,0 +1,50 @@
+crim 0.1
+# ALIDA, VINS-Mono review, original figure 2: https://alida.tistory.com/64
+deck "Specific force in the IMU frame" {
+  slide figure "Specific force in the IMU frame" {
+    scene {
+      canvas #ffffff size 680 350
+      draw name world-x-shaft at 66.054 268 size 31.946 30.784 { z 1 fill transparent stroke #586065 1.6 solid stroke-cap round stroke-join round points 1 0, 0 1 }
+      draw name world-x-tip at 65.55 293.422 size 5.944 5.848 { z 2 fill #586065 stroke #586065 0.55 solid stroke-cap round stroke-join round points 0 1, 0.454 0, 1 0.576, 0 1 }
+      text name world-x-label at 47.55 291.27 size 20 19 { z 3 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 14 #586065 left valign middle text-padding 0 content "$x$" }
+      draw name world-y-shaft at 98 268 size 58.3 0.01 { z 4 fill transparent stroke #586065 1.6 solid stroke-cap round stroke-join round points 0 0, 1 0 }
+      draw name world-y-tip at 151 265.66 size 6 4.68 { z 5 fill #586065 stroke #586065 0.55 solid stroke-cap round stroke-join round points 1 0.5, 0 1, 0 0, 1 0.5 }
+      text name world-y-label at 161 260 size 20 19 { z 6 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 14 #586065 left valign middle text-padding 0 content "$y$" }
+      draw name world-z-shaft at 98 209.7 size 0.01 58.3 { z 7 fill transparent stroke #586065 1.6 solid stroke-cap round stroke-join round points 0 1, 0 0 }
+      draw name world-z-tip at 95.66 209 size 4.68 6 { z 8 fill #586065 stroke #586065 0.55 solid stroke-cap round stroke-join round points 0.5 0, 1 1, 0 1, 0.5 0 }
+      text name world-z-label at 102 203 size 20 19 { z 9 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 14 #586065 left valign middle text-padding 0 content "$z$" }
+      text name world at 91 275 size 54 24 { z 10 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 18 #222629 left valign middle text-padding 0 content "$\\{w\\}$" }
+      draw name imu-edge-0 at 276.688 128.599 size 48.052 29.901 { z 11 fill transparent stroke #222629 1.4 solid stroke-cap round stroke-join round points 0.091 0.248, 0.429 0, 1 0.294, 0.662 0.541, 0.091 0.248, 0 0.706, 0.571 1, 0.909 0.752, 1 0.294 }
+      draw name imu-edge-1 at 304.116 144.786 size 4.393 13.714 { z 12 fill transparent stroke #222629 1.4 solid stroke-cap round stroke-join round points 0 1, 1 0 }
+      draw name imu-x-shaft at 299 110.525 size 10.402 32.475 { z 13 fill transparent stroke #586065 1.2 solid stroke-cap round stroke-join round points 0 1, 1 0 }
+      draw name imu-x-tip at 306.531 109.859 size 3.387 4.885 { z 14 fill #586065 stroke #586065 0.55 solid stroke-cap round stroke-join round points 0.911 0, 1 1, 0 0.778, 0.911 0 }
+      draw name imu-y-shaft at 267.547 143 size 31.453 13.386 { z 15 fill transparent stroke #586065 1.2 solid stroke-cap round stroke-join round points 1 0, 0 1 }
+      draw name imu-y-tip at 266.903 153.238 size 4.892 3.422 { z 16 fill #586065 stroke #586065 0.55 solid stroke-cap round stroke-join round points 0 1, 0.715 0, 1 0.956, 0 1 }
+      draw name imu-z-shaft at 299 143 size 35.903 11.501 { z 17 fill transparent stroke #586065 1.2 solid stroke-cap round stroke-join round points 0 0, 1 1 }
+      draw name imu-z-tip at 330.684 151.63 size 4.885 3.387 { z 18 fill #586065 stroke #586065 0.55 solid stroke-cap round stroke-join round points 1 0.911, 0 1, 0.222 0, 1 0.911 }
+      text name body at 233 89 size 55 35 { z 19 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 23 #222629 left valign middle text-padding 0 content "$\\{b\\}$" }
+      draw name gravity-shaft at 299 143 size 0.01 113.3 { z 20 fill transparent stroke #222629 2.8 solid stroke-cap round stroke-join round points 0 0, 0 1 }
+      draw name gravity-tip at 295.1 247 size 7.8 10 { z 21 fill #222629 stroke #222629 0.55 solid stroke-cap round stroke-join round points 0.5 1, 0 0, 1 0, 0.5 1 }
+      text name gravity-label at 306 251 size 65 35 { z 22 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 24 #222629 left valign middle text-padding 0 content "$\\mathbf g^b$" }
+      draw name acceleration-shaft at 299 143 size 81.38 42.675 { z 23 fill transparent stroke #222629 2.8 solid stroke-cap round stroke-join round points 0 0, 1 1 }
+      draw name acceleration-tip at 370.333 177.902 size 10.667 8.098 { z 24 fill #222629 stroke #222629 0.55 solid stroke-cap round stroke-join round points 1 1, 0 0.853, 0.34 0, 1 1 }
+      text name acceleration-label at 387 186 size 65 35 { z 25 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 24 #222629 left valign middle text-padding 0 content "$\\mathbf a^b$" }
+      draw name force-shaft at 299 72.458 size 81.471 70.542 { z 26 fill transparent stroke #275578 2.8 solid stroke-cap round stroke-join round points 0 1, 1 0 }
+      draw name force-tip at 370.887 72 size 10.113 9.494 { z 27 fill #275578 stroke #275578 0.55 solid stroke-cap round stroke-join round points 1 0, 0.505 1, 0 0.379, 1 0 }
+      text name force-label at 386 54 size 65 35 { z 28 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 24 #275578 left valign middle text-padding 0 content "$\\mathbf f^b$" }
+      text name relation at 440 108 size 222 74 { z 29 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 27 #222629 center valign middle text-padding 0 content "$\\mathbf f^b=\\mathbf a^b-\\mathbf g^b$" }
+      draw name force-at-gravity-tip-shaft at 299 72.458 size 81.471 70.542 { z 30 fill transparent stroke #275578 2 solid stroke-cap round stroke-join round points 0 1, 1 0 }
+      draw name force-at-gravity-tip-tip at 372.91 72 size 8.09 7.595 { z 31 fill #275578 stroke #275578 0.55 solid stroke-cap round stroke-join round points 1 0, 0.505 1, 0 0.379, 1 0 }
+    }
+    animate {
+      @fps 30
+      @range 0f 170f
+      animate force-at-gravity-tip-shaft.opacity 0 -> 1 from 20f to 31f ease in-out
+      animate force-at-gravity-tip-tip.opacity 0 -> 1 from 20f to 31f ease in-out
+      animate force-at-gravity-tip-shaft.y 72.458 -> 186.458 from 32f to 96f ease in-out
+      animate force-at-gravity-tip-tip.y 72 -> 186 from 32f to 96f ease in-out
+      animate force-at-gravity-tip-shaft.opacity 1 -> 0 from 137f to 157f ease in-out
+      animate force-at-gravity-tip-tip.opacity 1 -> 0 from 137f to 157f ease in-out
+    }
+  }
+}

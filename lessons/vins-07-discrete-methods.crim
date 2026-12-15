@@ -1,0 +1,42 @@
+crim 0.1
+# ALIDA, VINS-Mono review, original figure 7: https://alida.tistory.com/64
+deck "IMU preintegration in discrete time" {
+  slide figure "IMU preintegration in discrete time" {
+    scene {
+      canvas #ffffff size 870 608
+      text name midpoint at 34 8 size 804 39 { z 1 fill transparent stroke transparent 0 solid font "Georgia, Times New Roman, serif" 25 #222629 left valign middle text-padding 0 content "IMU preintegration · Midpoint method" }
+      draw name upper-rule at 34 54 size 801 0.01 { z 2 fill transparent stroke #82888b 0.9 solid stroke-cap round stroke-join round points 0 0, 1 0 }
+      text name midpoint-position at 33 66 size 805 43 { z 3 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 22 #222629 left valign middle text-padding 0 content "$\\hat\\alpha_{i+1}^{b_k}=\\hat\\alpha_i^{b_k}+\\tfrac12(\\hat\\beta_i^{b_k}+\\hat\\beta_{i+1}^{b_k})\\delta t$" }
+      text name midpoint-position-expanded at 67 115 size 780 57 { z 4 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 19 #222629 left valign middle text-padding 0 content "$=\\hat\\alpha_i^{b_k}+\\hat\\beta_i^{b_k}\\delta t+\\tfrac14\\big[\\mathbf R\\{\\hat\\gamma_i^{b_k}\\}(\\hat{\\mathbf a}_i-\\mathbf b_{ai})+\\mathbf R\\{\\hat\\gamma_{i+1}^{b_k}\\}(\\hat{\\mathbf a}_{i+1}-\\mathbf b_{ai})\\big]\\delta t^2$" }
+      text name midpoint-velocity at 33 182 size 810 54 { z 5 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 20 #222629 left valign middle text-padding 0 content "$\\hat\\beta_{i+1}^{b_k}=\\hat\\beta_i^{b_k}+\\tfrac12\\big[\\mathbf R\\{\\hat\\gamma_i^{b_k}\\}(\\hat{\\mathbf a}_i-\\mathbf b_{ai})+\\mathbf R\\{\\hat\\gamma_{i+1}^{b_k}\\}(\\hat{\\mathbf a}_{i+1}-\\mathbf b_{ai})\\big]\\delta t$" }
+      text name midpoint-rotation at 33 240 size 803 71 { z 6 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 21 #222629 left valign middle text-padding 0 content "$\\hat\\gamma_{i+1}^{b_k}=\\hat\\gamma_i^{b_k}\\otimes\\hat\\gamma_{i,i+1}^{b_k}=\\hat\\gamma_i^{b_k}\\otimes\\begin{bmatrix}1\\\\\\tfrac14(\\hat{\\boldsymbol\\omega}_i+\\hat{\\boldsymbol\\omega}_{i+1}-2\\mathbf b_{gi})\\delta t\\end{bmatrix}$" }
+      text name euler at 34 329 size 804 39 { z 7 fill transparent stroke transparent 0 solid font "Georgia, Times New Roman, serif" 25 #222629 left valign middle text-padding 0 content "IMU preintegration · Euler method" }
+      draw name lower-rule at 34 375 size 801 0.01 { z 8 fill transparent stroke #82888b 0.9 solid stroke-cap round stroke-join round points 0 0, 1 0 }
+      text name euler-position at 33 390 size 802 50 { z 9 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 22 #222629 left valign middle text-padding 0 content "$\\hat\\alpha_{i+1}^{b_k}=\\hat\\alpha_i^{b_k}+\\hat\\beta_i^{b_k}\\delta t+\\tfrac12\\mathbf R\\{\\hat\\gamma_i^{b_k}\\}(\\hat{\\mathbf a}_i-\\mathbf b_{ai})\\,\\delta t^2$" }
+      text name euler-velocity at 33 452 size 802 48 { z 10 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 22 #222629 left valign middle text-padding 0 content "$\\hat\\beta_{i+1}^{b_k}=\\hat\\beta_i^{b_k}+\\mathbf R\\{\\hat\\gamma_i^{b_k}\\}(\\hat{\\mathbf a}_i-\\mathbf b_{ai})\\,\\delta t$" }
+      text name euler-rotation at 33 512 size 803 71 { z 11 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 21 #222629 left valign middle text-padding 0 content "$\\hat\\gamma_{i+1}^{b_k}=\\hat\\gamma_i^{b_k}\\otimes\\hat\\gamma_{i,i+1}^{b_k}=\\hat\\gamma_i^{b_k}\\otimes\\begin{bmatrix}1\\\\\\tfrac12(\\hat{\\boldsymbol\\omega}_i-\\mathbf b_{gi})\\delta t\\end{bmatrix}$" }
+    }
+  }
+  slide mobile "Discrete time · mobile" {
+    scene {
+      canvas #ffffff size 468 770
+      text name midpoint at 16 6 size 435 32 { z 1 fill transparent stroke transparent 0 solid font "Georgia, Times New Roman, serif" 23 #222629 left valign middle text-padding 0 content "Midpoint method" }
+      draw name midrule at 16 45 size 436 0.01 { z 2 fill transparent stroke #82888b 1 solid stroke-cap round stroke-join round points 0 0, 1 0 }
+      text name m-alpha at 16 53 size 437 46 { z 3 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 20 #222629 left valign middle text-padding 0 content "$\\hat\\alpha_{i+1}^{b_k}=\\hat\\alpha_i^{b_k}+\\tfrac12(\\hat\\beta_i^{b_k}+\\hat\\beta_{i+1}^{b_k})\\delta t$" }
+      text name m-alpha2 at 36 98 size 417 46 { z 4 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 20 #222629 left valign middle text-padding 0 content "$=\\hat\\alpha_i^{b_k}+\\hat\\beta_i^{b_k}\\delta t$" }
+      text name m-alpha3 at 64 140 size 389 46 { z 5 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 20 #222629 left valign middle text-padding 0 content "$+\\tfrac14\\big[\\mathbf R\\{\\hat\\gamma_i^{b_k}\\}(\\hat{\\mathbf a}_i-\\mathbf b_{ai})$" }
+      text name m-alpha4 at 84 180 size 369 46 { z 6 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 20 #222629 left valign middle text-padding 0 content "$+\\mathbf R\\{\\hat\\gamma_{i+1}^{b_k}\\}(\\hat{\\mathbf a}_{i+1}-\\mathbf b_{ai})\\big]\\delta t^2$" }
+      text name m-beta at 16 236 size 437 46 { z 7 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 20 #222629 left valign middle text-padding 0 content "$\\hat\\beta_{i+1}^{b_k}=\\hat\\beta_i^{b_k}+\\tfrac12\\big[\\mathbf R\\{\\hat\\gamma_i^{b_k}\\}(\\hat{\\mathbf a}_i-\\mathbf b_{ai})$" }
+      text name m-beta2 at 84 277 size 369 46 { z 8 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 20 #222629 left valign middle text-padding 0 content "$+\\mathbf R\\{\\hat\\gamma_{i+1}^{b_k}\\}(\\hat{\\mathbf a}_{i+1}-\\mathbf b_{ai})\\big]\\delta t$" }
+      text name m-gamma at 16 337 size 437 46 { z 9 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 20 #222629 left valign middle text-padding 0 content "$\\hat\\gamma_{i+1}^{b_k}=\\hat\\gamma_i^{b_k}\\otimes\\hat\\gamma_{i,i+1}^{b_k}$" }
+      text name m-gamma2 at 36 377 size 417 61 { z 10 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 20 #222629 left valign middle text-padding 0 content "$=\\hat\\gamma_i^{b_k}\\otimes\\begin{bmatrix}1\\\\\\tfrac14(\\hat{\\boldsymbol\\omega}_i+\\hat{\\boldsymbol\\omega}_{i+1}-2\\mathbf b_{gi})\\delta t\\end{bmatrix}$" }
+      text name euler at 16 459 size 435 33 { z 11 fill transparent stroke transparent 0 solid font "Georgia, Times New Roman, serif" 23 #222629 left valign middle text-padding 0 content "Euler method" }
+      draw name eurule at 16 499 size 436 0.01 { z 12 fill transparent stroke #82888b 1 solid stroke-cap round stroke-join round points 0 0, 1 0 }
+      text name e-alpha at 16 504 size 437 46 { z 13 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 20 #222629 left valign middle text-padding 0 content "$\\hat\\alpha_{i+1}^{b_k}=\\hat\\alpha_i^{b_k}+\\hat\\beta_i^{b_k}\\delta t$" }
+      text name e-alpha2 at 64 544 size 389 46 { z 14 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 20 #222629 left valign middle text-padding 0 content "$+\\tfrac12\\mathbf R\\{\\hat\\gamma_i^{b_k}\\}(\\hat{\\mathbf a}_i-\\mathbf b_{ai})\\,\\delta t^2$" }
+      text name e-beta at 16 597 size 437 46 { z 15 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 20 #222629 left valign middle text-padding 0 content "$\\hat\\beta_{i+1}^{b_k}=\\hat\\beta_i^{b_k}+\\mathbf R\\{\\hat\\gamma_i^{b_k}\\}(\\hat{\\mathbf a}_i-\\mathbf b_{ai})\\,\\delta t$" }
+      text name e-gamma at 16 652 size 437 46 { z 16 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 20 #222629 left valign middle text-padding 0 content "$\\hat\\gamma_{i+1}^{b_k}=\\hat\\gamma_i^{b_k}\\otimes\\hat\\gamma_{i,i+1}^{b_k}$" }
+      text name e-gamma2 at 36 692 size 417 61 { z 17 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 20 #222629 left valign middle text-padding 0 content "$=\\hat\\gamma_i^{b_k}\\otimes\\begin{bmatrix}1\\\\\\tfrac12(\\hat{\\boldsymbol\\omega}_i-\\mathbf b_{gi})\\delta t\\end{bmatrix}$" }
+    }
+  }
+}
