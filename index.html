@@ -30,6 +30,7 @@
   .body { display:block; flex: 1; min-width: 0; }
   .thumb { order: 2; flex: none; width: 148px; height: 148px; object-fit: cover; object-position: left top; background:#ebebeb; }
   .m > .gbn-badge { display:inline-flex; align-items:center; padding: 3px 8px; border-radius: 4px; background:#555; color:#fff; font: 700 .66rem/1.4 'Noto Sans KR', sans-serif; letter-spacing:.07em; text-transform: uppercase; white-space: nowrap; }
+  .m > .gbn-badge.crimate { background:#1b2b46; color:#91f2cd; }
   .t { display:block; font-weight: 700; font-size: 1.15rem; color: var(--fg); transition: color .2s; overflow:hidden; text-overflow: ellipsis; white-space: nowrap; }
   a.card:hover .t { color: var(--accent); }
   .d { display:block; color: var(--mute); font-weight: 300; font-size: .9rem; margin-top: 4px; line-height: 1.55; }
@@ -74,7 +75,7 @@
       return '<li><a class="card" href="' + esc(n.file || n.id + '.html') + '">' +
         (n.thumb ? '<img class="thumb" src="' + esc(n.thumb) + '" alt="" loading="lazy">' : '') +
         '<span class="body"><span class="t">' + esc(n.title) + '</span><span class="d">' + esc(n.desc) + '</span>' +
-        '<span class="m"><span class="gbn-badge"' + (n.badge ? ' style="background:' + esc(n.badge) + '"' : '') + '>' + esc(n.author) + '</span>' +
+        '<span class="m"><span class="gbn-badge"' + (n.badge ? ' style="background:' + esc(n.badge) + '"' : '') + '>' + esc(n.author) + '</span>' + ((n.tags || []).indexOf('crimate') >= 0 ? '<span class="gbn-badge crimate">Crimate</span>' : '') +
         '<span class="chip u"><span class="k">Updated</span><time datetime="' + esc(n.updated) + '">' +
         esc(String(n.updated).slice(0, 16).replace('T', ' ').replace(/-/g, '.')) + '</time>' + (a ? '<span class="ago">' + a + '</span>' : '') + '</span>' +
         '<span class="chip"><span class="k">Created</span><time datetime="' + esc(n.created) + '">' + esc(String(n.created).replace(/-/g, '.')) + '</time></span></span>' +

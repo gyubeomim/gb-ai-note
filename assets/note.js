@@ -43,7 +43,7 @@
     meta.className = 'gbn-meta';
     var a = ago(n.updated);
     meta.innerHTML =
-      '<span class="gbn-badge"' + (n.badge ? ' style="background:' + esc(n.badge) + '"' : '') + '>' + esc(n.author || '') + '</span>' +
+      '<span class="gbn-badge"' + (n.badge ? ' style="background:' + esc(n.badge) + '"' : '') + '>' + esc(n.author || '') + '</span>' + ((n.tags || []).indexOf('crimate') >= 0 ? '<span class="gbn-badge crimate">Crimate</span>' : '') +
       '<span class="gbn-chip u"><span class="k">Updated</span><time datetime="' + esc(n.updated) + '">' +
         esc(n.updated.slice(0, 16).replace('T', ' ').replace(/-/g, '.')) + '</time>' + (a ? '<span class="ago">' + a + '</span>' : '') + '</span>' +
       '<span class="gbn-chip"><span class="k">Created</span><time datetime="' + esc(n.created) + '">' +
