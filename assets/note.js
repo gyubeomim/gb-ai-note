@@ -37,6 +37,13 @@
 
   fetch(new URL('notes.json', root), { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (notes) {
     var n = notes.filter(function (x) { return (x.file || x.id + '.html') === file; })[0];
+    var selector = n && (n.tags || []).indexOf('crimate') >= 0
+      ? 'figure img, figure video' : '[data-crimate-animation] img, [data-crimate-animation] video';
+    var media = Array.from(document.querySelectorAll(selector)).filter(function (item) {
+      return item.tagName === 'VIDEO' || /^data:image\/gif[;,]|\.gif(?:[?#]|$)/i.test(item.currentSrc || item.src);
+    });
+    if (media.length) import(new URL('assets/animation-media.mjs', root).href)
+      .then(function (module) { module.enhanceAnimations(media); }).catch(function () {});
     var h1 = document.querySelector('h1');
     if (!n || !h1) return;
     var meta = document.createElement('div');

@@ -11,16 +11,15 @@ body{margin:0;color:#333;font:17px/1.85 Pretendard,system-ui,sans-serif;overflow
 main{max-width:810px;margin:0 auto;padding:0 22px 5rem}
 h1{font-size:clamp(27px,4.5vw,39px);line-height:1.35;margin:0 0 12px}
 h2{margin:2.2em 0 .6em;line-height:1.4}
-p{margin:.85em 0}figure{margin:1.35rem 0}
-iframe{display:block;width:100%;height:auto;aspect-ratio:16/9.9;border:1px solid #dce3e6;border-radius:6px;background:#fbfaf6}
+p{margin:.85em 0}figure{margin:1.35rem 0;container-type:inline-size}
+iframe{display:block;width:100%;height:calc(61.875cqw + 36px);border:1px solid #dce3e6;border-radius:6px;background:#fbfaf6}
 figcaption,caption{font-size:.87rem;color:#59666a;text-align:center;margin:.45em 0}
-.figure-links{display:flex;gap:1.2rem;justify-content:flex-end;font-size:.85rem}
 a{color:#195c83;text-underline-offset:3px}
 .point{color:#9e431a}.pixel{color:#006b64}
 .formula{overflow-x:auto;text-align:center;padding:.8rem .25rem;border-block:1px solid #e1e6e8;font:1.18em/1.8 Georgia,serif;color:#182c38}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.95em}td,th{text-align:center;border-bottom:1px solid #e1e6e8;padding:.45em .2em}th{background:#f4f6f7}
 kbd{font:inherit}small{color:#52616a}
-@media(max-width:520px){body{font-size:16px}main{padding-inline:14px}iframe{aspect-ratio:16/10.9}.formula{font-size:1.03em}table{font-size:.84em}}
+@media(max-width:520px){body{font-size:16px}main{padding-inline:14px}iframe{height:calc(68.125cqw + 36px)}.formula{font-size:1.03em}table{font-size:.84em}}
 </style>
 <meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="assets/note.css">
@@ -35,10 +34,9 @@ kbd{font:inherit}small{color:#52616a}
 
 <h2>1. Camera ray</h2>
 <p>왼쪽 그림의 주황색 점 <b class="point">P</b>를 광선을 따라 오른쪽으로 끌어 보자. 키보드에서는 점의 조작 영역에 포커스를 두고 좌우 방향키를 누른다. 왼쪽은 카메라를 옆에서 본 그림이고, 오른쪽은 같은 순간의 영상면을 정면에서 본 그림이다.</p>
-<figure>
-<iframe title="카메라 광선 실험. 주황색 점의 깊이를 조작하고 정규화 영상 좌표를 비교한다." src="lessons/camera-ray.html?view=figure&amp;readout=object:ray:space-value&amp;readout=object:ray:uv" loading="lazy"></iframe>
+<figure id="camera-ray">
+<iframe title="카메라 광선 실험. 주황색 점의 깊이를 조작하고 정규화 영상 좌표를 비교한다." src="lessons/camera-ray.html?view=figure&amp;controls=1&amp;source=camera-ray.crim&amp;readout=object:ray:space-value&amp;readout=object:ray:uv" loading="lazy"></iframe>
 <figcaption>Fig. 1. A 3D point and its projection.</figcaption>
-<div class="figure-links"><a href="lessons/camera-ray.html">그림 크게 열기</a><a href="lessons/camera-ray.crim" download>Crimate 원본</a></div>
 </figure>
 <p>깊이 <i>Z</i>를 2에서 6으로 바꾸면 점의 공간 좌표는 (1, 0.5, 2)에서 (3, 1.5, 6)으로 변한다. 이 때 오른쪽의 민트색 점 <b class="pixel">p</b>는 움직이지 않는다. 왼쪽에서 카메라 중심과 P를 잇는 직선을 따라가 보면, 어느 깊이에서나 같은 곳에서 영상면을 통과하기 때문이다.</p>
 
