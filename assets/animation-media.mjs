@@ -1,4 +1,4 @@
-import { createAnimationBar, observePlaybackVisibility } from './crimate/animationBar.mjs';
+import { createAnimationBar, observePlaybackVisibility, siteAutoplay } from './crimate/animationBar.mjs';
 import { GifReader } from './vendor/omggif-reader.mjs';
 
 function addBar(media, actions, controls) {
@@ -9,7 +9,8 @@ function addBar(media, actions, controls) {
 }
 
 function controlVideo(video, controls) {
-  let visible = false, wanted = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const preference = siteAutoplay();
+  let visible = false, wanted = preference.enabled();
   video.autoplay = false;
   video.playsInline = true;
   video.controls = false;
@@ -32,6 +33,11 @@ function controlVideo(video, controls) {
       fps: 1000, playing: !video.paused && !video.ended, rate: video.playbackRate});
   }
   for (const event of ['play','pause','ended','timeupdate','seeked','ratechange','durationchange']) video.addEventListener(event, sync);
+  preference.subscribe(enabled => {
+    wanted = enabled;
+    if (enabled) video.muted = true;
+    schedule(); sync();
+  });
   observePlaybackVisibility(video, shown => { visible = shown; schedule(); });
   video.pause();
   sync();
@@ -90,7 +96,8 @@ async function controlGif(img, controls) {
   canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none';
   img.style.opacity = '0';
   let time = 0, last = 0, rate = 1, visible = false, raf = 0;
-  let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const preference = siteAutoplay();
+  let playing = preference.enabled();
   const loops = reader.loopCount();
   let repeats = 0;
   function advance(now) {
@@ -119,6 +126,11 @@ async function controlGif(img, controls) {
     rate(value) { if (playing && last) advance(performance.now()); rate = value; sync(); schedule(); }
   }, controls);
   sync();
+  preference.subscribe(enabled => {
+    playing = enabled;
+    if (enabled && time >= duration) { time = 0; repeats = 0; }
+    sync(); schedule();
+  });
   observePlaybackVisibility(surface, shown => { visible = shown; if (shown) sync(); schedule(); });
 }
 
