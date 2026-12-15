@@ -4,85 +4,91 @@ deck "Integration in the initial IMU frame" {
   slide figure "Integration in the initial IMU frame" {
     scene {
       canvas #ffffff size 828 437
-      draw name camera-trajectory-shaft at 192 57.894 size 458.683 99.845 { z 1 fill transparent stroke #82888b 1.4 solid stroke-cap round stroke-join round points 0 0.101, 0.02 0.261, 0.039 0.403, 0.059 0.527, 0.077 0.635, 0.096 0.728, 0.114 0.805, 0.132 0.868, 0.149 0.918, 0.166 0.956, 0.183 0.981, 0.2 0.996, 0.216 1, 0.232 0.995, 0.248 0.981, 0.264 0.96, 0.28 0.931, 0.296 0.896, 0.311 0.855, 0.327 0.81, 0.342 0.761, 0.358 0.708, 0.373 0.654, 0.389 0.597, 0.404 0.54, 0.42 0.483, 0.436 0.426, 0.452 0.371, 0.467 0.319, 0.484 0.269, 0.5 0.224, 0.516 0.183, 0.533 0.147, 0.55 0.118, 0.567 0.096, 0.584 0.081, 0.598 0.061, 0.612 0.044, 0.626 0.03, 0.64 0.019, 0.655 0.01, 0.669 0.004, 0.684 0.001, 0.699 0, 0.713 0.002, 0.728 0.005, 0.743 0.011, 0.758 0.02, 0.772 0.03, 0.787 0.042, 0.801 0.056, 0.815 0.073, 0.829 0.09, 0.843 0.11, 0.856 0.131, 0.869 0.154, 0.881 0.178, 0.894 0.203, 0.905 0.23, 0.917 0.258, 0.927 0.287, 0.938 0.317, 0.947 0.348, 0.957 0.38, 0.965 0.413, 0.973 0.446, 0.98 0.481, 0.986 0.515, 0.992 0.551, 0.997 0.586, 1 0.616 }
-      draw name camera-trajectory-tip at 645.393 112.523 size 5.607 7.477 { z 2 fill #82888b stroke #82888b 0.55 solid stroke-cap round stroke-join round points 1 1, 0 0.331, 0.868 0, 1 1 }
-      draw name camera-k-edge-0 at 192 54.17 size 33.985 34.824 { z 3 fill transparent stroke #222629 1.4 solid stroke-cap round stroke-join round points 0 0.397, 0.96 0, 1 0.429, 0.591 1, 0 0.397 }
-      draw name camera-k-edge-1 at 192 54.17 size 32.62 34.824 { z 4 fill transparent stroke #222629 1.4 solid stroke-cap round stroke-join round points 0 0.397, 0.616 1, 0.551 0.6, 1 0 }
-      draw name camera-k-edge-2 at 192 68 size 33.985 7.073 { z 5 fill transparent stroke #222629 1.4 solid stroke-cap round stroke-join round points 0 0, 0.529 1, 1 0.155 }
-      draw name camera-k-x-shaft at 176.086 68 size 15.914 14.472 { z 6 fill transparent stroke #586065 1.2 solid stroke-cap round stroke-join round points 1 0, 0 1 }
-      draw name camera-k-x-tip at 175.569 79.675 size 3.408 3.269 { z 7 fill #586065 stroke #586065 0.55 solid stroke-cap round stroke-join round points 0 1, 0.476 0, 1 0.6, 0 1 }
-      draw name camera-k-y-shaft at 188.811 68 size 3.189 24.721 { z 8 fill transparent stroke #586065 1.2 solid stroke-cap round stroke-join round points 1 0, 0 1 }
-      draw name camera-k-y-tip at 187.841 89.874 size 2.63 3.542 { z 9 fill #586065 stroke #586065 0.55 solid stroke-cap round stroke-join round points 0.335 1, 0 0, 1 0.096, 0.335 1 }
-      draw name camera-k-z-shaft at 192 68 size 30.072 3.284 { z 10 fill transparent stroke #586065 1.2 solid stroke-cap round stroke-join round points 0 0, 1 1 }
-      draw name camera-k-z-tip at 219.244 69.673 size 3.524 2.636 { z 11 fill #586065 stroke #586065 0.55 solid stroke-cap round stroke-join round points 1 0.64, 0 1, 0.082 0, 1 0.64 }
-      draw name camera-k1-edge-0 at 651 89.249 size 28.693 35.31 { z 12 fill transparent stroke #222629 1.4 solid stroke-cap round stroke-join round points 0 0.871, 0.613 0, 0.966 0.313, 1 1, 0 0.871 }
-      draw name camera-k1-edge-1 at 651 89.249 size 28.693 35.31 { z 13 fill transparent stroke #222629 1.4 solid stroke-cap round stroke-join round points 0 0.871, 1 1, 0.648 0.722, 0.613 0 }
-      draw name camera-k1-edge-2 at 651 100.303 size 27.717 19.697 { z 14 fill transparent stroke #222629 1.4 solid stroke-cap round stroke-join round points 0 1, 0.671 0.733, 1 0 }
-      draw name camera-k1-x-shaft at 647.09 120 size 3.91 21.152 { z 15 fill transparent stroke #586065 1.2 solid stroke-cap round stroke-join round points 1 0, 0 1 }
-      draw name camera-k1-x-tip at 646.277 138.256 size 2.608 3.584 { z 16 fill #586065 stroke #586065 0.55 solid stroke-cap round stroke-join round points 0.263 1, 0 0, 1 0.134, 0.263 1 }
-      draw name camera-k1-y-shaft at 651 120 size 12.422 21.61 { z 17 fill transparent stroke #586065 1.2 solid stroke-cap round stroke-join round points 0 0, 1 1 }
-      draw name camera-k1-y-tip at 660.927 138.609 size 2.844 3.609 { z 18 fill #586065 stroke #586065 0.55 solid stroke-cap round stroke-join round points 1 1, 0 0.366, 0.808 0, 1 1 }
-      draw name camera-k1-z-shaft at 651 104.415 size 25.927 15.585 { z 19 fill transparent stroke #586065 1.2 solid stroke-cap round stroke-join round points 0 1, 1 0 }
-      draw name camera-k1-z-tip at 673.93 104.055 size 3.597 2.888 { z 20 fill #586065 stroke #586065 0.55 solid stroke-cap round stroke-join round points 1 0, 0.38 1, 0 0.213, 1 0 }
-      text name ck at 170 23 size 70 29 { z 21 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 20 #222629 left valign middle text-padding 0 content "$\\{c_k\\}$" }
-      text name ck1 at 644 49 size 87 30 { z 22 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 20 #222629 left valign middle text-padding 0 content "$\\{c_{k+1}\\}$" }
-      text name reference at 20 67 size 135 26 { z 23 fill transparent stroke transparent 0 solid font "Georgia, Times New Roman, serif" 17 #586065 center valign middle text-padding 0 content "reference frame" }
-      draw name reference-leader-shaft at 109 96 size 26.532 29.48 { z 24 fill transparent stroke #586065 1 solid stroke-cap round stroke-join round points 0 0, 1 1 }
-      draw name reference-leader-tip at 131.206 120.979 size 4.794 5.021 { z 25 fill #586065 stroke #586065 0.55 solid stroke-cap round stroke-join round points 1 1, 0 0.52, 0.605 0, 1 1 }
-      draw name body-k-edge-0 at 129.635 133.874 size 33.259 20.764 { z 26 fill transparent stroke #222629 1.4 solid stroke-cap round stroke-join round points 0.062 0.315, 0.392 0, 1 0.197, 0.67 0.513, 0.062 0.315, 0 0.803, 0.608 1, 0.938 0.685, 1 0.197 }
-      draw name body-k-edge-1 at 149.863 144.524 size 2.05 10.114 { z 27 fill transparent stroke #222629 1.4 solid stroke-cap round stroke-join round points 0 1, 1 0 }
-      draw name body-k-x-shaft at 145 120.243 size 4.816 23.757 { z 28 fill transparent stroke #586065 1.2 solid stroke-cap round stroke-join round points 0 1, 1 0 }
-      draw name body-k-x-tip at 147.98 119.557 size 2.599 3.596 { z 29 fill #586065 stroke #586065 0.55 solid stroke-cap round stroke-join round points 0.76 0, 1 1, 0 0.853, 0.76 0 }
-      draw name body-k-y-shaft at 123.821 144 size 21.179 11.912 { z 30 fill transparent stroke #586065 1.2 solid stroke-cap round stroke-join round points 1 0, 0 1 }
-      draw name body-k-y-tip at 123.211 153.433 size 3.613 2.823 { z 31 fill #586065 stroke #586065 0.55 solid stroke-cap round stroke-join round points 0 1, 0.64 0, 1 0.819, 0 1 }
-      draw name body-k-z-shaft at 145 144 size 26.285 5.328 { z 32 fill transparent stroke #586065 1.2 solid stroke-cap round stroke-join round points 0 0, 1 1 }
-      draw name body-k-z-tip at 168.376 147.492 size 3.596 2.599 { z 33 fill #586065 stroke #586065 0.55 solid stroke-cap round stroke-join round points 1 0.76, 0 1, 0.147 0, 1 0.76 }
-      draw name body-k1-edge-0 at 660.819 185.39 size 28.776 28.311 { z 34 fill transparent stroke #222629 1.4 solid stroke-cap round stroke-join round points 0 0.659, 0.202 0.257, 0.874 0, 0.671 0.402, 0 0.659, 0.126 1, 0.798 0.743, 1 0.341, 0.874 0 }
-      draw name body-k1-edge-1 at 680.136 196.771 size 3.635 9.658 { z 35 fill transparent stroke #222629 1.4 solid stroke-cap round stroke-join round points 1 1, 0 0 }
-      draw name body-k1-x-shaft at 665.461 177.314 size 8.539 22.686 { z 36 fill transparent stroke #586065 1.2 solid stroke-cap round stroke-join round points 1 1, 0 0 }
-      draw name body-k1-x-tip at 665.171 176.659 size 2.482 3.649 { z 37 fill #586065 stroke #586065 0.55 solid stroke-cap round stroke-join round points 0.017 0, 1 0.744, 0 1, 0.017 0 }
-      draw name body-k1-y-shaft at 662.384 200 size 11.616 21.343 { z 38 fill transparent stroke #586065 1.2 solid stroke-cap round stroke-join round points 1 0, 0 1 }
-      draw name body-k1-y-tip at 662.049 218.337 size 2.79 3.62 { z 39 fill #586065 stroke #586065 0.55 solid stroke-cap round stroke-join round points 0 1, 0.165 0, 1 0.35, 0 1 }
-      draw name body-k1-z-shaft at 674 190.552 size 25.101 9.448 { z 40 fill transparent stroke #586065 1.2 solid stroke-cap round stroke-join round points 0 1, 1 0 }
-      draw name body-k1-z-tip at 696.107 190.262 size 3.649 2.482 { z 41 fill #586065 stroke #586065 0.55 solid stroke-cap round stroke-join round points 1 0.017, 0.256 1, 0 0, 1 0.017 }
-      text name bk at 138 156 size 64 29 { z 42 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 18 #222629 left valign middle text-padding 0 content "$\\{b_k\\}$" }
-      text name bk1 at 634 223 size 84 29 { z 43 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 18 #222629 left valign middle text-padding 0 content "$\\{b_{k+1}\\}$" }
-      draw name sample-1-edge-0 at 257.72 185.87 size 29.05 18.26 { z 44 fill transparent stroke #222629 1.4 solid stroke-cap round stroke-join round points 0 0.455, 0.314 0, 1 0, 0.686 0.455, 0 0.455, 0 1, 0.686 1, 1 0.545, 1 0 }
-      draw name sample-1-edge-1 at 277.64 194.17 size 0.01 9.96 { z 45 fill transparent stroke #222629 1.4 solid stroke-cap round stroke-join round points 0 1, 0 0 }
-      draw name sample-1-x-shaft at 271 171.63 size 0.01 23.37 { z 46 fill transparent stroke #586065 1.2 solid stroke-cap round stroke-join round points 0 1, 0 0 }
-      draw name sample-1-x-tip at 269.674 170.93 size 2.652 3.4 { z 47 fill #586065 stroke #586065 0.55 solid stroke-cap round stroke-join round points 0.5 0, 1 1, 0 1, 0.5 0 }
-      draw name sample-1-y-shaft at 253.27 195 size 17.73 15.312 { z 48 fill transparent stroke #586065 1.2 solid stroke-cap round stroke-join round points 1 0, 0 1 }
-      draw name sample-1-y-tip at 252.74 207.544 size 3.44 3.226 { z 49 fill #586065 stroke #586065 0.55 solid stroke-cap round stroke-join round points 0 1, 0.496 0, 1 0.622, 0 1 }
-      draw name sample-1-z-shaft at 271 195 size 25.86 0.01 { z 50 fill transparent stroke #586065 1.2 solid stroke-cap round stroke-join round points 0 0, 1 0 }
-      draw name sample-1-z-tip at 294.16 193.674 size 3.4 2.652 { z 51 fill #586065 stroke #586065 0.55 solid stroke-cap round stroke-join round points 1 0.5, 0 1, 0 0, 1 0.5 }
-      draw name sample-2-edge-0 at 406.72 141.87 size 29.05 18.26 { z 52 fill transparent stroke #222629 1.4 solid stroke-cap round stroke-join round points 0 0.455, 0.314 0, 1 0, 0.686 0.455, 0 0.455, 0 1, 0.686 1, 1 0.545, 1 0 }
-      draw name sample-2-edge-1 at 426.64 150.17 size 0.01 9.96 { z 53 fill transparent stroke #222629 1.4 solid stroke-cap round stroke-join round points 0 1, 0 0 }
-      draw name sample-2-x-shaft at 420 127.63 size 0.01 23.37 { z 54 fill transparent stroke #586065 1.2 solid stroke-cap round stroke-join round points 0 1, 0 0 }
-      draw name sample-2-x-tip at 418.674 126.93 size 2.652 3.4 { z 55 fill #586065 stroke #586065 0.55 solid stroke-cap round stroke-join round points 0.5 0, 1 1, 0 1, 0.5 0 }
-      draw name sample-2-y-shaft at 402.27 151 size 17.73 15.312 { z 56 fill transparent stroke #586065 1.2 solid stroke-cap round stroke-join round points 1 0, 0 1 }
-      draw name sample-2-y-tip at 401.74 163.544 size 3.44 3.226 { z 57 fill #586065 stroke #586065 0.55 solid stroke-cap round stroke-join round points 0 1, 0.496 0, 1 0.622, 0 1 }
-      draw name sample-2-z-shaft at 420 151 size 25.86 0.01 { z 58 fill transparent stroke #586065 1.2 solid stroke-cap round stroke-join round points 0 0, 1 0 }
-      draw name sample-2-z-tip at 443.16 149.674 size 3.4 2.652 { z 59 fill #586065 stroke #586065 0.55 solid stroke-cap round stroke-join round points 1 0.5, 0 1, 0 0, 1 0.5 }
-      text name bt at 433 153 size 67 29 { z 60 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 18 #222629 left valign middle text-padding 0 content "$\\{b_t\\}$" }
-      draw name sample-3-edge-0 at 535.72 101.87 size 29.05 18.26 { z 61 fill transparent stroke #222629 1.4 solid stroke-cap round stroke-join round points 0 0.455, 0.314 0, 1 0, 0.686 0.455, 0 0.455, 0 1, 0.686 1, 1 0.545, 1 0 }
-      draw name sample-3-edge-1 at 555.64 110.17 size 0.01 9.96 { z 62 fill transparent stroke #222629 1.4 solid stroke-cap round stroke-join round points 0 1, 0 0 }
-      draw name sample-3-x-shaft at 549 87.63 size 0.01 23.37 { z 63 fill transparent stroke #586065 1.2 solid stroke-cap round stroke-join round points 0 1, 0 0 }
-      draw name sample-3-x-tip at 547.674 86.93 size 2.652 3.4 { z 64 fill #586065 stroke #586065 0.55 solid stroke-cap round stroke-join round points 0.5 0, 1 1, 0 1, 0.5 0 }
-      draw name sample-3-y-shaft at 531.27 111 size 17.73 15.312 { z 65 fill transparent stroke #586065 1.2 solid stroke-cap round stroke-join round points 1 0, 0 1 }
-      draw name sample-3-y-tip at 530.74 123.544 size 3.44 3.226 { z 66 fill #586065 stroke #586065 0.55 solid stroke-cap round stroke-join round points 0 1, 0.496 0, 1 0.622, 0 1 }
-      draw name sample-3-z-shaft at 549 111 size 25.86 0.01 { z 67 fill transparent stroke #586065 1.2 solid stroke-cap round stroke-join round points 0 0, 1 0 }
-      draw name sample-3-z-tip at 572.16 109.674 size 3.4 2.652 { z 68 fill #586065 stroke #586065 0.55 solid stroke-cap round stroke-join round points 1 0.5, 0 1, 0 0, 1 0.5 }
-      ellipse name omitted-0-0 at 320.7 178.7 size 2.6 2.6 { z 69 fill #586065 stroke transparent 0 solid }
-      ellipse name omitted-0-1 at 326.7 176.7 size 2.6 2.6 { z 70 fill #586065 stroke transparent 0 solid }
-      ellipse name omitted-0-2 at 332.7 174.7 size 2.6 2.6 { z 71 fill #586065 stroke transparent 0 solid }
-      ellipse name omitted-1-0 at 476.7 130.7 size 2.6 2.6 { z 72 fill #586065 stroke transparent 0 solid }
-      ellipse name omitted-1-1 at 482.7 128.7 size 2.6 2.6 { z 73 fill #586065 stroke transparent 0 solid }
-      ellipse name omitted-1-2 at 488.7 126.7 size 2.6 2.6 { z 74 fill #586065 stroke transparent 0 solid }
-      text name state-k at 5 151 size 148 94 { z 75 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 17 #222629 center valign middle text-padding 0 content "$\\begin{bmatrix}\\mathbf R_w^{b_k}\\mathbf p^w_{b_k}\\\\\\mathbf R_w^{b_k}\\mathbf v^w_{b_k}\\\\\\mathbf q_w^{b_k}\\otimes\\mathbf q^w_{b_k}\\end{bmatrix}$" }
-      text name state-k1 at 677 171 size 148 94 { z 76 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 17 #222629 center valign middle text-padding 0 content "$\\begin{bmatrix}\\mathbf R_w^{b_k}\\mathbf p^w_{b_{k+1}}\\\\\\mathbf R_w^{b_k}\\mathbf v^w_{b_{k+1}}\\\\\\mathbf q_w^{b_k}\\otimes\\mathbf q^w_{b_{k+1}}\\end{bmatrix}$" }
-      text name local-model-0 at 50 273 size 728 43 { z 77 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 21 #222629 center valign middle text-padding 0 content "$\\mathbf R_w^{b_k}\\mathbf p^w_{b_{k+1}}=\\mathbf R_w^{b_k}\\!\\left(\\mathbf p^w_{b_k}+\\mathbf v^w_{b_k}\\Delta t_k-\\tfrac12\\mathbf g^w\\Delta t_k^2\\right)+\\alpha^{b_k}_{b_{k+1}}$" }
-      text name local-model-1 at 50 324 size 728 43 { z 78 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 21 #222629 center valign middle text-padding 0 content "$\\mathbf R_w^{b_k}\\mathbf v^w_{b_{k+1}}=\\mathbf R_w^{b_k}\\!\\left(\\mathbf v^w_{b_k}-\\mathbf g^w\\Delta t_k\\right)+\\beta^{b_k}_{b_{k+1}}$" }
-      text name local-model-2 at 50 375 size 728 43 { z 79 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 21 #222629 center valign middle text-padding 0 content "$\\mathbf q_w^{b_k}\\otimes\\mathbf q^w_{b_{k+1}}=\\gamma^{b_k}_{b_{k+1}}$" }
+      draw name camera-trajectory-shaft at 184 49.003 size 458.799 71.108 { z 1 fill transparent stroke #a6a6a6 1.15 solid stroke-cap round stroke-join round points 0 0.225, 0.014 0.346, 0.028 0.456, 0.042 0.554, 0.056 0.641, 0.07 0.718, 0.084 0.784, 0.098 0.84, 0.112 0.888, 0.125 0.926, 0.139 0.956, 0.153 0.978, 0.167 0.992, 0.18 0.999, 0.194 1, 0.208 0.994, 0.221 0.983, 0.235 0.966, 0.249 0.944, 0.262 0.917, 0.276 0.887, 0.29 0.853, 0.304 0.815, 0.318 0.775, 0.331 0.732, 0.345 0.688, 0.359 0.642, 0.373 0.595, 0.387 0.547, 0.401 0.499, 0.416 0.451, 0.43 0.404, 0.444 0.358, 0.459 0.314, 0.473 0.272, 0.488 0.232, 0.502 0.195, 0.517 0.161, 0.532 0.131, 0.547 0.105, 0.562 0.083, 0.578 0.067, 0.593 0.056, 0.61 0.036, 0.627 0.02, 0.644 0.009, 0.661 0.002, 0.678 0, 0.695 0.002, 0.712 0.007, 0.729 0.017, 0.746 0.031, 0.763 0.048, 0.78 0.069, 0.796 0.093, 0.812 0.12, 0.828 0.151, 0.844 0.185, 0.859 0.222, 0.874 0.262, 0.888 0.304, 0.902 0.35, 0.915 0.398, 0.928 0.448, 0.941 0.5, 0.953 0.555, 0.964 0.612, 0.975 0.671, 0.985 0.731, 0.994 0.794, 1 0.838 }
+      draw name camera-trajectory-tip at 637.362 102.915 size 6.638 7.085 { z 2 fill #a6a6a6 stroke #a6a6a6 0.55 solid stroke-cap round stroke-join round points 1 1, 0 0.503, 0.623 0, 1 1 }
+      draw name camera-k-face-0 at 204.018 50.335 size 19.996 41.95 { z 3 fill #d2d2d2 stroke #3b3838 0.93 solid stroke-cap round stroke-join round points 0 0.589, 0.999 0, 1 0.414, 0.103 1, 0 0.589 }
+      draw name camera-k-face-1 at 184 50.335 size 39.993 24.702 { z 4 fill #d2d2d2 stroke #3b3838 0.93 solid stroke-cap round stroke-join round points 0 0.594, 1 0, 0.501 1, 0 0.594 }
+      draw name camera-k-face-2 at 184 65 size 22.076 27.285 { z 5 fill #c2c2c2 stroke #3b3838 0.93 solid stroke-cap round stroke-join round points 0 0, 0.907 0.368, 1 1, 0 0 }
+      draw name camera-k-x-shaft at 160.676 65 size 23.324 16.359 { z 6 fill transparent stroke #ff0000 1.7 solid stroke-cap round stroke-join round points 1 0, 0 1 }
+      draw name camera-k-x-tip at 158.506 78.413 size 5.213 4.468 { z 7 fill #ff0000 stroke #ff0000 0.55 solid stroke-cap round stroke-join round points 0 1, 0.57 0, 1 0.715, 0 1 }
+      draw name camera-k-y-shaft at 177.439 65 size 6.561 32.57 { z 8 fill transparent stroke #00b050 1.7 solid stroke-cap round stroke-join round points 1 0, 0 1 }
+      draw name camera-k-y-tip at 175.992 94.881 size 3.823 5.287 { z 9 fill #00b050 stroke #00b050 0.55 solid stroke-cap round stroke-join round points 0.242 1, 0 0, 1 0.146, 0.242 1 }
+      draw name camera-k-z-shaft at 184 65 size 33.585 6.518 { z 10 fill transparent stroke #0070c0 1.7 solid stroke-cap round stroke-join round points 0 0, 1 1 }
+      draw name camera-k-z-tip at 214.906 69.156 size 5.28 3.829 { z 11 fill #0070c0 stroke #0070c0 0.55 solid stroke-cap round stroke-join round points 1 0.749, 0 1, 0.141 0, 1 0.749 }
+      draw name camera-k1-face-0 at 664.77 72.81 size 13.757 43.492 { z 12 fill #d2d2d2 stroke #3b3838 0.93 solid stroke-cap round stroke-join round points 0.069 0.73, 0 0, 0.824 0.303, 1 1, 0.069 0.73 }
+      draw name camera-k1-face-1 at 644 72.81 size 21.724 37.19 { z 13 fill #d2d2d2 stroke #3b3838 0.93 solid stroke-cap round stroke-join round points 0 1, 0.956 0, 1 0.854, 0 1 }
+      draw name camera-k1-face-2 at 644 104.564 size 34.527 11.739 { z 14 fill #c2c2c2 stroke #3b3838 0.93 solid stroke-cap round stroke-join round points 0 0.463, 0.629 0, 1 1, 0 0.463 }
+      draw name camera-k1-x-shaft at 636.975 110 size 7.025 27.61 { z 15 fill transparent stroke #ff0000 1.7 solid stroke-cap round stroke-join round points 1 0, 0 1 }
+      draw name camera-k1-x-tip at 635.665 134.851 size 3.78 5.326 { z 16 fill #ff0000 stroke #ff0000 0.55 solid stroke-cap round stroke-join round points 0.174 1, 0 0, 1 0.181, 0.174 1 }
+      draw name camera-k1-y-shaft at 644 110 size 16.255 28.976 { z 17 fill transparent stroke #00b050 1.7 solid stroke-cap round stroke-join round points 0 0, 1 1 }
+      draw name camera-k1-y-tip at 657.405 135.973 size 4.147 5.315 { z 18 fill #00b050 stroke #00b050 0.55 solid stroke-cap round stroke-join round points 1 1, 0 0.359, 0.82 0, 1 1 }
+      draw name camera-k1-z-shaft at 644 93.051 size 29.718 16.949 { z 19 fill transparent stroke #0070c0 1.7 solid stroke-cap round stroke-join round points 0 1, 1 0 }
+      draw name camera-k1-z-tip at 670.711 91.738 size 5.309 4.171 { z 20 fill #0070c0 stroke #0070c0 0.55 solid stroke-cap round stroke-join round points 1 0, 0.364 1, 0 0.188, 1 0 }
+      text name ck at 161 20 size 72 32 { z 21 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 20 #0c0c0c left valign middle text-padding 0 content "$\\{c_k\\}$" }
+      text name ck1 at 631 28 size 99 32 { z 22 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 20 #0c0c0c left valign middle text-padding 0 content "$\\{c_{k+1}\\}$" }
+      text name reference at 12 63 size 138 25 { z 23 fill transparent stroke transparent 0 solid font "Georgia, Times New Roman, serif" 17 #0c0c0c center valign middle text-padding 0 content "reference frame" }
+      draw name reference-leader-shaft at 112 93 size 26.005 32.747 { z 24 fill transparent stroke #a6a6a6 1 solid stroke-cap round stroke-join round points 0 0, 1 1 }
+      draw name reference-leader-tip at 134.364 121.872 size 4.636 5.128 { z 25 fill #a6a6a6 stroke #a6a6a6 0.55 solid stroke-cap round stroke-join round points 1 1, 0 0.473, 0.659 0, 1 1 }
+      draw name body-k-face-0 at 155.08 138.078 size 19.62 24.643 { z 26 fill #c2c2c2 stroke #3b3838 0.93 solid stroke-cap round stroke-join round points 0.187 0.393, 1 0, 0.813 0.607, 0 1, 0.187 0.393 }
+      draw name body-k-face-1 at 132.029 131.541 size 42.671 16.221 { z 27 fill #dbdbdb stroke #3b3838 0.93 solid stroke-cap round stroke-join round points 0 0.597, 0.374 0, 1 0.403, 0.626 1, 0 0.597 }
+      draw name body-k-face-2 at 128.368 141.225 size 30.372 21.495 { z 28 fill #d2d2d2 stroke #3b3838 0.93 solid stroke-cap round stroke-join round points 0.121 0, 1 0.304, 0.879 1, 0 0.696, 0.121 0 }
+      draw name body-k-x-shaft at 151 111.109 size 8.783 35.891 { z 29 fill transparent stroke #ff0000 1.7 solid stroke-cap round stroke-join round points 0 1, 1 0 }
+      draw name body-k-x-tip at 157.33 108.535 size 3.788 5.32 { z 30 fill #ff0000 stroke #ff0000 0.55 solid stroke-cap round stroke-join round points 0.814 0, 1 1, 0 0.826, 0.814 0 }
+      draw name body-k-y-shaft at 122.218 147 size 28.782 14.942 { z 31 fill transparent stroke #00b050 1.7 solid stroke-cap round stroke-join round points 1 0, 0 1 }
+      draw name body-k-y-tip at 119.866 159.128 size 5.336 4.034 { z 32 fill #00b050 stroke #00b050 0.55 solid stroke-cap round stroke-join round points 0 1, 0.663 0, 1 0.858, 0 1 }
+      draw name body-k-z-shaft at 151 147 size 34.822 8.522 { z 33 fill transparent stroke #0070c0 1.7 solid stroke-cap round stroke-join round points 0 0, 1 1 }
+      draw name body-k-z-tip at 183.076 153.069 size 5.32 3.788 { z 34 fill #0070c0 stroke #0070c0 0.55 solid stroke-cap round stroke-join round points 1 0.814, 0 1, 0.174 0, 1 0.814 }
+      draw name body-k1-face-0 at 679.535 176.87 size 12.626 30.295 { z 35 fill #c2c2c2 stroke #3b3838 0.93 solid stroke-cap round stroke-join round points 0 0.543, 0.575 0, 1 0.457, 0.425 1, 0 0.543 }
+      draw name body-k1-face-1 at 654.828 176.87 size 31.966 26.042 { z 36 fill #dbdbdb stroke #3b3838 0.93 solid stroke-cap round stroke-join round points 0 1, 0.227 0.368, 1 0, 0.773 0.632, 0 1 }
+      draw name body-k1-face-2 at 654.828 193.329 size 30.073 23.419 { z 37 fill #d2d2d2 stroke #3b3838 0.93 solid stroke-cap round stroke-join round points 0 0.409, 0.822 0, 1 0.591, 0.178 1, 0 0.409 }
+      draw name body-k1-x-shaft at 660.159 163.893 size 12.841 33.107 { z 38 fill transparent stroke #ff0000 1.7 solid stroke-cap round stroke-join round points 1 1, 0 0 }
+      draw name body-k1-x-tip at 659.191 161.422 size 3.636 5.367 { z 39 fill #ff0000 stroke #ff0000 0.55 solid stroke-cap round stroke-join round points 0.003 0, 1 0.737, 0 1, 0.003 0 }
+      draw name body-k1-y-shaft at 658.559 197 size 14.441 27.605 { z 40 fill transparent stroke #00b050 1.7 solid stroke-cap round stroke-join round points 1 0, 0 1 }
+      draw name body-k1-y-tip at 657.331 221.619 size 4.045 5.334 { z 41 fill #00b050 stroke #00b050 0.55 solid stroke-cap round stroke-join round points 0 1, 0.146 0, 1 0.339, 0 1 }
+      draw name body-k1-z-shaft at 673 184.542 size 32.119 12.458 { z 42 fill transparent stroke #0070c0 1.7 solid stroke-cap round stroke-join round points 0 1, 1 0 }
+      draw name body-k1-z-tip at 702.223 183.574 size 5.367 3.636 { z 43 fill #0070c0 stroke #0070c0 0.55 solid stroke-cap round stroke-join round points 1 0.003, 0.263 1, 0 0, 1 0.003 }
+      text name bk at 138 171 size 74 30 { z 44 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 18 #0c0c0c left valign middle text-padding 0 content "$\\{b_k\\}$" }
+      text name bk1 at 636 226 size 93 31 { z 45 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 18 #0c0c0c left valign middle text-padding 0 content "$\\{b_{k+1}\\}$" }
+      draw name sample-1-face-0 at 268.28 185.48 size 12.48 27.04 { z 46 fill #c2c2c2 stroke #3b3838 0.93 solid stroke-cap round stroke-join round points 0 0.462, 1 0, 1 0.538, 0 1, 0 0.462 }
+      draw name sample-1-face-1 at 242.28 185.48 size 38.48 12.48 { z 47 fill #dbdbdb stroke #3b3838 0.93 solid stroke-cap round stroke-join round points 0 1, 0.324 0, 1 0, 0.676 1, 0 1 }
+      draw name sample-1-face-2 at 242.28 197.96 size 26 14.56 { z 48 fill #d2d2d2 stroke #3b3838 0.93 solid stroke-cap round stroke-join round points 0 0, 1 0, 1 1, 0 1, 0 0 }
+      draw name sample-1-x-shaft at 261 164.21 size 0.01 34.79 { z 49 fill transparent stroke #ff0000 1.7 solid stroke-cap round stroke-join round points 0 1, 0 0 }
+      draw name sample-1-x-tip at 259.05 161.56 size 3.9 5 { z 50 fill #ff0000 stroke #ff0000 0.55 solid stroke-cap round stroke-join round points 0.5 0, 1 1, 0 1, 0.5 0 }
+      draw name sample-1-y-shaft at 238.034 199 size 22.966 20.095 { z 51 fill transparent stroke #00b050 1.7 solid stroke-cap round stroke-join round points 1 0, 0 1 }
+      draw name sample-1-y-tip at 236.04 216.08 size 5.047 4.76 { z 52 fill #00b050 stroke #00b050 0.55 solid stroke-cap round stroke-join round points 0 1, 0.491 0, 1 0.617, 0 1 }
+      draw name sample-1-z-shaft at 261 199 size 33.75 0.01 { z 53 fill transparent stroke #0070c0 1.7 solid stroke-cap round stroke-join round points 0 0, 1 0 }
+      draw name sample-1-z-tip at 292.4 197.05 size 5 3.9 { z 54 fill #0070c0 stroke #0070c0 0.55 solid stroke-cap round stroke-join round points 1 0.5, 0 1, 0 0, 1 0.5 }
+      draw name sample-2-face-0 at 412.28 152.48 size 12.48 27.04 { z 55 fill #c2c2c2 stroke #3b3838 0.93 solid stroke-cap round stroke-join round points 0 0.462, 1 0, 1 0.538, 0 1, 0 0.462 }
+      draw name sample-2-face-1 at 386.28 152.48 size 38.48 12.48 { z 56 fill #dbdbdb stroke #3b3838 0.93 solid stroke-cap round stroke-join round points 0 1, 0.324 0, 1 0, 0.676 1, 0 1 }
+      draw name sample-2-face-2 at 386.28 164.96 size 26 14.56 { z 57 fill #d2d2d2 stroke #3b3838 0.93 solid stroke-cap round stroke-join round points 0 0, 1 0, 1 1, 0 1, 0 0 }
+      draw name sample-2-x-shaft at 405 131.21 size 0.01 34.79 { z 58 fill transparent stroke #ff0000 1.7 solid stroke-cap round stroke-join round points 0 1, 0 0 }
+      draw name sample-2-x-tip at 403.05 128.56 size 3.9 5 { z 59 fill #ff0000 stroke #ff0000 0.55 solid stroke-cap round stroke-join round points 0.5 0, 1 1, 0 1, 0.5 0 }
+      draw name sample-2-y-shaft at 382.034 166 size 22.966 20.095 { z 60 fill transparent stroke #00b050 1.7 solid stroke-cap round stroke-join round points 1 0, 0 1 }
+      draw name sample-2-y-tip at 380.04 183.08 size 5.047 4.76 { z 61 fill #00b050 stroke #00b050 0.55 solid stroke-cap round stroke-join round points 0 1, 0.491 0, 1 0.617, 0 1 }
+      draw name sample-2-z-shaft at 405 166 size 33.75 0.01 { z 62 fill transparent stroke #0070c0 1.7 solid stroke-cap round stroke-join round points 0 0, 1 0 }
+      draw name sample-2-z-tip at 436.4 164.05 size 5 3.9 { z 63 fill #0070c0 stroke #0070c0 0.55 solid stroke-cap round stroke-join round points 1 0.5, 0 1, 0 0, 1 0.5 }
+      text name bt at 407 183 size 68 36 { z 64 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 19 #0c0c0c left valign middle text-padding 0 content "$\\bbox[#d4e0cc,2px]{\\{b_t\\}}$" }
+      draw name sample-3-face-0 at 555.28 114.48 size 12.48 27.04 { z 65 fill #c2c2c2 stroke #3b3838 0.93 solid stroke-cap round stroke-join round points 0 0.462, 1 0, 1 0.538, 0 1, 0 0.462 }
+      draw name sample-3-face-1 at 529.28 114.48 size 38.48 12.48 { z 66 fill #dbdbdb stroke #3b3838 0.93 solid stroke-cap round stroke-join round points 0 1, 0.324 0, 1 0, 0.676 1, 0 1 }
+      draw name sample-3-face-2 at 529.28 126.96 size 26 14.56 { z 67 fill #d2d2d2 stroke #3b3838 0.93 solid stroke-cap round stroke-join round points 0 0, 1 0, 1 1, 0 1, 0 0 }
+      draw name sample-3-x-shaft at 548 93.21 size 0.01 34.79 { z 68 fill transparent stroke #ff0000 1.7 solid stroke-cap round stroke-join round points 0 1, 0 0 }
+      draw name sample-3-x-tip at 546.05 90.56 size 3.9 5 { z 69 fill #ff0000 stroke #ff0000 0.55 solid stroke-cap round stroke-join round points 0.5 0, 1 1, 0 1, 0.5 0 }
+      draw name sample-3-y-shaft at 525.034 128 size 22.966 20.095 { z 70 fill transparent stroke #00b050 1.7 solid stroke-cap round stroke-join round points 1 0, 0 1 }
+      draw name sample-3-y-tip at 523.04 145.08 size 5.047 4.76 { z 71 fill #00b050 stroke #00b050 0.55 solid stroke-cap round stroke-join round points 0 1, 0.491 0, 1 0.617, 0 1 }
+      draw name sample-3-z-shaft at 548 128 size 33.75 0.01 { z 72 fill transparent stroke #0070c0 1.7 solid stroke-cap round stroke-join round points 0 0, 1 0 }
+      draw name sample-3-z-tip at 579.4 126.05 size 5 3.9 { z 73 fill #0070c0 stroke #0070c0 0.55 solid stroke-cap round stroke-join round points 1 0.5, 0 1, 0 0, 1 0.5 }
+      ellipse name omitted-0-0 at 317.35 184.35 size 3.3 3.3 { z 74 fill #0c0c0c stroke transparent 0 solid }
+      ellipse name omitted-0-1 at 327.35 181.55 size 3.3 3.3 { z 75 fill #0c0c0c stroke transparent 0 solid }
+      ellipse name omitted-0-2 at 337.35 178.75 size 3.3 3.3 { z 76 fill #0c0c0c stroke transparent 0 solid }
+      ellipse name omitted-1-0 at 467.35 151.35 size 3.3 3.3 { z 77 fill #0c0c0c stroke transparent 0 solid }
+      ellipse name omitted-1-1 at 477.35 148.55 size 3.3 3.3 { z 78 fill #0c0c0c stroke transparent 0 solid }
+      ellipse name omitted-1-2 at 487.35 145.75 size 3.3 3.3 { z 79 fill #0c0c0c stroke transparent 0 solid }
+      text name state-k at 0 105 size 125 104 { z 80 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 16 #0c0c0c center valign middle text-padding 0 content "$\\bbox[#d0dcf0,2px]{\\begin{bmatrix}\\mathbf R_w^{b_k}\\mathbf p^w_{b_k}\\\\\\mathbf R_w^{b_k}\\mathbf v^w_{b_k}\\\\\\mathbf q_w^{b_k}\\otimes\\mathbf q^w_{b_k}\\end{bmatrix}}$" }
+      text name state-k1 at 703 147 size 125 104 { z 81 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 16 #0c0c0c center valign middle text-padding 0 content "$\\bbox[#fadecb,2px]{\\begin{bmatrix}\\mathbf R_w^{b_k}\\mathbf p^w_{b_{k+1}}\\\\\\mathbf R_w^{b_k}\\mathbf v^w_{b_{k+1}}\\\\\\mathbf q_w^{b_k}\\otimes\\mathbf q^w_{b_{k+1}}\\end{bmatrix}}$" }
+      rect name local-equations at 114 268 size 609 155 { z 82 fill transparent stroke #2f528f 1.15 solid radius 0 }
+      text name local-model-0 at 130 272 size 584 48 { z 83 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 22 #0c0c0c left valign middle text-padding 0 content "$\\bbox[#fadecb,2px]{\\mathbf R_w^{b_k}\\mathbf p^w_{b_{k+1}}}=\\bbox[#d0dcf0,2px]{\\mathbf R_w^{b_k}(\\mathbf p^w_{b_k}}+\\bbox[#d0dcf0,2px]{\\mathbf v^w_{b_k}}\\Delta t_k-\\tfrac12\\mathbf g^w\\Delta t_k^2)+\\bbox[#d4e0cc,2px]{\\alpha^{b_k}_{b_{k+1}}}$" }
+      text name local-model-1 at 130 321 size 584 48 { z 84 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 22 #0c0c0c left valign middle text-padding 0 content "$\\bbox[#fadecb,2px]{\\mathbf R_w^{b_k}\\mathbf v^w_{b_{k+1}}}=\\bbox[#d0dcf0,2px]{\\mathbf R_w^{b_k}(\\mathbf v^w_{b_k}}-\\mathbf g^w\\Delta t_k)+\\bbox[#d4e0cc,2px]{\\beta^{b_k}_{b_{k+1}}}$" }
+      text name local-model-2 at 130 370 size 584 48 { z 85 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 22 #0c0c0c left valign middle text-padding 0 content "$\\bbox[#fadecb,2px]{\\mathbf q_w^{b_k}\\otimes\\mathbf q^w_{b_{k+1}}}=\\bbox[#d4e0cc,2px]{\\gamma^{b_k}_{b_{k+1}}}$" }
     }
   }
 }

@@ -4,80 +4,105 @@ deck "Accelerometer and gyroscope measurements" {
   slide figure "Accelerometer and gyroscope measurements" {
     scene {
       canvas #ffffff size 770 438
-      draw name world-x-shaft at 50.554 293 size 26.446 25.484 { z 1 fill transparent stroke #586065 1.6 solid stroke-cap round stroke-join round points 1 0, 0 1 }
-      draw name world-x-tip at 50.05 313.122 size 5.944 5.848 { z 2 fill #586065 stroke #586065 0.55 solid stroke-cap round stroke-join round points 0 1, 0.454 0, 1 0.576, 0 1 }
-      text name world-x-label at 32.05 310.97 size 20 19 { z 3 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 14 #586065 left valign middle text-padding 0 content "$x$" }
-      draw name world-y-shaft at 77 293 size 48.3 0.01 { z 4 fill transparent stroke #586065 1.6 solid stroke-cap round stroke-join round points 0 0, 1 0 }
-      draw name world-y-tip at 120 290.66 size 6 4.68 { z 5 fill #586065 stroke #586065 0.55 solid stroke-cap round stroke-join round points 1 0.5, 0 1, 0 0, 1 0.5 }
-      text name world-y-label at 130 285 size 20 19 { z 6 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 14 #586065 left valign middle text-padding 0 content "$y$" }
-      draw name world-z-shaft at 77 244.7 size 0.01 48.3 { z 7 fill transparent stroke #586065 1.6 solid stroke-cap round stroke-join round points 0 1, 0 0 }
-      draw name world-z-tip at 74.66 244 size 4.68 6 { z 8 fill #586065 stroke #586065 0.55 solid stroke-cap round stroke-join round points 0.5 0, 1 1, 0 1, 0.5 0 }
-      text name world-z-label at 81 238 size 20 19 { z 9 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 14 #586065 left valign middle text-padding 0 content "$z$" }
-      text name world at 70 300 size 54 24 { z 10 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 18 #222629 left valign middle text-padding 0 content "$\\{w\\}$" }
-      draw name imu-edge-0 at 373.747 142.073 size 50.013 31.094 { z 11 fill transparent stroke #222629 1.4 solid stroke-cap round stroke-join round points 0.099 0.23, 0.439 0, 1 0.319, 0.66 0.549, 0.099 0.23, 0 0.681, 0.561 1, 0.901 0.77, 1 0.319 }
-      draw name imu-edge-1 at 401.803 159.139 size 4.962 14.028 { z 12 fill transparent stroke #222629 1.4 solid stroke-cap round stroke-join round points 0 1, 1 0 }
-      draw name imu-x-shaft at 397 123.758 size 11.759 33.242 { z 13 fill transparent stroke #586065 1.2 solid stroke-cap round stroke-join round points 0 1, 1 0 }
-      draw name imu-x-tip at 405.688 123.099 size 3.465 5.055 { z 14 fill #586065 stroke #586065 0.55 solid stroke-cap round stroke-join round points 0.954 0, 1 1, 0 0.758, 0.954 0 }
-      draw name imu-y-shaft at 364.077 157 size 32.923 12.859 { z 15 fill transparent stroke #586065 1.2 solid stroke-cap round stroke-join round points 1 0, 0 1 }
-      draw name imu-y-tip at 363.425 166.688 size 5.058 3.426 { z 16 fill #586065 stroke #586065 0.55 solid stroke-cap round stroke-join round points 0 1, 0.736 0, 1 0.999, 0 1 }
-      draw name imu-z-shaft at 397 157 size 36.749 12.999 { z 17 fill transparent stroke #586065 1.2 solid stroke-cap round stroke-join round points 0 0, 1 1 }
-      draw name imu-z-tip at 429.353 166.929 size 5.055 3.465 { z 18 fill #586065 stroke #586065 0.55 solid stroke-cap round stroke-join round points 1 0.954, 0 1, 0.242 0, 1 0.954 }
-      text name body at 338 112 size 53 30 { z 19 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 21 #222629 left valign middle text-padding 0 content "$\\{b\\}$" }
-      draw name true-acc-shaft at 397 49.54 size 88.555 107.46 { z 20 fill transparent stroke #275578 2.2 solid stroke-cap round stroke-join round points 0 1, 1 0 }
-      draw name true-acc-tip at 478.505 49 size 7.495 8.158 { z 21 fill #275578 stroke #275578 0.55 solid stroke-cap round stroke-join round points 1 0, 0.642 1, 0 0.514, 1 0 }
-      text name true-acc-label at 494 17 size 267 33 { z 22 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 19 #275578 left valign middle text-padding 0 content "$\\mathbf a_t:\\ \\mathrm{true\\ acceleration}$" }
-      draw name acc-bias-shaft at 397 118.259 size 97.35 38.741 { z 23 fill transparent stroke #222629 1.8 solid stroke-cap round stroke-join round points 0 1, 1 0 }
-      draw name acc-bias-tip at 486.413 118 size 8.587 5.857 { z 24 fill #222629 stroke #222629 0.55 solid stroke-cap round stroke-join round points 1 0, 0.269 1, 0 0.01, 1 0 }
-      text name acc-bias-label at 504 99 size 220 33 { z 25 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 19 #222629 left valign middle text-padding 0 content "$\\mathbf b_{at}:\\ \\mathrm{acc.\\ bias}$" }
-      draw name acc-noise-shaft at 397 157 size 121.304 12.926 { z 26 fill transparent stroke #222629 1.8 solid stroke-cap round stroke-join round points 0 0, 1 1 }
-      draw name acc-noise-tip at 510.714 166.05 size 8.286 6.205 { z 27 fill #222629 stroke #222629 0.55 solid stroke-cap round stroke-join round points 1 0.637, 0 1, 0.08 0, 1 0.637 }
-      text name acc-noise-label at 529 151 size 218 33 { z 28 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 19 #222629 left valign middle text-padding 0 content "$\\mathbf n_a:\\ \\mathrm{acc.\\ noise}$" }
-      draw name measured-acc-shaft at 397 157 size 114.439 85.581 { z 29 fill transparent stroke #222629 1.8 solid stroke-cap round stroke-join round points 0 0, 1 1 }
-      draw name measured-acc-tip at 503.725 235.71 size 8.275 7.29 { z 30 fill #222629 stroke #222629 0.55 solid stroke-cap round stroke-join round points 1 1, 0 0.686, 0.452 0, 1 1 }
-      text name measured-acc-label at 521 229 size 237 33 { z 31 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 19 #222629 left valign middle text-padding 0 content "$\\hat{\\mathbf a}_t:\\ \\mathrm{measured\\ acc.}$" }
-      draw name body-gravity-shaft at 397 157 size 0.01 134.3 { z 32 fill transparent stroke #222629 1.8 solid stroke-cap round stroke-join round points 0 0, 0 1 }
-      draw name body-gravity-tip at 393.88 284 size 6.24 8 { z 33 fill #222629 stroke #222629 0.55 solid stroke-cap round stroke-join round points 0.5 1, 0 0, 1 0, 0.5 1 }
-      text name body-gravity-label at 409 276 size 349 33 { z 34 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 19 #222629 left valign middle text-padding 0 content "$\\mathbf R_w^t\\mathbf g^w:\\ \\mathrm{gravity\\ in\\ body\\ frame}$" }
-      draw name gyro-curve-shaft at 261.159 107 size 52.16 114.838 { z 35 fill transparent stroke #586065 1.8 solid stroke-cap round stroke-join round points 0.745 0, 0.66 0.015, 0.58 0.032, 0.505 0.052, 0.435 0.074, 0.37 0.098, 0.31 0.125, 0.255 0.153, 0.206 0.182, 0.161 0.213, 0.122 0.246, 0.088 0.279, 0.06 0.314, 0.037 0.349, 0.019 0.385, 0.007 0.422, 0.001 0.458, 0 0.495, 0.005 0.532, 0.016 0.569, 0.032 0.605, 0.054 0.641, 0.083 0.677, 0.117 0.711, 0.157 0.745, 0.204 0.777, 0.256 0.808, 0.315 0.838, 0.38 0.865, 0.451 0.892, 0.528 0.916, 0.612 0.938, 0.703 0.958, 0.8 0.975, 0.903 0.99, 1 1 }
-      draw name gyro-curve-tip at 306.558 217.724 size 7.442 5.312 { z 36 fill #586065 stroke #586065 0.55 solid stroke-cap round stroke-join round points 1 0.805, 0 1, 0.17 0, 1 0.805 }
-      draw name gyro-noise-shaft at 271.466 108.929 size 13.687 9.374 { z 37 fill transparent stroke #222629 1.6 solid stroke-cap round stroke-join round points 0 0.147, 0.658 1, 1 0 }
-      draw name gyro-noise-tip at 282.282 108.303 size 3.184 4.275 { z 38 fill #222629 stroke #222629 0.55 solid stroke-cap round stroke-join round points 1 0, 0.876 1, 0 0.674, 1 0 }
-      text name gyro-noise-label at 171 52 size 212 33 { z 39 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 19 #222629 left valign middle text-padding 0 content "$\\mathbf n_g:\\ \\mathrm{gyro\\ noise}$" }
-      draw name gyro-bias-shaft at 255.277 133.662 size 13.687 9.374 { z 40 fill transparent stroke #222629 1.6 solid stroke-cap round stroke-join round points 0 0.147, 0.658 1, 1 0 }
-      draw name gyro-bias-tip at 266.093 133.036 size 3.184 4.275 { z 41 fill #222629 stroke #222629 0.55 solid stroke-cap round stroke-join round points 1 0, 0.876 1, 0 0.674, 1 0 }
-      text name gyro-bias-label at 70 102 size 206 33 { z 42 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 19 #222629 left valign middle text-padding 0 content "$\\mathbf b_{gt}:\\ \\mathrm{gyro\\ bias}$" }
-      draw name true-gyro-shaft at 258.261 179.294 size 13.687 9.374 { z 43 fill transparent stroke #275578 1.6 solid stroke-cap round stroke-join round points 0 0.147, 0.658 1, 1 0 }
-      draw name true-gyro-tip at 269.077 178.668 size 3.184 4.275 { z 44 fill #275578 stroke #275578 0.55 solid stroke-cap round stroke-join round points 1 0, 0.876 1, 0 0.674, 1 0 }
-      text name true-gyro-label at 73 147 size 185 33 { z 45 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 19 #275578 left valign middle text-padding 0 content "$\\boldsymbol\\omega_t:\\ \\mathrm{true\\ gyro}$" }
-      text name measured-gyro at 117 222 size 241 35 { z 46 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 19 #222629 left valign middle text-padding 0 content "$\\hat{\\boldsymbol\\omega}_t:\\ \\mathrm{measured\\ gyro}$" }
-      draw name divider at 59 332 size 655 0.01 { z 47 fill transparent stroke #b5b8ba 0.8 solid stroke-cap round stroke-join round points 0 0, 1 0 }
-      text name acc-equation at 94 339 size 585 39 { z 48 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 25 #222629 center valign middle text-padding 0 content "$\\hat{\\mathbf a}_t=\\mathbf a_t+\\mathbf b_{at}+\\mathbf R_w^t\\mathbf g^w+\\mathbf n_a$" }
-      text name gyro-equation at 94 384 size 585 35 { z 49 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 25 #222629 center valign middle text-padding 0 content "$\\hat{\\boldsymbol\\omega}_t=\\boldsymbol\\omega_t+\\mathbf b_{gt}+\\mathbf n_g$" }
+      draw name world-x-shaft at 45.954 301 size 40.046 38.59 { z 1 fill transparent stroke #ff0000 2 solid stroke-cap round stroke-join round points 1 0, 0 1 }
+      draw name world-x-tip at 43.65 335.474 size 6.44 6.336 { z 2 fill #ff0000 stroke #ff0000 0.55 solid stroke-cap round stroke-join round points 0 1, 0.454 0, 1 0.576, 0 1 }
+      draw name world-y-shaft at 86 301 size 73.8 0.01 { z 3 fill transparent stroke #00b050 2 solid stroke-cap round stroke-join round points 0 0, 1 0 }
+      draw name world-y-tip at 156.5 298.465 size 6.5 5.07 { z 4 fill #00b050 stroke #00b050 0.55 solid stroke-cap round stroke-join round points 1 0.5, 0 1, 0 0, 1 0.5 }
+      draw name world-z-shaft at 86 227.2 size 0.01 73.8 { z 5 fill transparent stroke #0070c0 2 solid stroke-cap round stroke-join round points 0 1, 0 0 }
+      draw name world-z-tip at 83.465 224 size 5.07 6.5 { z 6 fill #0070c0 stroke #0070c0 0.55 solid stroke-cap round stroke-join round points 0.5 0, 1 1, 0 1, 0.5 0 }
+      text name world at 76 311 size 72 32 { z 7 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 23 #0c0c0c left valign middle text-padding 0 content "$\\{w\\}$" }
+      text name world-label at 4 260 size 74 35 { z 8 fill transparent stroke transparent 0 solid font "Georgia, Times New Roman, serif" 22 #0c0c0c right valign middle text-padding 0 content "world" }
+      draw name true-acc-shaft at 384 40.628 size 112.896 102.372 { z 9 fill transparent stroke #c00000 4.6 solid stroke-cap round stroke-join round points 0 1, 1 0 }
+      draw name true-acc-tip at 488.964 36 size 13.036 12.488 { z 10 fill #c00000 stroke #c00000 0.55 solid stroke-cap round stroke-join round points 1 0, 0.523 1, 0 0.399, 1 0 }
+      text name true-acc-label at 514 8 size 243 34 { z 11 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 19 #0c0c0c left valign middle text-padding 0 content "$\\bbox[2px,border:1px solid #2f528f]{\\mathbf a_t:\\ \\mathrm{true\\ acc.}}$" }
+      draw name acc-bias-shaft at 384 110.572 size 80.608 32.428 { z 12 fill transparent stroke #a6a6a6 4.6 solid stroke-cap round stroke-join round points 0 1, 1 0 }
+      draw name acc-bias-tip at 457.047 108 size 13.953 9.556 { z 13 fill #a6a6a6 stroke #a6a6a6 0.55 solid stroke-cap round stroke-join round points 1 0, 0.271 1, 0 0.016, 1 0 }
+      text name acc-bias-label at 482 85 size 236 34 { z 14 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 19 #0c0c0c left valign middle text-padding 0 content "$\\mathbf b_{at}:\\ \\mathrm{acc\\ bias}$" }
+      draw name acc-noise-shaft at 384 143 size 99.161 12.161 { z 15 fill transparent stroke #a6a6a6 4.6 solid stroke-cap round stroke-join round points 0 0, 1 1 }
+      draw name acc-noise-tip at 476.48 149.385 size 13.52 10.065 { z 16 fill #a6a6a6 stroke #a6a6a6 0.55 solid stroke-cap round stroke-join round points 1 0.657, 0 1, 0.091 0, 1 0.657 }
+      text name acc-noise-label at 505 141 size 232 34 { z 17 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 19 #0c0c0c left valign middle text-padding 0 content "$\\mathbf n_a:\\ \\mathrm{acc\\ noise}$" }
+      draw name body-gravity-shaft at 384 143 size 0.01 153.11 { z 18 fill transparent stroke #a6a6a6 4.6 solid stroke-cap round stroke-join round points 0 0, 0 1 }
+      draw name body-gravity-tip at 378.93 290 size 10.14 13 { z 19 fill #a6a6a6 stroke #a6a6a6 0.55 solid stroke-cap round stroke-join round points 0.5 1, 0 0, 1 0, 0.5 1 }
+      text name body-gravity-label at 399 274 size 359 34 { z 20 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 19 #0c0c0c left valign middle text-padding 0 content "$\\mathbf R_w^t\\mathbf g^w:\\ \\mathrm{gravity\\ in\\ body\\ frame}$" }
+      draw name measured-acc-shaft at 384 143 size 102.561 79.77 { z 21 fill transparent stroke #a6a6a6 4.6 solid stroke-cap round stroke-join round points 0 0, 1 1 }
+      draw name measured-acc-tip at 478.626 215.017 size 13.374 11.983 { z 22 fill #a6a6a6 stroke #a6a6a6 0.55 solid stroke-cap round stroke-join round points 1 1, 0 0.668, 0.465 0, 1 1 }
+      text name measured-acc-label at 503 211 size 245 34 { z 23 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 19 #0c0c0c left valign middle text-padding 0 content "$\\hat{\\mathbf a}_t:\\ \\mathrm{measured\\ acc.}$" }
+      draw name imu-face-0 at 387.094 133.304 size 42.387 39.36 { z 24 fill #c2c2c2 stroke #3b3838 0.93 solid stroke-cap round stroke-join round points 0.254 0.335, 1 0, 0.746 0.665, 0 1, 0.254 0.335 }
+      draw name imu-face-1 at 351.138 114.104 size 78.343 32.404 { z 25 fill #dbdbdb stroke #3b3838 0.93 solid stroke-cap round stroke-join round points 0 0.407, 0.404 0, 1 0.593, 0.596 1, 0 0.407 }
+      draw name imu-face-2 at 340.387 127.308 size 57.46 45.356 { z 26 fill #d2d2d2 stroke #3b3838 0.93 solid stroke-cap round stroke-join round points 0.187 0, 1 0.423, 0.813 1, 0 0.577, 0.187 0 }
+      draw name imu-x-shaft at 384 79.305 size 26.182 63.695 { z 27 fill transparent stroke #ff0000 2.7674000000000003 solid stroke-cap round stroke-join round points 0 1, 1 0 }
+      draw name imu-x-tip at 406.259 75.741 size 5.388 7.804 { z 28 fill #ff0000 stroke #ff0000 0.55 solid stroke-cap round stroke-join round points 1 0, 0.974 1, 0 0.724, 1 0 }
+      draw name imu-y-shaft at 326.68 143 size 57.32 19.558 { z 29 fill transparent stroke #00b050 2.7674000000000003 solid stroke-cap round stroke-join round points 1 0, 0 1 }
+      draw name imu-y-tip at 323.033 158.771 size 7.798 5.368 { z 30 fill #00b050 stroke #00b050 0.55 solid stroke-cap round stroke-join round points 0 0.937, 0.765 0, 1 1, 0 0.937 }
+      draw name imu-z-shaft at 384 143 size 61.826 25.414 { z 31 fill transparent stroke #0070c0 2.7674000000000003 solid stroke-cap round stroke-join round points 0 0, 1 1 }
+      draw name imu-z-tip at 441.587 164.491 size 7.804 5.388 { z 32 fill #0070c0 stroke #0070c0 0.55 solid stroke-cap round stroke-join round points 1 1, 0 0.974, 0.276 0, 1 1 }
+      text name body at 320 66 size 54 36 { z 33 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 21 #0c0c0c left valign middle text-padding 0 content "$\\{b\\}$" }
+      draw name gyro-curve-shaft at 257.658 91 size 54.503 128.913 { z 34 fill transparent stroke #a6a6a6 3.1 solid stroke-cap round stroke-join round points 0.85 0, 0.763 0.013, 0.679 0.03, 0.599 0.048, 0.524 0.07, 0.453 0.093, 0.387 0.119, 0.326 0.147, 0.269 0.176, 0.217 0.207, 0.171 0.239, 0.129 0.273, 0.093 0.308, 0.063 0.343, 0.039 0.38, 0.02 0.416, 0.007 0.454, 0 0.491, 0 0.529, 0.006 0.566, 0.019 0.603, 0.038 0.64, 0.064 0.676, 0.097 0.711, 0.137 0.746, 0.185 0.779, 0.239 0.81, 0.302 0.841, 0.372 0.869, 0.45 0.896, 0.535 0.921, 0.629 0.943, 0.731 0.964, 0.842 0.981, 0.961 0.996, 1 1 }
+      draw name gyro-curve-tip at 304.266 213.804 size 12.734 9.132 { z 35 fill #a6a6a6 stroke #a6a6a6 0.55 solid stroke-cap round stroke-join round points 1 0.788, 0 1, 0.161 0, 1 0.788 }
+      draw name gyro-noise at 270.364 90.029 size 18 13 { z 36 fill transparent stroke #a6a6a6 3.2 solid stroke-cap round stroke-join round points 0 0.231, 0.667 1, 1 0 }
+      text name gyro-noise-label at 166 39 size 212 36 { z 37 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 19 #0c0c0c left valign middle text-padding 0 content "$\\mathbf n_g:\\ \\mathrm{gyro\\ noise}$" }
+      draw name gyro-bias at 250.752 117.653 size 18 13 { z 38 fill transparent stroke #a6a6a6 3.2 solid stroke-cap round stroke-join round points 0 0.231, 0.667 1, 1 0 }
+      text name gyro-bias-label at 77 104 size 194 36 { z 39 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 19 #0c0c0c left valign middle text-padding 0 content "$\\mathbf b_{gt}:\\ \\mathrm{gyro\\ bias}$" }
+      draw name true-gyro at 250.943 169.699 size 18 13 { z 40 fill transparent stroke #c00000 3.2 solid stroke-cap round stroke-join round points 0 0.231, 0.667 1, 1 0 }
+      text name true-gyro-label at 94 152 size 170 36 { z 41 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 19 #0c0c0c left valign middle text-padding 0 content "$\\bbox[2px,border:1px solid #2f528f]{\\boldsymbol\\omega_t:\\ \\mathrm{true\\ gyro}}$" }
+      text name measured-gyro at 132 220 size 244 36 { z 42 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 19 #0c0c0c left valign middle text-padding 0 content "$\\hat{\\boldsymbol\\omega}_t:\\ \\mathrm{measured\\ gyro}$" }
+      rect name model at 176 326 size 430 104 { z 43 fill transparent stroke #2f528f 1.15 solid radius 0 }
+      text name measurement-0 at 185 331 size 79 44 { z 44 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 25 #0c0c0c right valign middle text-padding 0 content "$\\hat{\\mathbf a}_t=$" }
+      text name truth-0 at 266 331 size 53 44 { z 45 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 24 #0c0c0c center valign middle text-padding 0 content "$\\bbox[2px,border:1px solid #2f528f]{\\mathbf a_t}$" }
+      text name measurement-1 at 185 377 size 79 44 { z 46 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 25 #0c0c0c right valign middle text-padding 0 content "$\\hat{\\boldsymbol\\omega}_t=$" }
+      text name truth-1 at 266 377 size 53 44 { z 47 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 24 #0c0c0c center valign middle text-padding 0 content "$\\bbox[2px,border:1px solid #2f528f]{\\boldsymbol\\omega_t}$" }
+      text name bias-a at 325 331 size 73 44 { z 48 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 24 #0c0c0c left valign middle text-padding 0 content "$+\\ \\mathbf b_{at}$" }
+      text name bias-g at 325 377 size 73 44 { z 49 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 24 #0c0c0c left valign middle text-padding 0 content "$+\\ \\mathbf b_{gt}$" }
+      text name gravity-term at 398 331 size 114 44 { z 50 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 24 #0c0c0c left valign middle text-padding 0 content "$+\\ \\mathbf R_w^t\\mathbf g^w$" }
+      text name noise-a at 515 331 size 75 44 { z 51 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 24 #0c0c0c left valign middle text-padding 0 content "$+\\ \\mathbf n_a$" }
+      text name noise-g at 399 377 size 75 44 { z 52 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 24 #0c0c0c left valign middle text-padding 0 content "$+\\ \\mathbf n_g$" }
+      draw name identify-0 at 325 369 size 63 0.01 { z 53 fill transparent stroke #2f528f 1.8 solid stroke-cap round stroke-join round points 0 0, 1 0 }
+      draw name identify-1 at 325 415 size 63 0.01 { z 54 fill transparent stroke #2f528f 1.8 solid stroke-cap round stroke-join round points 0 0, 1 0 }
+      draw name identify-2 at 399 369 size 99 0.01 { z 55 fill transparent stroke #2f528f 1.8 solid stroke-cap round stroke-join round points 0 0, 1 0 }
+      draw name identify-3 at 516 369 size 56 0.01 { z 56 fill transparent stroke #2f528f 1.8 solid stroke-cap round stroke-join round points 0 0, 1 0 }
+      draw name identify-4 at 399 415 size 58 0.01 { z 57 fill transparent stroke #2f528f 1.8 solid stroke-cap round stroke-join round points 0 0, 1 0 }
+      draw name identify-5 at 198 369 size 42 0.01 { z 58 fill transparent stroke #2f528f 1.8 solid stroke-cap round stroke-join round points 0 0, 1 0 }
+      draw name identify-6 at 198 415 size 42 0.01 { z 59 fill transparent stroke #2f528f 1.8 solid stroke-cap round stroke-join round points 0 0, 1 0 }
     }
     animate {
       @fps 30
-      @range 0f 193f
-      animate body-gravity-shaft.opacity 0.16 -> 1 from 15f to 36f ease in-out
-      animate body-gravity-tip.opacity 0.16 -> 1 from 15f to 36f ease in-out
-      animate body-gravity-label.opacity 0.16 -> 1 from 15f to 36f ease in-out
-      animate acc-bias-shaft.opacity 0.16 -> 1 from 44f to 65f ease in-out
-      animate acc-bias-tip.opacity 0.16 -> 1 from 44f to 65f ease in-out
-      animate acc-bias-label.opacity 0.16 -> 1 from 44f to 65f ease in-out
-      animate gyro-bias-shaft.opacity 0.16 -> 1 from 44f to 65f ease in-out
-      animate gyro-bias-tip.opacity 0.16 -> 1 from 44f to 65f ease in-out
-      animate gyro-bias-label.opacity 0.16 -> 1 from 44f to 65f ease in-out
-      animate acc-noise-shaft.opacity 0.16 -> 1 from 70f to 91f ease in-out
-      animate acc-noise-tip.opacity 0.16 -> 1 from 70f to 91f ease in-out
-      animate acc-noise-label.opacity 0.16 -> 1 from 70f to 91f ease in-out
-      animate gyro-noise-shaft.opacity 0.16 -> 1 from 70f to 91f ease in-out
-      animate gyro-noise-tip.opacity 0.16 -> 1 from 70f to 91f ease in-out
-      animate gyro-noise-label.opacity 0.16 -> 1 from 70f to 91f ease in-out
-      animate measured-acc-shaft.opacity 0.16 -> 1 from 98f to 121f ease in-out
-      animate measured-acc-tip.opacity 0.16 -> 1 from 98f to 121f ease in-out
-      animate measured-acc-label.opacity 0.16 -> 1 from 98f to 121f ease in-out
-      animate measured-gyro.opacity 0.16 -> 1 from 98f to 121f ease in-out
-      animate acc-equation.opacity 0.16 -> 1 from 98f to 121f ease in-out
-      animate gyro-equation.opacity 0.16 -> 1 from 98f to 121f ease in-out
+      @range 0f 264f
+      animate acc-bias-shaft.opacity 0.34 -> 1 from 24f to 45f ease in-out
+      animate acc-bias-tip.opacity 0.34 -> 1 from 24f to 45f ease in-out
+      animate acc-bias-label.opacity 0.34 -> 1 from 24f to 45f ease in-out
+      animate bias-a.opacity 0.34 -> 1 from 24f to 45f ease in-out
+      animate bias-g.opacity 0.34 -> 1 from 24f to 45f ease in-out
+      animate gyro-bias.opacity 0.34 -> 1 from 24f to 45f ease in-out
+      animate gyro-bias-label.opacity 0.34 -> 1 from 24f to 45f ease in-out
+      animate body-gravity-shaft.opacity 0.34 -> 1 from 68f to 89f ease in-out
+      animate body-gravity-tip.opacity 0.34 -> 1 from 68f to 89f ease in-out
+      animate body-gravity-label.opacity 0.34 -> 1 from 68f to 89f ease in-out
+      animate gravity-term.opacity 0.34 -> 1 from 68f to 89f ease in-out
+      animate acc-noise-shaft.opacity 0.34 -> 1 from 111f to 132f ease in-out
+      animate acc-noise-tip.opacity 0.34 -> 1 from 111f to 132f ease in-out
+      animate acc-noise-label.opacity 0.34 -> 1 from 111f to 132f ease in-out
+      animate noise-a.opacity 0.34 -> 1 from 111f to 132f ease in-out
+      animate noise-g.opacity 0.34 -> 1 from 111f to 132f ease in-out
+      animate gyro-noise.opacity 0.34 -> 1 from 111f to 132f ease in-out
+      animate gyro-noise-label.opacity 0.34 -> 1 from 111f to 132f ease in-out
+      animate measured-acc-shaft.opacity 0.34 -> 1 from 157f to 178f ease in-out
+      animate measured-acc-tip.opacity 0.34 -> 1 from 157f to 178f ease in-out
+      animate measured-acc-label.opacity 0.34 -> 1 from 157f to 178f ease in-out
+      animate measured-gyro.opacity 0.34 -> 1 from 157f to 178f ease in-out
+      animate identify-0.opacity 0 -> 1 from 24f to 34f ease in-out
+      animate identify-0.opacity 1 -> 0 from 56f to 70f ease in-out
+      animate identify-1.opacity 0 -> 1 from 24f to 34f ease in-out
+      animate identify-1.opacity 1 -> 0 from 56f to 70f ease in-out
+      animate identify-2.opacity 0 -> 1 from 68f to 78f ease in-out
+      animate identify-2.opacity 1 -> 0 from 100f to 114f ease in-out
+      animate identify-3.opacity 0 -> 1 from 111f to 121f ease in-out
+      animate identify-3.opacity 1 -> 0 from 143f to 157f ease in-out
+      animate identify-4.opacity 0 -> 1 from 111f to 121f ease in-out
+      animate identify-4.opacity 1 -> 0 from 143f to 157f ease in-out
+      animate identify-5.opacity 0 -> 1 from 157f to 167f ease in-out
+      animate identify-5.opacity 1 -> 0 from 189f to 203f ease in-out
+      animate identify-6.opacity 0 -> 1 from 157f to 167f ease in-out
+      animate identify-6.opacity 1 -> 0 from 189f to 203f ease in-out
     }
   }
 }

@@ -4,47 +4,40 @@ deck "Camera–IMU extrinsic calibration" {
   slide figure "Camera–IMU extrinsic calibration" {
     scene {
       canvas #ffffff size 670 350
-      draw name world-x-shaft at 73.304 255 size 34.696 33.434 { z 1 fill transparent stroke #586065 1.6 solid stroke-cap round stroke-join round points 1 0, 0 1 }
-      draw name world-x-tip at 72.8 283.072 size 5.944 5.848 { z 2 fill #586065 stroke #586065 0.55 solid stroke-cap round stroke-join round points 0 1, 0.454 0, 1 0.576, 0 1 }
-      text name world-x-label at 54.8 280.92 size 20 19 { z 3 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 14 #586065 left valign middle text-padding 0 content "$x$" }
-      draw name world-y-shaft at 108 255 size 63.3 0.01 { z 4 fill transparent stroke #586065 1.6 solid stroke-cap round stroke-join round points 0 0, 1 0 }
-      draw name world-y-tip at 166 252.66 size 6 4.68 { z 5 fill #586065 stroke #586065 0.55 solid stroke-cap round stroke-join round points 1 0.5, 0 1, 0 0, 1 0.5 }
-      text name world-y-label at 176 247 size 20 19 { z 6 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 14 #586065 left valign middle text-padding 0 content "$y$" }
-      draw name world-z-shaft at 108 191.7 size 0.01 63.3 { z 7 fill transparent stroke #586065 1.6 solid stroke-cap round stroke-join round points 0 1, 0 0 }
-      draw name world-z-tip at 105.66 191 size 4.68 6 { z 8 fill #586065 stroke #586065 0.55 solid stroke-cap round stroke-join round points 0.5 0, 1 1, 0 1, 0.5 0 }
-      text name world-z-label at 112 185 size 20 19 { z 9 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 14 #586065 left valign middle text-padding 0 content "$z$" }
-      text name world at 101 262 size 54 24 { z 10 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 18 #222629 left valign middle text-padding 0 content "$\\{w\\}$" }
-      draw name imu-edge-0 at 378.491 214.197 size 44.857 29.491 { z 11 fill transparent stroke #222629 1.4 solid stroke-cap round stroke-join round points 0 0.479, 0.305 0.031, 0.99 0, 0.685 0.448, 0 0.479, 0.01 1, 0.695 0.969, 1 0.521, 0.99 0 }
-      draw name imu-edge-1 at 409.197 227.413 size 0.461 15.353 { z 12 fill transparent stroke #222629 1.4 solid stroke-cap round stroke-join round points 1 1, 0 0 }
-      draw name imu-x-shaft at 397.908 192.596 size 1.092 36.404 { z 13 fill transparent stroke #586065 1.2 solid stroke-cap round stroke-join round points 1 1, 0 0 }
-      draw name imu-x-tip at 396.136 191.897 size 3.792 4.919 { z 14 fill #586065 stroke #586065 0.55 solid stroke-cap round stroke-join round points 0.462 0, 1 0.977, 0 1, 0.462 0 }
-      draw name imu-y-shaft at 372.098 229 size 26.902 24.681 { z 15 fill transparent stroke #586065 1.2 solid stroke-cap round stroke-join round points 1 0, 0 1 }
-      draw name imu-y-tip at 371.582 249.468 size 4.867 4.686 { z 16 fill #586065 stroke #586065 0.55 solid stroke-cap round stroke-join round points 0 1, 0.473 0, 1 0.597, 0 1 }
-      draw name imu-z-shaft at 399 227.792 size 40.242 1.208 { z 17 fill transparent stroke #586065 1.2 solid stroke-cap round stroke-join round points 0 1, 1 0 }
-      draw name imu-z-tip at 435.023 226.021 size 4.919 3.792 { z 18 fill #586065 stroke #586065 0.55 solid stroke-cap round stroke-join round points 1 0.462, 0.023 1, 0 0, 1 0.462 }
-      text name body-frame at 379 251 size 60 37 { z 19 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 23 #222629 left valign middle text-padding 0 content "$\\{b\\}$" }
-      text name body-x at 400 170 size 20 24 { z 20 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 15 #586065 left valign middle text-padding 0 content "$x$" }
-      text name body-y at 348 242 size 20 24 { z 21 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 15 #586065 left valign middle text-padding 0 content "$y$" }
-      text name body-z at 438 224 size 19 23 { z 22 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 15 #586065 left valign middle text-padding 0 content "$z$" }
-      text name imu-label at 468 216 size 100 37 { z 23 fill transparent stroke transparent 0 solid font "Georgia, Times New Roman, serif" 25 #222629 left valign middle text-padding 0 content "IMU" }
-      draw name camera-edge-0 at 413 37.028 size 65.682 67.745 { z 24 fill transparent stroke #222629 1.4 solid stroke-cap round stroke-join round points 0 0.413, 0.951 0, 1 0.425, 0.603 1, 0 0.413 }
-      draw name camera-edge-1 at 413 37.028 size 62.468 67.745 { z 25 fill transparent stroke #222629 1.4 solid stroke-cap round stroke-join round points 0 0.413, 0.634 1, 0.56 0.604, 1 0 }
-      draw name camera-edge-2 at 413 65 size 65.682 12.966 { z 26 fill transparent stroke #222629 1.4 solid stroke-cap round stroke-join round points 0 0, 0.533 1, 1 0.062 }
-      draw name camera-x-shaft at 382.35 65 size 30.65 29.015 { z 27 fill transparent stroke #586065 1.2 solid stroke-cap round stroke-join round points 1 0, 0 1 }
-      draw name camera-x-tip at 381.841 88.226 size 6.423 6.271 { z 28 fill #586065 stroke #586065 0.55 solid stroke-cap round stroke-join round points 0 1, 0.461 0, 1 0.584, 0 1 }
-      draw name camera-y-shaft at 407.725 65 size 5.275 48.519 { z 29 fill transparent stroke #586065 1.2 solid stroke-cap round stroke-join round points 1 0, 0 1 }
-      draw name camera-y-tip at 405.843 107.52 size 5.009 6.694 { z 30 fill #586065 stroke #586065 0.55 solid stroke-cap round stroke-join round points 0.361 1, 0 0, 1 0.081, 0.361 1 }
-      draw name camera-z-shaft at 413 65 size 58.858 5.239 { z 31 fill transparent stroke #586065 1.2 solid stroke-cap round stroke-join round points 0 0, 1 1 }
-      draw name camera-z-tip at 465.897 67.219 size 6.658 5.019 { z 32 fill #586065 stroke #586065 0.55 solid stroke-cap round stroke-join round points 1 0.614, 0 1, 0.067 0, 1 0.614 }
-      text name camera-frame at 369 17 size 70 35 { z 33 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 23 #222629 left valign middle text-padding 0 content "$\\{c\\}$" }
-      text name camera-x at 366 96 size 20 23 { z 34 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 15 #586065 left valign middle text-padding 0 content "$x$" }
-      text name camera-y at 407 120 size 20 23 { z 35 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 15 #586065 left valign middle text-padding 0 content "$y$" }
-      text name camera-z at 472 59 size 20 23 { z 36 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 15 #586065 left valign middle text-padding 0 content "$z$" }
-      text name camera-label at 500 49 size 140 37 { z 37 fill transparent stroke transparent 0 solid font "Georgia, Times New Roman, serif" 25 #222629 left valign middle text-padding 0 content "camera" }
-      draw name extrinsic-transform-shaft at 333.381 78.434 size 43.07 134.566 { z 38 fill transparent stroke #586065 1.5 solid stroke-cap round stroke-join round points 0.897 1, 0.785 0.973, 0.682 0.946, 0.586 0.918, 0.498 0.89, 0.417 0.861, 0.344 0.833, 0.278 0.804, 0.219 0.774, 0.168 0.745, 0.124 0.715, 0.086 0.686, 0.056 0.656, 0.032 0.626, 0.015 0.595, 0.004 0.565, 0 0.535, 0.002 0.505, 0.011 0.475, 0.025 0.445, 0.046 0.415, 0.073 0.385, 0.105 0.356, 0.143 0.326, 0.187 0.297, 0.236 0.268, 0.291 0.239, 0.351 0.211, 0.417 0.182, 0.487 0.155, 0.563 0.127, 0.643 0.1, 0.729 0.074, 0.819 0.048, 0.913 0.022, 1 0 }
-      draw name extrinsic-transform-tip at 368.789 78 size 8.211 7.408 { z 39 fill #586065 stroke #586065 0.55 solid stroke-cap round stroke-join round points 1 0, 0.471 1, 0 0.339, 1 0 }
-      text name extrinsic-label at 34 61 size 282 35 { z 40 fill transparent stroke transparent 0 solid font "Georgia, Times New Roman, serif" 24 #222629 center valign middle text-padding 0 content "Extrinsic parameter" }
-      text name extrinsic-matrix at 18 101 size 294 85 { z 41 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 25 #222629 center valign middle text-padding 0 content "$\\mathbf{T}^{b}_{c}=\\begin{bmatrix}\\mathbf{R}^{b}_{c}&\\mathbf{p}^{b}_{c}\\\\ \\mathbf{0}^{\\mathsf T}&1\\end{bmatrix}$" }
+      draw name world-x-shaft at 60.454 269 size 45.546 43.89 { z 1 fill transparent stroke #ff0000 2 solid stroke-cap round stroke-join round points 1 0, 0 1 }
+      draw name world-x-tip at 58.15 308.774 size 6.44 6.336 { z 2 fill #ff0000 stroke #ff0000 0.55 solid stroke-cap round stroke-join round points 0 1, 0.454 0, 1 0.576, 0 1 }
+      draw name world-y-shaft at 106 269 size 83.8 0.01 { z 3 fill transparent stroke #00b050 2 solid stroke-cap round stroke-join round points 0 0, 1 0 }
+      draw name world-y-tip at 186.5 266.465 size 6.5 5.07 { z 4 fill #00b050 stroke #00b050 0.55 solid stroke-cap round stroke-join round points 1 0.5, 0 1, 0 0, 1 0.5 }
+      draw name world-z-shaft at 106 185.2 size 0.01 83.8 { z 5 fill transparent stroke #0070c0 2 solid stroke-cap round stroke-join round points 0 1, 0 0 }
+      draw name world-z-tip at 103.465 182 size 5.07 6.5 { z 6 fill #0070c0 stroke #0070c0 0.55 solid stroke-cap round stroke-join round points 0.5 0, 1 1, 0 1, 0.5 0 }
+      text name world at 96 279 size 72 32 { z 7 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 23 #0c0c0c left valign middle text-padding 0 content "$\\{w\\}$" }
+      text name world-label at 4 228 size 94 35 { z 8 fill transparent stroke transparent 0 solid font "Georgia, Times New Roman, serif" 22 #0c0c0c right valign middle text-padding 0 content "world" }
+      draw name imu-face-0 at 421.85 203.85 size 18.6 40.3 { z 9 fill #c2c2c2 stroke #3b3838 0.93 solid stroke-cap round stroke-join round points 0 0.462, 1 0, 1 0.538, 0 1, 0 0.462 }
+      draw name imu-face-1 at 383.1 203.85 size 57.35 18.6 { z 10 fill #dbdbdb stroke #3b3838 0.93 solid stroke-cap round stroke-join round points 0 1, 0.324 0, 1 0, 0.676 1, 0 1 }
+      draw name imu-face-2 at 383.1 222.45 size 38.75 21.7 { z 11 fill #d2d2d2 stroke #3b3838 0.93 solid stroke-cap round stroke-join round points 0 0, 1 0, 1 1, 0 1, 0 0 }
+      draw name imu-x-shaft at 411 171.157 size 0.01 52.843 { z 12 fill transparent stroke #ff0000 2.1235000000000004 solid stroke-cap round stroke-join round points 0 1, 0 0 }
+      draw name imu-x-tip at 408.824 168.2 size 4.352 5.58 { z 13 fill #ff0000 stroke #ff0000 0.55 solid stroke-cap round stroke-join round points 0.5 0, 1 1, 0 1, 0.5 0 }
+      draw name imu-y-shaft at 376.026 224 size 34.974 30.603 { z 14 fill transparent stroke #00b050 2.1235000000000004 solid stroke-cap round stroke-join round points 1 0, 0 1 }
+      draw name imu-y-tip at 373.8 251.238 size 5.632 5.312 { z 15 fill #00b050 stroke #00b050 0.55 solid stroke-cap round stroke-join round points 0 1, 0.491 0, 1 0.617, 0 1 }
+      draw name imu-z-shaft at 411 224 size 51.293 0.01 { z 16 fill transparent stroke #0070c0 2.1235000000000004 solid stroke-cap round stroke-join round points 0 0, 1 0 }
+      draw name imu-z-tip at 459.67 221.824 size 5.58 4.352 { z 17 fill #0070c0 stroke #0070c0 0.55 solid stroke-cap round stroke-join round points 1 0.5, 0 1, 0 0, 1 0.5 }
+      text name body-frame at 398 252 size 62 39 { z 18 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 24 #0c0c0c left valign middle text-padding 0 content "$\\{b\\}$" }
+      text name imu-label at 478 206 size 105 36 { z 19 fill transparent stroke transparent 0 solid font "Georgia, Times New Roman, serif" 26 #0c0c0c left valign middle text-padding 0 content "IMU" }
+      draw name camera-face-0 at 463.932 27.098 size 37.328 88.971 { z 20 fill #d2d2d2 stroke #3b3838 0.93 solid stroke-cap round stroke-join round points 0 0.623, 0.85 0, 1 0.387, 0.257 1, 0 0.623 }
+      draw name camera-face-1 at 421 27.098 size 74.655 55.408 { z 21 fill #d2d2d2 stroke #3b3838 0.93 solid stroke-cap round stroke-join round points 0 0.756, 1 0, 0.575 1, 0 0.756 }
+      draw name camera-face-2 at 421 69 size 52.538 47.069 { z 22 fill #c2c2c2 stroke #3b3838 0.93 solid stroke-cap round stroke-join round points 0 0, 0.817 0.287, 1 1, 0 0 }
+      draw name camera-x-shaft at 378.946 69 size 42.054 40.914 { z 23 fill transparent stroke #ff0000 2.8085 solid stroke-cap round stroke-join round points 1 0, 0 1 }
+      draw name camera-x-tip at 376.143 105.432 size 7.297 7.209 { z 24 fill #ff0000 stroke #ff0000 0.55 solid stroke-cap round stroke-join round points 0 1, 0.45 0, 1 0.572, 0 1 }
+      draw name camera-y-shaft at 418.357 69 size 2.643 68.138 { z 25 fill transparent stroke #00b050 2.8085 solid stroke-cap round stroke-join round points 1 0, 0 1 }
+      draw name camera-y-tip at 415.615 133.56 size 5.752 7.486 { z 26 fill #00b050 stroke #00b050 0.55 solid stroke-cap round stroke-join round points 0.45 1, 0 0, 1 0.03, 0.45 1 }
+      draw name camera-z-shaft at 421 69 size 70.138 2.223 { z 27 fill transparent stroke #0070c0 2.8085 solid stroke-cap round stroke-join round points 0 0, 1 1 }
+      draw name camera-z-tip at 487.579 68.237 size 7.467 5.754 { z 28 fill #0070c0 stroke #0070c0 0.55 solid stroke-cap round stroke-join round points 1 0.541, 0 1, 0.024 0, 1 0.541 }
+      text name camera-frame at 373 27 size 60 37 { z 29 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 24 #0c0c0c left valign middle text-padding 0 content "$\\{c\\}$" }
+      text name camera-label at 516 49 size 144 40 { z 30 fill transparent stroke transparent 0 solid font "Georgia, Times New Roman, serif" 26 #0c0c0c left valign middle text-padding 0 content "camera" }
+      draw name extrinsic-transform-shaft at 322.647 77.422 size 39.834 136.578 { z 31 fill transparent stroke #a6a6a6 1.3 solid stroke-cap round stroke-join round points 0.938 1, 0.817 0.972, 0.706 0.943, 0.604 0.914, 0.51 0.885, 0.424 0.856, 0.347 0.827, 0.278 0.798, 0.217 0.768, 0.164 0.739, 0.119 0.709, 0.081 0.68, 0.051 0.65, 0.028 0.62, 0.011 0.591, 0.002 0.561, 0 0.531, 0.004 0.501, 0.015 0.472, 0.032 0.442, 0.055 0.413, 0.085 0.383, 0.12 0.354, 0.16 0.325, 0.207 0.296, 0.259 0.267, 0.315 0.238, 0.377 0.209, 0.444 0.181, 0.516 0.153, 0.593 0.125, 0.673 0.097, 0.758 0.07, 0.848 0.043, 0.941 0.016, 1 0 }
+      draw name extrinsic-transform-tip at 356.028 76 size 7.972 7.745 { z 32 fill #a6a6a6 stroke #a6a6a6 0.55 solid stroke-cap round stroke-join round points 1 0, 0.535 1, 0 0.412, 1 0 }
+      text name extrinsic-label at 42 45 size 259 36 { z 33 fill transparent stroke transparent 0 solid font "Georgia, Times New Roman, serif" 25 #0c0c0c center valign middle text-padding 0 content "extrinsic parameter" }
+      text name extrinsic-matrix at 31 91 size 280 88 { z 34 fill transparent stroke transparent 0 solid font "Pretendard, sans-serif" 26 #0c0c0c center valign middle text-padding 0 content "$\\mathbf T^b_c=\\begin{bmatrix}\\mathbf R^b_c&\\mathbf p^b_c\\\\ \\mathbf0^{\\mathsf T}&1\\end{bmatrix}$" }
     }
   }
 }
