@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[3D Vision] 카메라 광선과 원근 투영 (+ 깊이 모호성 실험)</title>
+<style>
+*{box-sizing:border-box}
+html:root{--gbn-sans:Pretendard,system-ui,sans-serif}
+body{margin:0;color:#333;font:17px/1.85 Pretendard,system-ui,sans-serif;overflow-wrap:break-word}
+main{max-width:810px;margin:0 auto;padding:0 22px 5rem}
+h1{font-size:clamp(27px,4.5vw,39px);line-height:1.35;margin:0 0 12px}
+h2{margin:2.2em 0 .6em;line-height:1.4}
+p{margin:.85em 0}figure{margin:1.35rem 0}
+iframe{display:block;width:100%;height:auto;aspect-ratio:16/9.9;border:1px solid #dce3e6;border-radius:6px;background:#fbfaf6}
+figcaption,caption{font-size:.87rem;color:#59666a;text-align:center;margin:.45em 0}
+.figure-links{display:flex;gap:1.2rem;justify-content:flex-end;font-size:.85rem}
+a{color:#195c83;text-underline-offset:3px}
+.point{color:#9e431a}.pixel{color:#006b64}
+.formula{overflow-x:auto;text-align:center;padding:.8rem .25rem;border-block:1px solid #e1e6e8;font:1.18em/1.8 Georgia,serif;color:#182c38}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.95em}td,th{text-align:center;border-bottom:1px solid #e1e6e8;padding:.45em .2em}th{background:#f4f6f7}
+kbd{font:inherit}small{color:#52616a}
+@media(max-width:520px){body{font-size:16px}main{padding-inline:14px}iframe{aspect-ratio:16/10.9}.formula{font-size:1.03em}table{font-size:.84em}}
+</style>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="assets/note.css">
+<script src="assets/note.js" defer></script>
+<link rel="stylesheet" href="assets/crimate/fonts/pretendard-ab267b6e6d4e6bbb.css">
+<link rel="stylesheet" href="assets/outline.css">
+<script src="assets/outline.js" defer></script>
+</head>
+<body><main>
+<h1>[3D Vision] 카메라 광선과 원근 투영 (+ 깊이 모호성 실험)</h1>
+<p>카메라 앞에 놓인 점을 두 배 멀리 옮기면 사진 속 점은 어디로 갈까? 카메라에서 점을 바라보는 방향을 유지한 채 옮기면 사진 속 위치는 그대로다. 핀홀 카메라(pinhole camera)에서 이 결과가 나오는 과정을 광선과 영상면의 교점으로 살펴보자.</p>
+
+<h2>1. Camera ray</h2>
+<p>왼쪽 그림의 주황색 점 <b class="point">P</b>를 광선을 따라 오른쪽으로 끌어 보자. 키보드에서는 점의 조작 영역에 포커스를 두고 좌우 방향키를 누른다. 왼쪽은 카메라를 옆에서 본 그림이고, 오른쪽은 같은 순간의 영상면을 정면에서 본 그림이다.</p>
+<figure>
+<iframe title="카메라 광선 실험. 주황색 점의 깊이를 조작하고 정규화 영상 좌표를 비교한다." src="lessons/camera-ray.html?view=figure&amp;readout=object:ray:space-value&amp;readout=object:ray:uv" loading="lazy"></iframe>
+<figcaption>Fig. 1. A 3D point and its projection.</figcaption>
+<div class="figure-links"><a href="lessons/camera-ray.html">그림 크게 열기</a><a href="lessons/camera-ray.crim" download>Crimate 원본</a></div>
+</figure>
+<p>깊이 <i>Z</i>를 2에서 6으로 바꾸면 점의 공간 좌표는 (1, 0.5, 2)에서 (3, 1.5, 6)으로 변한다. 이 때 오른쪽의 민트색 점 <b class="pixel">p</b>는 움직이지 않는다. 왼쪽에서 카메라 중심과 P를 잇는 직선을 따라가 보면, 어느 깊이에서나 같은 곳에서 영상면을 통과하기 때문이다.</p>
+
+<h2>2. Perspective projection</h2>
+<p>카메라 중심을 원점에 두고, 카메라 앞쪽을 <i>Z</i>축의 양의 방향으로 둔다. Fig. 1의 초록색 세로선은 카메라 앞에 놓은 가상의 정규화 영상면 <i>Z</i> = 1을 옆에서 본 것이다. 카메라 중심에서 <span class="point">P = (X, Y, Z)</span>로 향하는 광선 위의 점은 양수 <i>t</i>를 사용하여 다음과 같이 쓸 수 있다.</p>
+<div class="formula"><i>r</i>(<i>t</i>) = (<i>tX</i>, <i>tY</i>, <i>tZ</i>)</div>
+<p>영상면에 닿는 순간에는 세 번째 좌표가 1이므로 <i>tZ</i> = 1이다. 따라서 <i>t</i> = 1/<i>Z</i>이고, 이를 처음 두 좌표에 대입하면 정규화 영상 좌표는 다음과 같다.</p>
+<div class="formula"><span class="pixel">(<i>u</i>, <i>v</i>)</span> = (<i>X</i>/<i>Z</i>, <i>Y</i>/<i>Z</i>)</div>
+<p>광선 위에서 거리를 <i>k</i>배 하면 세 좌표가 모두 <i>k</i>배가 된다. 이 때 <i>kX</i>/<i>kZ</i> = <i>X</i>/<i>Z</i>이고 두 번째 좌표에서도 같은 배수가 약분된다. 반대로 <i>X</i>와 <i>Y</i>를 고정한 채 <i>Z</i>만 두 배로 하면 어떻게 될까? 두 이동을 같은 출발점에서 비교한 결과가 Table 1이다.</p>
+<table>
+<caption>Table 1. Two displacements from the same point.</caption>
+<thead><tr><th scope="col">이동 조건</th><th scope="col">공간 좌표 P</th><th scope="col">영상 좌표 p</th></tr></thead>
+<tbody><tr><th scope="row">출발점</th><td>(1, 0.5, 2)</td><td>(0.5, 0.25)</td></tr>
+<tr><th scope="row">같은 광선 위</th><td>(2, 1, 4)</td><td class="pixel">(0.5, 0.25)</td></tr>
+<tr><th scope="row">Z축과 평행</th><td>(1, 0.5, 4)</td><td>(0.25, 0.125)</td></tr></tbody>
+</table>
+<p>두 점의 최종 깊이는 모두 4다. 마지막 행에서는 카메라가 점을 바라보는 방향이 달라져 영상점이 영상 중심 쪽으로 이동한다.</p>
+
+<h2>3. Pixel coordinates</h2>
+<p>Fig. 1에 표시한 (0.5, 0.25)는 정규화 영상면의 좌표다. 이를 실제 영상의 열과 행으로 바꾸어 보자. 초점거리를 픽셀 단위로 나타낸 값이 <i>f</i><sub>x</sub> = <i>f</i><sub>y</sub> = 400이고, 광축이 영상과 만나는 주점(principal point)이 (320, 240)인 카메라를 가정한다. 그림은 위쪽을 +<i>v</i>로 그렸고 영상의 행 번호는 아래쪽으로 증가하므로, 행을 구할 때 부호를 바꾼다.</p>
+<div class="formula">열 = 320 + 400 × 0.5 = <b>520</b><br>행 = 240 − 400 × 0.25 = <b>140</b></div>
+<p>따라서 실험에서 선택한 모든 깊이는 같은 픽셀 (520, 140)에 투영된다. 서로 다른 방향의 두 점도 픽셀 단위로 반올림하면 같은 칸에 들어갈 수 있다. 여기서 살펴본 두 점은 반올림하기 전의 연속 영상 좌표까지 일치한다.</p>
+
+<h2>4. Depth ambiguity</h2>
+<p>이번에는 (520, 140)에서 출발해 공간의 점을 복원해 보자. 위 식을 거꾸로 풀면 <i>X</i> = 0.5<i>Z</i>, <i>Y</i> = 0.25<i>Z</i>이다. 여전히 <i>Z</i>를 정할 식 하나가 부족하다. 보정된 카메라의 픽셀 하나로 알 수 있는 것은 점으로 향하는 광선의 방향이다.</p>
+<p>같은 점을 옆으로 이동한 두 번째 카메라에서 관측하면, 두 번째 카메라 중심을 지나는 광선이 하나 더 생긴다. 두 광선이 서로 다른 방향에서 만나는 경우 그 교점으로 깊이를 구할 수 있다. 이것이 삼각측량(triangulation)의 기하학적 원리다.</p>
+
+<h2>References</h2>
+<p>R. Hartley and A. Zisserman, <i>Multiple View Geometry in Computer Vision</i>, 2nd ed., Cambridge University Press, 2004. <a href="https://www.robots.ox.ac.uk/~vgg/hzbook/hzbook2/WebPage/chapter_6.html">Chapter 6, Camera models</a>.</p>
+</main></body></html>

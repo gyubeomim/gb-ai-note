@@ -1,0 +1,121 @@
+crim 0.1
+
+deck "같은 광선 위의 점" {
+  interaction {
+    experience single
+    state number depth 2 range 2 6 end
+    state bool guiding false end
+    state bool explored false end
+    derive X multiply 0.5 state depth
+    derive Y multiply 0.25 state depth
+    derive u divide derived X state depth
+    derive v divide derived Y state depth
+    derive sideX add 194.667 multiply 146.667 state depth
+    derive sideY subtract 657.333 multiply 146.667 derived Y
+
+    control slider drag object drag-surface label "광선 위의 점 P" state depth range 2 6 step 0.25 end
+    control button run object play label "움직임 보기" end
+    control button home object reset label "처음으로" end
+    sequence travel fps 30 range 0f 102f objects walk-point walk-name end
+    on start control run click { set explored false set depth 2 set guiding true restart travel }
+    on finish sequence travel complete { set depth 6 set guiding false set explored true }
+    on move control drag change { set depth event-value set explored true }
+    on rewind control home click { stop travel set explored false set guiding false set depth 2 }
+
+    bind drag value state depth
+    bind drag enabled equal state guiding false
+    bind walk-point visible state guiding
+    bind walk-name visible state guiding
+    bind touch-point opacity 1
+    bind touch-name opacity 1
+    bind touch-point visible equal state guiding false
+    bind touch-name visible equal state guiding false
+    bind touch-point x subtract derived sideX 17.333
+    bind touch-point y subtract derived sideY 17.333
+    bind touch-name x subtract derived sideX 24
+    bind touch-name y subtract derived sideY 69.333
+    bind pixel x subtract add 1480 multiply 240 derived u 6.667
+    bind pixel y subtract subtract 552 multiply 240 derived v 6.667
+    bind uv text format "(u, v) = ({0}, {1})" { derived u derived v }
+    bind side-caption text choose state explored {
+      case "true" "한 광선 위의 점들은 사진에서 구분할 수 없습니다."
+      fallback "주황색 점 P가 한 광선을 따라 움직입니다."
+    }
+    bind space-value text choose state guiding {
+      case "true" "P = Z (0.5, 0.25, 1)"
+      fallback format "P = ({0}, {1}, {2})" { derived X derived Y state depth }
+    }
+    bind action-hint text choose state guiding {
+      case "true" "깊이 Z가 커질 때, 오른쪽 점 p를 보세요."
+      fallback "주황색 점을 광선 위에서 끌어 보세요."
+    }
+  }
+
+  slide ray "한 광선, 하나의 영상점" {
+    scene {
+      canvas #fbfaf6 size 1920 1080
+      text name topic at 85.333 45.333 size 1600 34.667 { z 0 content "CAMERA GEOMETRY    /    원근 투영" font "Malgun Gothic, Pretendard, sans-serif" 25.333 #087e75 left font-weight 700 fill transparent stroke transparent 0 solid  }
+      text name title at 80 90.667 size 1773.333 104 { z 1 content "점이 멀어지면 사진 속 위치도 바뀔까?" font "Malgun Gothic, Pretendard, sans-serif" 70.667 #192f40 left font-weight 700 fill transparent stroke transparent 0 solid  }
+      draw name title-rule at 85.333 216 size 1749.333 0.013 { z 2 stroke #c9d1ce 2 solid stroke-cap round  points 0 0, 1 0 }
+      text name side-heading at 85.333 253.333 size 866.667 64 { z 3 content "카메라 옆에서 보면" font "Malgun Gothic, Pretendard, sans-serif" 42.667 #192f40 left font-weight 700 fill transparent stroke transparent 0 solid  }
+      text name side-caption at 86.667 325.333 size 1106.667 45.333 { z 4 content "주황색 점 P가 한 광선을 따라 움직입니다." font "Malgun Gothic, Pretendard, sans-serif" 29.333 #506575 left font-weight 400 fill transparent stroke transparent 0 solid  }
+      draw name optical-axis at 129.333 657.333 size 1020 0.013 { z 5 stroke #87999c 2.667 solid stroke-cap round head arrow points 0 0, 1 0 }
+      text name depth-axis at 1032 605.333 size 142.667 56 { z 6 content "깊이 Z" font "Malgun Gothic, Pretendard, sans-serif" 26.667 #506575 right font-weight 400 fill transparent stroke transparent 0 solid  }
+      draw name image-plane at 341.333 505.333 size 0.013 204 { z 7 stroke #087e75 4 solid stroke-cap round  points 0 0, 0 1 }
+      text name plane-caption at 225.333 460 size 249.333 45.333 { z 8 content "영상면  Z = 1" font "Malgun Gothic, Pretendard, sans-serif" 28 #087e75 center font-weight 600 fill transparent stroke transparent 0 solid  }
+      draw name guide-2 at 488 600 size 0.013 57.333 { z 9 stroke #ced3ce 2 solid stroke-cap round stroke-dash 4 8 points 0 0, 0 1 }
+      draw name tick-2 at 488 652 size 0.013 14.667 { z 10 stroke #87999c 2 solid stroke-cap round  points 0 0, 0 1 }
+      text name depth-2 at 461.333 673.333 size 53.333 46.667 { z 11 content "2" font "Malgun Gothic, Pretendard, sans-serif" 26.667 #506575 center font-weight 400 fill transparent stroke transparent 0 solid  }
+      draw name guide-4 at 781.333 526.667 size 0.013 130.667 { z 12 stroke #ced3ce 2 solid stroke-cap round stroke-dash 4 8 points 0 0, 0 1 }
+      draw name tick-4 at 781.333 652 size 0.013 14.667 { z 13 stroke #87999c 2 solid stroke-cap round  points 0 0, 0 1 }
+      text name depth-4 at 754.667 673.333 size 53.333 46.667 { z 14 content "4" font "Malgun Gothic, Pretendard, sans-serif" 26.667 #506575 center font-weight 400 fill transparent stroke transparent 0 solid  }
+      draw name guide-6 at 1074.667 453.333 size 0.013 204 { z 15 stroke #ced3ce 2 solid stroke-cap round stroke-dash 4 8 points 0 0, 0 1 }
+      draw name tick-6 at 1074.667 652 size 0.013 14.667 { z 16 stroke #87999c 2 solid stroke-cap round  points 0 0, 0 1 }
+      text name depth-6 at 1048 673.333 size 53.333 46.667 { z 17 content "6" font "Malgun Gothic, Pretendard, sans-serif" 26.667 #506575 center font-weight 400 fill transparent stroke transparent 0 solid  }
+      draw name ray at 194.667 420.833 size 946 236.5 { z 18 stroke #d9936a 4 solid stroke-cap round  points 0 1, 1 0 }
+      ellipse name pinhole at 185.333 648 size 18.667 18.667 { z 19 fill #192f40 stroke transparent 0 solid  }
+      text name origin at 102.667 697.333 size 149.333 46.667 { z 20 content "카메라 O" font "Malgun Gothic, Pretendard, sans-serif" 28 #192f40 center font-weight 600 fill transparent stroke transparent 0 solid  }
+      ellipse name intersection at 332 611.333 size 18.667 18.667 { z 21 fill #1a9487 stroke #fbfaf6 2.667 solid  }
+      ellipse name walk-point at 470.667 566.667 size 34.667 34.667 { z 22 fill #c15a26 stroke #fbfaf6 4 solid  }
+      text name walk-name at 464 514.667 size 48 49.333 { z 23 content "P" font "Malgun Gothic, Pretendard, sans-serif" 33.333 #c15a26 center font-weight 700 fill transparent stroke transparent 0 solid  }
+      ellipse name touch-point at 470.667 566.667 size 34.667 34.667 { z 24 fill #c15a26 stroke #fbfaf6 4 solid opacity 0 }
+      text name touch-name at 464 514.667 size 48 49.333 { z 25 content "P" font "Malgun Gothic, Pretendard, sans-serif" 33.333 #c15a26 center font-weight 700 fill transparent stroke transparent 0 solid opacity 0 }
+      rect name image-card at 1210.667 249.333 size 624 513.333 { z 26 fill #173748 stroke transparent 0 solid radius 24 }
+      text name image-heading at 1249.333 277.333 size 554.667 62.667 { z 27 content "카메라에 맺힌 점" font "Malgun Gothic, Pretendard, sans-serif" 40 #ffffff left font-weight 700 fill transparent stroke transparent 0 solid  }
+      text name image-caption at 1252 346.667 size 550.667 42.667 { z 28 content "정규화 영상면  ·  정면" font "Malgun Gothic, Pretendard, sans-serif" 26.667 #bcd9d8 left font-weight 400 fill transparent stroke transparent 0 solid  }
+      draw name vgridm at 1360 413.333 size 0.013 250.667 { z 29 stroke #345261 1.333 solid stroke-cap round  points 0 0, 0 1 }
+      draw name vgrido at 1480 413.333 size 0.013 250.667 { z 30 stroke #90acb5 2.267 solid stroke-cap round  points 0 0, 0 1 }
+      draw name vgridh at 1600 413.333 size 0.013 250.667 { z 31 stroke #345261 1.333 solid stroke-cap round  points 0 0, 0 1 }
+      draw name vgridu at 1720 413.333 size 0.013 250.667 { z 32 stroke #345261 1.333 solid stroke-cap round  points 0 0, 0 1 }
+      draw name hgridm at 1282.667 612 size 474.667 0.013 { z 33 stroke #345261 1.333 solid stroke-cap round  points 0 0, 1 0 }
+      draw name hgrido at 1282.667 552 size 474.667 0.013 { z 34 stroke #90acb5 2.267 solid stroke-cap round  points 0 0, 1 0 }
+      draw name hgridq at 1282.667 492 size 474.667 0.013 { z 35 stroke #345261 1.333 solid stroke-cap round  points 0 0, 1 0 }
+      draw name hgridh at 1282.667 432 size 474.667 0.013 { z 36 stroke #345261 1.333 solid stroke-cap round  points 0 0, 1 0 }
+      text name axis-u at 1766.667 532 size 40 45.333 { z 37 content "u" font "Malgun Gothic, Pretendard, sans-serif" 25.333 #bcd9d8 left font-weight 400 fill transparent stroke transparent 0 solid  }
+      text name axis-v at 1489.333 394.667 size 46.667 44 { z 38 content "v" font "Malgun Gothic, Pretendard, sans-serif" 25.333 #bcd9d8 left font-weight 400 fill transparent stroke transparent 0 solid  }
+      text name zero at 1449.333 556 size 26.667 37.333 { z 39 content "0" font "Malgun Gothic, Pretendard, sans-serif" 21.333 #bcd9d8 left font-weight 400 fill transparent stroke transparent 0 solid  }
+      draw name guide-u at 1600 492 size 0.013 60 { z 40 stroke #7fcfc0 2.267 solid stroke-cap round stroke-dash 5.333 6.667 points 0 0, 0 1 }
+      draw name guide-v at 1480 492 size 120 0.013 { z 41 stroke #7fcfc0 2.267 solid stroke-cap round stroke-dash 5.333 6.667 points 0 0, 1 0 }
+      ellipse name pixel-halo at 1584 476 size 32 32 { z 42 fill transparent stroke #95e7cf 2.133 solid  }
+      ellipse name pixel at 1593.333 485.333 size 13.333 13.333 { z 43 fill #95e7cf stroke transparent 0 solid  }
+      text name pixel-name at 1624 453.333 size 57.333 45.333 { z 44 content "p" font "Malgun Gothic, Pretendard, sans-serif" 30.667 #a2ecd6 left font-weight 700 fill transparent stroke transparent 0 solid  }
+      text name uv at 1256 670.667 size 536 61.333 { z 45 content "(u, v) = (0.5, 0.25)" font "Malgun Gothic, Pretendard, sans-serif" 38.667 #a7efd8 center font-weight 700 fill transparent stroke transparent 0 solid  }
+      draw name lower-rule at 85.333 805.333 size 1749.333 0.013 { z 46 stroke #c9d1ce 2 solid stroke-cap round  points 0 0, 1 0 }
+      text name space-label at 85.333 837.333 size 493.333 42.667 { z 47 content "공간 좌표" font "Malgun Gothic, Pretendard, sans-serif" 25.333 #506575 left font-weight 600 fill transparent stroke transparent 0 solid  }
+      text name space-value at 82.667 890.667 size 846.667 82.667 { z 48 content "P = Z (0.5, 0.25, 1)" font "Malgun Gothic, Pretendard, sans-serif" 49.333 #192f40 left font-weight 700 fill transparent stroke transparent 0 solid  }
+      text name relation at 85.333 1002.667 size 753.333 48 { z 49 content "정규화 영상 좌표  (u, v) = (X/Z, Y/Z)" font "Malgun Gothic, Pretendard, sans-serif" 28 #506575 left font-weight 400 fill transparent stroke transparent 0 solid  }
+      text name action-hint at 888 852 size 942.667 62.667 { z 50 content "주황색 점을 광선 위에서 끌어 보세요." font "Malgun Gothic, Pretendard, sans-serif" 33.333 #192f40 left font-weight 600 fill transparent stroke transparent 0 solid  }
+      rect name play at 889.333 936 size 226.667 81.333 { z 51 fill #087e75 stroke transparent 0 solid radius 16 text "움직임 보기" font "Malgun Gothic, Pretendard, sans-serif" 30.667 #ffffff center valign middle font-weight 600 }
+      rect name reset at 1136 936 size 205.333 81.333 { z 52 fill #e6ede9 stroke transparent 0 solid radius 16 text "처음으로" font "Malgun Gothic, Pretendard, sans-serif" 30.667 #192f40 center valign middle font-weight 600 }
+      rect name drag-surface at 472 416 size 618.667 189.333 { z 53 fill transparent stroke transparent 0 solid  }
+    }
+    animate {
+      @fps 30
+      @range 0f 102f
+      animate walk-point.x 470.667 -> 1057.333 from 12f to 92f ease in-out
+      animate walk-point.y 566.667 -> 420 from 12f to 92f ease in-out
+      animate walk-name.x 464 -> 1050.667 from 12f to 92f ease in-out
+      animate walk-name.y 514.667 -> 368 from 12f to 92f ease in-out
+    }
+  }
+}
