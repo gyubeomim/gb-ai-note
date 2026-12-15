@@ -1,28 +1,43 @@
-import { createAnimationBar } from './crimate/animationBar.mjs';
+import { createAnimationBar, observePlaybackVisibility } from './crimate/animationBar.mjs';
 import { GifReader } from './vendor/omggif-reader.mjs';
 
-function addBar(media, actions) {
+function addBar(media, actions, controls) {
+  if (!controls) return () => {};
   const host = document.createElement('div');
   media.before(host);
   return createAnimationBar(host, actions);
 }
 
-function controlVideo(video) {
-  const update = addBar(video, {
-    toggle: () => video.paused ? video.play().catch(() => {}) : video.pause(),
-    seek: ms => { video.pause(); video.currentTime = ms / 1000; },
-    rate: value => { video.playbackRate = value; }
-  });
+function controlVideo(video, controls) {
+  let visible = false, wanted = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  video.autoplay = false;
+  video.playsInline = true;
   video.controls = false;
+  video.loop = true;
+  if (wanted) video.muted = true;
+  function schedule() {
+    if (!visible || !wanted) { video.pause(); return; }
+    video.play().catch(error => {
+      if (error.name !== 'AbortError' && visible) { wanted = false; sync(); }
+    });
+  }
+  const update = addBar(video, {
+    toggle() { wanted = video.paused; schedule(); sync(); },
+    seek(ms) { wanted = false; video.pause(); video.currentTime = ms / 1000; sync(); },
+    rate(value) { video.playbackRate = value; }
+  }, controls);
   function sync() {
-    update({frame: video.currentTime * 1000, start: 0, end: Math.round(video.duration * 1000),
+    const duration = Number.isFinite(video.duration) ? video.duration : 0;
+    update({frame: video.currentTime * 1000, start: 0, end: Math.round(duration * 1000),
       fps: 1000, playing: !video.paused && !video.ended, rate: video.playbackRate});
   }
   for (const event of ['play','pause','ended','timeupdate','seeked','ratechange','durationchange']) video.addEventListener(event, sync);
+  observePlaybackVisibility(video, shown => { visible = shown; schedule(); });
+  video.pause();
   sync();
 }
 
-async function controlGif(img) {
+async function controlGif(img, controls) {
   const response = await fetch(img.currentSrc || img.src);
   if (!response.ok) return;
   const reader = new GifReader(new Uint8Array(await response.arrayBuffer()));
@@ -35,12 +50,13 @@ async function controlGif(img) {
   const canvas = document.createElement('canvas');
   canvas.width = reader.width; canvas.height = reader.height;
   const ctx = canvas.getContext('2d');
-  const image = ctx.createImageData(reader.width, reader.height);
+  let image;
   let drawn = -1, previous;
   function paint(ms) {
     let target = ends.findIndex(end => ms < end);
     if (target < 0) target = ends.length - 1;
     if (target === drawn) return;
+    image ??= ctx.createImageData(reader.width, reader.height);
     if (target < drawn) { drawn = -1; previous = undefined; image.data.fill(0); }
     while (drawn < target) {
       const last = frames[drawn];
@@ -59,7 +75,17 @@ async function controlGif(img) {
   // Preserve the original image's accessible name, dimensions and responsive layout.
   const surface = document.createElement('div');
   surface.style.cssText = 'position:relative;min-width:0';
-  img.before(surface); surface.append(img, canvas);
+  // Select an inert sizing image: the browser must not run a second, hidden GIF
+  // decoder underneath the canvas. Keep the original src, alt and image styles.
+  const existing = img.parentElement?.tagName === 'PICTURE' ? img.parentElement : null;
+  const picture = existing ?? document.createElement('picture');
+  const spacer = document.createElement('source');
+  spacer.srcset = 'data:image/svg+xml,' + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="' + reader.width + '" height="' + reader.height + '"/>');
+  (existing ?? img).before(surface);
+  if (!existing) picture.append(img);
+  picture.prepend(spacer);
+  surface.append(picture, canvas);
   canvas.setAttribute('aria-hidden','true');
   canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none';
   img.style.opacity = '0';
@@ -77,39 +103,33 @@ async function controlGif(img) {
     }
   }
   function sync() {
-    paint(time);
+    if (visible) paint(time);
     update({frame: Math.round(time), start: 0, end: duration, fps: 1000, playing, rate});
   }
   function tick(now) {
     raf = 0; advance(now); sync(); schedule();
   }
   function schedule() {
-    if (playing && visible && !document.hidden) { if (!raf) raf = requestAnimationFrame(tick); }
+    if (playing && visible) { if (!raf) raf = requestAnimationFrame(tick); }
     else { cancelAnimationFrame(raf); raf = 0; last = 0; }
   }
   const update = addBar(surface, {
     toggle() { playing = !playing; if (playing && time >= duration) { time = 0; repeats = 0; } sync(); schedule(); },
     seek(ms) { playing = false; time = ms; sync(); schedule(); },
     rate(value) { if (playing && last) advance(performance.now()); rate = value; sync(); schedule(); }
-  });
+  }, controls);
   sync();
-  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; schedule(); }).observe(surface);
-  document.addEventListener('visibilitychange', schedule);
+  observePlaybackVisibility(surface, shown => { visible = shown; if (shown) sync(); schedule(); });
 }
 
 export function enhanceAnimations(media) {
   for (const item of media) {
-    if (item.closest('[data-crimate-controls="hidden"]')) {
-      if (item instanceof HTMLVideoElement) item.controls = false;
-      continue;
-    }
+    const controls = !item.closest('[data-crimate-controls="hidden"]');
     if (item instanceof HTMLVideoElement) {
-      const ready = () => { if (Number.isFinite(item.duration) && item.duration > 0) controlVideo(item); };
-      if (item.readyState >= 1) ready();
-      else item.addEventListener('loadedmetadata', ready, {once:true});
+      controlVideo(item, controls);
     } else if (/^data:image\/gif[;,]|\.gif(?:[?#]|$)/i.test(item.currentSrc || item.src)) {
       // An inaccessible or corrupt source keeps the browser's original image.
-      controlGif(item).catch(() => {});
+      controlGif(item, controls).catch(() => {});
     }
   }
 }

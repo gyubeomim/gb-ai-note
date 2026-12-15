@@ -2,21 +2,31 @@
 export function createAnimationBar(host, actions, links = {}) {
   const root = host.attachShadow({ mode: 'open' });
   root.innerHTML = `<style>
-    :host{display:block;min-width:0;color:#27394a;font:500 13px/1.3 Pretendard,system-ui,sans-serif}
-    *{box-sizing:border-box} .row{display:flex;align-items:center;justify-content:flex-end;gap:6px;min-height:32px;padding:2px 4px}
-    button,select,.action{font:inherit;color:inherit;cursor:pointer;background:#fff;border:1px solid #aebbc5;border-radius:6px;height:28px}
-    button,.action{display:grid;place-items:center;flex:none;width:30px;padding:3px}
-    .links{display:flex;gap:4px;border-inline-start:1px solid #c5cfd6;padding-inline-start:5px} svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
-    .action:hover,button:hover,button[aria-expanded=true]{background:#e9f1f5} :focus-visible{outline:2px solid #146d90;outline-offset:1px}
-    .panel{display:flex;align-items:center;gap:6px;max-width:30rem;min-width:0;flex:1;color:#24394a;background:#f5f8fa;border-radius:7px;padding:2px 4px}
-    [hidden]{display:none!important} input{accent-color:#246981;flex:1;min-width:24px;width:5em;margin:0}
-    output{font-variant-numeric:tabular-nums;white-space:nowrap} select{padding:0 2px}
-    @media(max-width:440px){.panel:has(.links:not([hidden])) .total{display:none}}
-    @media(max-width:300px){.row,.panel{gap:2px}.total{display:none}}
+    :host{display:block;container-type:inline-size;min-width:0;color:#27394a;font:500 12px/1.25 Pretendard,system-ui,sans-serif}
+    *{box-sizing:border-box}
+    .row,.panel,.links{display:flex;flex-flow:row nowrap;align-items:center}
+    .row{justify-content:flex-end;gap:4px;min-height:30.4px;padding:2px 4px}
+    .panel{flex:1 1 0;min-width:0;gap:6px;padding:2px 4px;border-radius:6px;background:#f5f8fa}
+    button,select,.action{flex:none;height:22.4px;margin:0;border:1px solid #aebbc5;border-radius:5px;background:white;color:inherit;font:inherit;cursor:pointer}
+    button,.action{display:grid;place-items:center;width:24px;padding:0}
+    svg{width:12.8px;height:12.8px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+    #play svg{fill:currentColor;stroke:none}
+    .links{flex:none;gap:3px;border-inline-start:1px solid #c5cfd6;padding-inline-start:4px}
+    .action:hover,button:hover,button[aria-expanded=true]{background:#e9f1f5}
+    :focus-visible{outline:2px solid #146d90;outline-offset:1px}
+    [hidden]{display:none!important}
+    input{flex:1 1 0;width:0;min-width:0;margin:0;accent-color:#246981;cursor:pointer}
+    output{flex:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+    .rate{position:relative;display:flex;flex:none}
+    .rate::after{content:"";position:absolute;right:5px;top:8px;width:4px;height:4px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg);pointer-events:none}
+    select{appearance:none;width:43px;padding:0 11px 0 4px;font-size:11px}
+    @container(max-width:360px){.panel{gap:4px}.total{display:none}}
+    @container(max-width:315px){.panel,.row{gap:3px}.links{gap:2px}}
+    @container(max-width:265px){output{display:none}.row,.panel{gap:2px}}
   </style><div class="row"><div id="panel" class="panel" role="group" aria-label="애니메이션 재생 설정" hidden>
-    <button type="button" id="play"></button><input type="range" min="0" max="0" step="1" value="0" aria-label="재생 위치">
+    <button type="button" id="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path/></svg></button><input type="range" min="0" max="0" step="1" value="0" aria-label="재생 위치">
     <output aria-live="off"><span id="time"></span><span class="total"></span></output>
-    <select aria-label="재생 속도">${[0.25,0.5,1,1.5,2].map(n => '<option value="'+n+'"'+(n===1?' selected':'')+'>'+n+'×</option>').join('')}</select>
+    <span class="rate"><select aria-label="재생 속도">${[0.25,0.5,1,1.5,2].map(n => '<option value="'+n+'"'+(n===1?' selected':'')+'>'+n+'×</option>').join('')}</select></span>
     <span class="links" hidden>
       <a class="action" id="large" aria-label="그림 크게 열기" title="그림 크게 열기" target="_blank" rel="noopener" hidden>
         <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg>
@@ -55,7 +65,7 @@ export function createAnimationBar(host, actions, links = {}) {
     if (lastPlaying !== playing) {
       const label = playing ? '일시 정지' : '재생';
       play.title = label; play.setAttribute('aria-label', label);
-      play.textContent = playing ? 'Ⅱ' : '▶';
+      play.querySelector('path').setAttribute('d', playing ? 'M3 2h4v12H3zM9 2h4v12H9z' : 'M4 2l9 6-9 6z');
       lastPlaying = playing;
     }
     slider.min = String(start); slider.max = String(end); slider.value = String(Math.round(frame));
@@ -64,4 +74,20 @@ export function createAnimationBar(host, actions, links = {}) {
     time.textContent = elapsed; total.textContent = ' / '+((end-start)/fps).toFixed(1)+'초';
     speed.value = String(rate);
   };
+}
+
+// With an implicit root, the intersection is also clipped by ancestor iframe viewports.
+export function observePlaybackVisibility(element, changed) {
+  let intersects = false, visible = false;
+  function sync() {
+    const next = intersects && !document.hidden;
+    if (next !== visible) { visible = next; changed(next); }
+  }
+  const observer = new IntersectionObserver(([entry]) => {
+    intersects = entry.isIntersecting && entry.intersectionRatio > 0;
+    sync();
+  }, { threshold: [0, 0.001] });
+  observer.observe(element);
+  document.addEventListener('visibilitychange', sync);
+  return () => { observer.disconnect(); document.removeEventListener('visibilitychange', sync); };
 }

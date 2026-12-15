@@ -19,11 +19,10 @@ deck "같은 광선 위의 점" {
     sequence travel fps 30 range 0f 102f objects walk-point walk-name end
     on start control run click { set explored false set depth 2 set guiding true restart travel }
     on finish sequence travel complete { set depth 6 set guiding false set explored true }
-    on move control drag change { set depth event-value set explored true }
+    on move control drag change { stop travel set guiding false set depth event-value set explored true }
     on rewind control home click { stop travel set explored false set guiding false set depth 2 }
 
     bind drag value state depth
-    bind drag enabled equal state guiding false
     bind walk-point visible state guiding
     bind walk-name visible state guiding
     bind touch-point opacity 1
@@ -105,8 +104,8 @@ deck "같은 광선 위의 점" {
       text name space-value at 82.667 890.667 size 846.667 82.667 { z 48 content "P = Z (0.5, 0.25, 1)" font "Malgun Gothic, Pretendard, sans-serif" 49.333 #192f40 left font-weight 700 fill transparent stroke transparent 0 solid  }
       text name relation at 85.333 1002.667 size 753.333 48 { z 49 content "정규화 영상 좌표  (u, v) = (X/Z, Y/Z)" font "Malgun Gothic, Pretendard, sans-serif" 28 #506575 left font-weight 400 fill transparent stroke transparent 0 solid  }
       text name action-hint at 888 852 size 942.667 62.667 { z 50 content "주황색 점을 광선 위에서 끌어 보세요." font "Malgun Gothic, Pretendard, sans-serif" 33.333 #192f40 left font-weight 600 fill transparent stroke transparent 0 solid  }
-      rect name play at 889.333 936 size 226.667 81.333 { z 51 fill #087e75 stroke transparent 0 solid radius 16 text "움직임 보기" font "Malgun Gothic, Pretendard, sans-serif" 30.667 #ffffff center valign middle font-weight 600 }
-      rect name reset at 1136 936 size 205.333 81.333 { z 52 fill #e6ede9 stroke transparent 0 solid radius 16 text "처음으로" font "Malgun Gothic, Pretendard, sans-serif" 30.667 #192f40 center valign middle font-weight 600 }
+      rect name play at 934.666 944.133 size 181.334 65.067 { z 51 fill #087e75 stroke transparent 0 solid radius 12.8 text "움직임 보기" font "Malgun Gothic, Pretendard, sans-serif" 24.534 #ffffff center valign middle font-weight 600 }
+      rect name reset at 1136 944.133 size 164.266 65.067 { z 52 fill #e6ede9 stroke transparent 0 solid radius 12.8 text "처음으로" font "Malgun Gothic, Pretendard, sans-serif" 24.534 #192f40 center valign middle font-weight 600 }
       rect name drag-surface at 472 416 size 618.667 189.333 { z 53 fill transparent stroke transparent 0 solid  }
     }
     animate {
