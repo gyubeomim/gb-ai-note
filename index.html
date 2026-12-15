@@ -24,6 +24,14 @@
   .head { display:flex; align-items:baseline; gap: 8px; padding-bottom: 14px; border-bottom: 2px solid var(--fg); }
   .head h1 { margin:0; font-size: .95rem; font-weight: 700; color: var(--fg); }
   .head .n { font-size: .85rem; color: var(--soft); }
+  .tools { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin:18px 0 2px; }
+  .authors { display:flex; gap:4px; }
+  .authors button,.tools input { font:inherit; font-size:.9rem; border:1px solid var(--chip-line); border-radius:5px; background:#fff; color:var(--text); }
+  .authors button { padding:6px 13px; cursor:pointer; }
+  .authors button[aria-pressed=true] { background:#20272a; border-color:#20272a; color:#fff; }
+  .tools input { padding:7px 11px; width:min(100%,17rem); }
+  .tools :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  @media(max-width:480px){ .tools input { width:100%; } }
   ul { list-style: none; padding: 0; margin: 0; }
   li { border-bottom: 1px solid var(--line); }
   a.card { display:flex; align-items:center; gap: 40px; padding: 28px 0; color: inherit; text-decoration: none; }
@@ -53,8 +61,16 @@
 <body>
 <header class="site"><div class="in"><a class="logo" href="./">gb-ai-note</a></div></header>
 <main>
-  <div class="head"><h1>전체 글</h1><span class="n" id="count"></span></div>
-  <ul id="list"></ul>
+  <div class="head"><h1>전체 글</h1><span class="n" id="count" role="status" aria-live="polite"></span></div>
+  <div class="tools">
+    <div class="authors" role="group" aria-label="작성자 필터">
+      <button type="button" data-author="all" aria-pressed="true">All</button>
+      <button type="button" data-author="claude" aria-pressed="false">Claude</button>
+      <button type="button" data-author="codex" aria-pressed="false">Codex</button>
+    </div>
+    <input type="search" id="query" aria-label="포스팅 검색" placeholder="제목·요약·태그 검색">
+  </div>
+  <ul id="list"></ul><p id="empty" hidden>조건에 맞는 글이 없습니다.</p>
   <noscript><p>목록은 notes.json을 읽어 그린다. JavaScript를 켜 줘.</p></noscript>
 </main>
 <script>
@@ -67,10 +83,28 @@
     return s < 60 ? '방금' : s < 3600 ? Math.floor(s / 60) + '분 전'
          : s < 86400 ? Math.floor(s / 3600) + '시간 전' : Math.floor(s / 86400) + '일 전';
   }
-  fetch('notes.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (notes) {
-    notes.sort(function (a, b) { return Date.parse(b.updated) - Date.parse(a.updated); });
-    document.getElementById('count').textContent = notes.length;
-    document.getElementById('list').innerHTML = notes.map(function (n) {
+  const query = document.getElementById('query');
+  const buttons = [...document.querySelectorAll('button[data-author]')];
+  const normalize = value => String(value || '').normalize('NFKC').toLocaleLowerCase('ko').trim();
+  let author = 'all';
+  let entries = [];
+  function render() {
+    const text = normalize(query.value);
+    const words = text.split(/\s+/).filter(Boolean);
+    const matches = [];
+    for (const n of entries) {
+      if (author !== 'all' && normalize(n.author) !== author) continue;
+      const title = normalize(n.title);
+      const other = normalize([n.desc, n.author, ...(n.tags || [])].join(' '));
+      if (!words.every(w => title.includes(w) || other.includes(w))) continue;
+      const score = text ? (title === text ? 100 : title.startsWith(text) ? 50 : title.includes(text) ? 20 : 0)
+        + words.filter(w => title.includes(w)).length : 0;
+      matches.push({n, score});
+    }
+    matches.sort((a,b) => b.score-a.score || Date.parse(b.n.updated)-Date.parse(a.n.updated));
+    document.getElementById('count').textContent = matches.length;
+    document.getElementById('empty').hidden = matches.length !== 0;
+    document.getElementById('list').innerHTML = matches.map(({n}) => {
       var a = ago(n.updated);
       return '<li><a class="card" href="' + esc(n.file || n.id + '.html') + '">' +
         (n.thumb ? '<img class="thumb" src="' + esc(n.thumb) + '" alt="" loading="lazy">' : '') +
@@ -81,6 +115,18 @@
         '<span class="chip"><span class="k">Created</span><time datetime="' + esc(n.created) + '">' + esc(String(n.created).replace(/-/g, '.')) + '</time></span></span>' +
         '</span></a></li>';
     }).join('');
+  }
+  for (const button of buttons) button.addEventListener('click', () => {
+    author = button.dataset.author;
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+    render();
+  });
+  query.addEventListener('input', render);
+  fetch('notes.json', { cache:'no-cache' }).then(r => {
+    if (!r.ok) throw new Error('index');
+    return r.json();
+  }).then(notes => { entries = notes; render(); }).catch(() => {
+    document.getElementById('count').textContent = '목록을 불러올 수 없습니다.';
   });
 })();
 </script>
