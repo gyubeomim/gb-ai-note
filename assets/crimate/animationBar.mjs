@@ -66,7 +66,7 @@ export function createAnimationBar(host, actions, links = {}) {
     .rate::after{content:"";position:absolute;right:5px;top:8px;width:4px;height:4px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg);pointer-events:none}
     select{appearance:none;width:43px;padding:0 11px 0 4px;font-size:11px}
     @container(max-width:360px){.panel{gap:4px}.total{display:none}}
-    @container(max-width:335px){output{display:none}.panel,.row{gap:3px}.links{gap:2px}}
+    @container(max-width:335px){output{display:none}.panel,.row{gap:2px}.links{gap:2px;padding-inline-start:3px}#auto{gap:2px;padding-inline:2px}}
     @container(max-width:265px){output{display:none}.row,.panel{gap:2px}}
   </style><div class="row"><div id="panel" class="panel" role="group" aria-label="애니메이션 재생 설정" hidden>
     <button type="button" id="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path/></svg></button><input type="range" min="0" max="0" step="1" value="0" aria-label="재생 위치">
