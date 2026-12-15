@@ -1,0 +1,83 @@
+crim 0.1
+
+deck "vins-bearing" {
+  slide figure "Visual residual on the unit sphere" {
+    scene {
+      canvas #ffffff size 480 330
+      text name heading at 20 8 size 440 32 { z 1 content "단위 구면에서의 visual residual" font "Pretendard, sans-serif" 24 #1b3446 left valign middle text-padding 0 font-weight 600 fill transparent stroke transparent 0 solid }
+      text name subhead at 20 43 size 442 26 { z 2 content "관측 방향을 고정하고 예측 방향을 가까이 옮겨 보자." font "Pretendard, sans-serif" 16 #536b7b left valign middle text-padding 0 font-weight 400 fill transparent stroke transparent 0 solid }
+      draw name sphere at 31.983 117.000 size 203.795 50.724 { z 3 stroke #aabac5 2 solid stroke-cap round points 0.00000 0.71905, 0.01836 0.65495, 0.03726 0.59345, 0.05668 0.53465, 0.07660 0.47860, 0.09700 0.42538, 0.11785 0.37506, 0.13912 0.32768, 0.16079 0.28332, 0.18283 0.24203, 0.20522 0.20385, 0.22792 0.16883, 0.25092 0.13702, 0.27418 0.10845, 0.29767 0.08316, 0.32137 0.06117, 0.34524 0.04253, 0.36926 0.02724, 0.39340 0.01534, 0.41763 0.00682, 0.44192 0.00171, 0.46624 0.00000, 0.49055 0.00171, 0.51484 0.00682, 0.53907 0.01534, 0.56321 0.02724, 0.58723 0.04253, 0.61110 0.06117, 0.63480 0.08316, 0.65829 0.10845, 0.68155 0.13702, 0.70455 0.16883, 0.72725 0.20385, 0.74964 0.24203, 0.77168 0.28332, 0.79335 0.32768, 0.81463 0.37506, 0.83547 0.42538, 0.85587 0.47860, 0.87579 0.53465, 0.89522 0.59345, 0.91412 0.65495, 0.93247 0.71905, 0.95026 0.78570, 0.96746 0.85479, 0.98404 0.92625, 1.00000 1.00000 }
+      arrow name meas from 127.000 259.000 to 127.000 117.000 { z 4 head none stroke #14796f 3 solid }
+      arrow name plane from 46.000 117.000 to 243.000 117.000 { z 5 head none stroke #91c3b7 2 solid }
+      text name tangent at 29 80 size 195 27 { z 6 content "관측점에서의 접선 b₁" font "Pretendard, sans-serif" 15 #14796f left valign middle text-padding 0 font-weight 400 fill transparent stroke transparent 0 solid }
+      ellipse name bearing at 121.000 111.000 size 12 12 { z 7 fill #14796f stroke #ffffff 2 solid }
+      ellipse name center at 122.000 254.000 size 10 10 { z 8 fill #1b3446 stroke #ffffff 2 solid }
+      text name camera at 58 262 size 147 22 { z 9 content "카메라 중심" font "Pretendard, sans-serif" 15 #536b7b center valign middle text-padding 0 font-weight 400 fill transparent stroke transparent 0 solid }
+      rect name side at 258 92 size 200 167 { z 10 fill #f2f6fa stroke transparent 1 solid radius 8 }
+      text name pred-lab at 273 105 size 176 24 { z 11 content "예측 − 관측" font "Pretendard, sans-serif" 18 #ad531c left valign middle text-padding 0 font-weight 600 fill transparent stroke transparent 0 solid }
+      text name e-lab at 273 156 size 170 21 { z 12 content "접평면 성분 (w₁, w₂)" font "Pretendard, sans-serif" 15 #536b7b left valign middle text-padding 0 font-weight 400 fill transparent stroke transparent 0 solid }
+      arrow name ray-0 from 127.000 259.000 to 198.000 136.024 { z 13 head none stroke #ad531c 1.8 solid }
+      ellipse name point-0 at 193.000 131.024 size 10 10 { z 14 fill #ad531c stroke #ffffff 2 solid }
+      text name angle-0 at 273 133 size 175 21 { z 15 content "방향 차이   30°" font "Pretendard, sans-serif" 15 #1b3446 left valign middle text-padding 0 font-weight 400 fill transparent stroke transparent 0 solid }
+      text name err-0 at 273 181 size 181 40 { z 16 content "(0.50, 0)" font "Pretendard, sans-serif" 22 #215fa2 left valign middle text-padding 0 font-weight 600 fill transparent stroke transparent 0 solid }
+      arrow name proj-0 from 198.000 136.024 to 198.000 117.000 { z 17 head none stroke #aabac5 1 solid }
+      arrow name w-0 from 127.000 117.000 to 198.000 117.000 { z 18 head none stroke #215fa2 4 solid }
+      arrow name ray-1 from 127.000 259.000 to 175.567 125.564 { z 19 head none stroke #ad531c 1.8 solid }
+      ellipse name point-1 at 170.567 120.564 size 10 10 { z 20 fill #ad531c stroke #ffffff 2 solid }
+      text name angle-1 at 273 133 size 175 21 { z 21 content "방향 차이   20°" font "Pretendard, sans-serif" 15 #1b3446 left valign middle text-padding 0 font-weight 400 fill transparent stroke transparent 0 solid }
+      text name err-1 at 273 181 size 181 40 { z 22 content "(0.34, 0)" font "Pretendard, sans-serif" 22 #215fa2 left valign middle text-padding 0 font-weight 600 fill transparent stroke transparent 0 solid }
+      arrow name proj-1 from 175.567 125.564 to 175.567 117.000 { z 23 head none stroke #aabac5 1 solid }
+      arrow name w-1 from 127.000 117.000 to 175.567 117.000 { z 24 head none stroke #215fa2 4 solid }
+      arrow name ray-2 from 127.000 259.000 to 151.658 119.157 { z 25 head none stroke #ad531c 1.8 solid }
+      ellipse name point-2 at 146.658 114.157 size 10 10 { z 26 fill #ad531c stroke #ffffff 2 solid }
+      text name angle-2 at 273 133 size 175 21 { z 27 content "방향 차이   10°" font "Pretendard, sans-serif" 15 #1b3446 left valign middle text-padding 0 font-weight 400 fill transparent stroke transparent 0 solid }
+      text name err-2 at 273 181 size 181 40 { z 28 content "(0.17, 0)" font "Pretendard, sans-serif" 22 #215fa2 left valign middle text-padding 0 font-weight 600 fill transparent stroke transparent 0 solid }
+      arrow name proj-2 from 151.658 119.157 to 151.658 117.000 { z 29 head none stroke #aabac5 1 solid }
+      arrow name w-2 from 127.000 117.000 to 151.658 117.000 { z 30 head none stroke #215fa2 4 solid }
+      arrow name ray-3 from 127.000 259.000 to 127.000 117.000 { z 31 head none stroke #ad531c 1.8 solid }
+      ellipse name point-3 at 122.000 112.000 size 10 10 { z 32 fill #ad531c stroke #ffffff 2 solid }
+      text name angle-3 at 273 133 size 175 21 { z 33 content "방향 차이   0°" font "Pretendard, sans-serif" 15 #1b3446 left valign middle text-padding 0 font-weight 400 fill transparent stroke transparent 0 solid }
+      text name err-3 at 273 181 size 181 40 { z 34 content "(0.00, 0)" font "Pretendard, sans-serif" 22 #215fa2 left valign middle text-padding 0 font-weight 600 fill transparent stroke transparent 0 solid }
+      text name units at 270 226 size 180 22 { z 35 content "w₁ = sin θ" font "Pretendard, sans-serif" 16 #215fa2 left valign middle text-padding 0 font-weight 400 fill transparent stroke transparent 0 solid }
+      text name note at 20 295 size 440 24 { z 36 content "이 단면에서 두 번째 접선 방향 성분 w₂는 0이다." font "Pretendard, sans-serif" 16 #1b3446 center valign middle text-padding 0 font-weight 400 fill transparent stroke transparent 0 solid }
+    }
+    animate {
+      @fps 30
+      @range 0f 188f
+      animate ray-0.opacity 1 -> 0 from 31f to 34f ease linear
+      animate point-0.opacity 1 -> 0 from 31f to 34f ease linear
+      animate angle-0.opacity 1 -> 0 from 31f to 34f ease linear
+      animate err-0.opacity 1 -> 0 from 31f to 34f ease linear
+      animate proj-0.opacity 1 -> 0 from 31f to 34f ease linear
+      animate w-0.opacity 1 -> 0 from 31f to 34f ease linear
+      animate ray-1.opacity 0 -> 1 from 34f to 37f ease linear
+      animate point-1.opacity 0 -> 1 from 34f to 37f ease linear
+      animate angle-1.opacity 0 -> 1 from 34f to 37f ease linear
+      animate err-1.opacity 0 -> 1 from 34f to 37f ease linear
+      animate proj-1.opacity 0 -> 1 from 34f to 37f ease linear
+      animate w-1.opacity 0 -> 1 from 34f to 37f ease linear
+      animate ray-1.opacity 1 -> 0 from 68f to 71f ease linear
+      animate point-1.opacity 1 -> 0 from 68f to 71f ease linear
+      animate angle-1.opacity 1 -> 0 from 68f to 71f ease linear
+      animate err-1.opacity 1 -> 0 from 68f to 71f ease linear
+      animate proj-1.opacity 1 -> 0 from 68f to 71f ease linear
+      animate w-1.opacity 1 -> 0 from 68f to 71f ease linear
+      animate ray-2.opacity 0 -> 1 from 71f to 74f ease linear
+      animate point-2.opacity 0 -> 1 from 71f to 74f ease linear
+      animate angle-2.opacity 0 -> 1 from 71f to 74f ease linear
+      animate err-2.opacity 0 -> 1 from 71f to 74f ease linear
+      animate proj-2.opacity 0 -> 1 from 71f to 74f ease linear
+      animate w-2.opacity 0 -> 1 from 71f to 74f ease linear
+      animate ray-2.opacity 1 -> 0 from 105f to 108f ease linear
+      animate point-2.opacity 1 -> 0 from 105f to 108f ease linear
+      animate angle-2.opacity 1 -> 0 from 105f to 108f ease linear
+      animate err-2.opacity 1 -> 0 from 105f to 108f ease linear
+      animate proj-2.opacity 1 -> 0 from 105f to 108f ease linear
+      animate w-2.opacity 1 -> 0 from 105f to 108f ease linear
+      animate ray-3.opacity 0 -> 1 from 108f to 111f ease linear
+      animate point-3.opacity 0 -> 1 from 108f to 111f ease linear
+      animate angle-3.opacity 0 -> 1 from 108f to 111f ease linear
+      animate err-3.opacity 0 -> 1 from 108f to 111f ease linear
+    }
+  }
+}

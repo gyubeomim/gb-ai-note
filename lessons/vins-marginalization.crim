@@ -1,0 +1,44 @@
+crim 0.1
+
+deck "vins-marginalization" {
+  slide figure "Marginalization" {
+    scene {
+      canvas #ffffff size 480 330
+      text name heading at 20 8 size 440 32 { z 1 content "오래된 상태를 제거하면 무엇이 남을까?" font "Pretendard, sans-serif" 24 #1b3446 left valign middle text-padding 0 font-weight 600 fill transparent stroke transparent 0 solid }
+      text name subhead at 20 43 size 442 26 { z 2 content "세 위치 x₀, x₁, x₂ 사이의 상대 거리만 관측한 1차원 예제" font "Pretendard, sans-serif" 16 #536b7b left valign middle text-padding 0 font-weight 400 fill transparent stroke transparent 0 solid }
+      arrow name edge01 from 239.000 104.000 to 87.000 218.000 { z 3 head none stroke #ad531c 3 solid }
+      arrow name edge02 from 239.000 104.000 to 391.000 218.000 { z 4 head none stroke #ad531c 3 solid }
+      text name r01 at 46 132 size 120 24 { z 5 content "x₁ − x₀ ≈ 1 m" font "Pretendard, sans-serif" 16 #ad531c left valign middle text-padding 0 font-weight 400 fill transparent stroke transparent 0 solid }
+      text name r02 at 309 132 size 140 24 { z 6 content "x₂ − x₀ ≈ 3 m" font "Pretendard, sans-serif" 16 #ad531c left valign middle text-padding 0 font-weight 400 fill transparent stroke transparent 0 solid }
+      ellipse name x0 at 221.000 86.000 size 36 36 { z 7 fill #ad531c stroke #ffffff 2 solid }
+      text name x0name at 221 89 size 36 30 { z 8 content "x₀" font "Pretendard, sans-serif" 18 #ffffff center valign middle text-padding 0 font-weight 600 fill transparent stroke transparent 0 solid }
+      ellipse name x1 at 69.000 200.000 size 36 36 { z 9 fill #215fa2 stroke #ffffff 2 solid }
+      text name x1name at 69 203 size 36 30 { z 10 content "x₁" font "Pretendard, sans-serif" 18 #ffffff center valign middle text-padding 0 font-weight 600 fill transparent stroke transparent 0 solid }
+      ellipse name x2 at 373.000 200.000 size 36 36 { z 11 fill #215fa2 stroke #ffffff 2 solid }
+      text name x2name at 373 203 size 36 30 { z 12 content "x₂" font "Pretendard, sans-serif" 18 #ffffff center valign middle text-padding 0 font-weight 600 fill transparent stroke transparent 0 solid }
+      arrow name prior-edge from 106.000 218.000 to 372.000 218.000 { z 13 head none stroke #14796f 4 solid }
+      rect name prior-box at 186 196 size 108 41 { z 14 fill #e2f1ed stroke #8bb9ac 1 solid radius 8 }
+      text name prior-label at 189 200 size 102 32 { z 15 content "prior" font "Pretendard, sans-serif" 18 #14796f center valign middle text-padding 0 font-weight 600 fill transparent stroke transparent 0 solid }
+      text name delta at 108 144 size 263 30 { z 16 content "x₂ − x₁ ≈ 2 m" font "Pretendard, sans-serif" 23 #14796f center valign middle text-padding 0 font-weight 600 fill transparent stroke transparent 0 solid }
+      rect name footer at 20 262 size 440 52 { z 17 fill #f1f5f8 stroke transparent 1 solid radius 8 }
+      text name initial at 27 269 size 427 37 { z 18 content "두 관측은 x₀를 공유한다." font "Pretendard, sans-serif" 17 #536b7b center valign middle text-padding 0 font-weight 400 fill transparent stroke transparent 0 solid }
+      text name remaining at 27 269 size 427 37 { z 19 content "남은 두 상태의 상대 거리 정보가 prior에 담긴다." font "Pretendard, sans-serif" 17 #14796f center valign middle text-padding 0 font-weight 600 fill transparent stroke transparent 0 solid }
+    }
+    animate {
+      @fps 30
+      @range 0f 188f
+      animate edge01.opacity 1 -> 0 from 56f to 82f ease linear
+      animate edge02.opacity 1 -> 0 from 56f to 82f ease linear
+      animate r01.opacity 1 -> 0 from 56f to 82f ease linear
+      animate r02.opacity 1 -> 0 from 56f to 82f ease linear
+      animate x0.opacity 1 -> 0 from 56f to 82f ease linear
+      animate x0name.opacity 1 -> 0 from 56f to 82f ease linear
+      animate prior-edge.opacity 0 -> 1 from 81f to 103f ease linear
+      animate prior-box.opacity 0 -> 1 from 81f to 103f ease linear
+      animate prior-label.opacity 0 -> 1 from 81f to 103f ease linear
+      animate delta.opacity 0 -> 1 from 81f to 103f ease linear
+      animate initial.opacity 1 -> 0 from 54f to 64f ease linear
+      animate remaining.opacity 0 -> 1 from 84f to 103f ease linear
+    }
+  }
+}

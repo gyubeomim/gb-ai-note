@@ -1,0 +1,82 @@
+crim 0.1
+
+deck "vins-preintegration" {
+  slide figure "IMU preintegration" {
+    scene {
+      canvas #ffffff size 480 330
+      text name heading at 20 8 size 440 32 { z 1 content "두 영상 사이의 IMU 샘플" font "Pretendard, sans-serif" 24 #1b3446 left valign middle text-padding 0 font-weight 600 fill transparent stroke transparent 0 solid }
+      text name subhead at 20 43 size 442 26 { z 2 content "수평 한 축 · 자세 고정 · 가속도 1 m/s²" font "Pretendard, sans-serif" 16 #536b7b left valign middle text-padding 0 font-weight 400 fill transparent stroke transparent 0 solid }
+      text name cam-a at 20 87 size 150 24 { z 3 content "카메라 k" font "Pretendard, sans-serif" 16 #215fa2 left valign middle text-padding 0 font-weight 600 fill transparent stroke transparent 0 solid }
+      text name cam-b at 306 87 size 153 24 { z 4 content "카메라 k + 1" font "Pretendard, sans-serif" 16 #215fa2 right valign middle text-padding 0 font-weight 600 fill transparent stroke transparent 0 solid }
+      arrow name axis from 48.000 132.000 to 432.000 132.000 { z 5 head none stroke #aabac5 3 solid }
+      arrow name tick-0 from 48.000 121.000 to 48.000 145.000 { z 6 head none stroke #215fa2 2 solid }
+      text name t-0 at 16 149 size 64 23 { z 7 content "0 ms" font "Pretendard, sans-serif" 15 #536b7b center valign middle text-padding 0 font-weight 400 fill transparent stroke transparent 0 solid }
+      arrow name tick-1 from 144.000 121.000 to 144.000 145.000 { z 8 head none stroke #aabac5 2 solid }
+      text name t-1 at 112 149 size 64 23 { z 9 content "10 ms" font "Pretendard, sans-serif" 15 #536b7b center valign middle text-padding 0 font-weight 400 fill transparent stroke transparent 0 solid }
+      arrow name delta-1 from 48.000 132.000 to 144.000 132.000 { z 10 head none stroke #14796f 4 solid }
+      arrow name tick-2 from 240.000 121.000 to 240.000 145.000 { z 11 head none stroke #aabac5 2 solid }
+      text name t-2 at 208 149 size 64 23 { z 12 content "20 ms" font "Pretendard, sans-serif" 15 #536b7b center valign middle text-padding 0 font-weight 400 fill transparent stroke transparent 0 solid }
+      arrow name delta-2 from 144.000 132.000 to 240.000 132.000 { z 13 head none stroke #14796f 4 solid }
+      arrow name tick-3 from 336.000 121.000 to 336.000 145.000 { z 14 head none stroke #aabac5 2 solid }
+      text name t-3 at 304 149 size 64 23 { z 15 content "30 ms" font "Pretendard, sans-serif" 15 #536b7b center valign middle text-padding 0 font-weight 400 fill transparent stroke transparent 0 solid }
+      arrow name delta-3 from 240.000 132.000 to 336.000 132.000 { z 16 head none stroke #14796f 4 solid }
+      arrow name tick-4 from 432.000 121.000 to 432.000 145.000 { z 17 head none stroke #215fa2 2 solid }
+      text name t-4 at 400 149 size 64 23 { z 18 content "40 ms" font "Pretendard, sans-serif" 15 #536b7b center valign middle text-padding 0 font-weight 400 fill transparent stroke transparent 0 solid }
+      arrow name delta-4 from 336.000 132.000 to 432.000 132.000 { z 19 head none stroke #14796f 4 solid }
+      ellipse name sample at 40.000 124.000 size 16 16 { z 20 fill #14796f stroke #ffffff 2 solid }
+      rect name values at 20 192 size 440 83 { z 21 fill #edf5f6 stroke transparent 1 solid radius 8 }
+      text name col-0 at 33 199 size 126 23 { z 22 content "누적 시간" font "Pretendard, sans-serif" 15 #536b7b center valign middle text-padding 0 font-weight 400 fill transparent stroke transparent 0 solid }
+      text name col-1 at 168 199 size 126 23 { z 23 content "속도 변화 β" font "Pretendard, sans-serif" 15 #536b7b center valign middle text-padding 0 font-weight 400 fill transparent stroke transparent 0 solid }
+      text name col-2 at 313 199 size 126 23 { z 24 content "위치 변화 α" font "Pretendard, sans-serif" 15 #536b7b center valign middle text-padding 0 font-weight 400 fill transparent stroke transparent 0 solid }
+      text name value-0-0 at 33 228 size 126 36 { z 25 content "0 ms" font "Pretendard, sans-serif" 22 #14796f center valign middle text-padding 0 font-weight 600 fill transparent stroke transparent 0 solid }
+      text name value-0-1 at 168 228 size 126 36 { z 26 content "0.00 m/s" font "Pretendard, sans-serif" 22 #14796f center valign middle text-padding 0 font-weight 600 fill transparent stroke transparent 0 solid }
+      text name value-0-2 at 313 228 size 126 36 { z 27 content "0.00 mm" font "Pretendard, sans-serif" 22 #14796f center valign middle text-padding 0 font-weight 600 fill transparent stroke transparent 0 solid }
+      text name value-1-0 at 33 228 size 126 36 { z 28 content "10 ms" font "Pretendard, sans-serif" 22 #14796f center valign middle text-padding 0 font-weight 600 fill transparent stroke transparent 0 solid }
+      text name value-1-1 at 168 228 size 126 36 { z 29 content "0.01 m/s" font "Pretendard, sans-serif" 22 #14796f center valign middle text-padding 0 font-weight 600 fill transparent stroke transparent 0 solid }
+      text name value-1-2 at 313 228 size 126 36 { z 30 content "0.05 mm" font "Pretendard, sans-serif" 22 #14796f center valign middle text-padding 0 font-weight 600 fill transparent stroke transparent 0 solid }
+      text name value-2-0 at 33 228 size 126 36 { z 31 content "20 ms" font "Pretendard, sans-serif" 22 #14796f center valign middle text-padding 0 font-weight 600 fill transparent stroke transparent 0 solid }
+      text name value-2-1 at 168 228 size 126 36 { z 32 content "0.02 m/s" font "Pretendard, sans-serif" 22 #14796f center valign middle text-padding 0 font-weight 600 fill transparent stroke transparent 0 solid }
+      text name value-2-2 at 313 228 size 126 36 { z 33 content "0.20 mm" font "Pretendard, sans-serif" 22 #14796f center valign middle text-padding 0 font-weight 600 fill transparent stroke transparent 0 solid }
+      text name value-3-0 at 33 228 size 126 36 { z 34 content "30 ms" font "Pretendard, sans-serif" 22 #14796f center valign middle text-padding 0 font-weight 600 fill transparent stroke transparent 0 solid }
+      text name value-3-1 at 168 228 size 126 36 { z 35 content "0.03 m/s" font "Pretendard, sans-serif" 22 #14796f center valign middle text-padding 0 font-weight 600 fill transparent stroke transparent 0 solid }
+      text name value-3-2 at 313 228 size 126 36 { z 36 content "0.45 mm" font "Pretendard, sans-serif" 22 #14796f center valign middle text-padding 0 font-weight 600 fill transparent stroke transparent 0 solid }
+      text name value-4-0 at 33 228 size 126 36 { z 37 content "40 ms" font "Pretendard, sans-serif" 22 #14796f center valign middle text-padding 0 font-weight 600 fill transparent stroke transparent 0 solid }
+      text name value-4-1 at 168 228 size 126 36 { z 38 content "0.04 m/s" font "Pretendard, sans-serif" 22 #14796f center valign middle text-padding 0 font-weight 600 fill transparent stroke transparent 0 solid }
+      text name value-4-2 at 313 228 size 126 36 { z 39 content "0.80 mm" font "Pretendard, sans-serif" 22 #14796f center valign middle text-padding 0 font-weight 600 fill transparent stroke transparent 0 solid }
+      text name law at 22 287 size 436 27 { z 40 content "β = aΔt,     α = ½aΔt²,     회전 변화 γ = I" font "Pretendard, sans-serif" 17 #1b3446 center valign middle text-padding 0 font-weight 400 fill transparent stroke transparent 0 solid }
+    }
+    animate {
+      @fps 30
+      @range 0f 188f
+      animate delta-1.opacity 0 -> 1 from 12f to 41f ease linear
+      animate delta-2.opacity 0 -> 1 from 42f to 71f ease linear
+      animate delta-3.opacity 0 -> 1 from 72f to 101f ease linear
+      animate delta-4.opacity 0 -> 1 from 102f to 131f ease linear
+      animate sample.x 40 -> 424 from 12f to 132f ease linear
+      animate value-0-0.opacity 1 -> 0 from 38f to 40f ease linear
+      animate value-0-1.opacity 1 -> 0 from 38f to 40f ease linear
+      animate value-0-2.opacity 1 -> 0 from 38f to 40f ease linear
+      animate value-1-0.opacity 0 -> 1 from 40f to 42f ease linear
+      animate value-1-1.opacity 0 -> 1 from 40f to 42f ease linear
+      animate value-1-2.opacity 0 -> 1 from 40f to 42f ease linear
+      animate value-1-0.opacity 1 -> 0 from 68f to 70f ease linear
+      animate value-1-1.opacity 1 -> 0 from 68f to 70f ease linear
+      animate value-1-2.opacity 1 -> 0 from 68f to 70f ease linear
+      animate value-2-0.opacity 0 -> 1 from 70f to 72f ease linear
+      animate value-2-1.opacity 0 -> 1 from 70f to 72f ease linear
+      animate value-2-2.opacity 0 -> 1 from 70f to 72f ease linear
+      animate value-2-0.opacity 1 -> 0 from 98f to 100f ease linear
+      animate value-2-1.opacity 1 -> 0 from 98f to 100f ease linear
+      animate value-2-2.opacity 1 -> 0 from 98f to 100f ease linear
+      animate value-3-0.opacity 0 -> 1 from 100f to 102f ease linear
+      animate value-3-1.opacity 0 -> 1 from 100f to 102f ease linear
+      animate value-3-2.opacity 0 -> 1 from 100f to 102f ease linear
+      animate value-3-0.opacity 1 -> 0 from 128f to 130f ease linear
+      animate value-3-1.opacity 1 -> 0 from 128f to 130f ease linear
+      animate value-3-2.opacity 1 -> 0 from 128f to 130f ease linear
+      animate value-4-0.opacity 0 -> 1 from 130f to 132f ease linear
+      animate value-4-1.opacity 0 -> 1 from 130f to 132f ease linear
+      animate value-4-2.opacity 0 -> 1 from 130f to 132f ease linear
+    }
+  }
+}
