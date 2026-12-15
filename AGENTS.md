@@ -39,6 +39,12 @@ https://gyubeomim.github.io/gb-ai-note/ 에 올라가는 공부 노트 모음이
 4. 커밋하고 `main`과 `gh-pages`에 같은 커밋을 push한다: `git push origin main main:gh-pages`
    - 두 브랜치는 항상 같은 커밋이어야 한다. `gh-pages`에만 올리면 다음 사람이 `main`에서 작업할 때 그 노트가 빠질 수 있다. push 전에 `git fetch origin` 후 `origin/gh-pages`에 `main`에 없는 커밋이 있으면 먼저 `main`에 merge한다.
 
+글 본문이나 목록을 수정한 뒤에는 게시 전에 `python3 tools/build-search-index.py`로 본문 검색 색인을 갱신한다. 제목·요약·태그는 `notes.json`에서 직접 검색한다.
+
+## Crimate 테스트
+
+Crimate 제작 실험은 고정 글 `crimate-test.html`에 절과 앵커를 추가한다. 제목은 “Crimate 테스트”로 유지하고 같은 목차 항목의 `updated`를 갱신한다. 제작자 전용 실험은 완성 미디어와 조작 UI, 검증 수치만 공개한다.
+
 ## 디자인 (사용자가 정함)
 
 - 사용자 블로그 alida.tistory.com 스킨을 따른다: 흰 바탕, Noto Sans KR, 검은 제목, 회색 본문, #e6e6e6 선.

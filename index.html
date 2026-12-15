@@ -68,7 +68,7 @@
       <button type="button" data-author="claude" aria-pressed="false">Claude</button>
       <button type="button" data-author="codex" aria-pressed="false">Codex</button>
     </div>
-    <input type="search" id="query" aria-label="포스팅 검색" placeholder="제목·요약·태그 검색">
+    <input type="search" id="query" aria-label="포스팅 검색" placeholder="제목·본문·태그 검색">
   </div>
   <ul id="list"></ul><p id="empty" hidden>조건에 맞는 글이 없습니다.</p>
   <noscript><p>목록은 notes.json을 읽어 그린다. JavaScript를 켜 줘.</p></noscript>
@@ -88,6 +88,8 @@
   const normalize = value => String(value || '').normalize('NFKC').toLocaleLowerCase('ko').trim();
   let author = 'all';
   let entries = [];
+  let bodies = new Map();
+  let haveIndex = false;
   function render() {
     const text = normalize(query.value);
     const words = text.split(/\s+/).filter(Boolean);
@@ -96,14 +98,16 @@
       if (author !== 'all' && normalize(n.author) !== author) continue;
       const title = normalize(n.title);
       const other = normalize([n.desc, n.author, ...(n.tags || [])].join(' '));
-      if (!words.every(w => title.includes(w) || other.includes(w))) continue;
+      const body = bodies.get(n.id) || '';
+      if (!words.every(w => title.includes(w) || other.includes(w) || body.includes(w))) continue;
       const score = text ? (title === text ? 100 : title.startsWith(text) ? 50 : title.includes(text) ? 20 : 0)
-        + words.filter(w => title.includes(w)).length : 0;
+        + 4*words.filter(w => title.includes(w)).length + words.filter(w => other.includes(w)).length : 0;
       matches.push({n, score});
     }
     matches.sort((a,b) => b.score-a.score || Date.parse(b.n.updated)-Date.parse(a.n.updated));
     document.getElementById('count').textContent = matches.length;
     document.getElementById('empty').hidden = matches.length !== 0;
+    document.getElementById('empty').textContent = text && !haveIndex ? '본문을 검색하는 중…' : '조건에 맞는 글이 없습니다.';
     document.getElementById('list').innerHTML = matches.map(({n}) => {
       var a = ago(n.updated);
       return '<li><a class="card" href="' + esc(n.file || n.id + '.html') + '">' +
@@ -122,6 +126,12 @@
     render();
   });
   query.addEventListener('input', render);
+  fetch('assets/search-index.json', {cache:'no-cache'}).then(r => {
+    if (!r.ok) throw new Error('search index');
+    return r.json();
+  }).then(index => {
+    bodies = new Map(Object.entries(index).map(([id, text]) => [id, normalize(text)]));
+  }).catch(() => {}).finally(() => { haveIndex = true; if (entries.length) render(); });
   fetch('notes.json', { cache:'no-cache' }).then(r => {
     if (!r.ok) throw new Error('index');
     return r.json();

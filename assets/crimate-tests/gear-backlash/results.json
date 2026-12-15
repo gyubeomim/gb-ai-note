@@ -1,0 +1,69 @@
+{
+  "fps": 30,
+  "tolerance": 3e-06,
+  "cases": [
+    {
+      "gap": 2,
+      "first": 277,
+      "last": 325,
+      "cue": 313,
+      "contact": 313,
+      "previousSeparation": 0.00033155205272862397,
+      "separation": 1.501271242589323e-06
+    },
+    {
+      "gap": 3,
+      "first": 288,
+      "last": 336,
+      "cue": 324,
+      "contact": 324,
+      "previousSeparation": 0.00037992532189358734,
+      "separation": 2.012325898860971e-06
+    },
+    {
+      "gap": 4,
+      "first": 299,
+      "last": 347,
+      "cue": 335,
+      "contact": 335,
+      "previousSeparation": 0.0003911878721520932,
+      "separation": 1.109203730061797e-06
+    },
+    {
+      "gap": 5,
+      "first": 311,
+      "last": 359,
+      "cue": 347,
+      "contact": 347,
+      "previousSeparation": 0.0008624659921050016,
+      "separation": 2.281488178155462e-06
+    },
+    {
+      "gap": 6,
+      "first": 336,
+      "last": 384,
+      "cue": 372,
+      "contact": 372,
+      "previousSeparation": 3.17744455471455e-05,
+      "separation": 8.932485254149674e-07
+    },
+    {
+      "gap": 7,
+      "first": 346,
+      "last": 394,
+      "cue": 382,
+      "contact": 382,
+      "previousSeparation": 0.002703040130225983,
+      "separation": 1.4503352969110752e-06
+    },
+    {
+      "gap": 8,
+      "first": 351,
+      "last": 399,
+      "cue": 387,
+      "contact": 387,
+      "previousSeparation": 0.0008026818592568124,
+      "separation": 2.328657840283949e-06
+    }
+  ]
+}

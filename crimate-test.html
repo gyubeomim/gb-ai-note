@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crimate 테스트</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}html:root{--gbn-sans:Pretendard,system-ui,sans-serif}
+body{margin:0;color:#273137;font:17px/1.8 Pretendard,system-ui,sans-serif}
+main{max-width:816px;margin:auto;padding:0 22px 5rem}h1{font-size:clamp(32px,5vw,42px);line-height:1.3;margin:0 0 .3em}h2{margin:2em 0 .5em;line-height:1.4}
+figure{margin:1.3em 0}figcaption,caption,.caption{font-size:.86rem;color:#53626a;text-align:center;margin:.45em}
+video,.macro{display:block;width:100%;height:auto;background:#172731}.macro{border-radius:6px}
+.lab{border:1px solid #ccd3d7;border-radius:8px;overflow:hidden}.toolbar,.transport{display:flex;align-items:center;gap:8px 12px;padding:10px 12px;flex-wrap:wrap;background:#f6f8f8}
+button,select{color:#243036;background:white;border:1px solid #a7b4b8;border-radius:5px;padding:5px 10px;font:inherit;font-size:.9rem;cursor:pointer}button:disabled{opacity:.42}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #087e75;outline-offset:2px}
+.toolbar label{font-weight:600}.toolbar output{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:650}.toolbar small{color:#56626a;font-size:.86rem}
+.transport input{flex:1;min-width:100px;accent-color:#167269}.transport button:first-child{background:#194b49;color:white;border-color:#194b49}.transport [data-step]{min-width:36px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:.35em .15em;border-bottom:1px solid #d9dfe1;text-align:center}thead{background:#f3f6f6}
+a{color:#19607b}small{font-size:.9rem}
+@media(max-width:520px){main{padding-inline:14px}body{font-size:16px}.toolbar,.transport{gap:6px;padding:8px}.transport input{flex-basis:100%;order:5}table{font-size:.88rem}}
+</style>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="assets/note.css"><script defer src="assets/note.js"></script>
+<link rel="stylesheet" href="assets/crimate/fonts/pretendard-ab267b6e6d4e6bbb.css">
+<link rel="stylesheet" href="assets/outline.css"><script defer src="assets/outline.js"></script>
+<script type="module" src="assets/crimate-tests/gear-viewer.js"></script>
+</head><body><main>
+<h1>Crimate 테스트</h1>
+<h2 id="gear-backlash">1. Gear backlash</h2>
+<p>입력 기어의 회전 방향을 바꾸면 출력 기어가 잠시 멈춘다. 두 기어의 이 사이에 있는 간극(backlash)을 지나 반대쪽 치면이 닿아야 다시 힘을 전달하기 때문이다. 간극을 바꿔 가며 Crimate의 2D 강조와 3D에서 실제로 치면이 닿는 시점을 비교해 보자.</p>
+<section role="figure" aria-labelledby="paired-caption">
+<div class="lab">
+<div class="toolbar" id="conditions" hidden>
+<label for="gap">각도 간극</label><select id="gap" aria-label="각도 간극"></select>
+<output id="position" aria-live="off">F372</output><small id="phase">첫 접촉</small>
+</div>
+<video id="gears" width="768" height="688" playsinline muted controls preload="metadata"
+  poster="assets/crimate-tests/gear-backlash/gap-6.webp" src="assets/crimate-tests/gear-backlash/gap-6.mp4"
+  aria-label="위는 금속 기어의 3D 렌더, 아래는 같은 프레임의 Crimate 2D 치형 정면도다."></video>
+<div class="transport" id="playback" hidden>
+<button type="button" id="play">구간 재생</button>
+<button type="button" data-step="-1" aria-label="이전 프레임">−1</button>
+<button type="button" data-step="1" aria-label="다음 프레임">+1</button>
+<input id="frame" type="range" step="1" aria-label="원본 프레임">
+<button type="button" id="contact">첫 접촉으로</button>
+</div></div>
+<p class="caption" id="paired-caption">Fig. 1. Gear reversal in Cycles and Crimate.</p>
+</section>
+<p>위쪽의 청동색 기어가 입력축이고 은색 기어가 출력축이다. 아래쪽은 같은 두 기어를 정면에서 확대한 그림이다. <b>첫 접촉으로</b>를 누른 다음 한 프레임 뒤로 이동해 보자. 반대쪽 치면이 처음 맞닿는 프레임에서 Crimate의 노란 테두리가 나타난다. 프레임 번호는 원본 애니메이션의 30 fps 시간축을 따른다.</p>
+<h3 id="contact-measurement">1.1. Contact measurement</h3>
+<figure><img class="macro" id="macro" loading="lazy" width="768" height="472" src="assets/crimate-tests/gear-backlash/gap-6-macro.webp" alt="반대쪽 치면이 처음 맞닿은 순간을 비스듬히 내려다본 확대 렌더"><figcaption>Fig. 2. Opposite-flank contact.</figcaption></figure>
+<p>Fig. 2처럼 비스듬히 보면 위아래 모서리의 모따기 때문에 틈이 남아 보일 수 있다. 접촉은 기어 옆면의 곧은 구간을 수평으로 잘라 측정했다. Blender가 생성한 두 메시의 단면을 매 프레임 실제 축 위치와 회전각으로 옮긴 뒤, 두 단면 사이의 최단거리 <i>d</i>를 구했다. 기존 치면이 분리된 후 <i>d</i>가 피치 반지름 <i>R</i>의 0.000003배 이하가 되는 첫 프레임을 3D 접촉으로 정했다.</p>
+<table><caption>Table 1. First contact on the source timeline.</caption><thead><tr><th scope="col">간극</th><th scope="col">2D 첫 강조</th><th scope="col">3D 첫 접촉</th><th scope="col">프레임 차이</th></tr></thead><tbody id="measurements">
+<tr><th scope="row">2°</th><td>F313</td><td>F313</td><td>0</td></tr>
+<tr><th scope="row">3°</th><td>F324</td><td>F324</td><td>0</td></tr>
+<tr><th scope="row">4°</th><td>F335</td><td>F335</td><td>0</td></tr>
+<tr><th scope="row">5°</th><td>F347</td><td>F347</td><td>0</td></tr>
+<tr><th scope="row">6°</th><td>F372</td><td>F372</td><td>0</td></tr>
+<tr><th scope="row">7°</th><td>F382</td><td>F382</td><td>0</td></tr>
+<tr><th scope="row">8°</th><td>F387</td><td>F387</td><td>0</td></tr>
+</tbody></table>
+<p>기어는 16개의 이를 가진다. 간극이 2°일 때는 F313에서, 8°일 때는 F387에서 반대쪽 치면이 닿는다. 같은 구동 곡선에서 간극을 2°에서 8°로 늘리면 접촉 시각은 74프레임, 약 2.47초 늦어진다. 회전 속도가 시간에 따라 바뀌므로 간극을 1° 늘릴 때마다 추가되는 프레임 수도 달라진다.</p>
+<p><small>각 영상은 접촉 36프레임 전부터 12프레임 후까지의 49프레임이다. 제작자 PC에서 Cycles로 렌더한 3D와 Crimate가 그린 2D를 한 영상에 담았다. <a href="assets/crimate-tests/gear-backlash/results.json">측정값 내려받기</a></small></p>
+</main></body></html>
