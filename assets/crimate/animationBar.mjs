@@ -47,7 +47,8 @@ export function createAnimationBar(host, actions, links = {}) {
     :host{display:block;container-type:inline-size;min-width:0;color:#27394a;font:500 12px/1.25 Pretendard,system-ui,sans-serif}
     *{box-sizing:border-box}
     .row,.panel,.links{display:flex;flex-flow:row nowrap;align-items:center}
-    .row{justify-content:flex-end;gap:4px;min-height:30.4px;padding:2px 4px}
+    .row{gap:4px;min-height:30.4px;padding:2px 4px}
+    #quick{margin-inline-start:4px}
     .panel{flex:1 1 0;min-width:0;gap:6px;padding:2px 4px;border-radius:6px;background:#f5f8fa}
     button,select,.action{flex:none;height:22.4px;margin:0;border:1px solid #aebbc5;border-radius:5px;background:white;color:inherit;font:inherit;cursor:pointer}
     button,.action{display:grid;place-items:center;width:24px;padding:0}
@@ -68,7 +69,12 @@ export function createAnimationBar(host, actions, links = {}) {
     @container(max-width:360px){.panel{gap:4px}.total{display:none}}
     @container(max-width:335px){output{display:none}.panel,.row{gap:2px}.links{gap:2px;padding-inline-start:3px}#auto{gap:2px;padding-inline:2px}}
     @container(max-width:265px){output{display:none}.row,.panel{gap:2px}}
-  </style><div class="row"><div id="panel" class="panel" role="group" aria-label="애니메이션 재생 설정" hidden>
+  </style><div class="row">
+  <button type="button" id="toggle" title="재생 설정" aria-label="재생 설정" aria-expanded="false" aria-controls="panel">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 6h4m5 0h7M2 14h8m5 0h3"/><circle cx="8.5" cy="6" r="2.5"/><circle cx="12.5" cy="14" r="2.5"/></svg>
+  </button><button type="button" id="quick" aria-label="애니메이션 재생" title="애니메이션 재생" hidden>
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l9 6-9 6z"/></svg>
+  </button><div id="panel" class="panel" role="group" aria-label="애니메이션 재생 설정" hidden>
     <button type="button" id="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path/></svg></button><input type="range" min="0" max="0" step="1" value="0" aria-label="재생 위치">
     <output aria-live="off"><span id="time"></span><span class="total"></span></output>
     <span class="rate"><select aria-label="재생 속도">${[0.25,0.5,1,1.5,2].map(n => '<option value="'+n+'"'+(n===1?' selected':'')+'>'+n+'×</option>').join('')}</select></span>
@@ -80,11 +86,7 @@ export function createAnimationBar(host, actions, links = {}) {
         <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>
       </a>
     </span>
-  </div><button type="button" id="quick" aria-label="애니메이션 재생" title="애니메이션 재생" hidden>
-    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l9 6-9 6z"/></svg>
-  </button><button type="button" id="toggle" title="재생 설정" aria-label="재생 설정" aria-expanded="false" aria-controls="panel">
-    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 6h4m5 0h7M2 14h8m5 0h3"/><circle cx="8.5" cy="6" r="2.5"/><circle cx="12.5" cy="14" r="2.5"/></svg>
-  </button></div>`;
+  </div></div>`;
   const toggle = root.querySelector('#toggle'), panel = root.querySelector('#panel');
   const play = root.querySelector('#play'), slider = root.querySelector('input'), speed = root.querySelector('select');
   const quick = root.querySelector('#quick'), auto = root.querySelector('#auto');
