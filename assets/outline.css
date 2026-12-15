@@ -1,0 +1,37 @@
+/* gb-ai-note 섹션 목차와 절 제목. alida.tistory.com 글(오른쪽 tocbot 목차, 24px·21px 보통 굵기 절 제목)을 따른다.
+   쓰고 싶은 노트만 assets/note.css 뒤에 붙인다(opt-in). 스크립트는 assets/outline.js.
+   outline.js가 목차에 넣은 제목에만 .gbo-h2/.gbo-h3를 붙이므로, 그림 이름표 같은 다른 h2·h3는 그대로다. */
+
+/* 절 제목: "1. Introduction", "1.1. FAST-LIO" 꼴 */
+.gbo-h2, .gbo-h3 { display: block !important; color: #000 !important; font-family: var(--gbn-sans, "Noto Sans KR", sans-serif) !important; font-weight: 400 !important; letter-spacing: 0 !important; text-wrap: balance; word-break: keep-all; }
+.gbo-h2 { font-size: 24px !important; line-height: 1.5 !important; }
+.gbo-h3 { font-size: 21px !important; line-height: 1.5 !important; }
+/* 제목 옆에 붙어 있던 출처(논문 식 번호, 학회)는 제목 아래 작은 회색 줄로 */
+.gbo-h2 .ref, .gbo-h2 .venue, .gbo-h3 .ref, .gbo-h3 .venue { display: block !important; margin: 2px 0 0 !important; font: 400 13px/1.5 var(--gbn-sans, sans-serif) !important; color: #999 !important; letter-spacing: 0 !important; }
+@media (max-width: 767px) {
+  .gbo-h2 { font-size: 20px !important; }
+  .gbo-h3 { font-size: 18px !important; }
+}
+
+/* 오른쪽 목차 */
+.gbo { display: none; position: fixed; z-index: 20; max-height: calc(100vh - 160px); overflow: auto; font: 400 12.5px/1.45 var(--gbn-sans, "Noto Sans KR", sans-serif); color: #000; scrollbar-width: thin; scrollbar-color: rgba(22, 163, 74, .45) transparent; }
+.gbo::-webkit-scrollbar { width: 3px; }
+.gbo::-webkit-scrollbar-thumb { background: rgba(22, 163, 74, .35); border-radius: 999px; }
+html.gbo-on .gbo { display: block; }
+html.gbo-on nav.toc { display: none !important; }   /* 오른쪽 목차가 보이면 위쪽 가로 목차는 숨긴다 */
+.gbo ol { list-style: none; margin: 0; padding: 0; }
+.gbo ol ol { padding-left: 12px; max-height: 0; overflow: hidden; transition: max-height .3s ease-in-out; }
+.gbo li.open > ol { max-height: 1000px; }
+.gbo a { position: relative; display: block; padding: 1px 14px 1px 13px; color: #000 !important; text-decoration: none !important; border: 0 !important; background: none !important; }
+.gbo a:hover { text-decoration: underline !important; }
+.gbo a::before { content: ""; position: absolute; left: 1px; top: .72em; width: 4px; height: 4px; border-top: 1.4px solid #16a34a; border-right: 1.4px solid #16a34a; transform: rotate(45deg); }
+.gbo a::after { content: ""; position: absolute; top: 0; bottom: 0; right: 0; width: 2px; background: #676767; }
+.gbo a.on { color: #16a34a !important; animation: gbo-blink 2s linear infinite; }
+.gbo a.on::after { background: rgba(58, 146, 255, .8); }
+.gbo .katex { font-size: 1.05em; }
+@keyframes gbo-blink { 0%, 100% { opacity: .3; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .gbo a.on { animation: none; }
+  .gbo ol ol { transition: none; }
+}
+@media print { .gbo { display: none !important; } }

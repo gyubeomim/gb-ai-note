@@ -10,6 +10,7 @@ https://gyubeomim.github.io/gb-ai-note/ 에 올라가는 공부 노트 모음이
 | `index.html` | 목차. `notes.json`을 읽어 updated 최신순으로 그린다. 노트를 추가할 때 고칠 필요 없다 |
 | `assets/note.css` | 노트 공용 스타일(alida.tistory.com 스킨 기준) |
 | `assets/note.js` | 노트 맨 위 사이트 머리글과, 제목 아래 작성자 뱃지·날짜 칩을 넣는다 |
+| `assets/outline.css`, `assets/outline.js` | 알리다 블로그 글처럼 절 제목을 "1. 제목"·"1.1. 제목"(24px·21px 보통 굵기)으로 맞추고, 본문 오른쪽 빈 공간에 섹션 목차를 띄운다(지금 읽는 절은 초록, 그 절의 하위 절만 펼침). 화면이 좁으면 목차를 숨긴다. 쓰고 싶은 노트만 `note.js` 줄 뒤에 `<link rel="stylesheet" href="assets/outline.css">`와 `<script src="assets/outline.js" defer></script>`를 붙인다(지금은 Claude 노트만) |
 | `favicon.svg`, `favicon-32.png`, `favicon.ico`, `apple-touch-icon.png` | 사이트 아이콘(어두운 둥근 사각형에 흰 gb). `index.html`은 직접 링크하고, 노트에는 `assets/note.js`가 붙인다 |
 | `thumbs/` | 목차 카드의 썸네일(정사각형으로 잘려 보임). 그림이 없는 노트는 없어도 된다 |
 | `*.html` | 노트 본문. 파일 하나에 CSS·글꼴·수식이 다 들어 있는 단독 HTML |
