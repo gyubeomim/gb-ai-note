@@ -1,0 +1,84 @@
+crim 0.1
+deck "같은 거리, 다른 속도" {
+  slide study "같은 거리, 다른 속도" {
+    scene {
+      canvas #ffffff size 1000 940
+      palette "alida-style" "alida-style" {
+        paper-source #ffffff
+        paper #ffffff
+        ink #0c0c0c
+        guide #a6a6a6
+        outline #3b3838
+        frame #2f528f
+        axr #ff0000
+        axg #00b050
+        axb #0070c0
+        face #d2d2d2
+        light #dbdbdb
+        shade #c2c2c2
+        initial #d0dcf0
+        sample #d4e0cc
+        result #fadecb
+        factor #a9c09a
+        plane #b4c7e7
+        plane_s #3b4a66
+        ray #5b7fce
+        navy #0b2a5b
+        orange #c55a11
+        red #c00000
+        yellow #fff2a8
+        arrow #bfbfbf
+      }
+      text name title at 30 22 size 940 60 { z 0 content "같은 거리, 다른 속도" font "Pretendard" 44 #0c0c0c center font-weight 400 valign middle line-height 1.16 text-padding 0 paint textColor ink #0c0c0c fill transparent stroke transparent 0 solid }
+      text name caption at 25 92 size 950 60 { z 1 content "2초 동안 같은 거리를 이동한다. 0.5초에 멈춰 보자." font "Pretendard" 34 #3b3838 center font-weight 400 valign middle line-height 1.16 text-padding 0 paint textColor outline #3b3838 fill transparent stroke transparent 0 solid }
+      text name start-label at 297 157 size 156 60 { z 2 content "출발" font "Pretendard" 34 #3b3838 center font-weight 400 valign middle line-height 1.16 text-padding 0 paint textColor outline #3b3838 fill transparent stroke transparent 0 solid }
+      rect name start at 374 220 size 2 672 { z 3 fill #a6a6a6 paint fill guide #a6a6a6 stroke transparent 0 solid }
+      text name end-label at 737 157 size 156 60 { z 4 content "도착" font "Pretendard" 34 #3b3838 center font-weight 400 valign middle line-height 1.16 text-padding 0 paint textColor outline #3b3838 fill transparent stroke transparent 0 solid }
+      rect name end at 814 220 size 2 672 { z 5 fill #a6a6a6 paint fill guide #a6a6a6 stroke transparent 0 solid }
+      text name row0 at 52 228 size 307 60 { z 6 content "등속" font "Pretendard" 34 #0c0c0c left font-weight 400 valign middle line-height 1.16 text-padding 0 paint textColor ink #0c0c0c fill transparent stroke transparent 0 solid }
+      rect name guide0 at 375 257 size 440 2 { z 7 fill #a6a6a6 paint fill guide #a6a6a6 stroke transparent 0 solid }
+      ellipse name mark0 at 359 242 size 32 32 { z 8 fill #2f528f paint fill frame #2f528f stroke transparent 0 solid }
+      text name row1 at 52 313 size 307 60 { z 9 content "가속" font "Pretendard" 34 #0c0c0c left font-weight 400 valign middle line-height 1.16 text-padding 0 paint textColor ink #0c0c0c fill transparent stroke transparent 0 solid }
+      rect name guide1 at 375 342 size 440 2 { z 10 fill #a6a6a6 paint fill guide #a6a6a6 stroke transparent 0 solid }
+      ellipse name mark1 at 359 327 size 32 32 { z 11 fill #2f528f paint fill frame #2f528f stroke transparent 0 solid }
+      text name row2 at 52 398 size 307 60 { z 12 content "감속" font "Pretendard" 34 #0c0c0c left font-weight 400 valign middle line-height 1.16 text-padding 0 paint textColor ink #0c0c0c fill transparent stroke transparent 0 solid }
+      rect name guide2 at 375 427 size 440 2 { z 13 fill #a6a6a6 paint fill guide #a6a6a6 stroke transparent 0 solid }
+      ellipse name mark2 at 359 412 size 32 32 { z 14 fill #2f528f paint fill frame #2f528f stroke transparent 0 solid }
+      text name row3 at 52 483 size 307 60 { z 15 content "가속 후 감속" font "Pretendard" 34 #0c0c0c left font-weight 400 valign middle line-height 1.16 text-padding 0 paint textColor ink #0c0c0c fill transparent stroke transparent 0 solid }
+      rect name guide3 at 375 512 size 440 2 { z 16 fill #a6a6a6 paint fill guide #a6a6a6 stroke transparent 0 solid }
+      ellipse name mark3 at 359 497 size 32 32 { z 17 fill #2f528f paint fill frame #2f528f stroke transparent 0 solid }
+      text name row4 at 52 568 size 307 60 { z 18 content "가속 · 등속 · 감속" font "Pretendard" 34 #0c0c0c left font-weight 400 valign middle line-height 1.16 text-padding 0 paint textColor ink #0c0c0c fill transparent stroke transparent 0 solid }
+      rect name guide4 at 375 597 size 440 2 { z 19 fill #a6a6a6 paint fill guide #a6a6a6 stroke transparent 0 solid }
+      ellipse name mark4 at 359 582 size 32 32 { z 20 fill #2f528f paint fill frame #2f528f stroke transparent 0 solid }
+      text name row5 at 52 653 size 307 60 { z 21 content "되튀기" font "Pretendard" 34 #0c0c0c left font-weight 400 valign middle line-height 1.16 text-padding 0 paint textColor ink #0c0c0c fill transparent stroke transparent 0 solid }
+      rect name guide5 at 375 682 size 440 2 { z 22 fill #a6a6a6 paint fill guide #a6a6a6 stroke transparent 0 solid }
+      ellipse name mark5 at 359 667 size 32 32 { z 23 fill #2f528f paint fill frame #2f528f stroke transparent 0 solid }
+      text name row6 at 52 738 size 307 60 { z 24 content "네 단계" font "Pretendard" 34 #0c0c0c left font-weight 400 valign middle line-height 1.16 text-padding 0 paint textColor ink #0c0c0c fill transparent stroke transparent 0 solid }
+      rect name guide6 at 375 767 size 440 2 { z 25 fill #a6a6a6 paint fill guide #a6a6a6 stroke transparent 0 solid }
+      ellipse name mark6 at 359 752 size 32 32 { z 26 fill #2f528f paint fill frame #2f528f stroke transparent 0 solid }
+      text name row7 at 52 823 size 307 60 { z 27 content "순간이동" font "Pretendard" 34 #0c0c0c left font-weight 400 valign middle line-height 1.16 text-padding 0 paint textColor ink #0c0c0c fill transparent stroke transparent 0 solid }
+      rect name guide7 at 375 852 size 440 2 { z 28 fill #a6a6a6 paint fill guide #a6a6a6 stroke transparent 0 solid }
+      ellipse name mark7 at 359 837 size 32 32 { z 29 fill #c55a11 paint fill orange #c55a11 stroke transparent 0 solid }
+    }
+    animate {
+      @fps 30
+      @range 0f 156f
+      animate mark0.shiftX 0 -> 440 from 0f to 60f ease linear
+      animate mark0.shiftX 440 -> 0 from 78f to 138f ease linear
+      animate mark1.shiftX 0 -> 440 from 0f to 60f ease in
+      animate mark1.shiftX 440 -> 0 from 78f to 138f ease in
+      animate mark2.shiftX 0 -> 440 from 0f to 60f ease out
+      animate mark2.shiftX 440 -> 0 from 78f to 138f ease out
+      animate mark3.shiftX 0 -> 440 from 0f to 60f ease sine-in-out
+      animate mark3.shiftX 440 -> 0 from 78f to 138f ease sine-in-out
+      animate mark4.shiftX 0 -> 440 from 0f to 60f ease cruise
+      animate mark4.shiftX 440 -> 0 from 78f to 138f ease cruise
+      animate mark5.shiftX 0 -> 440 from 0f to 60f ease back-out
+      animate mark5.shiftX 440 -> 0 from 78f to 138f ease back-out
+      animate mark6.shiftX 0 -> 440 from 0f to 60f ease steps-4
+      animate mark6.shiftX 440 -> 0 from 78f to 138f ease steps-4
+      animate mark7.shiftX 0 -> 440 from 0f to 60f ease step-end
+      animate mark7.shiftX 440 -> 0 from 78f to 138f ease step-end
+    }
+  }
+}

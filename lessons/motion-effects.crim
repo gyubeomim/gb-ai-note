@@ -1,0 +1,103 @@
+crim 0.1
+deck "등장과 강조, 퇴장" {
+  slide study "등장과 강조, 퇴장" {
+    scene {
+      canvas #ffffff size 1000 940
+      palette "alida-style" "alida-style" {
+        paper-source #ffffff
+        paper #ffffff
+        ink #0c0c0c
+        guide #a6a6a6
+        outline #3b3838
+        frame #2f528f
+        axr #ff0000
+        axg #00b050
+        axb #0070c0
+        face #d2d2d2
+        light #dbdbdb
+        shade #c2c2c2
+        initial #d0dcf0
+        sample #d4e0cc
+        result #fadecb
+        factor #a9c09a
+        plane #b4c7e7
+        plane_s #3b4a66
+        ray #5b7fce
+        navy #0b2a5b
+        orange #c55a11
+        red #c00000
+        yellow #fff2a8
+        arrow #bfbfbf
+      }
+      text name title at 30 22 size 940 60 { z 0 content "등장과 강조, 퇴장" font "Pretendard" 44 #0c0c0c center font-weight 400 valign middle line-height 1.16 text-padding 0 paint textColor ink #0c0c0c fill transparent stroke transparent 0 solid }
+      text name caption at 25 92 size 950 60 { z 1 content "원판의 크기와 위치, 투명도가 어떻게 바뀌는지 살펴보자." font "Pretendard" 34 #3b3838 center font-weight 400 valign middle line-height 1.16 text-padding 0 paint textColor outline #3b3838 fill transparent stroke transparent 0 solid }
+      ellipse name rim0 at 147 207 size 92 92 { z 2 group rotor0 fill #ffffff paint fill paper #ffffff stroke #2f528f 4 solid paint stroke frame #2f528f }
+      rect name needle0 at 191 208 size 4 45 { z 3 group rotor0 fill #2f528f paint fill frame #2f528f stroke transparent 0 solid }
+      ellipse name hub0 at 187 247 size 12 12 { z 4 group rotor0 fill #c55a11 paint fill orange #c55a11 stroke transparent 0 solid }
+      text name label0 at 63 325 size 260 60 { z 5 content "페이드" font "Pretendard" 35 #0c0c0c center font-weight 400 valign middle line-height 1.16 text-padding 0 paint textColor ink #0c0c0c fill transparent stroke transparent 0 solid }
+      ellipse name rim1 at 454 207 size 92 92 { z 6 group rotor1 fill #ffffff paint fill paper #ffffff stroke #2f528f 4 solid paint stroke frame #2f528f }
+      rect name needle1 at 498 208 size 4 45 { z 7 group rotor1 fill #2f528f paint fill frame #2f528f stroke transparent 0 solid }
+      ellipse name hub1 at 494 247 size 12 12 { z 8 group rotor1 fill #c55a11 paint fill orange #c55a11 stroke transparent 0 solid }
+      text name label1 at 370 325 size 260 60 { z 9 content "팝" font "Pretendard" 35 #0c0c0c center font-weight 400 valign middle line-height 1.16 text-padding 0 paint textColor ink #0c0c0c fill transparent stroke transparent 0 solid }
+      ellipse name rim2 at 761 207 size 92 92 { z 10 group rotor2 fill #ffffff paint fill paper #ffffff stroke #2f528f 4 solid paint stroke frame #2f528f }
+      rect name needle2 at 805 208 size 4 45 { z 11 group rotor2 fill #2f528f paint fill frame #2f528f stroke transparent 0 solid }
+      ellipse name hub2 at 801 247 size 12 12 { z 12 group rotor2 fill #c55a11 paint fill orange #c55a11 stroke transparent 0 solid }
+      text name label2 at 677 325 size 260 60 { z 13 content "슬라이드" font "Pretendard" 35 #0c0c0c center font-weight 400 valign middle line-height 1.16 text-padding 0 paint textColor ink #0c0c0c fill transparent stroke transparent 0 solid }
+      ellipse name rim3 at 147 455 size 92 92 { z 14 group rotor3 fill #ffffff paint fill paper #ffffff stroke #2f528f 4 solid paint stroke frame #2f528f }
+      rect name needle3 at 191 456 size 4 45 { z 15 group rotor3 fill #2f528f paint fill frame #2f528f stroke transparent 0 solid }
+      ellipse name hub3 at 187 495 size 12 12 { z 16 group rotor3 fill #c55a11 paint fill orange #c55a11 stroke transparent 0 solid }
+      text name label3 at 63 573 size 260 60 { z 17 content "맥박" font "Pretendard" 35 #0c0c0c center font-weight 400 valign middle line-height 1.16 text-padding 0 paint textColor ink #0c0c0c fill transparent stroke transparent 0 solid }
+      ellipse name rim4 at 454 455 size 92 92 { z 18 group rotor4 fill #ffffff paint fill paper #ffffff stroke #2f528f 4 solid paint stroke frame #2f528f }
+      rect name needle4 at 498 456 size 4 45 { z 19 group rotor4 fill #2f528f paint fill frame #2f528f stroke transparent 0 solid }
+      ellipse name hub4 at 494 495 size 12 12 { z 20 group rotor4 fill #c55a11 paint fill orange #c55a11 stroke transparent 0 solid }
+      text name label4 at 370 573 size 260 60 { z 21 content "흔들기" font "Pretendard" 35 #0c0c0c center font-weight 400 valign middle line-height 1.16 text-padding 0 paint textColor ink #0c0c0c fill transparent stroke transparent 0 solid }
+      ellipse name rim5 at 761 455 size 92 92 { z 22 group rotor5 fill #ffffff paint fill paper #ffffff stroke #2f528f 4 solid paint stroke frame #2f528f }
+      rect name needle5 at 805 456 size 4 45 { z 23 group rotor5 fill #2f528f paint fill frame #2f528f stroke transparent 0 solid }
+      ellipse name hub5 at 801 495 size 12 12 { z 24 group rotor5 fill #c55a11 paint fill orange #c55a11 stroke transparent 0 solid }
+      text name label5 at 677 573 size 260 60 { z 25 content "회전" font "Pretendard" 35 #0c0c0c center font-weight 400 valign middle line-height 1.16 text-padding 0 paint textColor ink #0c0c0c fill transparent stroke transparent 0 solid }
+      ellipse name rim6 at 147 703 size 92 92 { z 26 group rotor6 fill #ffffff paint fill paper #ffffff stroke #2f528f 4 solid paint stroke frame #2f528f }
+      rect name needle6 at 191 704 size 4 45 { z 27 group rotor6 fill #2f528f paint fill frame #2f528f stroke transparent 0 solid }
+      ellipse name hub6 at 187 743 size 12 12 { z 28 group rotor6 fill #c55a11 paint fill orange #c55a11 stroke transparent 0 solid }
+      text name label6 at 63 821 size 260 60 { z 29 content "뛰기" font "Pretendard" 35 #0c0c0c center font-weight 400 valign middle line-height 1.16 text-padding 0 paint textColor ink #0c0c0c fill transparent stroke transparent 0 solid }
+      ellipse name rim7 at 454 703 size 92 92 { z 30 group rotor7 fill #ffffff paint fill paper #ffffff stroke #2f528f 4 solid paint stroke frame #2f528f }
+      rect name needle7 at 498 704 size 4 45 { z 31 group rotor7 fill #2f528f paint fill frame #2f528f stroke transparent 0 solid }
+      ellipse name hub7 at 494 743 size 12 12 { z 32 group rotor7 fill #c55a11 paint fill orange #c55a11 stroke transparent 0 solid }
+      text name label7 at 370 821 size 260 60 { z 33 content "깜빡임" font "Pretendard" 35 #0c0c0c center font-weight 400 valign middle line-height 1.16 text-padding 0 paint textColor ink #0c0c0c fill transparent stroke transparent 0 solid }
+      ellipse name rim8 at 695 703 size 92 92 { z 34 group rotor8 fill #ffffff paint fill paper #ffffff stroke #2f528f 4 solid paint stroke frame #2f528f }
+      rect name needle8 at 739 704 size 4 45 { z 35 group rotor8 fill #2f528f paint fill frame #2f528f stroke transparent 0 solid }
+      ellipse name hub8 at 735 743 size 12 12 { z 36 group rotor8 fill #c55a11 paint fill orange #c55a11 stroke transparent 0 solid }
+      text name label8 at 677 821 size 260 60 { z 37 content "순간이동" font "Pretendard" 35 #0c0c0c center font-weight 400 valign middle line-height 1.16 text-padding 0 paint textColor ink #0c0c0c fill transparent stroke transparent 0 solid }
+    }
+    animate {
+      @fps 30
+      @range 0f 174f
+      animate rotor0.alpha 0 -> 1 from 8f to 34f ease linear
+      animate rotor0.alpha 1 -> 0 from 135f to 159f ease linear
+      animate rotor1.scale 0.25 -> 1 from 8f to 34f ease back-out
+      animate rotor1.alpha 0 -> 1 from 8f to 15f ease linear
+      animate rotor1.scale 1 -> 0.25 from 135f to 159f ease back-in
+      animate rotor1.alpha 1 -> 0 from 135f to 159f ease linear
+      animate rotor2.shiftX -76 -> 0 from 8f to 34f ease cubic-out
+      animate rotor2.alpha 0 -> 1 from 8f to 34f ease linear
+      animate rotor2.shiftX 0 -> 76 from 135f to 159f ease cubic-in
+      animate rotor2.alpha 1 -> 0 from 135f to 159f ease linear
+      animate rotor3.scale 1 -> 1.25 from 44f to 62f ease sine-in-out
+      animate rotor3.scale 1.25 -> 1 from 62f to 80f ease sine-in-out
+      animate rotor4.shiftX 0 -> -16 from 44f to 50f ease sine-in-out
+      animate rotor4.shiftX -16 -> 14 from 50f to 56f ease sine-in-out
+      animate rotor4.shiftX 14 -> -10 from 56f to 62f ease sine-in-out
+      animate rotor4.shiftX -10 -> 7 from 62f to 68f ease sine-in-out
+      animate rotor4.shiftX 7 -> -4 from 68f to 74f ease sine-in-out
+      animate rotor4.shiftX -4 -> 0 from 74f to 80f ease sine-in-out
+      animate rotor5.turn 0 -> 360 from 44f to 80f ease linear
+      animate rotor6.shiftY 0 -> -48 from 89f to 107f ease sine-in-out
+      animate rotor6.shiftY -48 -> 0 from 107f to 125f ease sine-in-out
+      animate rotor7.alpha 1 -> 0 from 89f to 98f ease sine-in-out
+      animate rotor7.alpha 0 -> 1 from 98f to 107f ease sine-in-out
+      animate rotor7.alpha 1 -> 0 from 107f to 116f ease sine-in-out
+      animate rotor7.alpha 0 -> 1 from 116f to 125f ease sine-in-out
+      animate rotor8.shiftX 0 -> 132 from 85f to 101f ease step-end
+      animate rotor8.shiftX 132 -> 0 from 101f to 119f ease step-end
+    }
+  }
+}
