@@ -1,0 +1,179 @@
+crim 0.1
+deck "두 관절을 동시에 돌리면?" {
+  interaction {
+    experience single
+    state number d 1.8 range 1 2.4 end
+    state bool probing false end
+    state number a -46 range -90 90 end
+    state number b -36 range -150 150 end
+    bind distance motionInput state d
+    bind distance motionX choose state probing { case "true" state b fallback false }
+    bind distance motionY choose state probing { case "true" state a fallback false }
+    control pad inspect object plot label "관절각 그래프" end
+    on inspect-angle control inspect change {
+      set probing true
+      set b subtract multiply 300 event-x 150
+      set a subtract multiply 180 event-y 90
+      experiment hold
+    }
+    bind distance text format "장애물 거리  {0:.1f} m" { state d }
+    bind thumb x add 132 multiply 312 state d
+    control slider adjust object hit label "장애물 중심까지 거리 (m)" state d range 1 2.4 step 0.1 end
+    bind adjust value state d
+    on adjust-distance control adjust change { set d event-value set probing false experiment enter 0 }
+    control button replay object again label "다시 보기" end
+    on play control replay click { set probing false experiment enter 0 }
+    control button restore object home label "설명으로 복귀" end
+    on return control restore click { set d 1.8 set probing false experiment resume }
+  }
+  slide arm "두 관절을 동시에 돌리면?" {
+    scene {
+      canvas #ffffff size 1000 1450
+      palette "alida-style" "alida-style" {
+        paper-source #ffffff
+        paper #ffffff
+        ink #0c0c0c
+        guide #a6a6a6
+        outline #3b3838
+        frame #2f528f
+        axr #ff0000
+        axg #00b050
+        axb #0070c0
+        face #d2d2d2
+        light #dbdbdb
+        shade #c2c2c2
+        initial #d0dcf0
+        sample #d4e0cc
+        result #fadecb
+        factor #a9c09a
+        plane #b4c7e7
+        plane_s #3b4a66
+        ray #5b7fce
+        navy #0b2a5b
+        orange #c55a11
+        red #c00000
+        yellow #fff2a8
+        arrow #bfbfbf
+      }
+      text name title at 20 12 size 960 60 { z 0 content "두 관절을 동시에 돌리면?" font "Pretendard" 47 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c fill transparent stroke transparent 0 solid }
+      rect name base at 118 388 size 570 2 { z 1 fill #dbdbdb paint fill light #dbdbdb stroke transparent 0 solid  }
+      draw name tip-path at 170 389 size 20 20 { z 2 fill transparent stroke #c55a11 4 solid paint stroke orange #c55a11 points 0 0, 1 1 }
+      ellipse name obstacle at 413.36 351.56 size 74.88 74.88 { z 3 fill #ffffff paint fill paper #ffffff stroke #c00000 4 solid paint stroke red #c00000  }
+      ellipse name axle at 155 374 size 30 30 { z 4 fill #0c0c0c paint fill ink #0c0c0c stroke #ffffff 0 solid paint stroke paper #ffffff  }
+      rect name upper at 170 382.136 size 156 13.728 { z 5 fill #2f528f paint fill frame #2f528f stroke transparent 0 solid attach axle anchor 0.5 0.5 origin 170 389 pin 0 0.5 world radius 6.864 }
+      rect name lower at 326 382.136 size 146.64 13.728 { z 6 fill #2f528f paint fill frame #2f528f stroke transparent 0 solid attach upper anchor 1 0.5 origin 326 389 pin 0 0.5 world radius 6.864 }
+      rect name alert1 at 170 382.136 size 156 13.728 { z 7 fill #c00000 paint fill red #c00000 stroke transparent 0 solid attach axle anchor 0.5 0.5 origin 170 389 pin 0 0.5 world radius 6.864 }
+      rect name alert2 at 326 382.136 size 146.64 13.728 { z 8 fill #c00000 paint fill red #c00000 stroke transparent 0 solid attach upper anchor 1 0.5 origin 326 389 pin 0 0.5 world radius 6.864 }
+      ellipse name base-center at 156 375 size 28 28 { z 9 fill #ffffff paint fill paper #ffffff stroke #0c0c0c 5 solid paint stroke ink #0c0c0c  }
+      ellipse name joint at 314 377 size 24 24 { z 10 fill #ffffff paint fill paper #ffffff stroke #2f528f 5 solid paint stroke frame #2f528f attach upper anchor 1 0.5 origin 326 389 pin 0.5 0.5 world }
+      ellipse name tip at 463.64 380 size 18 18 { z 11 fill #c55a11 paint fill orange #c55a11 stroke #ffffff 0 solid paint stroke paper #ffffff attach lower anchor 1 0.5 origin 472.64 389 pin 0.5 0.5 world }
+      text name shoulder-title at 686 173 size 295 60 { z 12 content "어깨 각도" font "Pretendard" 34 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c fill transparent stroke transparent 0 solid }
+      text name shoulder-deg at 686 226 size 295 60 { z 13 content "0°" font "Pretendard" 44 #2f528f center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor frame #2f528f fill transparent stroke transparent 0 solid }
+      text name elbow-title at 686 326 size 295 60 { z 14 content "팔꿈치 각도" font "Pretendard" 34 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c fill transparent stroke transparent 0 solid }
+      text name elbow-deg at 686 379 size 295 60 { z 15 content "0°" font "Pretendard" 44 #2f528f center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor frame #2f528f fill transparent stroke transparent 0 solid }
+      ellipse name legend at 716 521 size 28 28 { z 16 fill #ffffff paint fill paper #ffffff stroke #c00000 3 solid paint stroke red #c00000  }
+      text name obstacle-name at 744 505 size 190 60 { z 17 content "장애물" font "Pretendard" 34 #c00000 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor red #c00000 fill transparent stroke transparent 0 solid }
+      ellipse name tip-key at 722 596 size 16 16 { z 18 fill #c55a11 paint fill orange #c55a11 stroke #ffffff 0 solid paint stroke paper #ffffff  }
+      text name tip-name at 744 574 size 190 60 { z 19 content "팔 끝" font "Pretendard" 34 #c55a11 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor orange #c55a11 fill transparent stroke transparent 0 solid }
+      text name clear at 20 697 size 960 60 { z 20 content "두 막대 모두 장애물에 닿지 않는다." font "Pretendard" 37 #2f528f center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor frame #2f528f fill transparent stroke transparent 0 solid }
+      text name touching at 20 697 size 960 60 { z 21 content "막대가 장애물에 닿거나 겹친다." font "Pretendard" 37 #c00000 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor red #c00000 fill transparent stroke transparent 0 solid }
+      text name blocked at 20 697 size 960 60 { z 22 content "두 관절을 같은 비율로 돌려 보자." font "Pretendard" 37 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c fill transparent stroke transparent 0 solid }
+      text name stop at 20 697 size 960 60 { z 23 content "막대가 장애물에 닿았다." font "Pretendard" 37 #c00000 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor red #c00000 fill transparent stroke transparent 0 solid }
+      text name detour at 20 697 size 960 60 { z 24 content "이번에는 우회 경로를 따라가 보자." font "Pretendard" 37 #2f528f center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor frame #2f528f fill transparent stroke transparent 0 solid }
+      text name direct at 20 697 size 960 60 { z 25 content "장애물이 멀어서 곧장 갈 수 있다." font "Pretendard" 37 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c fill transparent stroke transparent 0 solid }
+      text name failed at 20 697 size 960 60 { z 26 content "탐색 한도 안에서 경로를 찾지 못했다." font "Pretendard" 37 #c00000 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor red #c00000 fill transparent stroke transparent 0 solid }
+      text name arrived at 20 697 size 960 60 { z 27 content "두 관절이 모두 목표 각도에 도달했다." font "Pretendard" 37 #2f528f center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor frame #2f528f fill transparent stroke transparent 0 solid }
+      text name search at 103 697 size 308 60 { z 28 content "우회 경로 탐색" font "Pretendard" 37 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c fill transparent stroke transparent 0 solid }
+      text name attempt at 420 697 size 139 60 { z 29 content "1회" font "Pretendard" 37 #2f528f center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor frame #2f528f fill transparent stroke transparent 0 solid }
+      text name accepted at 568 697 size 300 60 { z 30 content "가지 추가" font "Pretendard" 37 #2f528f center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor frame #2f528f fill transparent stroke transparent 0 solid }
+      text name rejected at 568 697 size 300 60 { z 31 content "충돌로 제외" font "Pretendard" 37 #c00000 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor red #c00000 fill transparent stroke transparent 0 solid }
+      rect name axisB at 155 997 size 690 2 { z 32 fill #a6a6a6 paint fill guide #a6a6a6 stroke transparent 0 solid  }
+      rect name axisA at 499 791 size 2 414 { z 33 fill #a6a6a6 paint fill guide #a6a6a6 stroke transparent 0 solid  }
+      text name a-label at 509 768 size 210 60 { z 34 content "어깨 각도" font "Pretendard" 34 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c fill transparent stroke transparent 0 solid }
+      text name b-label at 640 1002 size 280 60 { z 35 content "팔꿈치 각도" font "Pretendard" 34 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c fill transparent stroke transparent 0 solid }
+      rect name a-60 at 493 1135 size 14 2 { z 36 fill #a6a6a6 paint fill guide #a6a6a6 stroke transparent 0 solid  }
+      text name a-tick-60 at 369 1106 size 107 60 { z 37 content "-60°" font "Pretendard" 34 #0c0c0c right font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c fill transparent stroke transparent 0 solid }
+      rect name a60 at 493 859 size 14 2 { z 38 fill #a6a6a6 paint fill guide #a6a6a6 stroke transparent 0 solid  }
+      text name a-tick60 at 369 830 size 107 60 { z 39 content "60°" font "Pretendard" 34 #0c0c0c right font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c fill transparent stroke transparent 0 solid }
+      rect name b-120 at 223 991 size 2 14 { z 40 fill #a6a6a6 paint fill guide #a6a6a6 stroke transparent 0 solid  }
+      text name b-tick-120 at 163 926 size 122 60 { z 41 content "-120°" font "Pretendard" 34 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c fill transparent stroke transparent 0 solid }
+      rect name b120 at 775 991 size 2 14 { z 42 fill #a6a6a6 paint fill guide #a6a6a6 stroke transparent 0 solid  }
+      text name b-tick120 at 715 926 size 122 60 { z 43 content "120°" font "Pretendard" 34 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c fill transparent stroke transparent 0 solid }
+      draw name direct-line at 417.2 892.2 size 165.6 211.6 { z 44 fill transparent stroke #a6a6a6 3 solid paint stroke guide #a6a6a6 points 0 1, 1 0 }
+      draw name tree at 500 998 size 20 20 { z 45 fill transparent stroke #2f528f 4 solid paint stroke frame #2f528f points 0 0, 1 1 }
+      draw name solution at 500 998 size 20 20 { z 46 fill transparent stroke #2f528f 4 solid paint stroke frame #2f528f points 0 0, 1 1 }
+      ellipse name start at 408.2 1094.8 size 18 18 { z 47 fill #ffffff paint fill paper #ffffff stroke #0c0c0c 3 solid paint stroke ink #0c0c0c  }
+      ellipse name goal at 573.8 883.2 size 18 18 { z 48 fill #ffffff paint fill paper #ffffff stroke #0c0c0c 3 solid paint stroke ink #0c0c0c  }
+      text name start-name at 363.2 1149.8 size 108 60 { z 49 content "시작" font "Pretendard" 34 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c fill transparent stroke transparent 0 solid }
+      text name end-name at 601.8 862.2 size 108 60 { z 50 content "목표" font "Pretendard" 34 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c fill transparent stroke transparent 0 solid }
+      rect name extension at 500 998 size 1 4 { z 51 fill #3b3838 paint fill outline #3b3838 stroke transparent 0 solid  }
+      ellipse name sample at 490 988 size 20 20 { z 52 fill #a6a6a6 paint fill guide #a6a6a6 stroke #ffffff 0 solid paint stroke paper #ffffff  }
+      ellipse name nearest at 493 991 size 14 14 { z 53 fill #0c0c0c paint fill ink #0c0c0c stroke #ffffff 0 solid paint stroke paper #ffffff  }
+      ellipse name new at 491 989 size 18 18 { z 54 fill #2f528f paint fill frame #2f528f stroke #ffffff 0 solid paint stroke paper #ffffff  }
+      ellipse name bad at 491 989 size 18 18 { z 55 fill #c00000 paint fill red #c00000 stroke #ffffff 0 solid paint stroke paper #ffffff  }
+      ellipse name cursor at 488 986 size 24 24 { z 56 fill #c55a11 paint fill orange #c55a11 stroke #ffffff 2 solid paint stroke paper #ffffff  }
+      rect name plot at 155 791 size 690 414 { z 57 fill transparent stroke transparent 0 solid }
+      text name distance at 38 1234 size 384 60 { z 58 content "장애물 거리  1.8 m" font "Pretendard" 34 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c fill transparent stroke transparent 0 solid }
+      rect name rail at 459 1262 size 437 4 { z 59 fill #a6a6a6 paint fill guide #a6a6a6 stroke transparent 0 solid  }
+      ellipse name thumb at 691 1249 size 30 30 { z 60 fill #2f528f paint fill frame #2f528f stroke #ffffff 0 solid paint stroke paper #ffffff  }
+      rect name hit at 444 1229 size 467 70 { z 61 fill transparent stroke transparent 0 solid }
+      rect name again at 147 1331 size 338 82 { z 62 radius 10 fill transparent stroke #a6a6a6 1.6 solid paint stroke guide #a6a6a6 }
+      text name again-label at 147 1342 size 338 60 { z 63 content "다시 보기" font "Pretendard" 34 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c fill transparent stroke transparent 0 solid }
+      rect name home at 514 1331 size 338 82 { z 64 radius 10 fill transparent stroke #a6a6a6 1.6 solid paint stroke guide #a6a6a6 }
+      text name home-label at 514 1342 size 338 60 { z 65 content "설명으로 복귀" font "Pretendard" 34 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c fill transparent stroke transparent 0 solid }
+    }
+    animate {
+      @fps 30 @range 0f 450f
+      motion route from 0f to 450f {
+        arm-path lengths-m 1 0.94 link-radius-m 0.044 obstacle-m 1.8 0 0.24 start-deg -46 -36 goal-deg 46 36 seed 1480867 budget 220 step-deg 23 input distance
+        trace tip-path routeX routeY scale 156 -156 offset 170 389
+        follow tip-path.opacity driving scale 1 offset 0
+        follow obstacle.x obstacleX scale 156 offset 132.56
+        follow upper.rotation shoulder scale -1 offset 0
+        follow lower.rotation forearm scale -1 offset 0
+        follow alert1.rotation shoulder scale -1 offset 0
+        follow alert2.rotation forearm scale -1 offset 0
+        follow alert1.opacity impact1 scale 1 offset 0
+        follow alert2.opacity impact2 scale 1 offset 0
+        readout shoulder-deg shoulder scale 1 digits 0 suffix "°"
+        readout elbow-deg elbow scale 1 digits 0 suffix "°"
+        follow clear.opacity clear scale 1 offset 0
+        follow touching.opacity touching scale 1 offset 0
+        follow blocked.opacity blocked scale 1 offset 0
+        follow stop.opacity stop scale 1 offset 0
+        follow detour.opacity detour scale 1 offset 0
+        follow direct.opacity direct scale 1 offset 0
+        follow failed.opacity failed scale 1 offset 0
+        follow arrived.opacity arrived scale 1 offset 0
+        follow search.opacity search scale 1 offset 0
+        readout attempt trial scale 1 digits 0 suffix "회"
+        follow attempt.opacity search scale 1 offset 0
+        follow accepted.opacity accepted scale 1 offset 0
+        follow rejected.opacity rejected scale 1 offset 0
+        trace tree treeB treeA scale 2.3 -2.3 offset 500 998
+        follow tree.opacity tree scale 1 offset 0
+        trace solution routeB routeA scale 2.3 -2.3 offset 500 998
+        follow solution.opacity driving scale 1 offset 0
+        follow extension.x extensionX scale 2.3 offset 500
+        follow extension.y extensionY scale -2.3 offset 996
+        follow extension.rotation extensionAngle scale 1 offset 0
+        follow extension.width extensionLength scale 2.3 offset 0
+        follow extension.opacity extending scale 1 offset 0
+        follow sample.x sampleB scale 2.3 offset 490
+        follow sample.y sampleA scale -2.3 offset 988
+        follow sample.opacity search scale 1 offset 0
+        follow nearest.x nearestB scale 2.3 offset 493
+        follow nearest.y nearestA scale -2.3 offset 991
+        follow nearest.opacity extending scale 1 offset 0
+        follow new.x candidateB scale 2.3 offset 491
+        follow new.y candidateA scale -2.3 offset 989
+        follow new.opacity accepted scale 1 offset 0
+        follow bad.x candidateB scale 2.3 offset 491
+        follow bad.y candidateA scale -2.3 offset 989
+        follow bad.opacity rejected scale 1 offset 0
+        follow cursor.x elbow scale 2.3 offset 488
+        follow cursor.y shoulder scale -2.3 offset 986
+      }
+    }
+  }
+}
