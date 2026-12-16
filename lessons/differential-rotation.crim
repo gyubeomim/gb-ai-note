@@ -1,0 +1,69 @@
+crim 0.1
+deck "원운동을 하는데 왜 나선이 보일까?" {
+  interaction {
+    experience single
+    state number k 2 range 0 4 end
+    bind swirl motionInput state k
+    bind coefficient text format "각속도 차이   {0:.1f} rad/s" { state k }
+    bind thumb x add 438 multiply 112.5 state k
+    control slider adjust object hit label "각속도 차이" state k range 0 4 step 0.1 end
+    bind adjust value state k
+    on set-gain control adjust change { set k event-value experiment enter 0 }
+    control button replay object again label "다시 보기" end
+    on restart control replay click { experiment enter 0 }
+    control button restore object home label "설명으로 복귀" end
+    on return control restore click { set k 2 experiment resume }
+  }
+  slide main "원운동을 하는데 왜 나선이 보일까?" {
+    scene {
+      canvas #ffffff size 1000 1350
+      palette "alida-style" "alida-style" {
+        paper-source #ffffff
+        paper #ffffff
+        ink #0c0c0c
+        guide #a6a6a6
+        outline #3b3838
+        frame #2f528f
+        axr #ff0000
+        axg #00b050
+        axb #0070c0
+        face #d2d2d2
+        light #dbdbdb
+        shade #c2c2c2
+        initial #d0dcf0
+        sample #d4e0cc
+        result #fadecb
+        factor #a9c09a
+        plane #b4c7e7
+        plane_s #3b4a66
+        ray #5b7fce
+        navy #0b2a5b
+        orange #c55a11
+        red #c00000
+        yellow #fff2a8
+        arrow #bfbfbf
+      }
+      text name title at 30 26 size 940 62 { z 0 content "원운동을 하는데 왜 나선이 보일까?" font "Pretendard" 46 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c fill transparent stroke transparent 0 solid }
+      text name prompt at 30 102 size 940 62 { z 1 content "바깥쪽 점이 더 빨리 돌면 어떻게 될까?" font "Pretendard" 36 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c fill transparent stroke transparent 0 solid }
+      ellipse name orbit120 at 380 471 size 240 240 { z 2 fill transparent stroke #dbdbdb 2 solid paint stroke light #dbdbdb }
+      ellipse name orbit240 at 260 351 size 480 480 { z 3 fill transparent stroke #dbdbdb 2 solid paint stroke light #dbdbdb }
+      ellipse name orbit360 at 140 231 size 720 720 { z 4 fill transparent stroke #dbdbdb 2 solid paint stroke light #dbdbdb }
+      draw name swirl at 140 231 size 720 720 { z 5 fill #2f528f paint fill frame #2f528f stroke transparent 0 solid phase-field rings 1024 samples 64 spread 0.48 speed 1 shear 2 }
+      ellipse name centre at 491 582 size 18 18 { z 6 fill #c55a11 paint fill orange #c55a11 stroke transparent 0 solid  }
+      text name count at 30 990 size 940 62 { z 7 content "65,536개 점이 각각 원을 따라 돈다." font "Pretendard" 36 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c fill transparent stroke transparent 0 solid }
+      rect name progress at 109 1081 size 0.01 3 { z 8 fill #2f528f paint fill frame #2f528f stroke transparent 0 solid }
+      text name coefficient at 42 1122 size 376 62 { z 9 content "각속도 차이   2 rad/s" font "Pretendard" 34 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c fill transparent stroke transparent 0 solid }
+      rect name rail at 454 1151 size 450 4 { z 10 fill #a6a6a6 paint fill guide #a6a6a6 stroke transparent 0 solid }
+      ellipse name thumb at 663 1137 size 32 32 { z 11 fill #2f528f paint fill frame #2f528f stroke transparent 0 solid  }
+      rect name hit at 438 1113 size 482 80 { z 12 fill transparent stroke transparent 0 solid }
+      rect name again at 147 1230 size 339 82 { z 13 fill transparent stroke #a6a6a6 1.6 solid paint stroke guide #a6a6a6 radius 10 }
+      text name againlabel at 147 1240 size 339 62 { z 14 content "다시 보기" font "Pretendard" 35 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c fill transparent stroke transparent 0 solid }
+      rect name home at 514 1230 size 339 82 { z 15 fill transparent stroke #a6a6a6 1.6 solid paint stroke guide #a6a6a6 radius 10 }
+      text name homelabel at 514 1240 size 339 62 { z 16 content "설명으로 복귀" font "Pretendard" 35 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c fill transparent stroke transparent 0 solid }
+    }
+    animate {
+      @fps 30 @range 0f 240f
+      animate progress.width 0.01 -> 782 from 0f to 240f ease linear
+    }
+  }
+}

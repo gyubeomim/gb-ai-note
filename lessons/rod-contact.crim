@@ -1,0 +1,93 @@
+crim 0.1
+deck "막대가 핀에 닿을까?" {
+  interaction {
+    experience single
+    state number k 0.4 range 0 4 end
+    bind coefficient motionInput state k
+    bind coefficient text format "회전 감쇠   {0:.1f} s⁻¹" { state k }
+    bind thumb x add 438 multiply 112.5 state k
+    control slider adjust object hit label "회전 감쇠" state k range 0 4 step 0.1 end
+    bind adjust value state k
+    on set-gain control adjust change { set k event-value experiment enter 0 }
+    control button replay object again label "다시 보기" end
+    on restart control replay click { experiment enter 0 }
+    control button restore object home label "설명으로 복귀" end
+    on return control restore click { set k 0.4 experiment resume }
+  }
+  slide main "막대가 핀에 닿을까?" {
+    scene {
+      canvas #ffffff size 1000 1350
+      palette "alida-style" "alida-style" {
+        paper-source #ffffff
+        paper #ffffff
+        ink #0c0c0c
+        guide #a6a6a6
+        outline #3b3838
+        frame #2f528f
+        axr #ff0000
+        axg #00b050
+        axb #0070c0
+        face #d2d2d2
+        light #dbdbdb
+        shade #c2c2c2
+        initial #d0dcf0
+        sample #d4e0cc
+        result #fadecb
+        factor #a9c09a
+        plane #b4c7e7
+        plane_s #3b4a66
+        ray #5b7fce
+        navy #0b2a5b
+        orange #c55a11
+        red #c00000
+        yellow #fff2a8
+        arrow #bfbfbf
+      }
+      text name title at 30 26 size 940 62 { z 0 content "막대가 핀에 닿을까?" font "Pretendard" 46 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c fill transparent stroke transparent 0 solid }
+      text name prompt at 30 102 size 940 62 { z 1 content "회전축의 마찰을 조금씩 늘려 보자." font "Pretendard" 36 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c fill transparent stroke transparent 0 solid }
+      rect name support at 432 223 size 164 6 { z 2 fill #3b3838 paint fill outline #3b3838 stroke transparent 0 solid }
+      draw name vertical at 514 226 size 0.01 462 { z 3 fill transparent stroke #a6a6a6 2 solid paint stroke guide #a6a6a6 stroke-dash 9 9 points 0 0, 0 1 }
+      text name pin-label at 678 428 size 204 62 { z 4 content "고정 핀" font "Pretendard" 34 #c55a11 left font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor orange #c55a11 fill transparent stroke transparent 0 solid }
+      rect name leader at 651 458 size 16 2 { z 5 fill #c55a11 paint fill orange #c55a11 stroke transparent 0 solid }
+      draw name guide at 228 556 size 418 110 { z 6 fill transparent stroke #c2c2c2 4 solid paint stroke shade #c2c2c2 solid tube depth -26 points 0.014171 0.084984, 0.023961 0.115315, 0.033847 0.145197, 0.043825 0.174627, 0.053896 0.203599, 0.064058 0.23211, 0.074309 0.260156, 0.084648 0.287732, 0.095073 0.314834, 0.105583 0.34146, 0.116177 0.367604, 0.126852 0.393263, 0.137607 0.418434, 0.148442 0.443112, 0.159353 0.467295, 0.17034 0.490978, 0.181401 0.514159, 0.192534 0.536833, 0.203738 0.558998, 0.215011 0.580651, 0.226352 0.601788, 0.237759 0.622407, 0.24923 0.642504, 0.260764 0.662076, 0.272358 0.681121, 0.284012 0.699636, 0.295724 0.717618, 0.307491 0.735065, 0.319313 0.751974, 0.331187 0.768343, 0.343113 0.784169, 0.355087 0.799451, 0.367109 0.814185, 0.379176 0.82837, 0.391287 0.842003, 0.403441 0.855084, 0.415634 0.867609, 0.427867 0.879577, 0.440136 0.890987, 0.452441 0.901836, 0.464779 0.912124, 0.477149 0.921848, 0.489548 0.931007, 0.501975 0.939601, 0.514429 0.947627, 0.526907 0.955084, 0.539408 0.961972, 0.55193 0.96829, 0.56447 0.974036, 0.577028 0.97921, 0.589602 0.983811, 0.602188 0.987838, 0.614787 0.991291, 0.627396 0.994169, 0.640013 0.996473, 0.652636 0.9982, 0.665264 0.999352, 0.677895 0.999928, 0.690526 0.999928, 0.703157 0.999352, 0.715785 0.9982, 0.728408 0.996473, 0.741025 0.994169, 0.753634 0.991291, 0.766233 0.987838, 0.77882 0.983811, 0.791393 0.97921, 0.803951 0.974036, 0.816491 0.96829, 0.829013 0.961972, 0.841514 0.955084, 0.853992 0.947627, 0.866446 0.939601, 0.878873 0.931007, 0.891272 0.921848, 0.903642 0.912124, 0.91598 0.901836, 0.928285 0.890987, 0.940554 0.879577, 0.952787 0.867609, 0.96498 0.855084 }
+      rect name rod at 514 217.2 size 440 17.6 { z 7 fill #2f528f paint fill frame #2f528f stroke transparent 0 solid solid cylinder depth 0 attach pivot anchor 0.5 0.5 origin 514 226 pin 0 0.5 world }
+      ellipse name pivot at 495 207 size 38 38 { z 8 fill #3b3838 paint fill outline #3b3838 stroke transparent 0 solid solid sphere depth 5 }
+      ellipse name pin at 566.8 428.4 size 61.6 61.6 { z 9 fill #c55a11 paint fill orange #c55a11 stroke transparent 0 solid solid sphere depth 0 }
+      ellipse name bob at 220 548 size 60 60 { z 10 fill #2f528f paint fill frame #2f528f stroke transparent 0 solid solid sphere depth 0 }
+      text name omega-label at 77 732 size 198 62 { z 11 content "각속도" font "Pretendard" 36 #0c0c0c left font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c fill transparent stroke transparent 0 solid }
+      text name omega at 480 732 size 437 62 { z 12 content "0.00 rad/s" font "Pretendard" 36 #2f528f right font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor frame #2f528f fill transparent stroke transparent 0 solid }
+      rect name axis-y at 100 818 size 2 222 { z 13 fill #a6a6a6 paint fill guide #a6a6a6 stroke transparent 0 solid }
+      rect name axis-x at 100 929 size 800 2 { z 14 fill #a6a6a6 paint fill guide #a6a6a6 stroke transparent 0 solid }
+      text name origin at 12 899 size 75 62 { z 15 content "0" font "Pretendard" 34 #3b3838 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor outline #3b3838 fill transparent stroke transparent 0 solid }
+      text name duration at 834 953 size 125 62 { z 16 content "2 s" font "Pretendard" 34 #3b3838 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor outline #3b3838 fill transparent stroke transparent 0 solid }
+      draw name plot at 100 930 size 1 1 { z 17 fill transparent stroke #2f528f 4.5 solid paint stroke frame #2f528f points 0 0, 1 1 }
+      ellipse name sample at 91 921 size 18 18 { z 18 fill #c55a11 paint fill orange #c55a11 stroke transparent 0 solid  }
+      text name coefficient at 42 1122 size 376 62 { z 19 content "회전 감쇠   0.4 s⁻¹" font "Pretendard" 34 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c fill transparent stroke transparent 0 solid }
+      rect name rail at 454 1151 size 450 4 { z 20 fill #a6a6a6 paint fill guide #a6a6a6 stroke transparent 0 solid }
+      ellipse name thumb at 483 1137 size 32 32 { z 21 fill #2f528f paint fill frame #2f528f stroke transparent 0 solid  }
+      rect name hit at 438 1113 size 482 80 { z 22 fill transparent stroke transparent 0 solid }
+      rect name again at 147 1230 size 339 82 { z 23 fill transparent stroke #a6a6a6 1.6 solid paint stroke guide #a6a6a6 radius 10 }
+      text name againlabel at 147 1240 size 339 62 { z 24 content "다시 보기" font "Pretendard" 35 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c fill transparent stroke transparent 0 solid }
+      rect name home at 514 1230 size 339 82 { z 25 fill transparent stroke #a6a6a6 1.6 solid paint stroke guide #a6a6a6 radius 10 }
+      text name homelabel at 514 1240 size 339 62 { z 26 content "설명으로 복귀" font "Pretendard" 35 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c fill transparent stroke transparent 0 solid }
+    }
+    animate {
+      @fps 30 @range 0f 240f
+      motion impact from 0f to 240f {
+        linkage gravity 9.8 drag 0 speed 0.25 restitution 0.8 angular-drag 0.4 vary angular-drag input coefficient {
+          point pivot fixed 0 0 1
+          point bob free -0.6 0.8 1
+          point pin fixed 0.19 0.53 1 radius 0.07
+          bar rod pivot bob radius 0.02
+        }
+        follow rod.rotation rodAngle
+        follow bob.x bobX scale 440 offset 484
+        follow bob.y bobY scale 440 offset 196
+        readout omega rodOmega digits 2 suffix " rad/s"
+        trace plot time rodOmega scale 400 -48 offset 100 930
+        follow sample.x time scale 400 offset 91
+        follow sample.y rodOmega scale -48 offset 921
+      }
+    }
+  }
+}
