@@ -1,0 +1,16 @@
+crim 0.1
+deck "Interval" {
+  slide interval "Measured interval" {
+    scene {
+      canvas #ffffff size 1600 1000
+      rect name track at 200 485 size 1200 30 { fill #dce3e9 stroke transparent 0 solid }
+      rect name covered at 200 485 size 900 30 { fill #175ca8 stroke transparent 0 solid }
+      text name value at 200 360 size 860 96 { fill transparent stroke transparent 0 solid content "75%   (3 / 4)" font "Pretendard" 70 #162536 left font-weight 500 text-padding 0 }
+    }
+      animate {
+      @fps 30
+      @range 0f 30f
+      animate covered.opacity 0 -> 1 from 0f to 30f ease linear
+    }
+  }
+}

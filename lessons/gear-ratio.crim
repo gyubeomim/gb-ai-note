@@ -1,0 +1,122 @@
+crim 0.1
+deck "톱니가 많으면 더 느리게 돌까?" {
+  interaction {
+    experience single
+    state number driven 40 range 20 40 end
+    bind parameter motionInput state driven
+    bind parameter text format "출력 톱니 {0:.0f}개" { state driven }
+    bind thumb x add 129 multiply 16.7 state driven
+    control slider adjust object driven-hit label "출력 톱니 수" state driven range 20 40 step 2 end
+    bind adjust value state driven
+    on change control adjust change { set driven event-value experiment enter 0 }
+    control button again object restart label "다시 보기" end
+    on repeat control again click { experiment enter 0 }
+    control button home object home label "설명으로 복귀" end
+    on return-guide control home click { set driven 40 experiment resume }
+  }
+  slide ratio "톱니가 많으면 더 느리게 돌까?" {
+    scene {
+      canvas #ffffff size 1360 1000
+      palette "alida-style" "alida-style" {
+        paper-source #ffffff
+        paper #ffffff
+        ink #0c0c0c
+        guide #a6a6a6
+        outline #3b3838
+        frame #2f528f
+        axr #ff0000
+        axg #00b050
+        axb #0070c0
+        face #d2d2d2
+        light #dbdbdb
+        shade #c2c2c2
+        initial #d0dcf0
+        sample #d4e0cc
+        result #fadecb
+        factor #a9c09a
+        plane #b4c7e7
+        plane_s #3b4a66
+        ray #5b7fce
+        navy #0b2a5b
+        orange #c55a11
+        red #c00000
+        yellow #fff2a8
+        arrow #bfbfbf
+      }
+      compact below 780 size 780 1424 {
+        move heading by -290 -20
+        move apparatus by 22 -49
+        move data by -636 472
+        move controls by -120 414
+        move buttons by -735 500
+      }
+      text name title at 263 36 size 834 76 { group heading z 0 fill transparent stroke transparent 0 solid content "Gear ratio" font "Georgia, Times New Roman, Pretendard, serif" 40 #3b3838 center font-weight 400 valign middle line-height 1.15 text-padding 0 paint textColor outline #3b3838 }
+      text name intro at 268 118 size 824 48 { group heading z 1 fill transparent stroke transparent 0 solid content "출력 기어의 톱니 수와 회전 속도" font "Pretendard" 26 #3b3838 center font-weight 400 valign middle line-height 1.15 text-padding 0 opacity 0.80 paint textColor outline #3b3838 }
+      draw name drive at 60 344 size 220 220 { group apparatus z 2 fill #ffffff stroke #2f528f 2.4 solid paint fill paper #ffffff paint stroke frame #2f528f part gear teeth 20 clearance 0 stroke-join round }
+      ellipse name drive-pitch at 70 354 size 200 200 { group apparatus z 3 fill transparent stroke #a6a6a6 1.4 solid paint stroke guide #a6a6a6 stroke-dash 7 6 attach drive anchor 0.5 0.5 origin 170 454 pin 0.5 0.5 }
+      rect name drive-hand at 170 452 size 74.8 4 { group apparatus z 4 fill #2f528f stroke transparent 0 solid paint fill frame #2f528f attach drive anchor 0.5 0.5 origin 170 454 pin 0 0.5 radius 2 }
+      ellipse name drive-tip at 163.5 447.5 size 13 13 { group apparatus z 5 fill #2f528f stroke transparent 0 solid paint fill frame #2f528f attach drive anchor 0.84 0.5 origin 170 454 pin 0.5 0.5 }
+      ellipse name drive-hub at 155.5 439.5 size 29 29 { group apparatus z 6 fill #ffffff stroke #2f528f 2.6 solid paint fill paper #ffffff paint stroke frame #2f528f attach drive anchor 0.5 0.5 origin 170 454 pin 0.5 0.5 }
+      ellipse name drive-axis at 166.5 450.5 size 7 7 { group apparatus z 7 fill #2f528f stroke transparent 0 solid paint fill frame #2f528f attach drive anchor 0.5 0.5 origin 170 454 pin 0.5 0.5 }
+      draw name wheel at 260 244 size 420 420 { group apparatus z 8 fill #ffffff stroke #c55a11 2.4 solid paint fill paper #ffffff paint stroke orange #c55a11 part gear teeth 40 clearance 0 stroke-join round }
+      ellipse name wheel-pitch at 270 254 size 400 400 { group apparatus z 9 fill transparent stroke #a6a6a6 1.4 solid paint stroke guide #a6a6a6 stroke-dash 7 6 attach wheel anchor 0.5 0.5 origin 470 454 pin 0.5 0.5 }
+      rect name wheel-hand at 470 452 size 142.8 4 { group apparatus z 10 fill #c55a11 stroke transparent 0 solid paint fill orange #c55a11 attach wheel anchor 0.5 0.5 origin 470 454 pin 0 0.5 radius 2 }
+      ellipse name wheel-tip at 463.5 447.5 size 13 13 { group apparatus z 11 fill #c55a11 stroke transparent 0 solid paint fill orange #c55a11 attach wheel anchor 0.84 0.5 origin 470 454 pin 0.5 0.5 }
+      ellipse name wheel-hub at 455.5 439.5 size 29 29 { group apparatus z 12 fill #ffffff stroke #c55a11 2.6 solid paint fill paper #ffffff paint stroke orange #c55a11 attach wheel anchor 0.5 0.5 origin 470 454 pin 0.5 0.5 }
+      ellipse name wheel-axis at 466.5 450.5 size 7 7 { group apparatus z 13 fill #c55a11 stroke transparent 0 solid paint fill orange #c55a11 attach wheel anchor 0.5 0.5 origin 470 454 pin 0.5 0.5 }
+      draw name contact-line at 270 219 size 0.01 466 { group apparatus z 14 fill transparent stroke #a6a6a6 1.4 solid paint stroke guide #a6a6a6 points 0 0, 0 1 stroke-dash 7 8 }
+      text name left-label at 79.5 184 size 181 55 { group apparatus z 15 fill transparent stroke transparent 0 solid content "입력 기어" font "Pretendard" 26 #2f528f center font-weight 400 valign middle line-height 1.15 text-padding 0 paint textColor frame #2f528f }
+      text name right-label at 316 184 size 326 52 { group apparatus z 16 fill transparent stroke transparent 0 solid content "출력 기어" font "Pretendard" 26 #c55a11 center font-weight 400 valign middle line-height 1.15 text-padding 0 paint textColor orange #c55a11 }
+      text name graphic-note at 34 712 size 662 55 { group apparatus z 17 fill transparent stroke transparent 0 solid content "점선으로 표시한 원이 피치원이다." font "Pretendard" 26 #3b3838 center font-weight 400 valign middle line-height 1.15 text-padding 0 opacity 0.80 paint textColor outline #3b3838 }
+      text name row-input-count at 754 286 size 290 50 { group data z 19 fill transparent stroke transparent 0 solid content "입력 톱니 수" font "Pretendard" 26 #3b3838 left font-weight 400 valign middle line-height 1.15 text-padding 0 opacity 0.80 paint textColor outline #3b3838 }
+      text name input-count at 1037 286 size 260 50 { group data z 20 fill transparent stroke transparent 0 solid content "20개" font "Pretendard" 26 #3b3838 right font-weight 400 valign middle line-height 1.15 text-padding 0 paint textColor outline #3b3838 }
+      text name row-output-count at 754 349 size 290 50 { group data z 21 fill transparent stroke transparent 0 solid content "출력 톱니 수" font "Pretendard" 26 #3b3838 left font-weight 400 valign middle line-height 1.15 text-padding 0 opacity 0.80 paint textColor outline #3b3838 }
+      text name output-count at 1037 349 size 260 50 { group data z 22 fill transparent stroke transparent 0 solid content "40개" font "Pretendard" 26 #3b3838 right font-weight 400 valign middle line-height 1.15 text-padding 0 paint textColor outline #3b3838 }
+      text name row-in-speed at 754 412 size 290 50 { group data z 23 fill transparent stroke transparent 0 solid content "입력 회전수" font "Pretendard" 26 #3b3838 left font-weight 400 valign middle line-height 1.15 text-padding 0 opacity 0.80 paint textColor outline #3b3838 }
+      text name in-speed at 1037 412 size 260 50 { group data z 24 fill transparent stroke transparent 0 solid content "15.0 rpm" font "Pretendard" 26 #3b3838 right font-weight 400 valign middle line-height 1.15 text-padding 0 paint textColor outline #3b3838 }
+      text name row-out-speed at 754 475 size 290 50 { group data z 25 fill transparent stroke transparent 0 solid content "출력 회전수" font "Pretendard" 26 #3b3838 left font-weight 400 valign middle line-height 1.15 text-padding 0 opacity 0.80 paint textColor outline #3b3838 }
+      text name out-speed at 1037 475 size 260 50 { group data z 26 fill transparent stroke transparent 0 solid content "7.5 rpm" font "Pretendard" 29 #c55a11 right font-weight 400 valign middle line-height 1.15 text-padding 0 paint textColor orange #c55a11 }
+      rect name rule at 754 548 size 543 1.4 { group data z 27 fill #dbdbdb stroke transparent 0 solid paint fill light #dbdbdb  }
+      text name formula at 754 562 size 543 59 { group data z 28 fill transparent stroke transparent 0 solid content "톱니 수 × 회전수 = 일정" font "Pretendard" 29 #3b3838 left font-weight 400 valign middle line-height 1.15 text-padding 0 paint textColor outline #3b3838 }
+      text name note at 754 629 size 562 46 { group data z 29 fill transparent stroke transparent 0 solid content "두 기어는 서로 반대 방향으로 돈다." font "Pretendard" 26 #3b3838 left font-weight 400 valign middle line-height 1.15 text-padding 0 opacity 0.80 paint textColor outline #3b3838 }
+      text name time-caption at 754 702 size 232 44 { group data z 30 fill transparent stroke transparent 0 solid content "경과 시간" font "Pretendard" 26 #3b3838 left font-weight 400 valign middle line-height 1.15 text-padding 0 opacity 0.80 paint textColor outline #3b3838 }
+      text name timer at 1050 702 size 247 44 { group data z 31 fill transparent stroke transparent 0 solid content "0.00 s" font "Pretendard" 26 #3b3838 right font-weight 400 valign middle line-height 1.15 text-padding 0 opacity 0.80 paint textColor outline #3b3838 }
+      rect name scale at 754 766 size 543 2 { group data z 32 fill #dbdbdb stroke transparent 0 solid paint fill light #dbdbdb  }
+      rect name elapsed at 754 766 size 0.01 2 { group data z 33 fill #2f528f stroke transparent 0 solid paint fill frame #2f528f  }
+      text name parameter at 128 842 size 238 60 { group controls z 34 fill transparent stroke transparent 0 solid content "출력 톱니 40개" font "Pretendard" 26 #2f528f right font-weight 400 valign middle line-height 1.15 text-padding 0 paint textColor frame #2f528f }
+      text name min-label at 376 842 size 74 60 { group controls z 35 fill transparent stroke transparent 0 solid content "20" font "Pretendard" 26 #3b3838 center font-weight 400 valign middle line-height 1.15 text-padding 0 opacity 0.80 paint textColor outline #3b3838 }
+      text name max-label at 825 842 size 66 60 { group controls z 36 fill transparent stroke transparent 0 solid content "40" font "Pretendard" 26 #3b3838 center font-weight 400 valign middle line-height 1.15 text-padding 0 opacity 0.80 paint textColor outline #3b3838 }
+      rect name track at 474 870.5 size 334 3 { group controls z 37 fill #c2c2c2 stroke transparent 0 solid paint fill shade #c2c2c2 radius 1.5 }
+      ellipse name thumb at 797.0 861 size 22 22 { group controls z 38 fill #2f528f stroke transparent 0 solid paint fill frame #2f528f  }
+      rect name driven-hit at 463 836 size 356 72 { group controls z 39 fill transparent stroke transparent 0 solid  }
+      rect name restart at 944 842 size 149 60 { group buttons z 40 fill transparent stroke #c2c2c2 1.4 solid paint stroke shade #c2c2c2 radius 6 }
+      text name restart-label at 944 842 size 149 60 { group buttons z 41 fill transparent stroke transparent 0 solid content "다시 보기" font "Pretendard" 26 #3b3838 center font-weight 400 valign middle line-height 1.15 text-padding 0 paint textColor outline #3b3838 }
+      rect name home at 1112 842 size 193 60 { group buttons z 42 fill transparent stroke #c2c2c2 1.4 solid paint stroke shade #c2c2c2 radius 6 }
+      text name home-label at 1112 842 size 193 60 { group buttons z 43 fill transparent stroke transparent 0 solid content "설명으로 복귀" font "Pretendard" 26 #3b3838 center font-weight 400 valign middle line-height 1.15 text-padding 0 paint textColor outline #3b3838 }
+    }
+    animate {
+      @fps 30
+      @range 0f 240f
+      motion demo from 0f to 240f {
+        gear-ratio driver 20 driven 40 rpm 15 input parameter
+        follow drive.rotation driverAngle scale 1 offset 0
+        follow right-label.x teeth scale 5 offset 107
+        follow wheel.rotation meshAngle scale 1 offset 0
+        follow wheel.width outer scale 10 offset 0
+        follow wheel.height outer scale 10 offset 0
+        follow wheel.y outer scale -5 offset 454
+        follow wheel-pitch.width teeth scale 10 offset 0
+        follow wheel-pitch.height teeth scale 10 offset 0
+        follow wheel-pitch.x teeth scale -5 offset 470
+        follow wheel-pitch.y teeth scale -5 offset 454
+        follow wheel-hand.width teeth scale 3.4 offset 6.8
+        gear-teeth wheel teeth
+        readout output-count teeth scale 1 digits 0 suffix "개"
+        readout in-speed driverRpm scale 1 digits 1 suffix " rpm"
+        readout out-speed drivenRpm scale -1 digits 1 suffix " rpm"
+        readout timer time scale 1 digits 2 suffix " s"
+        follow elapsed.width time scale 67.875 offset 0.01
+      }
+    }
+  }
+}

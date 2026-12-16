@@ -1,0 +1,544 @@
+crim 0.1
+deck "Interactive HBF Learning Lab" {
+  interaction {
+    experience deck
+    state enum mode "hbm_only" choices "hbm_only" "hbm_ssd" "hbm_hbf" end
+    state bool running false end
+    state string status "AI ready" end
+    state string response "Choose an architecture, then press Run." end
+    state number modelScale 2 range 1 3 end
+    state bool includeAnalogy true end
+    state bool includeNumbers true end
+
+    derive speed choose state mode { case "hbm_only" 180 case "hbm_ssd" 18 case "hbm_hbf" 145 }
+    derive idle choose state mode { case "hbm_only" 2 case "hbm_ssd" 82 case "hbm_hbf" 12 }
+    derive cost choose state mode { case "hbm_only" "$$$$$" case "hbm_ssd" "$" case "hbm_hbf" "$$" }
+    derive recommendation choose state mode {
+      case "hbm_only" "Fastest response, but prohibitively expensive for very large models."
+      case "hbm_ssd" "Lowest storage cost, but GPU waiting dominates the experience."
+      case "hbm_hbf" "Near-HBM responsiveness with a practical capacity and cost balance."
+    }
+    derive runLabel choose state running { case "true" "Running..." case "false" "Run inference" }
+    derive speedWidth choose state mode { case "hbm_only" 360 case "hbm_ssd" 36 case "hbm_hbf" 290 }
+    derive idleWidth choose state mode { case "hbm_only" 8 case "hbm_ssd" 295 case "hbm_hbf" 43 }
+    derive hbmFill choose state mode { case "hbm_only" "#0e7490" fallback "#172033" }
+    derive ssdFill choose state mode { case "hbm_ssd" "#be123c" fallback "#172033" }
+    derive hbfFill choose state mode { case "hbm_hbf" "#4338ca" fallback "#172033" }
+    derive modelLabel choose state modelScale { case "1" "7B compact model" case "2" "70B production model" case "3" "405B frontier model" }
+    derive modelSpeed choose state modelScale { case "1" "210 tokens/s" case "2" "145 tokens/s" case "3" "62 tokens/s" }
+    derive modelIdle choose state modelScale { case "1" "5% idle" case "2" "12% idle" case "3" "29% idle" }
+    derive thumbX choose state modelScale { case "1" 128 case "2" 292 case "3" 456 }
+    derive analogyFill choose state includeAnalogy { case "true" "#0f766e" case "false" "#172033" }
+    derive numbersFill choose state includeNumbers { case "true" "#0e7490" case "false" "#172033" }
+
+    data memoryModes {
+      record hbm_only { label "HBM only" summary "Maximum speed, maximum cost" }
+      record hbm_ssd { label "HBM + SSD" summary "Low cost, severe GPU waiting" }
+      record hbm_hbf { label "HBM + HBF" summary "Balanced speed, capacity, and cost" }
+    }
+
+    control radio mode-hbm-only object mode-hbm-only label "HBM only" state mode value "hbm_only" end
+    control radio mode-hbm-ssd object mode-hbm-ssd label "HBM + SSD" state mode value "hbm_ssd" end
+    control radio mode-hbm-hbf object mode-hbm-hbf label "HBM + HBF" state mode value "hbm_hbf" end
+    control button run-button object run-button label "Run inference" end
+    control button reset-button object reset-button label "Reset inference" end
+    control progress speed-bar object speed-fill label "Response speed" range 0 180 end
+    control progress idle-bar object idle-fill label "GPU idle loss" range 0 100 end
+    control status speed-label object speed-label label "Response speed value" end
+    control status idle-label object idle-label label "GPU idle value" end
+    control status cost-label object cost-label label "Cost value" end
+    control status status-label object status-label label "Inference status" end
+    control status response-output object response-output label "Inference response" end
+    control status recommendation object recommendation label "Architecture recommendation" end
+    control slider strategy-slider object strategy-slider-track label "Model scale" state modelScale range 1 3 step 1 end
+    control checkbox analogy-toggle object analogy-toggle label "Include an analogy" state includeAnalogy end
+    control toggle numbers-toggle object numbers-toggle label "Include numeric evidence" state includeNumbers end
+    control status strategy-thumb object strategy-thumb label "Model scale position" end
+    control status strategy-model-label object strategy-model-label label "Selected model" end
+    control status strategy-speed-label object strategy-speed-label label "Estimated speed" end
+    control status strategy-idle-label object strategy-idle-label label "Estimated idle" end
+
+    on select-hbm control mode-hbm-only click { select mode "hbm_only" }
+    on select-ssd control mode-hbm-ssd click { select mode "hbm_ssd" }
+    on select-hbf control mode-hbm-hbf click { select mode "hbm_hbf" }
+    on run-inference control run-button click {
+      set running true
+      set status "Generating response"
+      set response "Generating a response..."
+      restart run-inference
+    }
+    on reset-inference control reset-button click {
+      stop run-inference
+      set running false
+      set status "AI ready"
+      set response "Choose an architecture, then press Run."
+    }
+    on complete-inference sequence run-inference complete {
+      set running false
+      set status "Complete"
+      set response "Response complete."
+    }
+    on change-model-scale control strategy-slider change { select modelScale event-value }
+    on toggle-analogy control analogy-toggle change { set includeAnalogy event-value }
+    on toggle-numbers control numbers-toggle change { set includeNumbers event-value }
+
+    bind mode-hbm-only selected equal state mode "hbm_only"
+    bind mode-hbm-ssd selected equal state mode "hbm_ssd"
+    bind mode-hbm-hbf selected equal state mode "hbm_hbf"
+    bind mode-hbm-only fill derived hbmFill
+    bind mode-hbm-ssd fill derived ssdFill
+    bind mode-hbm-hbf fill derived hbfFill
+    bind speed-label text format "{0} tokens/s" { derived speed }
+    bind idle-label text format "{0}%" { derived idle }
+    bind cost-label text derived cost
+    bind status-label text state status
+    bind response-output text state response
+    bind recommendation text derived recommendation
+    bind run-button text derived runLabel
+    bind run-button enabled equal state running false
+    bind speed-bar value derived speed
+    bind speed-bar width derived speedWidth
+    bind idle-bar value derived idle
+    bind idle-bar width derived idleWidth
+    bind strategy-slider value state modelScale
+    bind strategy-thumb x derived thumbX
+    bind strategy-model-label text derived modelLabel
+    bind strategy-speed-label text derived modelSpeed
+    bind strategy-idle-label text derived modelIdle
+    bind analogy-toggle selected state includeAnalogy
+    bind analogy-toggle fill derived analogyFill
+    bind numbers-toggle selected state includeNumbers
+    bind numbers-toggle fill derived numbersFill
+
+    sequence run-inference fps 30 range 0f 33f objects response-reveal response-progress end
+  }
+
+  slide simulator "Inference simulator" {
+    scene {
+      canvas #07111f size 1000 1000
+
+      text name title at 60 44 size 880 48 {
+        z 100
+        content "AI inference simulator"
+        fill transparent
+        stroke transparent 0 solid
+        font "Segoe UI" 34 #f8fafc left
+        font-weight 700
+        text-padding 0
+      }
+      text name subtitle at 60 100 size 880 40 {
+        z 100
+        content "Compare how HBM, SSD, and HBF change response speed, GPU waiting, and cost."
+        fill transparent
+        stroke transparent 0 solid
+        font "Segoe UI" 17 #94a3b8 left
+        text-padding 0
+      }
+
+      rect name mode-hbm-only at 60 170 size 270 112 {
+        z 20
+        text "HBM only\nMaximum speed · maximum cost"
+        fill #0e7490
+        stroke #22d3ee 2 solid
+        radius 18
+        font "Segoe UI" 18 #f8fafc center
+        valign middle
+        line-height 1.3
+        text-padding 14
+      }
+      rect name mode-hbm-ssd at 365 170 size 270 112 {
+        z 20
+        text "HBM + SSD\nAffordable · severe waiting"
+        fill #172033
+        stroke #334155 2 solid
+        radius 18
+        font "Segoe UI" 18 #f8fafc center
+        valign middle
+        line-height 1.3
+        text-padding 14
+      }
+      rect name mode-hbm-hbf at 670 170 size 270 112 {
+        z 20
+        text "HBM + HBF\nBalanced speed and cost"
+        fill #172033
+        stroke #6366f1 2 solid
+        radius 18
+        font "Segoe UI" 18 #f8fafc center
+        valign middle
+        line-height 1.3
+        text-padding 14
+      }
+
+      rect name metrics-panel at 60 325 size 545 545 {
+        z 10
+        fill #0f172a
+        stroke #273449 2 solid
+        radius 22
+        shadow #020617 18 0 8
+      }
+      text name metrics-heading at 90 358 size 470 34 {
+        z 30
+        content "System metrics"
+        fill transparent
+        stroke transparent 0 solid
+        font "Segoe UI" 22 #f8fafc left
+        font-weight 700
+        text-padding 0
+      }
+      text name status-caption at 90 408 size 140 28 {
+        z 30
+        content "STATUS"
+        fill transparent
+        stroke transparent 0 solid
+        font "Segoe UI" 13 #64748b left
+        font-weight 700
+        text-padding 0
+      }
+      text name status-label at 220 406 size 330 32 {
+        z 30
+        content "AI ready"
+        fill transparent
+        stroke transparent 0 solid
+        font "Segoe UI" 17 #34d399 left
+        font-weight 700
+        text-padding 0
+      }
+
+      text name speed-caption at 90 470 size 170 28 {
+        z 30
+        content "RESPONSE SPEED"
+        fill transparent
+        stroke transparent 0 solid
+        font "Segoe UI" 13 #94a3b8 left
+        font-weight 700
+        text-padding 0
+      }
+      text name speed-label at 435 466 size 130 32 {
+        z 30
+        content "180 tokens/s"
+        fill transparent
+        stroke transparent 0 solid
+        font "Segoe UI" 16 #f8fafc right
+        font-weight 700
+        text-padding 0
+      }
+      rect name speed-track at 90 510 size 360 20 {
+        z 20
+        fill #1e293b
+        stroke transparent 0 solid
+        radius 10
+      }
+      rect name speed-fill at 90 510 size 360 20 {
+        z 25
+        fill #22d3ee
+        stroke transparent 0 solid
+        radius 10
+      }
+
+      text name idle-caption at 90 570 size 170 28 {
+        z 30
+        content "GPU IDLE LOSS"
+        fill transparent
+        stroke transparent 0 solid
+        font "Segoe UI" 13 #94a3b8 left
+        font-weight 700
+        text-padding 0
+      }
+      text name idle-label at 435 566 size 130 32 {
+        z 30
+        content "2%"
+        fill transparent
+        stroke transparent 0 solid
+        font "Segoe UI" 16 #fb7185 right
+        font-weight 700
+        text-padding 0
+      }
+      rect name idle-track at 90 610 size 360 20 {
+        z 20
+        fill #1e293b
+        stroke transparent 0 solid
+        radius 10
+      }
+      rect name idle-fill at 90 610 size 8 20 {
+        z 25
+        fill #fb7185
+        stroke transparent 0 solid
+        radius 10
+      }
+
+      text name cost-caption at 90 670 size 170 28 {
+        z 30
+        content "COST INDEX"
+        fill transparent
+        stroke transparent 0 solid
+        font "Segoe UI" 13 #94a3b8 left
+        font-weight 700
+        text-padding 0
+      }
+      text name cost-label at 435 666 size 130 32 {
+        z 30
+        content "$$$$$"
+        fill transparent
+        stroke transparent 0 solid
+        font "Segoe UI" 16 #a5b4fc right
+        font-weight 700
+        text-padding 0
+      }
+
+      rect name response-panel at 635 325 size 305 390 {
+        z 10
+        fill #0f172a
+        stroke #273449 2 solid
+        radius 22
+        shadow #020617 18 0 8
+      }
+      text name response-heading at 665 358 size 245 30 {
+        z 30
+        content "AI response preview"
+        fill transparent
+        stroke transparent 0 solid
+        font "Segoe UI" 18 #f8fafc left
+        font-weight 700
+        text-padding 0
+      }
+      text name response-output at 665 410 size 245 138 {
+        z 30
+        content "Choose an architecture, then press Run."
+        fill transparent
+        stroke transparent 0 solid
+        font "Segoe UI" 16 #cbd5e1 left
+        line-height 1.45
+        text-padding 0
+      }
+      text name recommendation at 665 575 size 245 90 {
+        z 30
+        content "Fastest response, but prohibitively expensive for very large models."
+        fill transparent
+        stroke transparent 0 solid
+        font "Segoe UI" 14 #67e8f9 left
+        line-height 1.4
+        text-padding 0
+      }
+      text name response-reveal at 665 475 size 245 65 {
+        z 30
+        content "A larger memory tier can reduce GPU waiting while keeping capacity affordable."
+        fill transparent
+        stroke transparent 0 solid
+        font "Segoe UI" 15 #e2e8f0 left
+        line-height 1.4
+        text-padding 0
+      }
+      rect name response-progress at 665 555 size 2 6 {
+        z 30
+        fill #22d3ee
+        stroke transparent 0 solid
+        radius 3
+      }
+
+      rect name reset-button at 635 750 size 135 58 {
+        z 30
+        text "Reset"
+        fill #172033
+        stroke #475569 2 solid
+        radius 16
+        font "Segoe UI" 17 #e2e8f0 center
+        font-weight 700
+        valign middle
+      }
+      rect name run-button at 790 750 size 150 58 {
+        z 30
+        text "Run inference"
+        fill #22d3ee
+        stroke #67e8f9 2 solid
+        radius 16
+        font "Segoe UI" 17 #07111f center
+        font-weight 700
+        valign middle
+      }
+      text name preview-note at 635 825 size 305 46 {
+        z 30
+        content "Run the illustration or reset it. Timing and values are illustrative."
+        fill transparent
+        stroke transparent 0 solid
+        font "Segoe UI" 12 #64748b center
+        line-height 1.35
+        text-padding 0
+      }
+    }
+    animate {
+      @fps 30
+      @range 0f 33f
+      animate response-reveal.opacity 0 -> 1 from 5f to 28f ease linear
+      animate response-progress.width 2 -> 245 from 0f to 33f ease linear
+    }
+  }
+
+  slide strategy "Strategy calculator" {
+    scene {
+      canvas #07111f size 1000 1000
+
+      text name strategy-title at 60 48 size 880 46 {
+        z 100
+        content "HBF strategy calculator"
+        fill transparent
+        stroke transparent 0 solid
+        font "Segoe UI" 32 #f8fafc left
+        font-weight 700
+        text-padding 0
+      }
+      text name strategy-subtitle at 60 102 size 880 38 {
+        z 100
+        content "Drag the model-scale control and choose which evidence belongs in the explanation."
+        fill transparent
+        stroke transparent 0 solid
+        font "Segoe UI" 16 #94a3b8 left
+        text-padding 0
+      }
+
+      rect name strategy-card at 60 185 size 880 560 {
+        z 10
+        fill #0f172a
+        stroke #273449 2 solid
+        radius 24
+        shadow #020617 20 0 8
+      }
+      text name scale-caption at 105 235 size 300 30 {
+        z 30
+        content "MODEL SCALE"
+        fill transparent
+        stroke transparent 0 solid
+        font "Segoe UI" 13 #94a3b8 left
+        font-weight 700
+        text-padding 0
+      }
+      text name strategy-model-label at 570 226 size 320 40 {
+        z 30
+        content "70B production model"
+        fill transparent
+        stroke transparent 0 solid
+        font "Segoe UI" 21 #67e8f9 right
+        font-weight 700
+        text-padding 0
+      }
+      rect name strategy-slider-track at 120 315 size 500 28 {
+        z 20
+        fill #1e293b
+        stroke #334155 2 solid
+        radius 14
+      }
+      rect name strategy-thumb at 292 302 size 54 54 {
+        z 30
+        fill #22d3ee
+        stroke #cffafe 3 solid
+        radius 27
+        shadow #0891b2 12 0 3
+      }
+      text name scale-low at 115 365 size 140 28 {
+        z 30
+        content "7B compact"
+        fill transparent
+        stroke transparent 0 solid
+        font "Segoe UI" 13 #64748b left
+        text-padding 0
+      }
+      text name scale-mid at 300 365 size 140 28 {
+        z 30
+        content "70B production"
+        fill transparent
+        stroke transparent 0 solid
+        font "Segoe UI" 13 #94a3b8 center
+        text-padding 0
+      }
+      text name scale-high at 480 365 size 140 28 {
+        z 30
+        content "405B frontier"
+        fill transparent
+        stroke transparent 0 solid
+        font "Segoe UI" 13 #64748b right
+        text-padding 0
+      }
+
+      rect name speed-result at 105 445 size 355 115 {
+        z 20
+        fill #111c2f
+        stroke #1e3a5f 2 solid
+        radius 18
+      }
+      text name speed-result-caption at 130 472 size 170 25 {
+        z 30
+        content "ESTIMATED SPEED"
+        fill transparent
+        stroke transparent 0 solid
+        font "Segoe UI" 12 #64748b left
+        font-weight 700
+        text-padding 0
+      }
+      text name strategy-speed-label at 130 510 size 300 36 {
+        z 30
+        content "145 tokens/s"
+        fill transparent
+        stroke transparent 0 solid
+        font "Segoe UI" 21 #f8fafc left
+        font-weight 700
+        text-padding 0
+      }
+      rect name idle-result at 495 445 size 355 115 {
+        z 20
+        fill #111c2f
+        stroke #1e3a5f 2 solid
+        radius 18
+      }
+      text name idle-result-caption at 520 472 size 170 25 {
+        z 30
+        content "GPU WAITING"
+        fill transparent
+        stroke transparent 0 solid
+        font "Segoe UI" 12 #64748b left
+        font-weight 700
+        text-padding 0
+      }
+      text name strategy-idle-label at 520 510 size 300 36 {
+        z 30
+        content "12% idle"
+        fill transparent
+        stroke transparent 0 solid
+        font "Segoe UI" 21 #fb7185 left
+        font-weight 700
+        text-padding 0
+      }
+
+      rect name analogy-toggle at 105 620 size 355 72 {
+        z 20
+        text "✓ Include a simple analogy"
+        fill #0f766e
+        stroke #2dd4bf 2 solid
+        radius 18
+        font "Segoe UI" 16 #f8fafc left
+        font-weight 700
+        valign middle
+        text-padding 18
+      }
+      rect name numbers-toggle at 495 620 size 355 72 {
+        z 20
+        text "✓ Include numeric evidence"
+        fill #0e7490
+        stroke #22d3ee 2 solid
+        radius 18
+        font "Segoe UI" 16 #f8fafc left
+        font-weight 700
+        valign middle
+        text-padding 18
+      }
+
+      text name strategy-note at 105 785 size 745 70 {
+        z 30
+        content "These controls are ordinary Crimate objects in Edit mode and keyboard-accessible semantic controls in Preview mode."
+        fill transparent
+        stroke transparent 0 solid
+        font "Segoe UI" 16 #94a3b8 center
+        line-height 1.45
+        text-padding 0
+      }
+    }
+  }
+}

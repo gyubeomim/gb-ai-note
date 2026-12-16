@@ -90,6 +90,11 @@
   let entries = [];
   let bodies = new Map();
   let haveIndex = false;
+  function versioned(path, updated) {
+    const url = new URL(path, document.baseURI);
+    if (url.origin === location.origin && Date.parse(updated)) url.searchParams.set('gbv', String(Date.parse(updated)));
+    return url.href;
+  }
   function render() {
     const text = normalize(query.value);
     const words = text.split(/\s+/).filter(Boolean);
@@ -110,8 +115,8 @@
     document.getElementById('empty').textContent = text && !haveIndex ? '본문을 검색하는 중…' : '조건에 맞는 글이 없습니다.';
     document.getElementById('list').innerHTML = matches.map(({n}) => {
       var a = ago(n.updated);
-      return '<li><a class="card" href="' + esc(n.file || n.id + '.html') + '">' +
-        (n.thumb ? '<img class="thumb" src="' + esc(n.thumb) + '" alt="" loading="lazy">' : '') +
+      return '<li><a class="card" href="' + esc(versioned(n.file || n.id + '.html', n.updated)) + '">' +
+        (n.thumb ? '<img class="thumb" src="' + esc(versioned(n.thumb, n.updated)) + '" alt="" loading="lazy">' : '') +
         '<span class="body"><span class="t">' + esc(n.title) + '</span><span class="d">' + esc(n.desc) + '</span>' +
         '<span class="m"><span class="gbn-badge"' + (n.badge ? ' style="background:' + esc(n.badge) + '"' : '') + '>' + esc(n.author) + '</span>' + ((n.tags || []).indexOf('crimate') >= 0 ? '<span class="gbn-badge crimate">Crimate</span>' : '') +
         '<span class="chip u"><span class="k">Updated</span><time datetime="' + esc(n.updated) + '">' +
@@ -126,18 +131,36 @@
     render();
   });
   query.addEventListener('input', render);
-  fetch('assets/search-index.json', {cache:'no-cache'}).then(r => {
-    if (!r.ok) throw new Error('search index');
-    return r.json();
-  }).then(index => {
-    bodies = new Map(Object.entries(index).map(([id, text]) => [id, normalize(text)]));
-  }).catch(() => {}).finally(() => { haveIndex = true; if (entries.length) render(); });
-  fetch('notes.json', { cache:'no-cache' }).then(r => {
-    if (!r.ok) throw new Error('index');
-    return r.json();
-  }).then(notes => { entries = notes; render(); }).catch(() => {
-    document.getElementById('count').textContent = '목록을 불러올 수 없습니다.';
-  });
+  // Only the small manifest needs a fresh URL. Cache the search data and
+  // thumbnails across visits for as long as their publication dates match.
+  let generation = 0;
+  async function refresh() {
+    const current = ++generation;
+    try {
+      const response = await fetch('notes.json?check=' + Date.now(), {cache:'no-store'});
+      if (!response.ok) throw new Error('index');
+      const notes = await response.json();
+      if (generation !== current) return;
+      entries = notes;
+      haveIndex = false;
+      bodies = new Map();
+      render();
+      const revision = Math.max(0, ...notes.map(n => Date.parse(n.updated) || 0)) + '-' + notes.length;
+      try {
+        const response = await fetch('assets/search-index.json?gbv=' + revision);
+        if (!response.ok) throw new Error('search index');
+        const index = await response.json();
+        if (generation !== current) return;
+        bodies = new Map(Object.entries(index).map(([id, text]) => [id, normalize(text)]));
+      } finally {
+        if (generation === current) { haveIndex = true; render(); }
+      }
+    } catch {
+      if (!entries.length) document.getElementById('count').textContent = '목록을 불러올 수 없습니다.';
+    }
+  }
+  refresh();
+  window.addEventListener('pageshow', event => { if (event.persisted) refresh(); });
 })();
 </script>
 </body>

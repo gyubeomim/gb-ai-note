@@ -1,0 +1,671 @@
+crim 0.1
+deck "Camera Sensor Noise with EMVA 1288" {
+  editor {
+    slide emva_noise
+    zoom 75
+    pan 0 0
+  }
+
+  slide emva_noise "EMVA Noise" {
+    scene {
+      canvas #f4f7fb size 1280 1000
+      arrow name emva_flow_1 from 320 320 to 334 320 {
+        z 0
+        path straight
+        stroke #94a3b8 2 solid
+        opacity 1
+      }
+      arrow name emva_flow_2 from 624 320 to 638 320 {
+        z 10
+        path straight
+        stroke #94a3b8 2 solid
+        opacity 1
+      }
+      arrow name emva_flow_3 from 928 320 to 942 320 {
+        z 20
+        path straight
+        stroke #94a3b8 2 solid
+        opacity 1
+      }
+      rect name emva_step_1_card at 32 272 size 288 96 rotate 0 opacity 1 {
+        z 30
+        fill #ffffff
+        radius 14
+        shadow #dbe3ee 6 0 2
+        stroke #d7dee8 1 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      rect name emva_step_2_card at 336 272 size 288 96 rotate 0 opacity 1 {
+        z 40
+        fill #ffffff
+        radius 14
+        shadow #dbe3ee 6 0 2
+        stroke #d7dee8 1 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      rect name emva_step_3_card at 640 272 size 288 96 rotate 0 opacity 1 {
+        z 50
+        fill #ffffff
+        radius 14
+        shadow #dbe3ee 6 0 2
+        stroke #d7dee8 1 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      rect name emva_step_4_card at 944 272 size 288 96 rotate 0 opacity 1 {
+        z 60
+        fill #ffffff
+        radius 14
+        shadow #dbe3ee 6 0 2
+        stroke #d7dee8 1 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name emva_step_1_badge at 52 290 size 30 30 rotate 0 opacity 1 {
+        z 70
+        fill #dbeafe
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name emva_step_2_badge at 356 290 size 30 30 rotate 0 opacity 1 {
+        z 80
+        fill #ede9fe
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name emva_step_3_badge at 660 290 size 30 30 rotate 0 opacity 1 {
+        z 90
+        fill #ffedd5
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name emva_step_4_badge at 964 290 size 30 30 rotate 0 opacity 1 {
+        z 100
+        fill #d1fae5
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name emva_step_1_number at 52 290 size 30 30 rotate 0 opacity 1 {
+        z 110
+        fill transparent
+        stroke transparent 0 solid
+        font "Arial" 14 #1d4ed8 center
+        valign middle
+        line-height 1
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "1"
+      }
+      text name emva_step_1_title at 94 289 size 192 28 rotate 0 opacity 1 {
+        z 120
+        fill transparent
+        stroke transparent 0 solid
+        font "Arial" 17 #0f172a left
+        valign middle
+        line-height 1
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "CAPTURE"
+      }
+      text name emva_step_1_body at 52 328 size 236 30 rotate 0 opacity 1 {
+        z 130
+        fill transparent
+        stroke transparent 0 solid
+        font "Arial" 13 #64748b left
+        valign top
+        line-height 1.25
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "Dark pairs + flat fields\nStable exposure and temperature"
+      }
+      text name emva_step_2_number at 356 290 size 30 30 rotate 0 opacity 1 {
+        z 140
+        fill transparent
+        stroke transparent 0 solid
+        font "Arial" 14 #6d28d9 center
+        valign middle
+        line-height 1
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "2"
+      }
+      text name emva_step_2_title at 398 289 size 192 28 rotate 0 opacity 1 {
+        z 150
+        fill transparent
+        stroke transparent 0 solid
+        font "Arial" 17 #0f172a left
+        valign middle
+        line-height 1
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "FIT THE PTC"
+      }
+      text name emva_step_2_body at 356 328 size 236 30 rotate 0 opacity 1 {
+        z 160
+        fill transparent
+        stroke transparent 0 solid
+        font "Arial" 13 #64748b left
+        valign top
+        line-height 1.25
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "Variance vs mean, 0–70% saturation\nSlope = K [DN/e−]"
+      }
+      text name emva_step_3_number at 660 290 size 30 30 rotate 0 opacity 1 {
+        z 170
+        fill transparent
+        stroke transparent 0 solid
+        font "Arial" 14 #c2410c center
+        valign middle
+        line-height 1
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "3"
+      }
+      text name emva_step_3_title at 702 289 size 192 28 rotate 0 opacity 1 {
+        z 180
+        fill transparent
+        stroke transparent 0 solid
+        font "Arial" 17 #0f172a left
+        valign middle
+        line-height 1
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "TEMPORAL"
+      }
+      text name emva_step_3_body at 660 328 size 236 30 rotate 0 opacity 1 {
+        z 190
+        fill transparent
+        stroke transparent 0 solid
+        font "Arial" 13 #64748b left
+        valign top
+        line-height 1.25
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "Shot component from signal\nRN from temporal dark variance"
+      }
+      text name emva_step_4_number at 964 290 size 30 30 rotate 0 opacity 1 {
+        z 200
+        fill transparent
+        stroke transparent 0 solid
+        font "Arial" 14 #047857 center
+        valign middle
+        line-height 1
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "4"
+      }
+      text name emva_step_4_title at 1006 289 size 192 28 rotate 0 opacity 1 {
+        z 210
+        fill transparent
+        stroke transparent 0 solid
+        font "Arial" 17 #0f172a left
+        valign middle
+        line-height 1
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "SPATIAL + TIME"
+      }
+      text name emva_step_4_body at 964 328 size 236 30 rotate 0 opacity 1 {
+        z 220
+        fill transparent
+        stroke transparent 0 solid
+        font "Arial" 13 #64748b left
+        valign top
+        line-height 1.25
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "Frame stacks + dark exposure sweep\nSeparate pFPN and dark current"
+      }
+      rect name emva_shot_card at 32 392 size 600 196 rotate 0 opacity 1 {
+        z 230
+        fill #ffffff
+        radius 16
+        shadow #dbe3ee 8 0 3
+        stroke #cbd5e1 1 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      rect name emva_rn_card at 648 392 size 600 196 rotate 0 opacity 1 {
+        z 240
+        fill #ffffff
+        radius 16
+        shadow #dbe3ee 8 0 3
+        stroke #cbd5e1 1 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      rect name emva_pfpn_card at 32 604 size 600 196 rotate 0 opacity 1 {
+        z 250
+        fill #ffffff
+        radius 16
+        shadow #dbe3ee 8 0 3
+        stroke #cbd5e1 1 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      rect name emva_dark_card at 648 604 size 600 196 rotate 0 opacity 1 {
+        z 260
+        fill #ffffff
+        radius 16
+        shadow #dbe3ee 8 0 3
+        stroke #cbd5e1 1 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      rect name emva_shot_accent at 32 392 size 7 196 rotate 0 opacity 1 {
+        z 270
+        fill #2563eb
+        radius 4
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      rect name emva_rn_accent at 648 392 size 7 196 rotate 0 opacity 1 {
+        z 280
+        fill #7c3aed
+        radius 4
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      rect name emva_pfpn_accent at 32 604 size 7 196 rotate 0 opacity 1 {
+        z 290
+        fill #ea580c
+        radius 4
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      rect name emva_dark_accent at 648 604 size 7 196 rotate 0 opacity 1 {
+        z 300
+        fill #059669
+        radius 4
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name emva_shot_title at 58 410 size 540 26 rotate 0 opacity 1 {
+        z 310
+        fill transparent
+        stroke transparent 0 solid
+        font "Arial" 18 #1e3a8a left
+        valign middle
+        line-height 1
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "PHOTON SHOT NOISE"
+      }
+      text name emva_shot_formula at 58 444 size 540 62 rotate 0 opacity 1 {
+        z 320
+        fill transparent
+        stroke transparent 0 solid
+        font "Times New Roman" 28 #0f172a left
+        valign middle
+        line-height 1
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "\\(\\sigma_{\\mathrm{shot},e^-} = \\sqrt{\\mu_e}\\)"
+        math auto
+      }
+      text name emva_shot_note at 58 514 size 540 52 rotate 0 opacity 1 {
+        z 330
+        fill transparent
+        stroke transparent 0 solid
+        font "Arial" 14 #475569 left
+        valign top
+        line-height 1.35
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "Poisson process: electron variance equals the mean signal.\nShot noise therefore grows as the square root of signal."
+      }
+      text name emva_rn_title at 674 410 size 540 26 rotate 0 opacity 1 {
+        z 340
+        fill transparent
+        stroke transparent 0 solid
+        font "Arial" 18 #5b21b6 left
+        valign middle
+        line-height 1
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "READ NOISE (TEMPORAL DARK NOISE)"
+      }
+      text name emva_rn_formula at 674 441 size 540 68 rotate 0 opacity 1 {
+        z 350
+        fill transparent
+        stroke transparent 0 solid
+        font "Times New Roman" 24 #0f172a left
+        valign middle
+        line-height 1
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "\\(\\mathrm{RN}_{e^-} = \\frac{\\sqrt{\\sigma_{y,\\mathrm{dark}}^2 - 1/12}}{K}\\)"
+        math auto
+      }
+      text name emva_rn_note at 674 514 size 540 52 rotate 0 opacity 1 {
+        z 360
+        fill transparent
+        stroke transparent 0 solid
+        font "Arial" 14 #475569 left
+        valign top
+        line-height 1.35
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "Use repeated dark frames. The 1/12 DN² term removes\nquantization variance before converting DN to electrons."
+      }
+      text name emva_pfpn_title at 58 620 size 540 26 rotate 0 opacity 1 {
+        z 370
+        fill transparent
+        stroke transparent 0 solid
+        font "Arial" 18 #9a3412 left
+        valign middle
+        line-height 1
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "PIXEL FPN IN EMVA TERMS"
+      }
+      text name emva_pfpn_dark_label at 58 650 size 540 16 rotate 0 opacity 1 {
+        z 380
+        fill transparent
+        stroke transparent 0 solid
+        font "Arial" 11 #9a3412 left
+        valign middle
+        line-height 1
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "DARK-FIELD NONUNIFORMITY · DSNU"
+      }
+      text name emva_pfpn_formula_dark at 58 666 size 540 38 rotate 0 opacity 1 {
+        z 390
+        fill transparent
+        stroke transparent 0 solid
+        font "Times New Roman" 16 #0f172a left
+        valign middle
+        line-height 1
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "\\(\\mathrm{DSNU}_{1288,\\mathrm{pixel}} = \\frac{s_{y,\\mathrm{dark,pixel}}}{K}\\)"
+        math auto
+      }
+      text name emva_pfpn_light_label at 58 706 size 540 16 rotate 0 opacity 1 {
+        z 400
+        fill transparent
+        stroke transparent 0 solid
+        font "Arial" 11 #9a3412 left
+        valign middle
+        line-height 1
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "LIGHT-FIELD NONUNIFORMITY · PRNU"
+      }
+      text name emva_pfpn_formula_light at 58 722 size 540 42 rotate 0 opacity 1 {
+        z 410
+        fill transparent
+        stroke transparent 0 solid
+        font "Times New Roman" 16 #0f172a left
+        valign middle
+        line-height 1
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "\\(\\mathrm{PRNU}_{1288,\\mathrm{pixel}} = \\frac{\\sqrt{s_{50,\\mathrm{pixel}}^2 - s_{\\mathrm{dark,pixel}}^2}}{\\Delta\\mu_y}\\)"
+        math auto
+      }
+      text name emva_pfpn_note at 58 769 size 540 27 rotate 0 opacity 1 {
+        z 420
+        fill transparent
+        stroke transparent 0 solid
+        font "Arial" 11 #475569 left
+        valign top
+        line-height 1.2
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "Δμy = μy,50 − μy,dark. Average 100–500 frames; subtract temporal variance / L.\nReport pixel DSNU and PRNU separately."
+      }
+      text name emva_dark_title at 674 620 size 540 26 rotate 0 opacity 1 {
+        z 430
+        fill transparent
+        stroke transparent 0 solid
+        font "Arial" 18 #065f46 left
+        valign middle
+        line-height 1
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "DARK CURRENT"
+      }
+      text name emva_dark_formula at 674 654 size 540 62 rotate 0 opacity 1 {
+        z 440
+        fill transparent
+        stroke transparent 0 solid
+        font "Times New Roman" 24 #0f172a left
+        valign middle
+        line-height 1
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "\\(I_{\\mathrm{dark}} = \\frac{\\operatorname{slope}[\\mu_{y,\\mathrm{dark}}(t_{\\mathrm{exp}})]}{K}\\)"
+        math auto
+      }
+      text name emva_dark_note at 674 722 size 540 64 rotate 0 opacity 1 {
+        z 450
+        fill transparent
+        stroke transparent 0 solid
+        font "Arial" 14 #475569 left
+        valign top
+        line-height 1.35
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "Fit at least 6 equally spaced long dark exposures at constant\ntemperature. Result: electrons per second. With dark correction,\nuse the dark-variance slope and divide by K²."
+      }
+      text name emva_title at 32 160 size 1216 42 rotate 0 opacity 1 {
+        z 460
+        fill transparent
+        stroke transparent 0 solid
+        font "Arial" 34 #0f172a left
+        valign middle
+        line-height 1
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "Compute Camera Noise with EMVA 1288"
+      }
+      text name emva_units_note at 32 818 size 760 24 rotate 0 opacity 1 {
+        z 470
+        fill transparent
+        stroke transparent 0 solid
+        font "Arial" 14 #334155 left
+        valign middle
+        line-height 1
+        text-padding 0
+        font-weight 600
+        font-style normal
+        underline false
+        content "Unit rule: DN → divide by K   ·   DN² → divide by K²"
+      }
+      text name emva_source_note at 840 818 size 408 24 rotate 0 opacity 1 {
+        z 480
+        fill transparent
+        stroke transparent 0 solid
+        font "Arial" 12 #64748b right
+        valign middle
+        line-height 1
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "EMVA 1288 Release 4.0 · Linear sensor model"
+      }
+      text name emva_subtitle at 32 208 size 760 24 rotate 0 opacity 1 {
+        z 490
+        fill transparent
+        stroke transparent 0 solid
+        font "Arial" 16 #475569 left
+        valign middle
+        line-height 1
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "Start with the photon transfer curve to estimate conversion gain K."
+      }
+      text name emva_ptc_formula at 32 232 size 620 28 rotate 0 opacity 1 {
+        z 500
+        fill transparent
+        stroke transparent 0 solid
+        font "Times New Roman" 18 #334155 left
+        valign middle
+        line-height 1
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "\\(\\sigma_y^2 = \\sigma_{y,\\mathrm{dark}}^2 + K(\\mu_y - \\mu_{y,\\mathrm{dark}})\\)"
+        math auto
+      }
+    }
+
+    animate {
+      @fps 30
+      @range 0f 150f
+    }
+  }
+}

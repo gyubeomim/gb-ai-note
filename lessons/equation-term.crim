@@ -1,0 +1,22 @@
+crim 0.1
+deck "초기 속도가 만든 변위" {
+  slide position "두 식에서 같은 항 찾기" {
+    direction size 1600 900 {
+      event rearrange "항을 정리하면" pivot 18 contact 18 release 19 speed 1
+      cue track-velocity highlight velocity-first on rearrange offset 0 duration 101 ease smooth follow velocity-next ramp 42
+    }
+    scene {
+      canvas #11232d size 1600 900
+      text name section at 120 82 size 1280 49 { fill transparent stroke transparent 0 solid content "운동 방정식  ·  일정한 가속도" font "Pretendard" 29 #90cfc3 left text-padding 0 }
+      text name title at 115 156 size 1400 95 { fill transparent stroke transparent 0 solid content "초기 속도가 만든 변위는 어느 항일까?" font "Pretendard" 61 #edf6ef left font-weight 700 text-padding 0 }
+      text name first-left at 200 337 size 525 103 { fill transparent stroke transparent 0 solid content "$s(t) = s_0 +$" font "Pretendard" 55 #edf6ef right text-padding 0 valign middle }
+      text name velocity-first at 745 337 size 128 103 { fill transparent stroke transparent 0 solid content "$v_0t$" font "Pretendard" 55 #ffd984 center text-padding 0 valign middle }
+      text name first-right at 896 337 size 450 103 { fill transparent stroke transparent 0 solid content "$+\\,\\tfrac12 at^2$" font "Pretendard" 55 #edf6ef left text-padding 0 valign middle }
+      line name divider at 202 498 size 1120 0 { stroke #44616a 2 solid }
+      text name next-left at 166 552 size 802 103 { fill transparent stroke transparent 0 solid content "$s(t)-s_0-\\tfrac12 at^2 =$" font "Pretendard" 55 #edf6ef right text-padding 0 valign middle }
+      text name velocity-next at 990 552 size 128 103 { fill transparent stroke transparent 0 solid content "$v_0t$" font "Pretendard" 55 #ffd984 center text-padding 0 valign middle }
+      text name reading at 120 754 size 1360 66 { fill transparent stroke transparent 0 solid content "초기 위치와 가속도 항을 왼쪽으로 옮기면, 오른쪽에는 초기 속도가 만든 변위만 남습니다." font "Pretendard" 31 #b7d2d1 center text-padding 0}
+    }
+    animate { @fps 30 @range 0f 119f }
+  }
+}

@@ -24,12 +24,88 @@ a{color:#19607b}small{font-size:.9rem}
 .measurement{color:#ad3a24}.estimate{color:#00695c}
 </style>
 <meta name="robots" content="noindex, nofollow">
-<link rel="stylesheet" href="assets/note.css"><script defer src="assets/note.js"></script>
+<link rel="stylesheet" href="assets/note.css"><script defer src="assets/note.js?v=34ace488feb2"></script>
 <link rel="stylesheet" href="assets/crimate/fonts/pretendard-ab267b6e6d4e6bbb.css">
 <link rel="stylesheet" href="assets/outline.css"><script defer src="assets/outline.js"></script>
 <script type="module" src="assets/crimate-tests/gear-viewer.js"></script>
+<link rel="stylesheet" href="assets/crimate-tests/gallery.css?v=c00151937348">
+<script type="module" src="assets/crimate-tests/gallery.js?v=fc37e423b555"></script>
 </head><body><main>
 <h1>Crimate 테스트</h1>
+<section class="ct-lab" aria-label="Crimate 실험 모음">
+<div class="ct-head">
+<h2 id="experiments">실험 모음</h2>
+<div class="ct-step"><output aria-live="polite"></output>
+<button type="button" data-offset="-1" aria-label="이전 실험" title="이전 실험"><svg viewBox="0 0 20 20"><path d="m12 5-5 5 5 5"/></svg></button>
+<button type="button" data-offset="1" aria-label="다음 실험" title="다음 실험"><svg viewBox="0 0 20 20"><path d="m8 5 5 5-5 5"/></svg></button></div>
+</div>
+<select aria-label="실험 선택" class="ct-mobile"></select>
+<div class="ct-grid">
+<div class="ct-figure">
+<div class="ct-picture">
+<iframe id="ct-lesson" allow="autoplay; fullscreen" title="Crimate 실험"></iframe>
+<details class="ct-tools" hidden><summary aria-label="그림 설정" title="그림 설정"><svg viewBox="0 0 20 20"><path d="M2 6h5m4 0h7M2 14h8m4 0h4"/><circle cx="9" cy="6" r="2"/><circle cx="12" cy="14" r="2"/></svg></summary><div><a target="_blank" rel="noopener">그림 크게 열기</a><a download>Crimate 원본 다운로드</a></div></details>
+</div>
+<p class="ct-note"></p>
+</div>
+<div class="ct-picker">
+<label><svg viewBox="0 0 20 20"><circle cx="8" cy="8" r="5.5"/><path d="m12 12 5 5"/></svg><input type="search" placeholder="실험 찾기" aria-label="실험 찾기"></label>
+<nav aria-label="실험 목록" class="ct-list">
+<!-- crimate-catalog -->
+<div class="ct-category">역학과 운동</div>
+<a data-case="disk-collision" data-owned="1" href="#disk-collision" data-file="disk-collision" data-rev="c7597f12e76b" data-size="1000 870" data-slides="1" data-note="반발 계수를 1로 바꾸면 충돌 후 어느 원판이 움직일까? 0일 때와 비교해 보자.">두 원판의 충돌</a>
+<a data-case="rolling-disk" data-owned="1" href="#rolling-disk" data-file="rolling-disk" data-rev="01f35eb898ed" data-size="1000 870" data-slides="1" data-note="마찰 계수를 0으로 두면 원판의 중심과 접촉점은 같은 속도로 움직인다. 마찰을 키우면 어떤 변화가 생길까?">미끄럼과 구름</a>
+<a data-case="planar-linkage" data-owned="1" href="#planar-linkage" data-file="planar-linkage" data-rev="55e29f8d0b1f" data-size="1000 1000" data-slides="1" data-note="중력 가속도를 0에서 9.8 m/s²로 올려 보자. 두 막대가 흔들리는 동안 아래 막대는 수평을 유지한다.">평면 링크 기구</a>
+<a data-case="triple-pendulum" data-owned="1" href="#triple-pendulum" data-file="triple-pendulum" data-rev="35ad81ef22b1" data-size="1360 1000" data-slides="1" data-note="세 번째 추의 출발 각도만 바꾸고 궤적을 비교해 보자.">삼중진자</a>
+<a data-case="gear-ratio" data-owned="1" href="#gear-ratio" data-file="gear-ratio" data-rev="b862ac116af8" data-size="1360 1000" data-slides="1" data-note="입력 기어가 한 바퀴 돌 때 출력 기어는 얼마나 회전할까?">기어비</a>
+<a data-case="slider-crank" data-owned="1" href="#slider-crank" data-file="slider-crank" data-rev="eac70df60465" data-size="1360 1000" data-slides="1" data-note="크랭크 반지름을 두 배로 늘리면 피스톤이 왕복하는 거리는 어떻게 달라질까?">슬라이더 크랭크</a>
+<a data-case="ball-balancer" data-owned="1" href="#ball-balancer" data-file="ball-balancer" data-rev="66c5bb0cea02" data-size="1080 1920" data-slides="1" data-note="위치만 보고 제어할 때와 속도까지 고려할 때 공이 멈추는 과정을 비교해 보자.">공의 위치 제어</a>
+<a data-case="spring-pendulum" data-owned="1" href="#spring-pendulum" data-file="spring-pendulum" data-rev="60ed7a13a1bf" data-size="1080 1920" data-slides="1" data-note="수레에서 본 추의 궤적과 바닥에서 본 궤적을 비교해 보자.">수레에 매단 진자</a>
+<a data-case="spring-pendulum-collision" data-owned="1" href="#spring-pendulum-collision" data-file="spring-pendulum-collision" data-rev="5cdc0320b480" data-size="1296 2304" data-slides="1" data-note="블록이 추를 치는 순간에 멈춘 뒤 수레가 어느 방향으로 움직이는지 살펴보자.">충돌과 용수철 진자</a>
+<a data-case="angle-measurement" data-owned="1" href="#angle-measurement" data-file="angle-measurement" data-rev="1a940591a133" data-size="1200 1000" data-slides="1" data-note="측정한 각도가 0을 지나는 순간과 첫 번째 최댓값에 도달하는 순간을 찾아보자.">각도 측정</a>
+<div class="ct-category">물리와 수학</div>
+<a data-case="channel-flow" data-owned="1" href="#channel-flow" data-file="channel-flow" data-rev="ef8f38d29608" data-size="1360 1000" data-slides="1" data-note="벽에 가까운 입자와 가운데 입자가 같은 시간 동안 이동한 거리를 비교해 보자.">평판 사이의 유동</a>
+<a data-case="crossed-fields" data-owned="1" href="#crossed-fields" data-file="crossed-fields" data-rev="ed7b5eb7c75e" data-size="1360 1000" data-slides="1" data-note="전기장과 자기장이 만드는 힘이 상쇄되면 입자는 직진한다.">전기장과 자기장</a>
+<a data-case="engineering-comparison" data-owned="1" href="#engineering-comparison" data-file="engineering-comparison" data-rev="efe5f781f406" data-size="1520 1000" data-slides="4" data-note="각 장에서 두 조건을 같은 시각에 비교한다. 아래의 다음 버튼을 누르면 기어, 피스톤, 유체, 전하 순으로 넘어간다.">네 가지 조건 비교</a>
+<a data-case="phase-field" data-owned="1" href="#phase-field" data-file="phase-field" data-rev="4b003af381f7" data-size="1200 1000" data-slides="1" data-note="같은 방향에서 출발한 점들의 각속도 차이를 키워 보자.">원운동과 나선</a>
+<a data-case="mirror-maze" data-owned="1" href="#mirror-maze" data-file="mirror-maze" data-rev="9003e76a0794" data-size="1296 2304" data-slides="2" data-note="거울을 더 놓으면 빛이 빠져나오는 데 걸리는 시간은 항상 길어질까?">거울 미로</a>
+<a data-case="formula-atlas" data-owned="1" href="#formula-atlas" data-file="formula-atlas" data-rev="856265fa99f7" data-size="1280 1600" data-slides="2" data-note="관심 있는 물리량을 골라 식과 단위를 확인해 보자.">유체와 열전달 공식</a>
+<a data-case="equation-term" data-owned="1" href="#equation-term" data-file="equation-term" data-rev="34f5d145650f" data-size="1600 900" data-slides="1" data-note="초기 속도에 의한 변위가 두 식에서 어떻게 나타나는지 살펴보자.">운동 방정식의 항</a>
+<a data-case="mathbook-matrix" data-owned="1" href="#mathbook-matrix" data-file="mathbook-matrix" data-rev="3b31ec43f887" data-size="1920 1080" data-slides="4" data-note="행렬의 각 열은 변환된 기저벡터를 나타낸다. 벡터와 격자가 어떻게 달라지는지 살펴보자.">행렬과 기저벡터</a>
+<a data-case="point-interpolation" data-owned="1" href="#point-interpolation" data-file="point-interpolation" data-rev="60673ba59a38" data-size="520 240" data-slides="1" data-note="시간에 따라 두 점에 곱하는 가중치가 어떻게 달라지는지 살펴보자.">두 점 사이의 보간</a>
+<div class="ct-category">컴퓨터 비전과 데이터</div>
+<a data-case="pose-interpolation" data-owned="1" href="#pose-interpolation" data-file="pose-interpolation" data-rev="531ab54587ec" data-size="760 334" data-slides="1" data-note="카메라의 위치와 방향이 시작 자세에서 끝 자세로 바뀌는 과정을 살펴보자.">카메라 자세 보간</a>
+<a data-case="point-alignment" data-owned="1" href="#point-alignment" data-file="point-alignment" data-rev="0c5ca851d212" data-size="760 310" data-slides="1" data-note="가장 가까운 점을 찾은 뒤 대응점 사이의 거리로 이동량을 계산한다.">점 집합 정합</a>
+<a data-case="camera-ray" data-owned="0" href="#camera-ray" data-file="camera-ray" data-rev="47e818107265" data-size="1920 1080" data-slides="1" data-note="같은 광선 위에서 점의 깊이를 바꿔 보자. 영상에 투영된 점은 그대로다.">광선과 원근 투영</a>
+<a data-case="3d-rigid-body" data-owned="1" href="#3d-rigid-body" data-file="3d-rigid-body" data-rev="c0ea0d7ff473" data-size="1280 1000" data-slides="16" data-note="물체의 위치와 방향을 이동 벡터와 회전 행렬로 나타내 보자.">3차원 강체 변환</a>
+<a data-case="kalman-filter-infographic" data-owned="1" href="#kalman-filter-infographic" data-file="kalman-filter-infographic" data-rev="12aa53ccac4b" data-size="1000 1160" data-slides="5" data-note="예측값과 측정값 중 어느 쪽을 더 신뢰할지 살펴보자.">칼만 필터의 예측과 갱신</a>
+<a data-case="sensor" data-owned="1" href="#sensor" data-file="sensor" data-rev="31341cc9d35a" data-size="1280 1000" data-slides="1" data-note="빛이 전기 신호로 변하는 과정에서 어떤 잡음이 생길까?">카메라 센서 잡음</a>
+<a data-case="backprop" data-owned="1" href="#backprop" data-file="backprop" data-rev="937cc350ff15" data-size="1280 1000" data-slides="2" data-note="계산 순서와 기울기가 전달되는 순서를 비교해 보자.">역전파</a>
+<a data-case="store-conversion" data-owned="1" href="#store-conversion" data-file="store-conversion" data-rev="9e352cd37e7e" data-size="1920 1080" data-slides="1" data-note="구매 수가 많은 매장이 구매율도 높을까? 비교 기준을 바꿔 보자.">구매 수와 구매율</a>
+<a data-case="hbf-interactive" data-owned="1" href="#hbf-interactive" data-file="hbf-interactive" data-rev="5ac3bed353ff" data-size="1000 1000" data-slides="2" data-note="메모리 구성에 따른 응답 차이를 설명하기 위해 만든 모의실험이다. 수치는 실제 장비의 측정값과 다르다.">메모리 구성과 추론</a>
+<div class="ct-category">제작 도구</div>
+<a data-case="lecturer-demo" data-owned="1" href="#lecturer-demo" data-file="lecturer-demo" data-rev="b06a30c8cc76" data-size="1920 1080" data-slides="1" data-note="재생 위치를 바꾸면서 강사의 대사가 바뀌는 시점을 확인해 보자.">강사의 설명과 시간축</a>
+<a data-case="lecturer-motion" data-owned="1" href="#lecturer-motion" data-file="lecturer-motion" data-rev="d5c40b5d7f8d" data-size="1920 1080" data-slides="1" data-note="강사가 가리키는 대상과 강조 표시를 함께 살펴보자.">강사의 이동과 강조</a>
+<a data-case="graph-language" data-owned="1" href="#graph-language" data-file="graph-language" data-rev="36cad7bcb2f0" data-size="1000 1000" data-slides="1" data-note="함수의 진폭과 주기가 그래프에 어떻게 반영되는지 살펴보자.">함수 그래프</a>
+<a data-case="interval" data-owned="1" href="#interval" data-file="interval" data-rev="d2d1f33ad19a" data-size="1600 1000" data-slides="1" data-note="전체 길이의 4분의 3을 색으로 표시한다.">구간과 비율</a>
+<a data-case="slider-position" data-owned="1" href="#slider-position" data-file="slider-position" data-rev="73d272a31002" data-size="1000 1000" data-slides="1" data-note="위쪽 막대의 값을 조절하면 아래 사각형의 위치가 달라진다.">슬라이더와 위치</a>
+<div class="ct-category">VINS-Mono</div>
+<a data-case="vins-01-extrinsics" data-owned="1" href="#vins-01-extrinsics" data-file="vins-01-extrinsics" data-rev="eb75222e56a3" data-size="670 350" data-slides="1" data-note="VINS-Mono 리뷰의 그림 1. 카메라와 IMU의 상대 자세">1. 카메라와 IMU의 상대 자세</a>
+<a data-case="vins-02-specific-force" data-owned="0" href="#vins-02-specific-force" data-file="vins-02-specific-force" data-rev="af4367c57f44" data-size="680 350" data-slides="1" data-note="VINS-Mono 리뷰의 그림 2. 가속도계와 비력">2. 가속도계와 비력</a>
+<a data-case="vins-03-measurement" data-owned="0" href="#vins-03-measurement" data-file="vins-03-measurement" data-rev="b4599a3ec652" data-size="770 438" data-slides="1" data-note="VINS-Mono 리뷰의 그림 3. 가속도와 각속도 측정">3. 가속도와 각속도 측정</a>
+<a data-case="vins-04-world-integration" data-owned="0" href="#vins-04-world-integration" data-file="vins-04-world-integration" data-rev="8d594280395c" data-size="828 475" data-slides="1" data-note="VINS-Mono 리뷰의 그림 4. 월드 좌표계에서의 적분">4. 월드 좌표계에서의 적분</a>
+<a data-case="vins-05-reference-frame" data-owned="1" href="#vins-05-reference-frame" data-file="vins-05-reference-frame" data-rev="8eb5a0710789" data-size="828 437" data-slides="1" data-note="VINS-Mono 리뷰의 그림 5. 초기 IMU 좌표계">5. 초기 IMU 좌표계</a>
+<a data-case="vins-06-preintegration-factor" data-owned="0" href="#vins-06-preintegration-factor" data-file="vins-06-preintegration-factor" data-rev="9272898d7acc" data-size="828 405" data-slides="1" data-note="VINS-Mono 리뷰의 그림 6. IMU 사전 적분">6. IMU 사전 적분</a>
+<a data-case="vins-07-discrete-methods" data-owned="1" href="#vins-07-discrete-methods" data-file="vins-07-discrete-methods" data-rev="dbd362e83d08" data-size="870 608" data-slides="2" data-note="VINS-Mono 리뷰의 그림 7. 이산 적분 방법">7. 이산 적분 방법</a>
+<a data-case="vins-08-error-state" data-owned="1" href="#vins-08-error-state" data-file="vins-08-error-state" data-rev="c0aae7ac3906" data-size="930 387" data-slides="2" data-note="VINS-Mono 리뷰의 그림 8. 실제 상태와 오차 상태">8. 실제 상태와 오차 상태</a>
+<a data-case="vins-09-initialization" data-owned="0" href="#vins-09-initialization" data-file="vins-09-initialization" data-rev="614cd6c03e49" data-size="760 368" data-slides="1" data-note="VINS-Mono 리뷰의 그림 9. 시각·관성 초기화">9. 시각·관성 초기화</a>
+<!-- /crimate-catalog -->
+</nav>
+<span class="ct-empty" hidden>일치하는 실험이 없습니다.</span>
+</div>
+</div>
+<nav class="ct-originals" aria-label="기존 실험"><a href="#gear-backlash">기어 백래시</a><a href="#vertical-loop">수직 루프</a><a href="#car-horn">자동차 경적</a><a href="#kalman-tracking">칼만 필터</a><a href="#gaussian-optimization">가우시안 최적화</a></nav>
+</section>
 <h2 id="gear-backlash">1. Gear backlash</h2>
 <p>입력 기어의 회전 방향을 바꾸면 출력 기어가 잠시 멈춘다. 두 기어의 이 사이에 있는 간극(backlash)을 지나 반대쪽 치면이 닿아야 다시 힘을 전달하기 때문이다. 간극을 바꿔 가며 Crimate의 2D 강조와 3D에서 실제로 치면이 닿는 시점을 비교해 보자.</p>
 <section role="figure" aria-labelledby="paired-caption">
@@ -94,7 +170,8 @@ a{color:#19607b}small{font-size:.9rem}
 <h2 id="kalman-tracking">4. Mouse tracking with a Kalman filter</h2>
 <p>마우스로 원을 그리다가 갑자기 방향을 바꿔 보자. 스마트폰에서는 아래 격자 위를 손가락으로 드래그하면 된다.</p>
 <figure>
-<iframe id="kalman-plot" title="칼만 필터 실험. 격자에서 포인터를 움직이거나 화살표 키로 이동하고 측정 잡음의 표준편차를 조절한다." loading="lazy" src="lessons/kalman-mouse.html?view=figure"></iframe>
+<div class="ct-picture ct-kalman"><details class="ct-tools"><summary aria-label="그림 설정" title="그림 설정"><svg viewBox="0 0 20 20"><path d="M2 6h5m4 0h7M2 14h8m4 0h4"/><circle cx="9" cy="6" r="2"/><circle cx="12" cy="14" r="2"/></svg></summary><div><a href="lessons/kalman-mouse.html" target="_blank" rel="noopener">그림 크게 열기</a><a href="lessons/kalman-mouse.crim" download>Crimate 원본 다운로드</a></div></details>
+<iframe id="kalman-plot" title="칼만 필터 실험. 격자에서 포인터를 움직이거나 화살표 키로 이동하고 측정 잡음의 표준편차를 조절한다." loading="lazy" src="lessons/kalman-mouse.html?view=figure"></iframe></div>
 <figcaption>Fig. 5. Measured and estimated pointer positions.</figcaption>
 </figure>
 <p>Fig. 5에서 <b class="measurement">주황색 선</b>은 마우스가 지나간 위치를 이은 것이다. <b class="estimate">청록색 선</b>은 칼만 필터(Kalman filter)가 추정한 궤적이다. 처음에 보이는 예시 경로에는 작은 떨림을 넣었다. 직접 그릴 때는 포인터의 좌표를 그대로 측정값으로 사용한다.</p>
@@ -104,7 +181,7 @@ a{color:#19607b}small{font-size:.9rem}
 <h2 id="gaussian-optimization">5. Gaussian splat optimization</h2>
 <p>같은 사람을 정면, 옆면, 뒷면에서 본 세 장의 입력 영상이 있다. 각 입력 영상과 비슷한 그림을 그리기 위해 중심에서 멀어질수록 색이 옅어지는 타원 모양의 점을 겹쳐 보자. 이런 점을 가우시안이라고 하자. 처음에는 13개로 시작한다. <b>재생</b>을 누르고 정면에서 보이는 노란 소품이 뒷면에서는 어디에 나타나는지 살펴보자.</p>
 <figure class="gaussian-figure">
-<iframe id="gaussian-plot" title="가우시안 최적화 0~200단계. 재생하거나 오차 그래프에서 단계를 고르면 세 방향의 추정 영상과 가우시안의 값이 함께 바뀐다." loading="lazy" src="lessons/gaussian-optimization.html?view=figure&amp;autoplay=0"></iframe>
+<iframe id="gaussian-plot" title="가우시안 최적화 0~200단계. 재생하거나 오차 그래프에서 단계를 고르면 세 방향의 추정 영상과 가우시안의 값이 함께 바뀐다." loading="lazy" src="lessons/gaussian-optimization.html?view=figure&amp;autoplay=0&amp;source=gaussian-optimization.crim"></iframe>
 <figcaption>Fig. 6. Gaussian splats fitted to three input views.</figcaption>
 </figure>
 <p>Fig. 6에서 주황색 원 네 개는 모두 같은 가우시안의 중심을 표시한다. <b>끝</b>을 누르면 정면에서는 화면 오른쪽에, 뒷면에서는 왼쪽에 노란 소품이 보인다. 가우시안을 위에서 내려다본 그림에서 정면과 뒷면의 카메라는 서로 마주 보고 있다. 한 카메라에서 오른쪽에 있는 소품이 다른 카메라에서는 왼쪽에 보이는 이유다.</p>

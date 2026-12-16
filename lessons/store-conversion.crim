@@ -1,0 +1,101 @@
+crim 0.1
+deck "구매 수와 구매율" {
+  interaction {
+    experience single
+    state number visits-a 100 range 1 1000000 end
+    state number orders-a 20 range 0 1000000 end
+    state number visits-b 50 range 1 1000000 end
+    state number orders-b 15 range 0 1000000 end
+    state bool by-rate false end
+    state bool manual false end
+    derive rate-a divide multiply 100 state orders-a state visits-a
+    derive rate-b divide multiply 100 state orders-b state visits-b
+    derive a choose state by-rate { case true derived rate-a fallback state orders-a }
+    derive b choose state by-rate { case true derived rate-b fallback state orders-b }
+    derive peak choose greater-than derived a derived b { case true derived a fallback derived b }
+    derive axis choose state by-rate { case true 100 fallback clamp derived peak 1 1000000 }
+    derive lead choose equal derived a derived b { case true "두 매장이 같습니다." fallback choose greater-than derived a derived b { case true "A가 높습니다." fallback "B가 높습니다." } }
+    derive metric choose state by-rate { case true "구매율" fallback "구매 수" }
+    control button change-basis object switch-view label "비교 기준 전환" end
+    control slider sample-b object visits-control label "B 방문 수" state visits-b range 15 100 step 1 end
+    on change-metric control change-basis click { set manual true toggle by-rate }
+    on edit-visits control sample-b change { set manual true set visits-b clamp event-value clamp state orders-b 1 1000000 1000000 }
+    bind sample-b value state visits-b
+    bind visits-a-cell text format "{0}" { state visits-a }
+    bind visits-b-cell text format "{0}" { state visits-b }
+    bind orders-a-cell text format "{0}" { state orders-a }
+    bind orders-b-cell text format "{0}" { state orders-b }
+    bind chart-heading text derived metric
+    bind bar-a width multiply 544 divide derived a derived axis
+    bind bar-b width multiply 544 divide derived b derived axis
+    bind value-a text choose state by-rate { case true format "{0:.1f}%" { derived a } fallback format "{0}건" { derived a } }
+    bind value-b text choose state by-rate { case true format "{0:.1f}%" { derived b } fallback format "{0}건" { derived b } }
+    bind caption text format "{0}로 비교하면 {1}" { derived metric derived lead }
+    derive rate-lead choose equal derived rate-a derived rate-b { case true "구매율이 같습니다." fallback choose greater-than derived rate-a derived rate-b { case true "A의 구매율이 더 높습니다." fallback "B의 구매율이 더 높습니다." } }
+    bind takeaway text format "방문 100회당 구매는 A {0:.1f}건, B {1:.1f}건입니다. {2}" { derived rate-a derived rate-b derived rate-lead }
+    bind rate-cover visible equal state manual false
+    bind rate-title visible equal state manual false
+    bind rate-a-name visible equal state manual false
+    bind rate-b-name visible equal state manual false
+    bind rate-a-track visible equal state manual false
+    bind rate-b-track visible equal state manual false
+    bind rate-a-bar visible equal state manual false
+    bind rate-b-bar visible equal state manual false
+    bind rate-a-value visible equal state manual false
+    bind rate-b-value visible equal state manual false
+    bind rate-a-bar width multiply 5.44 derived rate-a
+    bind rate-b-bar width multiply 5.44 derived rate-b
+    bind rate-a-value text format "{0:.1f}%" { derived rate-a }
+    bind rate-b-value text format "{0:.1f}%" { derived rate-b }
+    bind switch-view text choose state by-rate { case true "구매 수로 보기" fallback "구매율로 보기" }
+  }
+  slide stores "구매 수와 구매율" {
+    scene {
+      canvas #f8f8f2 size 1920 1080
+      rect name top-rule at 95 276 size 1728 3 { fill #c5d0c9 stroke transparent 0 solid }
+      rect name baseline at 95 783 size 1728 3 { fill #c5d0c9 stroke transparent 0 solid }
+      rect name bg-a at 1067 478 size 544 52 { fill #dfe8e3 stroke transparent 0 solid radius 8 }
+      rect name bg-b at 1067 618 size 544 52 { fill #e9e3da stroke transparent 0 solid radius 8 }
+      rect name bar-a at 1067 478 size 544 52 { fill #138378 stroke transparent 0 solid radius 8 }
+      rect name bar-b at 1067 618 size 408 52 { fill #bb6830 stroke transparent 0 solid radius 8 }
+      text name section at 92 62 size 1650 48 { content "VISUAL DATA     /     구매 전환" font "Pretendard" 30 #187269 left font-weight 700 stroke transparent 0 solid }
+      text name title at 88 135 size 1732 112 { content "어느 매장이 더 잘 팔았을까?" font "Pretendard" 78 #172f40 left font-weight 700 stroke transparent 0 solid }
+      text name name-heading at 96 343 size 235 74 { content "매장" font "Pretendard" 36 #536877 left font-weight 600 stroke transparent 0 solid }
+      text name name-a-cell at 96 465 size 235 74 { content "매장 A" font "Pretendard" 42 #193749 left font-weight 600 stroke transparent 0 solid }
+      text name name-b-cell at 96 603 size 235 74 { content "매장 B" font "Pretendard" 42 #193749 left font-weight 600 stroke transparent 0 solid }
+      text name visits-heading at 332 343 size 220 74 { content "방문 수" font "Pretendard" 36 #536877 right font-weight 600 stroke transparent 0 solid }
+      text name visits-a-cell at 332 465 size 220 74 { content "100" font "Pretendard" 42 #193749 right font-weight 600 stroke transparent 0 solid }
+      text name visits-b-cell at 332 603 size 220 74 { content "50" font "Pretendard" 42 #193749 right font-weight 600 stroke transparent 0 solid }
+      text name orders-heading at 575 343 size 220 74 { content "구매 수" font "Pretendard" 36 #536877 right font-weight 600 stroke transparent 0 solid }
+      text name orders-a-cell at 575 465 size 220 74 { content "20" font "Pretendard" 42 #193749 right font-weight 600 stroke transparent 0 solid }
+      text name orders-b-cell at 575 603 size 220 74 { content "15" font "Pretendard" 42 #193749 right font-weight 600 stroke transparent 0 solid }
+      text name chart-heading at 993 344 size 785 68 { content "구매 수" font "Pretendard" 43 #193749 left font-weight 700 stroke transparent 0 solid }
+      text name name-a at 994 475 size 56 60 { content "A" font "Pretendard" 36 #193749 left font-weight 700 stroke transparent 0 solid }
+      text name name-b at 994 615 size 56 60 { content "B" font "Pretendard" 36 #193749 left font-weight 700 stroke transparent 0 solid }
+      text name value-a at 1650 467 size 195 68 { content "20건" font "Pretendard" 39 #087e75 left font-weight 700 stroke transparent 0 solid }
+      text name value-b at 1650 607 size 195 68 { content "15건" font "Pretendard" 39 #95511e left font-weight 700 stroke transparent 0 solid }
+      rect name rate-cover at 975 301 size 875 430 { group rate-panel fill #f8f8f2 stroke transparent 0 solid radius 8 }
+      text name rate-title at 993 344 size 785 74 { group rate-panel content "구매율" font "Pretendard" 43 #193749 left font-weight 700 stroke transparent 0 solid }
+      text name rate-a-name at 994 475 size 60 74 { group rate-panel content "A" font "Pretendard" 36 #193749 left font-weight 700 stroke transparent 0 solid }
+      rect name rate-a-track at 1067 478 size 544 52 { group rate-panel fill #dfe8e3 stroke transparent 0 solid radius 8 }
+      rect name rate-a-bar at 1067 478 size 108.80000000000001 52 { group rate-panel fill #138378 stroke transparent 0 solid radius 8 }
+      text name rate-a-value at 1650 467 size 195 74 { group rate-panel content "20.0%" font "Pretendard" 39 #138378 left font-weight 700 stroke transparent 0 solid }
+      text name rate-b-name at 994 615 size 60 74 { group rate-panel content "B" font "Pretendard" 36 #193749 left font-weight 700 stroke transparent 0 solid }
+      rect name rate-b-track at 1067 618 size 544 52 { group rate-panel fill #e9e3da stroke transparent 0 solid radius 8 }
+      rect name rate-b-bar at 1067 618 size 163.20000000000002 52 { group rate-panel fill #bb6830 stroke transparent 0 solid radius 8 }
+      text name rate-b-value at 1650 607 size 195 74 { group rate-panel content "30.0%" font "Pretendard" 39 #bb6830 left font-weight 700 stroke transparent 0 solid }
+      text name caption at 95 823 size 1720 78 { content "구매 수는 A가 많습니다." font "Pretendard" 46 #193749 left font-weight 700 stroke transparent 0 solid }
+      text name takeaway at 95 823 size 1720 74 { content "방문 100회당 구매는 A 20건, B 30건입니다. B의 구매율이 더 높습니다." font "Pretendard" 44 #193749 left font-weight 700 stroke transparent 0 solid }
+      text name prompt at 95 922 size 1240 66 { content "방문 수가 다른 두 매장을 어떻게 비교하면 좋을까요?" font "Pretendard" 32 #48626d left font-weight 400 stroke transparent 0 solid }
+      rect name switch-view at 1430 924 size 364 72 { fill #146e63 stroke transparent 0 solid radius 12 text "구매율로 보기" font "Pretendard" 34 #ffffff center valign middle }
+      rect name visits-control at 96 700 size 700 54 { fill #e4ece6 stroke transparent 0 solid radius 8 text "B 방문 수" font "Pretendard" 28 #38564e center valign middle }
+    }
+    animate {
+      @fps 30
+      @range 0f 900f
+      animate rate-panel.opacity 0 -> 1 from 326f to 365f ease out
+      animate caption.opacity 1 -> 0 from 300f to 325f ease in
+      animate takeaway.opacity 0 -> 1 from 326f to 365f ease out
+    }
+  }
+}

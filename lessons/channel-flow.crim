@@ -1,0 +1,135 @@
+crim 0.1
+deck "왜 가운데가 더 빨리 흐를까?" {
+  interaction {
+    experience single
+    state number gradient 8 range 0 10 end
+    bind parameter motionInput state gradient
+    bind parameter text format "압력 강하 {0:.0f} Pa/m" { state gradient }
+    bind thumb x add 463 multiply 33.4 state gradient
+    control slider adjust object gradient-hit label "압력 강하 Pa/m" state gradient range 0 10 step 1 end
+    bind adjust value state gradient
+    on change control adjust change { set gradient event-value experiment enter 0 }
+    control button again object restart label "다시 보기" end
+    on repeat control again click { experiment enter 0 }
+    control button home object home label "설명으로 복귀" end
+    on return-guide control home click { set gradient 8 experiment resume }
+  }
+  slide flow "왜 가운데가 더 빨리 흐를까?" {
+    scene {
+      canvas #ffffff size 1360 1000
+      palette "alida-style" "alida-style" {
+        paper-source #ffffff
+        paper #ffffff
+        ink #0c0c0c
+        guide #a6a6a6
+        outline #3b3838
+        frame #2f528f
+        axr #ff0000
+        axg #00b050
+        axb #0070c0
+        face #d2d2d2
+        light #dbdbdb
+        shade #c2c2c2
+        initial #d0dcf0
+        sample #d4e0cc
+        result #fadecb
+        factor #a9c09a
+        plane #b4c7e7
+        plane_s #3b4a66
+        ray #5b7fce
+        navy #0b2a5b
+        orange #c55a11
+        red #c00000
+        yellow #fff2a8
+        arrow #bfbfbf
+      }
+      compact below 780 size 780 1424 {
+        move heading by -290 -20
+        move apparatus by 22 -49
+        move data by -636 472
+        move controls by -120 414
+        move buttons by -735 500
+      }
+      text name title at 263 36 size 834 76 { group heading z 0 fill transparent stroke transparent 0 solid content "Plane Poiseuille flow" font "Georgia, Times New Roman, Pretendard, serif" 40 #3b3838 center font-weight 400 valign middle line-height 1.15 text-padding 0 paint textColor outline #3b3838 }
+      text name intro at 268 118 size 824 48 { group heading z 1 fill transparent stroke transparent 0 solid content "두 평판 사이의 유속 분포" font "Pretendard" 26 #3b3838 center font-weight 400 valign middle line-height 1.15 text-padding 0 opacity 0.80 paint textColor outline #3b3838 }
+      text name wall at 80 209 size 580 54 { group apparatus z 2 fill transparent stroke transparent 0 solid content "평판 간격 20 mm" font "Pretendard" 26 #3b3838 center font-weight 400 valign middle line-height 1.15 text-padding 0 opacity 0.80 paint textColor outline #3b3838 }
+      rect name top at 49 283 size 646 3 { group apparatus z 3 fill #3b3838 stroke transparent 0 solid paint fill outline #3b3838  }
+      rect name bottom at 49 542 size 646 3 { group apparatus z 4 fill #3b3838 stroke transparent 0 solid paint fill outline #3b3838  }
+      draw name center at 52 414 size 640 0.01 { group apparatus z 5 fill transparent stroke #a6a6a6 1.4 solid paint stroke guide #a6a6a6 points 0 0, 1 0 stroke-dash 7 8 }
+      draw name initial at 112 286 size 0.01 256 { group apparatus z 6 fill transparent stroke #2f528f 2.2 solid paint stroke frame #2f528f points 0 0, 0 1 stroke-dash 8 6 }
+      draw name particles at 52 286 size 640 256 { group apparatus z 7 fill #2f528f stroke transparent 0 solid paint fill frame #2f528f opacity 0.29 points 0 0, 1 1 }
+      draw name profile at 112 286 size 0.01 256 { group apparatus z 8 fill transparent stroke #c55a11 2.6 solid paint stroke orange #c55a11 points 0 0, 0.0615234375 0.015625, 0.12109375 0.03125, 0.1787109375 0.046875, 0.234375 0.0625, 0.2880859375 0.078125, 0.33984375 0.09375, 0.3896484375 0.109375, 0.4375 0.125, 0.4833984375 0.140625, 0.52734375 0.15625, 0.5693359375 0.171875, 0.609375 0.1875, 0.6474609375 0.203125, 0.68359375 0.21875, 0.7177734375 0.234375, 0.75 0.25, 0.7802734375 0.265625, 0.80859375 0.28125, 0.8349609375 0.296875, 0.859375 0.3125, 0.8818359375 0.328125, 0.90234375 0.34375, 0.9208984375 0.359375, 0.9375 0.375, 0.9521484375 0.390625, 0.96484375 0.40625, 0.9755859375 0.421875, 0.984375 0.4375, 0.9912109375 0.453125, 0.99609375 0.46875, 0.9990234375 0.484375, 1 0.5, 0.9990234375 0.515625, 0.99609375 0.53125, 0.9912109375 0.546875, 0.984375 0.5625, 0.9755859375 0.578125, 0.96484375 0.59375, 0.9521484375 0.609375, 0.9375 0.625, 0.9208984375 0.640625, 0.90234375 0.65625, 0.8818359375 0.671875, 0.859375 0.6875, 0.8349609375 0.703125, 0.80859375 0.71875, 0.7802734375 0.734375, 0.75 0.75, 0.7177734375 0.765625, 0.68359375 0.78125, 0.6474609375 0.796875, 0.609375 0.8125, 0.5693359375 0.828125, 0.52734375 0.84375, 0.4833984375 0.859375, 0.4375 0.875, 0.3896484375 0.890625, 0.33984375 0.90625, 0.2880859375 0.921875, 0.234375 0.9375, 0.1787109375 0.953125, 0.12109375 0.96875, 0.0615234375 0.984375, 0 1  }
+      ellipse name dye-0 at 108.0 282.0 size 8 8 { group apparatus z 9 fill #c55a11 stroke transparent 0 solid paint fill orange #c55a11  }
+      ellipse name dye-1 at 108.0 314.0 size 8 8 { group apparatus z 10 fill #c55a11 stroke transparent 0 solid paint fill orange #c55a11  }
+      ellipse name dye-2 at 108.0 346.0 size 8 8 { group apparatus z 11 fill #c55a11 stroke transparent 0 solid paint fill orange #c55a11  }
+      ellipse name dye-3 at 108.0 378.0 size 8 8 { group apparatus z 12 fill #c55a11 stroke transparent 0 solid paint fill orange #c55a11  }
+      ellipse name dye-4 at 106.0 408.0 size 12 12 { group apparatus z 13 fill #c55a11 stroke transparent 0 solid paint fill orange #c55a11  }
+      ellipse name dye-5 at 108.0 442.0 size 8 8 { group apparatus z 14 fill #c55a11 stroke transparent 0 solid paint fill orange #c55a11  }
+      ellipse name dye-6 at 108.0 474.0 size 8 8 { group apparatus z 15 fill #c55a11 stroke transparent 0 solid paint fill orange #c55a11  }
+      ellipse name dye-7 at 108.0 506.0 size 8 8 { group apparatus z 16 fill #c55a11 stroke transparent 0 solid paint fill orange #c55a11  }
+      ellipse name dye-8 at 108.0 538.0 size 8 8 { group apparatus z 17 fill #c55a11 stroke transparent 0 solid paint fill orange #c55a11  }
+      draw name ruler at 112 580 size 512 0.01 { group apparatus z 18 fill transparent stroke #a6a6a6 1.4 solid paint stroke guide #a6a6a6 points 0 0, 1 0  }
+      draw name mark-0 at 112 570 size 0.01 20 { group apparatus z 19 fill transparent stroke #a6a6a6 1.4 solid paint stroke guide #a6a6a6 points 0 0, 0 1  }
+      text name tick-0 at 69 591 size 86 47 { group apparatus z 20 fill transparent stroke transparent 0 solid content "0" font "Pretendard" 26 #3b3838 center font-weight 400 valign middle line-height 1.15 text-padding 0 opacity 0.80 paint textColor outline #3b3838 }
+      draw name mark-1 at 240 570 size 0.01 20 { group apparatus z 21 fill transparent stroke #a6a6a6 1.4 solid paint stroke guide #a6a6a6 points 0 0, 0 1  }
+      text name tick-1 at 197 591 size 86 47 { group apparatus z 22 fill transparent stroke transparent 0 solid content "10" font "Pretendard" 26 #3b3838 center font-weight 400 valign middle line-height 1.15 text-padding 0 opacity 0.80 paint textColor outline #3b3838 }
+      draw name mark-2 at 368 570 size 0.01 20 { group apparatus z 23 fill transparent stroke #a6a6a6 1.4 solid paint stroke guide #a6a6a6 points 0 0, 0 1  }
+      text name tick-2 at 325 591 size 86 47 { group apparatus z 24 fill transparent stroke transparent 0 solid content "20" font "Pretendard" 26 #3b3838 center font-weight 400 valign middle line-height 1.15 text-padding 0 opacity 0.80 paint textColor outline #3b3838 }
+      draw name mark-3 at 496 570 size 0.01 20 { group apparatus z 25 fill transparent stroke #a6a6a6 1.4 solid paint stroke guide #a6a6a6 points 0 0, 0 1  }
+      text name tick-3 at 453 591 size 86 47 { group apparatus z 26 fill transparent stroke transparent 0 solid content "30" font "Pretendard" 26 #3b3838 center font-weight 400 valign middle line-height 1.15 text-padding 0 opacity 0.80 paint textColor outline #3b3838 }
+      draw name mark-4 at 624 570 size 0.01 20 { group apparatus z 27 fill transparent stroke #a6a6a6 1.4 solid paint stroke guide #a6a6a6 points 0 0, 0 1  }
+      text name tick-4 at 581 591 size 86 47 { group apparatus z 28 fill transparent stroke transparent 0 solid content "40" font "Pretendard" 26 #3b3838 center font-weight 400 valign middle line-height 1.15 text-padding 0 opacity 0.80 paint textColor outline #3b3838 }
+      text name unit at 135 644 size 458 52 { group apparatus z 29 fill transparent stroke transparent 0 solid content "이동 거리 (mm)" font "Pretendard" 26 #3b3838 center font-weight 400 valign middle line-height 1.15 text-padding 0 opacity 0.80 paint textColor outline #3b3838 }
+      text name legend at 48 717 size 650 48 { group apparatus z 30 fill transparent stroke transparent 0 solid content "주황색 점들은 동시에 출발했다." font "Pretendard" 26 #3b3838 center font-weight 400 valign middle line-height 1.15 text-padding 0 opacity 0.80 paint textColor outline #3b3838 }
+      text name row-mu at 754 286 size 290 50 { group data z 32 fill transparent stroke transparent 0 solid content "점도" font "Pretendard" 26 #3b3838 left font-weight 400 valign middle line-height 1.15 text-padding 0 opacity 0.80 paint textColor outline #3b3838 }
+      text name mu at 1037 286 size 260 50 { group data z 33 fill transparent stroke transparent 0 solid content "100 mPa·s" font "Pretendard" 26 #3b3838 right font-weight 400 valign middle line-height 1.15 text-padding 0 paint textColor outline #3b3838 }
+      text name row-peak at 754 349 size 290 50 { group data z 34 fill transparent stroke transparent 0 solid content "중앙 유속" font "Pretendard" 26 #3b3838 left font-weight 400 valign middle line-height 1.15 text-padding 0 opacity 0.80 paint textColor outline #3b3838 }
+      text name peak at 1037 349 size 260 50 { group data z 35 fill transparent stroke transparent 0 solid content "4.00 mm/s" font "Pretendard" 26 #3b3838 right font-weight 400 valign middle line-height 1.15 text-padding 0 paint textColor outline #3b3838 }
+      text name row-mean at 754 412 size 290 50 { group data z 36 fill transparent stroke transparent 0 solid content "평균 유속" font "Pretendard" 26 #3b3838 left font-weight 400 valign middle line-height 1.15 text-padding 0 opacity 0.80 paint textColor outline #3b3838 }
+      text name mean at 1037 412 size 260 50 { group data z 37 fill transparent stroke transparent 0 solid content "2.67 mm/s" font "Pretendard" 26 #3b3838 right font-weight 400 valign middle line-height 1.15 text-padding 0 paint textColor outline #3b3838 }
+      text name row-reach at 754 475 size 290 50 { group data z 38 fill transparent stroke transparent 0 solid content "중앙 이동 거리" font "Pretendard" 26 #3b3838 left font-weight 400 valign middle line-height 1.15 text-padding 0 opacity 0.80 paint textColor outline #3b3838 }
+      text name reach at 1037 475 size 260 50 { group data z 39 fill transparent stroke transparent 0 solid content "0.0 mm" font "Pretendard" 29 #c55a11 right font-weight 400 valign middle line-height 1.15 text-padding 0 paint textColor orange #c55a11 }
+      rect name rule at 754 548 size 543 1.4 { group data z 40 fill #dbdbdb stroke transparent 0 solid paint fill light #dbdbdb  }
+      text name formula at 754 562 size 543 59 { group data z 41 fill transparent stroke transparent 0 solid content "평균 유속 = 중앙 유속 × ⅔" font "Pretendard" 29 #3b3838 left font-weight 400 valign middle line-height 1.15 text-padding 0 paint textColor outline #3b3838 }
+      text name note at 754 629 size 562 46 { group data z 42 fill transparent stroke transparent 0 solid content "벽면에서의 유속은 0이다." font "Pretendard" 26 #3b3838 left font-weight 400 valign middle line-height 1.15 text-padding 0 opacity 0.80 paint textColor outline #3b3838 }
+      text name time-caption at 754 702 size 232 44 { group data z 43 fill transparent stroke transparent 0 solid content "경과 시간" font "Pretendard" 26 #3b3838 left font-weight 400 valign middle line-height 1.15 text-padding 0 opacity 0.80 paint textColor outline #3b3838 }
+      text name timer at 1050 702 size 247 44 { group data z 44 fill transparent stroke transparent 0 solid content "0.00 s" font "Pretendard" 26 #3b3838 right font-weight 400 valign middle line-height 1.15 text-padding 0 opacity 0.80 paint textColor outline #3b3838 }
+      rect name scale at 754 766 size 543 2 { group data z 45 fill #dbdbdb stroke transparent 0 solid paint fill light #dbdbdb  }
+      rect name elapsed at 754 766 size 0.01 2 { group data z 46 fill #2f528f stroke transparent 0 solid paint fill frame #2f528f  }
+      text name parameter at 128 842 size 238 60 { group controls z 47 fill transparent stroke transparent 0 solid content "압력 강하 8 Pa/m" font "Pretendard" 26 #2f528f right font-weight 400 valign middle line-height 1.15 text-padding 0 paint textColor frame #2f528f }
+      text name min-label at 376 842 size 74 60 { group controls z 48 fill transparent stroke transparent 0 solid content "0" font "Pretendard" 26 #3b3838 center font-weight 400 valign middle line-height 1.15 text-padding 0 opacity 0.80 paint textColor outline #3b3838 }
+      text name max-label at 825 842 size 66 60 { group controls z 49 fill transparent stroke transparent 0 solid content "10" font "Pretendard" 26 #3b3838 center font-weight 400 valign middle line-height 1.15 text-padding 0 opacity 0.80 paint textColor outline #3b3838 }
+      rect name track at 474 870.5 size 334 3 { group controls z 50 fill #c2c2c2 stroke transparent 0 solid paint fill shade #c2c2c2 radius 1.5 }
+      ellipse name thumb at 730.2 861 size 22 22 { group controls z 51 fill #2f528f stroke transparent 0 solid paint fill frame #2f528f  }
+      rect name gradient-hit at 463 836 size 356 72 { group controls z 52 fill transparent stroke transparent 0 solid  }
+      rect name restart at 944 842 size 149 60 { group buttons z 53 fill transparent stroke #c2c2c2 1.4 solid paint stroke shade #c2c2c2 radius 6 }
+      text name restart-label at 944 842 size 149 60 { group buttons z 54 fill transparent stroke transparent 0 solid content "다시 보기" font "Pretendard" 26 #3b3838 center font-weight 400 valign middle line-height 1.15 text-padding 0 paint textColor outline #3b3838 }
+      rect name home at 1112 842 size 193 60 { group buttons z 55 fill transparent stroke #c2c2c2 1.4 solid paint stroke shade #c2c2c2 radius 6 }
+      text name home-label at 1112 842 size 193 60 { group buttons z 56 fill transparent stroke transparent 0 solid content "설명으로 복귀" font "Pretendard" 26 #3b3838 center font-weight 400 valign middle line-height 1.15 text-padding 0 paint textColor outline #3b3838 }
+    }
+    animate {
+      @fps 30
+      @range 0f 240f
+      motion demo from 0f to 240f {
+        channel-flow gradient-pa-m 8 half-gap-mm 10 viscosity-mpas 100 input parameter
+        advect particles distance rows 15 columns 18 span-mm 50
+        follow profile.width distance scale 12.8 offset 0.01
+        follow dye-0.x distance scale 0 offset 108
+        follow dye-1.x distance scale 5.6 offset 108
+        follow dye-2.x distance scale 9.6 offset 108
+        follow dye-3.x distance scale 12 offset 108
+        follow dye-4.x distance scale 12.8 offset 106
+        follow dye-5.x distance scale 12 offset 108
+        follow dye-6.x distance scale 9.6 offset 108
+        follow dye-7.x distance scale 5.6 offset 108
+        follow dye-8.x distance scale 0 offset 108
+        readout mu viscosity scale 1 digits 0 suffix " mPa·s"
+        readout peak peak scale 1 digits 2 suffix " mm/s"
+        readout mean mean scale 1 digits 2 suffix " mm/s"
+        readout reach distance scale 1 digits 1 suffix " mm"
+        readout timer time scale 1 digits 2 suffix " s"
+        follow elapsed.width time scale 67.875 offset 0.01
+      }
+    }
+  }
+}

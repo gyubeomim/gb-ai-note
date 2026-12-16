@@ -1,0 +1,2019 @@
+crim 0.1
+deck "거울 미로에 빛을 넣으면" {
+  interaction {
+    experience deck
+    state number pct 50 range 10 90 end
+    derive remaining subtract 100 state pct
+    derive dist0 choose state pct { case "10" 8.1 case "15" 12.5 case "20" 16.7 case "25" 21.1 case "30" 25.1 case "35" 29.4 case "40" 33.9 case "45" 38 case "50" 42 case "55" 46.2 case "60" 50.6 case "65" 56 case "70" 61.7 case "75" 68.8 case "80" 78 case "85" 92.1 case "90" 115.7 fallback 42 }
+    derive dist1 choose state pct { case "10" 0.2 case "15" 1.2 case "20" 1.5 case "25" 1.9 case "30" 2.2 case "35" 2.5 case "40" 2.8 case "45" 3.2 case "50" 4.7 case "55" 6.8 case "60" 8.6 case "65" 11.5 case "70" 16 case "75" 22.8 case "80" 35.8 case "85" 59.8 case "90" 111.7 fallback 4.7 }
+    control button use-open-experiment object open-experiment label "탈출 비율 실험 →" end
+    control slider percentile object percentile-area label "탈출한 비율" state pct range 10 90 step 5 end
+    control button use-first-tenth object first-tenth label "10% 먼저 보기" end
+    control button use-back-to-story object back-to-story label "← 설명으로" end
+    control button use-half object half label "50%로 복원" end
+    on act-open-experiment control use-open-experiment click {
+      navigate "experiment"
+    }
+    on change-percentile control percentile change {
+      set pct event-value
+    }
+    on act-first-tenth control use-first-tenth click {
+      set pct 10
+    }
+    on act-back-to-story control use-back-to-story click {
+      navigate previous
+    }
+    on act-half control use-half click {
+      set pct 50
+    }
+    bind crossing-0 x add 162 multiply 3.207 derived dist0
+    bind crossing-0 y add 656 multiply 6.68 state pct
+    bind readout-0 text format "빈 상자   {0} m" { derived dist0 }
+    bind crossing-1 x add 162 multiply 3.207 derived dist1
+    bind crossing-1 y add 656 multiply 6.68 state pct
+    bind readout-1 text format "거울 미로   {0} m" { derived dist1 }
+    bind cursor-line y add 668 multiply 6.68 state pct
+    bind pct-text text format "탈출 {0}%   ·   아직 안에 {1}%" { state pct derived remaining }
+    bind percentile-thumb x add 96 multiply 1072 divide subtract state pct 10 80
+    bind percentile value state pct
+  }
+
+  editor {
+    slide story
+    frame 1070
+    zoom 100
+    pan 0 0
+  }
+
+  slide story "거울을 더 놓으면?" {
+    audio "중앙값 그래프" from 960f duration 0.6 source "data:audio/wav;base64,UklGRmQ4AABXQVZFZm10IBAAAAABAAEA4C4AAMBdAAACABAAZGF0YUA4AAAAAAoAKABVAIkAvADmAP0A+QDYAJYANgC9/zb/q/4q/sH9fP1m/Yf94P1v/i7/EAAEAfgB1wKMAwcEOAQXBKAD2QLMAYoAK//J/YD8a/uj+jz6Qvq7+qH76Px7/j0ADgLJA0sFdAYqB1oH+wYRBqcE1QK9AIT+Vfxc+sL4qPco91H3JPiX+ZH77/2GACUDmQWwB0AJJgpNCqwJTQhDBrQDzgDI/dv6QPgu9s70P/SR9MH1v/dm+of96ABJBGcHBgrvC/sMEQ0sDFcKsgdsBMMA+vxc+S72sPMV8oDxAPKQ8xb2ZvlB/WEBdwUzCUsMgw6rD6oPew4xDPQI/gSbAB382vcm9Enxfe/p7p3vjvGb9I34G/3vAa0G+gqADvsQNhIXEn4QrA3XCUgFWABj+8r24/L570Hu3u3V7hLxa/Sf+F39SgIJBz8LnA7gEOERjRHpDxgNTgnVBAIAM/vB9gPzP/Cp7l7uZO+m8fn0HPnA/YwCJQcyC2gOiRBtEQURWA+HDMkIZgSy/wb7vPYl84XwD+/c7vHvN/KC9ZT5Hv7JAjwHIwszDjIQ+xB/EMoO+wtJCPwDZf/d+rn2SPPM8HTvWO968MPyB/YI+nj+AwNRBxIL/A3bD4oQ/Q8/DnMLzgeWAx3/t/q49m3zFPHY79LvAPFM84j2d/rO/jgDYwf+CsUNhQ8bEH0PuA3vClcHNQPY/pT6uvaT81vxPPBK8IPx0PMF9+L6H/9qA3IH6QqODS8PrQ8ADzUNbwrkBtgCmP51+r/2u/Oj8Z7wv/AD8lH0ffdJ+23/mQN+B9IKVQ3ZDkEPhQ61DPQJdgZ/Alv+WfrF9uPz6vH/8DPxgPLP9PH3rPu2/8QDiAe5ChwNhA7WDg0OOAx8CQwGKgIi/kD6zvYN9DLyX/Gk8frySPVi+Ar8/P/sA48HnwrjDDAObQ6XDb8LBwmlBdkB7f0q+tj2OPR58r7xE/Jx87/1zvhl/D4AEQSTB4QKqQzcDQYOJQ1JC5cIQwWMAbr9Fvrl9mP0wfIc8oDy5vMx9jf5vPx9ADMElgdnCm8Mig2hDbQM1goqCOQEQgGL/QX68/aP9AjzePLr8lf0ofac+Q/9uABRBJYHSQo1DDcNPQ1GDGYKwQeJBPwAX/32+QP3vPRO89PyU/PF9Az3/fle/fAAbgSVBykK+wvmDNsM2wv6CVsHMQS6ADb96vkU9+r0lfMt87rzMfV191v6q/0lAYcEkQcJCsALlgx7DHILkAn4Bt0DegAQ/eD5J/cY9drzhfMe9Jr12ve1+vP9VwGeBIwH6AmGC0YMHQwMCykJmQaMAz4A7fzY+Tv3R/Ug9NzzgPQA9j34DPs5/oUBswSFB8YJSwv4C8ALqArGCD0GPwMFAMz80vlQ93X1ZfQy9OH0Y/ac+GD7e/6xAcUEfAejCRELqgtlC0cKZQjkBfUCz/+u/M75Z/el9an0hvQ/9cT2+Pix+7r+2gHVBHIHfwnWCl4LDAvoCQcIjwWuApv/kvzM+X731PXt9Nn0m/Ui91H5/vv3/gEC4wRnB1sJnAoSC7UKiwmsBzwFagJr/3n8zPmX9wT2MPUr9fT1ffen+Un8MP8lAu8EWgc3CWMKyApfCjEJVAfsBCkCPf9i/M35sfc09nL1e/VM9tb3+vmR/Gf/RwL5BEwHEQkpCn4KCwrZCP4GoATqARL/TfzQ+cv3Y/a09cr1ovYs+Ev61fyb/2YCAgU8B+wI8Ak2CrkJgwirBlYErwHp/jr81Pnm95P29fUX9vb2gPiZ+hf9zP+DAggFLAfGCLcJ7wlpCTAIWwYOBHYBw/4p/Nr5AvjD9jX2Y/ZH99L45PpX/fv/ngINBRoHnwh/CakJGgneBw0GygM/AZ/+Gvzh+R748/Z19q32l/ch+S37lP0nALYCEAUIB3kIRwlkCc0IjwfCBYgDDAF9/g386fk7+CL3s/b29uX3bvlz+879UQDNAhIF9QZSCA8JIAmCCEIHeQVIA9oAXf4B/PP5WfhS9/H2Pfcw+Lj5tvsF/nkA4gISBeEGKwjZCN0IOQj4BjIFCwOrAED+9/v9+Xf4gfcu94P3evgA+vj7O/6eAPUCEQXMBgQIogicCPEHrwbuBNECfwAk/u/7CfqV+LD3avfI98L4Rvo2/G7+wgAGAw8FtgbdB20IWwirB2gGrASYAlQAC/7o+xX6tPjf96X3C/gI+Yr6c/yf/uMAFQMMBaAGtgc3CBwIZgckBm0EYgIsAPP94/sj+tP4Dfjg9034TfnM+q38zf4CASMDBwWKBo8HAwjeByMH4QUvBC4CBQDd/d/7Mfrz+Dv4GfiN+I/5DPvm/Pr+IAEwAwEFcgZoB88HoQfiBqAF9AP9AeH/yf3c+0D6Evlp+FH4zPjQ+Un7HP0k/zwBOgP6BFsGQQecB2YHowZhBboDzQG//7b92/tQ+jL5lviJ+Ar5D/qF+1D9TP9VAUQD8wRCBhoHaQcrB2UGJAWDA58Bnv+l/dv7YPpS+cP4v/hG+Uz6v/uC/XP/bgFMA+oEKgbzBjcH8gYoBukETgN0AX//lv3b+3H6cvnw+PX4gPmI+vb7sv2Y/4QBUwPhBBEGzQYGB7oG7QWwBBoDSgFi/4j93fuD+pL5HPkq+br5wfos/OD9uv+ZAVgD1wT4BacG1gaDBrQFeATpAiIBR/97/eD7lfqx+Uf5Xfny+fr6YfwM/tv/rQFdA8wE3gWBBqYGTQZ8BUMEuQL8AC3/cP3k+6f60fly+ZD5KPow+5P8Nv77/78BYAPABMUFWwZ3BhgGRQUOBIsC2AAV/2X96Pu6+vH5nPnC+V76ZfvE/F/+GADPAWIDtASrBTYGSQblBREF3ANfArUA//5d/e77zvoR+sb58vmS+pn78/yG/jUA3gFjA6cEkQUQBhwGswXdBKsDNAKUAOn+Vf30++H6Mfrw+SL6xfrK+yD9q/5PAOwBZAOaBHcF7AXvBYEFqwR8AwsCdADW/k79+/v1+lH6GPpR+vb6+/tM/c/+aAD5AWMDjARdBccFwwVRBXoETgPkAVYAw/5J/QP8Cvtw+kH6f/om+yr8dv3x/oAABQJiA30EQwWjBZgFIgVLBCIDvgE6ALL+RP0L/B77j/po+qz6VftX/J79Ev+XAA8CXwNvBCkFgAVuBfUEHQT3ApoBHwCi/kD9FPwz+676j/rY+oP7g/zF/TH/rAAYAlwDXwQPBV0FRQXIBPADzgJ3AQUAk/4+/R38SPvN+rb6A/uv+6786/1P/78AIQJZA1AE9AQ6BRwFnATFA6YCVgHt/4b+PP0n/F377Prb+i372/vX/A/+a//SACgCVANABNoEGAX0BHIEmwOAAjYB1v95/jv9Mvxy+wr7APtW+wX8//wy/ob/4wAuAk8DMATABPYEzQRIBHIDWwIXAcD/bv47/T38iPso+yX7f/su/Cb9U/6g//MANAJJAyAEpwTVBKcEIARLAzcC+gCr/2P+O/1I/J37RvtJ+6b7VvxL/XT+uf8DATgCQwMPBI0EtASBBPgDJAMVAt4AmP9a/jz9VPyy+2P7bPvM+3z8b/2S/tD/EQE8AjwD/gNzBJMEXATSA/8C8wHDAIX/Uf4+/WD8yPuA+4/78vui/JL9sP7m/x4BPwI1A+0DWgR0BDgErAPbAtQBqgB0/0r+Qf1s/N37nfux+xb8x/y0/cz++/8qAUECLQPcA0EEVAQVBIgDuAK1AZEAZP9D/kT9efzy+7n70vs6/Or81P3o/g8ANQFDAiUDywMoBDUE8wNlA5YClwF6AFX/Pf5H/Yb8CPzV+/L7XfwM/fT9Av8iAD8BRAIdA7oDDwQXBNEDQgN2AnsBZABH/zj+S/2T/B388fsS/H/8Lv0S/hv/NABJAUQCFAOoA/cD+QOwAyEDVgJfAU8AOf8z/lD9ofwy/Az8Mvyg/E79L/4z/0UAUQFEAgoDlwPeA9wDkAMAAzcCRQE7AC3/L/5V/a78R/wn/FH8wPxu/Uz+Sv9VAFkBQwIBA4UDxgO/A3AD4AIaAiwBKAAh/yz+W/28/Fz8Qfxv/OD8jP1n/mD/ZABgAUEC9wJ0A64DowNSA8IC/QETARYAF/8q/mH9yvxx/Fz8jPz+/Kr9gf51/3IAZgE/Au0CYgOXA4cDNAOkAuIB/AAEAA3/KP5n/dj8hfx1/Kn8HP3G/Zr+if9/AGwBPQLiAlEDgANsAxcDhwLHAeYA9P8E/yf+bv3m/Jr8jvzF/Dn94v2y/pz/jABxAToC2AI/A2kDUQP6AmsCrQHQAOX/+/4m/nX99Pyu/Kf84fxV/f39yv6u/5cAdQE2As0CLgNSAzcD3gJPApQBvADW//T+Jv58/QL9wvzA/Pv8cf0W/uD+v/+iAHkBMwLCAh0DPAMdA8MCNQJ8AagAyP/t/ib+g/0Q/db82PwW/Yv9L/72/s//rAB8AS4CtwIMAyYDBAOpAhsCZQGWALv/5v4n/ov9H/3q/O/8MP2l/Uj+Cv/f/7YAfgEqAqwC+wIQA+sCjwICAk8BhACv/+D+KP6T/S39/fwG/Un9vv1f/h7/7v++AIABJQKhAuoC+wLTAnYC6gE6AXIAo//b/ir+nP07/RD9Hf1h/df9dv4x//z/xwCCASAClQLZAuYCvAJeAtMBJQFiAJj/1/4s/qT9Sv0j/TP9ef3v/Yv+RP8JAM4AgwEaAooCyALRAqUCRgK8AREBUwCO/9P+Lv6t/Vj9Nv1J/ZD9Bv6h/lX/FgDVAIQBFQJ+ArcCvQKOAi8CpgH+AEQAhf/P/jH+tf1m/Uj9X/2n/Rz+tf5m/yIA2wCEAQ8CcgKnAqkCeAIYApEB7AA2AHz/zP40/r79dP1b/XT9vf0y/sj+dv8tAOEAgwEJAmcClwKVAmMCAwJ8AdoAKABz/8r+N/7H/YL9bf2I/dP9R/7b/oX/OADmAIMBAgJbAocCggJOAu0BaQHJABsAbP/I/jv+0f2Q/X79nP3o/Vv+7v6U/0IA6wCCAfwBTwJ3Am8COQLZAVUBuQAPAGT/xv4//tr9nv2Q/bD9/P1v/v/+ov9MAO8AgQH1AUQCZwJdAiUCxQFDAakABABe/8X+Q/7j/az9of3D/RD+gv4Q/6//VQDzAH8B7gE4AlgCSgISArEBMQGaAPn/WP/E/kj+7f25/b/9B/6H/iz/3v+GAA8BaAGJAXIBLAHHAFYA7f+h/33/iP+//xUAewDYABgBJgH3AIcA3/8Q/zb+cf3i/Kb81Pxy/Xz+2/9tAQMDbAR1BfQFzAX0BHcDdAEf/7b8gvrH+MH3mPde+An6dfxj/4YCgwUCCLYJZQrzCWMI2AWWAvX+W/sz+Nj1lfST9Nj1RfiY+3L/ZgP+BtIJiwv1CwILyQiOBa0Bmv3Q+cH2yvQm9Ov0Afcq+gX+HALvBQkJCAurC94Ktwh5BYcBXf1++Wj2f/QD9Ar1ePcF+0X/tAPEB/IK0wwkDdIL/AjzBC4AQPvB9kLzOPHr8HLyqfU5+p7/OAVcCmoO3xBmEeMPdwx/B4YBO/tZ9ZPwfe187LftFfE79p38aAPTCSIPuBItFFUTSxBpC0AFhP7792byZu5t7LPsKu+H80T5t/8fBr8L9Q9GEnYSgxCvDHEHawFT+9/1sPFB79TucPDd8674S/4HBDIJMA2KD/sPfA4+C6oGUAHY++z2JPP18KHwMfJ09QP6UP+3BI4JPg1TD4wP3w19CswFXADT+tv1DvLk76LvVfHM9KL5SP8TBVYKcA7kEGUR3w99DKAH2AHO+zX2tPHS7uXtCe8f8s32ivytAoIIXg2zECASfRHeDpIKGAUT/zT5JvR98KLuxe7h8LD0wPl2/ykFMQr5DRYQThChDkcLqQZXAfL7Hfdp80Dx4fBP8lv1ovmd/rEDRAjIC9QNLA7IDNgJuQXsAAj8pvdN9GbyLPKl86T2zPqd/4AE3gguDAgOMQ6hDIUJOQVBADP7qfYx8zXx9vB/8qb1Dvo1/4IEVQkeDWkP7g+cDpgLNwf7AXz8X/c584Xwle+E8DfzX/eC/AgCUQfBC9cOORDCD4ENuwnhBIT/Qfqz9V/yovCt8HryzvVD+lH/YATbCD4MJg5hDuwM+gnnBTMBbvwo+OL0/PKs8vbzr/Z/+u3+cAN9B5UKXAydDFELpAjpBJcAM/xI+E/1pvOA8+P0pfdx+9P/QwQ4CDYL4Az+DIwLsgjEBDkAmvtz90P0b/Iv8o7zaPZo+hr/8QNfCN0LAw6ODm4NwArTBhkCHv1z+KL0HfIr8evxRPTx94b8fAFCBksKIw13DiQONQznCJ4E2f8m+w/3C/Rw8mry9fPe9sr6Qv++A7kHvApyDKoMYwvKCC8FBgHN/Ab5I/Z69Dr0aPXa90T7Of8+A9UGkAkbC0cLEAqcBzoEUQBe/Nn4M/a89Kb08/V8+Pb79v8ABJkHUQrSC+wLmQr9B2cEPwAF/Db4SPWU81Dzh/QX97b6+v5lA3QHrQqxDEMNUAzzCXEGMQKv/XD58fWX86jyPfNG9YT4l/wIAVMF/AiXC9oMowz8ChkIUAQVAOb7PfiG9Q70/fNR9d33UvtE/z0DxAZwCfUKJwsFCrYHhATTABb9v/k198P1k/Wp9uD48ft9/xQDRQavCAYKIQr9CL0GpwMcAIr8Xvn+9rL1pvXd9jL5YPwIALgDAAd7CdsK9ArACWEHGwRQAHL89PhA9qj0X/Ru9bn3/frb/uEClwaQCXQLCgxBCy4JDwZAAi/+Vvoj9/X0CvR89D32Fvm0/KoAhQTSBzIKYgtBC9cJUQf7Az0AhPxB+dL2fvVn9Y72y/jX+1T/1wL2BVMIqQnTCc8IwAboA6AATv1a+h343Pa89r73wfmH/Lf/7wLJBewHFwkkCRIIAAYwA/f/ufzb+bb3jvaI9qf3zPm1/AwAawNsBrII9wkRCv0I1gbdA2gA3vyq+Sv3rPVd9Uf2UfhA+77+ZQLJBYYISwrkCkAKcQitBUUCnv4j+zn4NvZS9af1KPeo+dv8YgDUA8wG9AgOCv0JxwiRBqIDUgAG/R/68/fC9qr2rPel+Vb8bP+IAkoFYAeLCKwIwAfnBVsDbgB7/dz65PjO97r3q/iC+gb95//MAloFQQdHCEoISQdiBc8C3//s/FH6X/hU91H3WfhO+vj8BQAbA9wF8wchCUAJSghZBqcDggBI/Vf6Cfii9kz2E/fh+IH7p/71AQwFjwc2CdEJTQm7B0oFQgL8/tj7NPla94D2vfYH+Df6C/0sAD4D5wXZB90I1wjLB9wFRwNaAG792/ru+N33yPer+Gv6zvyK/0oCugSQBpUHrAfTBigF3wJBAJ/9S/uO+Z34lfh3+Sf7cP0LAKgC9QSqBpAHjAedBt0EggLT/yL9wvr9+An4Bvj2+L/6Lf33/8kCUAU+B1gIfAikB+cFeAOdAKz9+/ra+In3LvfV92v5wvuV/pEBXwSsBjYIzwhoCAwH5gQ1Akj/d/wT+mH4k/e999n4w/pB/QYAwgIiBeEGzQfOB+YGMwXsAlYAwP15+8X51PjC+I75Hfs8/ar/GwJCBOAFwgbPBgcGgwR0AhoAvv2r+yH6UPlR+ST6sfvH/SYAhAKYBCEG7gbmBggGbQRFAtH/XP0w+5D5sPir+IT5I/tY/eP/eALKBJIGmwfFBwkHfAVLA7cACv6U+575YfgC+Iz48PkE/Ir+OgHEA94FSgfhB5EHZgaCBCAChf///Nj6TvmN+Kn4nflJ+3v97/9bAnkECAbdBuEGFgaYBJQCSwAC/v77ffqq+Z35Vfq7+6D9yv/1Ad4DSgUNBhIGVwX2AxgC+f/b/QD8ofrr+fP5ufol/A3+NgBdAkAEowVcBlIGhgUOBBUC1/+X/Zr7HPpM+UP5Bfp7+3z9zf8pAkkE7wXpBhgHdwYXBSEDzQBg/iL8VPor+cr4Ovlw+kb8h/7wADoDIwVzBgUHyAbHBR8EBAKz/3P9hPsg+m75gPlS+sn7uP3j/wgC6QNMBQoGDwZcBQkEQQI6ADX+bfwa+2L6W/oD+0X8+P3o/9YBiAPJBHIFbwXBBH0DywHg//f9TPwT+3P6f/o3+4f8Rf4+ADQC6wMvBdcFzgUUBbwD8AHj/9T9Afyh+t750fl8+sz7nP22/90B0ANWBUEGdQbtBbYE9gLeAK3+o/z8+uf5hPnf+ev6ivyK/rIAwgJ8BLAFOwYOBjEFvgPiAdX/1P0a/Nn6NvpB+vf6Qfz1/d//xgFvA6oEUgVWBbYEiQP0AScAXP7K/KD7Afv/+pr7vvxF/gIAvAE+A1oE7ATjBEEEGAOMAc7/FP6S/Hn76/r6+qX72Pxx/j4ACQKaA8MEXQVWBa0EdQPSAfP/Ef5k/B77Z/pV+ur6F/y5/aH/lgFeA8YEowXcBWkFWQTKAusA8f4Y/ZX7lPoy+nn6YfvO/JT+gABZAugDAQWEBWMFpQRhA70B7P8k/pv8fPvo+u/6jvuw/DH+4/+RAQkDHwSyBLQEJAQXA60BFAB8/hj9EfyI+4z7HPwl/Yf+FwCkAf4C+QN4BGsE0wPCAlkBw/8x/tT81vtX+2b7BPwe/ZP+OQDcAUwDXATrBOgEUAQ2A7kBBQBM/sL8lfvp+tL6U/te/NX9jf9UAfUCQAQPBUsF7QT/A54C8gAs/4D9IPwy+9L6CvvS+xH9pP5ZAAACZwNlBN8ExwQjBAcDlQH6/2b+CP0J/IX7ivsV/Bb9av7q/2cBswKoAykEJwSkA7ICbgEBAJb+Wv1z/P37BfyL/H39v/4oAI4BxAKkAxMEAwR2A3sCMQG+/1D+Ev0s/Lj7x/tX/Fj9rv4vAK8BAQP7A4EEgQT7A/0CpAEYAIX+HP0G/GP7R/u1+6L88f19/xkBlALEA4YExAR3BKkDcQL0AF3/3P2c/ML7ZfuQ+zz8VP24/jwAtAH1AtsDSwQ6BKwDsgJsAQEAm/5l/YP8DvwS/I78cv2g/vX/RgFsAkMDsgOtAzYDWwI3AfD/rP6T/cf8Yfxt/Or8yP3t/jQAeAGPAlgDugOpAyYDPwIRAb//cP5O/Xv8Evwe/KH8i/3C/iIAggG4Ap8DHQQiBKwDyAKRASoAu/5x/W/81vu2+xP84/wN/nH/5AA8AlMDCARGBAgEVQNDAvAAhv8s/gv9Q/zs+wz8oPyW/c/+JwB1AZQCYQPHA7oDPwNjAkQBAgDG/rT97PyF/Ir8+fzE/dL+AQAsAS8C7AJMA0QD1gIPAggB4f+//sT9EP23/Mb8Ov0G/hL/PABhAV4CEwNrA1kD4AINAvkAw/+S/oj9xvxk/G785Py4/dP+FABVAXICSAO/A8gDYQOXAn8BOgDt/r/90vxB/B78bPwi/Sv+aP+2AO4B7AKTA9IDoAMGAxUC6QCm/3H+bf23/GX8fvz+/NX96f4ZAEIBQAL3AlMDSQPcAhoCHAEAAOj+9v1G/ez88vxX/Q3+/v4MABYB/QGjAvUC6gKEAs4B4ADW/9H+8P1P/QL9E/1//Tv+L/8/AEoBLwLUAiMDEgOjAuIB5gDL/7P+wP0N/bL8uPwh/eH94f4FACoBMAL2AmYDcwMbA2gCbQFIABv/B/4t/ab8gPzA/F79Sf5k/48AqAGPAikDZgM/A7oC5gHeAL//q/7C/R790vzl/FT9EP4E/xEAFwH5AZwC7QLkAoQC2AH3APv/A/8t/pL9RP1M/an9Tf4m/xcABQHRAWMCqgKdAj4CmAG/AM7/4v4Y/oj9Rf1W/br9Zv5G/z4AMgEDApkC4QLSAm4CvgHXANX/1f71/VD9+vz9/Fr9Bv7t/vb/AgHxAakCEwMkA9gCOgJbAVQAQ/9J/oH9Av3b/BD9mf1o/mP/bwBrATwCygIEA+YCcwK5AdAA0f/c/gz+ef0z/UL9ov1I/h//DQD1AL0BTQKUAowCNgKdAdQA9P8Z/1v+0/2Q/Zr97/2E/kf/IQD1AKsBLQJqAlsCAgJqAaQAyf/z/j3+u/1//ZD97f2L/lf/OgAZAdkBYgKlApgCPQKeAcwA4P/2/in+kP0//T79j/0o/vn+6f/cALcBYALFAtgCmQIOAkgBXABn/4T+zf1Y/TD9Wv3R/Yf+Zv9UADcB8wF0AqsCkwIwAo0BvwDe/wX/S/7I/Yn9lf3q/Xz+Ov8MANoAigEJAkgCPwLxAWgBtQDt/yr/g/4L/tL93f0s/rT+ZP8oAOcAigH9ATICIgLPAUMBjwDH/wX/X/7q/bT9xP0a/qr+Zf80AAABsAEuAm0CYwIRAoEBwwDs/xb/Wv7M/X/9e/3B/Un+BP/c/7kAgQEdAnwCkgJdAuQBNAFiAIb/uf4S/qb9fv2g/Qf+p/5s/0AACgGzAScCWwJIAvIBYwGuAOf/Jv+C/g3+1f3f/Sr+q/5U/w4AxABgAc8BBQL8AbUBOgGZAOf/Of+k/jv+Cv4W/l/+3P58/y0A2QBsAdIBAQLxAaQBIwF+AMj/F/+A/hX+5P3z/UH+xP5v/ywA5wCIAf0BOAIxAukBZwG7APj/Nf+I/gX+vP21/fH9af4Q/9L/mgBQAd8BOAJQAiQCugEfAWQAn//n/lD+7P3G/eH9Ov7G/nT/MADkAHsB5AETAgQCuQE8AZwA7P9B/7D+SP4X/iD+Y/7W/mz/EQCyADwBngHMAcIBgQERAYEA4f9F/8H+ZP46/kj+i/79/o//MADMAFABrAHVAcUBfwEJAXIAy/8p/5/+Pf4Q/h3+Y/7b/nb/IwDOAGIBzwEGAgICwwFPAbQAAwBR/7P+Ov71/ev9Hv6I/hz/y/9/ACQBpwH5ARIC7gGTAQoBZAC0/w//h/4s/gf+Hf5q/uT+fv8kAMQASwGpAdMBxwGFARcBigDu/1f/1v57/lD+Wf6V/vz+gv8VAKQAHgF0AZwBkQFVAe8AbADc/1H/2v6I/mT+cv6x/hn/n/8xAL8ANwGKAa4BnwFeAfIAaADQ/zz/vf5j/jn+RP6D/u/+fP8aALYAPgGjAdgB1gGfATgBrQANAGz/2/5r/ir+Hv5J/qX+Kf/F/2cA/ABzAcAB2QG8AW0B9QBiAMX/Mv+3/mT+Qv5T/pb+Av+J/xwAqgAhAXUBmwGRAVcB9QB4AO7/af/3/qf+gf6L/sH+Hv+V/xkAmAAEAVABcgFmAS4B0gBbANn/W//x/qj+iP6W/tH+Mf+r/zAAsQAeAWoBiwF9AUIB3wBhANb/T//a/of+X/5o/qD+Af+B/xEAnwAcAXkBrAGtAX0BIgGlABYAhP8A/5n+W/5O/nH+wv43/8L/UgDZAEUBjAGlAY0BSQHfAF0A0/9P/+L+l/53/oX+v/4d/5X/FwCUAP4ASAFqAWEBLQHXAGcA7f93/xL/zP6s/rb+5/47/6f/HACOAO4AMQFOAUIBDgG5AE0A1/9l/wb/xP6o/rb+7P5E/7T/LgCkAAcBTAFrAV8BKQHPAFwA3f9h//b+qf6D/or+u/4S/4b/CACKAPwAUgGCAYYBXQENAZ4AHQCZ/yH/w/6J/nr+mP7e/kX/wP9CALoAHAFdAXUBYgEnAcoAWADd/2j/Bv/D/qb+sv7k/jf/of8UAIMA4QAiAUABNwEJAbsAWADr/4L/Kv/s/tH+2v4I/1T/tf8fAIUA2wAWAS8BIgHyAKQAQgDW/2//Gf/e/sX+0v4E/1T/uv8qAJYA8QAxAU0BQwESAcEAWADl/3P/Ef/J/qX+qf7U/iL/iv8AAHYA3wAuAVsBYQE/AfgAlQAiAKv/P//p/rP+pP68/vn+U//B/zQAoAD4ADMBSgE6AQcBtgBRAOT/fP8l/+n+z/7Z/gb/UP+t/xMAdQDIAAEBGwESAegAowBKAOn/jP89/wf/8P76/iT/av/C/yEAfQDKAP4AEwEHAdsAkwA5ANf/ef8r//X+3/7r/hj/Yv+//yUAiADcABcBMQEpAf0AtABVAOz/hP8q/+j+xf7H/uz+Mv+P//n/ZADDAA0BNwE/ASIB5ACMACYAu/9Z/wv/2f7K/t7+E/9i/8L/KQCJANgADgEjARYB6QCiAEkA6f+N/0D/C//0/v3+JP9m/7j/EwBpALIA5QD7APIAzACOAD4A5/+U/07/H/8L/xX/PP98/8z/IgB1ALoA6QD8APAAxwCFADMA2f+E/zz/C//2/gH/K/9u/8P/IAB6AMcA/gAXARAB6gCoAFMA8/+U/0H/BP/j/uP+A/9A/5P/8/9TAKoA7gAWAR4BBgHQAIMAKADJ/3D/Kv/8/u3+/f4r/3D/xv8gAHYAvQDtAAAB9gDPAJAAQQDs/5v/V/8o/xP/HP8//3n/w/8TAGAAoQDNAOAA1wC0AHsAMwDm/5v/Xf8z/yL/LP9R/4v/1P8iAG0ArADWAOYA2wC1AHkALgDc/47/TP8f/wz/Fv87/3j/xf8aAG0AtADmAP8A+gDYAJ0AUAD5/6P/V/8f///+/v4Z/0//mf/u/0UAlADSAPcAAAHsAL0AegAoANT/hf9F/xv/DP8a/0H/f//K/xoAZgClANAA4gDZALYAfwA5AO7/pv9q/0H/L/83/1f/i//N/xQAWQCSALgAyADAAJ8AbAArAOT/of9q/0X/Nv9A/2L/l//a/yIAZgCfAMUA0wDJAKYAbwArAOD/mP9c/zL/IP8p/0r/gf/H/xUAYAChANAA5wDkAMcAkwBNAP//sf9s/zf/Gv8X/y7/Xf+e/+r/OQCAALgA2wDlANQAqwBwACgA3P+W/13/N/8p/zT/Vv+M/87/FgBZAJEAtwDHAL8AoABvADEA7/+v/3r/Vv9H/07/a/+a/9X/FQBSAIUApwC0AKwAjgBeACMA5P+n/3b/VP9I/1L/cf+i/9//IABeAJIAtQDCALkAmQBnACgA5P+i/2v/RP8z/zr/WP+J/8n/DwBUAJAAuwDSANAAtwCIAEoABAC9/37/Tv8y/y7/Qf9r/6T/6P8uAG4AoQDBAMsAvQCaAGYAJgDj/6X/cf9P/0L/TP9q/5n/1P8SAE4AgAChAK8AqACNAGEAKgDv/7b/iP9o/1v/Yv99/6j/3f8WAEwAeQCXAKMAmgB/AFMAHgDk/63/gP9i/1f/Yf9+/6r/4v8eAFcAhgCmALIAqgCNAGAAJwDo/6z/ef9V/0X/Sv9l/5H/yv8KAEkAgACoAL0AvQCnAH4ARwAIAMj/j/9j/0n/RP9U/3j/q//n/yUAXwCNAKoAtACpAIoAXAAkAOn/sf+D/2X/Wf9h/3v/pf/Z/xEARQBxAI8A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zf/L/8//2v/o//r/DQAfACwANQA3ADMAKQAZAAYA8//h/9L/yP/F/8n/0//j//b/CgAeAC4AOQA9ADsAMQAiAA8A+//m/9X/yf/D/8T/y//Z/+v///8UACYAMwA7ADwANgAqABkABgDy/+D/0v/K/8j/zP/W/+b/9/8KABsAKQAyADQAMQAnABoACQD3/+f/2v/S/8//0//b/+n/+f8JABkAJQAtAC8ALAAjABUABQD1/+X/2f/S/9D/1P/d/+v/+/8MABwAKQAxADMALwAlABcABgD0/+T/1v/N/8r/zv/X/+X/9v8JABoAKQAzADcANQAtACAADwD8/+r/2v/P/8n/yv/Q/9z/7P/+/xEAIQAtADQANQAwACYAFwAGAPT/5P/Y/9D/zv/S/9v/6P/4/wkAGAAkACwALgArACMAFgAHAPj/6f/e/9f/1f/Y/+D/7P/6/wkAFwAiACkAKwAnAB8AEwAEAPX/5//c/9b/1P/Y/+D/7f/8/wwAGgAlAC0ALwArACIAFgAGAPb/5v/a/9L/z//S/9r/5v/2/wcAFwAkAC4AMgAxACoAHgAPAP7/7f/f/9X/z//P/9X/3//t//7/DgAcACcALgAvACsAIgAVAAYA9v/o/93/1v/U/9f/3//r//n/CAAVACAAJwApACYAHgATAAYA+P/r/+H/2//Z/9z/5P/v//z/CQAVAB8AJQAnACMAHAARAAMA9v/p/9//2f/Y/9v/4//u//z/CgAYACIAKQArACgAIAAUAAYA9//p/97/1v/T/9X/3f/o//b/BQAUACAAKQAtACwAJgAcAA4A///w/+P/2v/U/9T/2f/i/+///f8LABgAIwAoACoAJgAeABMABQD4/+v/4f/b/9n/3P/j/+7/+v8HABMAHAAiACQAIQAbABEABQD4/+3/5P/f/93/4P/n//H//f8JABQAHQAiACMAIAAZAA8AAwD2/+v/4v/c/9v/3v/l//D//P8JABYAHwAlACcAJQAeABMABgD5/+z/4f/a/9f/2f/f/+n/9v8EABEAHAAlACkAKAAjABoADgAAAPP/5//e/9n/2f/d/+X/8P/9/woAFQAeACQAJQAiABsAEQAFAPn/7v/l/9//3v/h/+f/8P/7/wcAEQAZAB8AIAAdABcADgAEAPn/7//n/+L/4f/j/+r/8//9/wgAEwAaAB8AIAAdABcADQACAPf/7P/k/9//3v/h/+f/8f/8/wgAEwAcACIAJAAiABsAEgAGAPr/7v/l/97/2//d/+L/6//2/wMADwAZACAAJAAkAB8AFwANAAEA9f/q/+L/3v/d/+H/6P/x//3/CAASABoAHwAgAB4AGAAPAAQA+v/w/+j/4//i/+T/6v/y//z/BgAQABcAGwAcABoAFAAMAAMA+f/w/+n/5f/k/+b/7P/0//7/CAARABgAHQAdABsAFQAMAAIA+P/u/+f/4v/h/+P/6f/y//z/BwARABoAHwAhAB8AGQARAAcA+//x/+j/4f/f/+D/5f/s//b/AQAMABYAHQAgACAAHAAVAAwAAQD3/+3/5v/i/+H/5P/q//P//f8HABAAFwAcAB0AGgAVAA0ABAD6//L/6//n/+X/6P/t//T//f8GAA4AFQAZABkAFwASAAsAAgD5//H/6//n/+b/6f/u//b//v8IABAAFgAaABsAGQATAAsAAgD5//D/6f/k/+P/5v/r//P//P8GAA8AFwAcAB4AHAAXABAABwD8//P/6//l/+L/4//n/+7/9/8BAAoAEwAZAB0AHQAZABMACwACAPj/8P/p/+b/5f/n/+3/9P/9/wYADgAUABgAGQAXABIACwADAPv/8//t/+n/6P/q/+//9v/+/wYADQATABYAFwAVABAACQABAPn/8v/s/+n/6f/r//D/9////wcADwAVABgAGQAXABIACwACAPn/8f/r/+f/5v/o/+z/8//8/wUADgAVABkAGwAaABYADwAHAP3/9f/t/+j/5f/m/+n/7//3/wAACQAQABYAGQAZABcAEQAKAAIA+f/y/+z/6f/o/+r/7//2//3/BQAMABIAFQAWABQAEAAKAAMA+//0/+//7P/r/+3/8f/3//7/BgAMABEAFAAVABMADgAIAAEA+v/z/+7/6//r/+3/8f/3////BwANABMAFgAXABUAEAAKAAIA+v/z/+3/6f/o/+r/7v/0//z/BAAMABIAFwAYABcAFAAOAAYA/v/2/+//6//o/+j/6//x//j/AAAHAA4AEwAWABcAFAAQAAkAAgD6//T/7//s/+v/7f/x//f//v8FAAsAEAATABQAEgAOAAgAAgD7//X/8f/u/+3/7//z//j///8FAAsAEAASABMAEQANAAcAAQD6//T/7//t/+z/7v/y//j///8GAAwAEQAUABUAEwAPAAkAAgD7//T/7//r/+r/6//v//X//P8DAAoAEAAUABYAFQASAA0ABgD///j/8v/t/+v/6//t//L/+P///wYADAARABQAFAASAA4ACAACAPv/9f/x/+7/7f/v//P/+P/+/wQACgAOABEAEQAQAAwABwABAPz/9v/y//D/7//x//T/+f///wUACgAPABEAEQAPAAwABwABAPr/9f/x/+7/7v/w//P/+f///wUACwAQABMAEwASAA4ACQACAPz/9v/x/+3/7P/t//D/9v/8/wIACQAOABIAFAATABAADAAGAP//+f/z/+//7f/t/+//8//5////BQALAA8AEQASABAADAAHAAIA/P/3//P/8P/w//H/9P/5//7/BAAJAA0ADwAPAA4ACwAGAAEA/P/3//P/8f/x//L/9v/6/wAABQAKAA0ADwAQAA4ACwAGAAAA+//2//L/8P/v//H/9P/5////BQAKAA4AEQASABAADQAIAAMA/f/3//L/7//u/+//8v/2//z/AgAIAAwAEAASABEADwALAAYAAAD6//X/8f/v/+//8f/1//r///8EAAkADQAPABAADgALAAcAAQD8//j/9P/y//L/8//2//r///8EAAgACwANAA4ADAAJAAUAAQD8//j/9P/y//L/9P/3//v/AAAFAAkADAAOAA4ADQAKAAUAAAD7//f/8//x//H/8v/1//r///8EAAkADQAPABAADwAMAAgAAwD9//j/9P/x//D/8P/z//f//P8BAAYACwAOABAADwANAAoABQAAAPv/9//z//H/8f/z//b/+v///wQACAALAA0ADgAMAAoABgABAP3/+f/1//T/8//0//f/+////wMABwAKAAwADAALAAgABQAAAPz/+P/1//T/8//1//j/+/8AAAQACAALAA0ADQAMAAkABQAAAPz/+P/0//L/8v/z//b/+v///wMACAAMAA4ADwAOAAsABwADAP7/+f/1//P/8f/y//T/+P/8/wEABQAKAAwADgAOAAwACQAFAAAA/P/4//X/8//z//T/9//7////AwAHAAoADAAMAAsACAAFAAEA/f/5//f/9f/1//b/+P/8////AwAHAAkACwALAAoABwAEAAAA/P/5//b/9f/1//b/+P/8/wAABAAIAAoADAAMAAsACAAFAAEA/P/4//X/9P/z//T/9//6//7/AwAHAAoADAANAAwACgAHAAMA/v/6//f/9P/z//P/9f/4//z/AAA="
+    scene {
+      canvas #0d1723 size 1296 2304
+      text name story-series at 94 108 size 1108 60 rotate 0 opacity 1 {
+        z 0
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 34 #a6bbcc left
+        valign middle
+        line-height 1.12
+        text-padding 0
+        font-weight 600
+        font-style normal
+        underline false
+        content "기하광학   /   반사와 탈출"
+      }
+      draw name story-rule at 94 198 size 1108 0.02 rotate 0 opacity 1 {
+        z 10
+        fill transparent
+        stroke #42586a 2 solid
+        stroke-cap round
+        points 0 0, 1 0
+      }
+      text name question-heading at 90 248 size 1136 150 rotate 0 opacity 1 {
+        z 20
+        group question
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 86 #edf3f7 left
+        valign middle
+        line-height 1.12
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "빛을 가둘 수 있을까?"
+      }
+      text name question-sub at 96 414 size 1108 90 rotate 0 opacity 1 {
+        z 30
+        group question
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 38 #a6bbcc left
+        valign middle
+        line-height 1.12
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "한 변 1 m인 거울 상자에 5 cm의 입구를 남깁니다."
+      }
+      text name empty-heading at 90 248 size 1136 150 rotate 0 opacity 1 {
+        z 40
+        group empty
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 86 #edf3f7 left
+        valign middle
+        line-height 1.12
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "빈 상자에서의 반사"
+      }
+      text name empty-sub at 96 414 size 1108 90 rotate 0 opacity 1 {
+        z 50
+        group empty
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 38 #a6bbcc left
+        valign middle
+        line-height 1.12
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "입구로 돌아오면 그 광선의 이동을 멈춥니다."
+      }
+      text name empty-mean-heading at 90 248 size 1136 150 rotate 0 opacity 1 {
+        z 60
+        group empty-mean
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 86 #edf3f7 left
+        valign middle
+        line-height 1.12
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "62.7 m"
+      }
+      text name empty-mean-sub at 96 414 size 1108 90 rotate 0 opacity 1 {
+        z 70
+        group empty-mean
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 38 #a6bbcc left
+        valign middle
+        line-height 1.12
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "빈 상자에서 빛이 이동한 평균 거리 · 원본 실험"
+      }
+      text name maze-heading at 90 248 size 1136 150 rotate 0 opacity 1 {
+        z 80
+        group maze
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 86 #edf3f7 left
+        valign middle
+        line-height 1.12
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "거울 일곱 개를 더 놓으면"
+      }
+      text name maze-sub at 96 414 size 1108 90 rotate 0 opacity 1 {
+        z 90
+        group maze
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 38 #a6bbcc left
+        valign middle
+        line-height 1.12
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "입구의 위치와 폭, 들어오는 광선은 그대로입니다."
+      }
+      text name mean-heading at 90 248 size 1136 150 rotate 0 opacity 1 {
+        z 100
+        group mean
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 86 #edf3f7 left
+        valign middle
+        line-height 1.12
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "62.5 m"
+      }
+      text name mean-sub at 96 414 size 1108 90 rotate 0 opacity 1 {
+        z 110
+        group mean
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 38 #a6bbcc left
+        valign middle
+        line-height 1.12
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "거울 미로의 평균 · 원본의 빈 상자는 62.7 m"
+      }
+      text name median-heading at 90 248 size 1136 150 rotate 0 opacity 1 {
+        z 120
+        group median
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 86 #edf3f7 left
+        valign middle
+        line-height 1.12
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "41.9 → 4.7 m"
+      }
+      text name median-sub at 96 414 size 1108 90 rotate 0 opacity 1 {
+        z 130
+        group median
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 38 #a6bbcc left
+        valign middle
+        line-height 1.12
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "빛의 절반이 빠져나간 거리 · 원본 중앙값"
+      }
+      text name theorem-heading at 90 248 size 1136 150 rotate 0 opacity 1 {
+        z 140
+        group theorem
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 86 #edf3f7 left
+        valign middle
+        line-height 1.12
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "면적과 입구 폭이 정하는 평균"
+      }
+      text name theorem-sub at 96 414 size 1108 90 rotate 0 opacity 1 {
+        z 150
+        group theorem
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 38 #a6bbcc left
+        valign middle
+        line-height 1.12
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "이상적인 2차원 거울 · 등방 입사 · 접근 가능한 면적"
+      }
+      text name finish-heading at 90 248 size 1136 150 rotate 0 opacity 1 {
+        z 160
+        group finish
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 86 #edf3f7 left
+        valign middle
+        line-height 1.12
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "같은 평균, 다른 분포"
+      }
+      text name finish-sub at 96 414 size 1108 90 rotate 0 opacity 1 {
+        z 170
+        group finish
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 38 #a6bbcc left
+        valign middle
+        line-height 1.12
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "짧게 나가는 빛과 오래 남는 빛이 함께 있습니다."
+      }
+      draw name opening-border at 124 600 size 1048 1048 rotate 0 opacity 1 {
+        z 180
+        group opening
+        fill transparent
+        stroke #a6bbcc 4 solid
+        stroke-cap round
+        points 0 0.475, 0 0, 1 0, 1 1, 0 1, 0 0.525
+      }
+      ellipse name opening-slit at 117.6 1117.6 size 12.8 12.8 rotate 0 opacity 1 {
+        z 190
+        group opening
+        fill #f1bd63
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      draw name opening-mirror-1 at 228.8 767.68 size 26.2 880.32 rotate 0 opacity 1 {
+        z 200
+        group opening
+        fill transparent
+        stroke #8fa5b4 3.3 solid
+        stroke-cap round
+        points 0 0, 1 1
+      }
+      draw name opening-mirror-2 at 386 600 size 0.02 880.32 rotate 0 opacity 1 {
+        z 210
+        group opening
+        fill transparent
+        stroke #8fa5b4 3.3 solid
+        stroke-cap round
+        points 0 0, 0 1
+      }
+      draw name opening-mirror-3 at 517 767.68 size 7.336 880.32 rotate 0 opacity 1 {
+        z 220
+        group opening
+        fill transparent
+        stroke #8fa5b4 3.3 solid
+        stroke-cap round
+        points 1 0, 0 1
+      }
+      draw name opening-mirror-4 at 614.464 600 size 33.536 880.32 rotate 0 opacity 1 {
+        z 230
+        group opening
+        fill transparent
+        stroke #8fa5b4 3.3 solid
+        stroke-cap round
+        points 1 0, 0 1
+      }
+      draw name opening-mirror-5 at 752.8 767.68 size 26.2 880.32 rotate 0 opacity 1 {
+        z 240
+        group opening
+        fill transparent
+        stroke #8fa5b4 3.3 solid
+        stroke-cap round
+        points 0 0, 1 1
+      }
+      draw name opening-mirror-6 at 910 600 size 32.488 880.32 rotate 0 opacity 1 {
+        z 250
+        group opening
+        fill transparent
+        stroke #8fa5b4 3.3 solid
+        stroke-cap round
+        points 0 0, 1 1
+      }
+      draw name opening-mirror-7 at 1008.512 767.68 size 32.488 880.32 rotate 0 opacity 1 {
+        z 260
+        group opening
+        fill transparent
+        stroke #8fa5b4 3.3 solid
+        stroke-cap round
+        points 0 0, 1 1
+      }
+      draw name opening-ray-1 at 124 600 size 262 507.782 rotate 0 opacity 1 {
+        z 270
+        group opening
+        fill transparent
+        stroke #f1bd63 3.2 solid
+        stroke-cap round
+        points 0 1, 0.432 0.885, 0 0.787, 0.421 0.691, 0 0.61, 0.412 0.531, 0 0.466, 0.404 0.402, 0 0.352, 1 0.227, 0 0.102, 0.815 0, 1 0.023, 0 0.148, 1 0.273, 0.401 0.348, 1 0.403, 0.407 0.458, 1 0.495, 0.412 0.531, 1 0.549, 0.414 0.567, 1 0.566, 0.414 0.566, 1 0.548, 0.412 0.53, 1 0.493, 0.407 0.457, 1 0.401, 0.401 0.345, 1 0.27, 0 0.145, 1 0.019, 0.847 0, 0 0.106, 1 0.232
+      }
+      draw name opening-ray-2 at 124 600 size 652.758 1048 rotate 0 opacity 1 {
+        z 280
+        group opening
+        fill transparent
+        stroke #f1bd63 3.2 solid
+        stroke-cap round
+        points 0 0.475, 0.169 0.329, 0 0.199, 0.259 0, 0.401 0.11, 0.167 0.29, 0.401 0.45, 0.182 0.6, 0.401 0.733, 0.194 0.858, 0.458 1, 0.603 0.922, 0.401 0.81, 0.606 0.696, 0.401 0.579, 0.609 0.459, 0.401 0.336, 0.613 0.21, 0.401 0.081, 0.533 0, 0.793 0.16, 0.612 0.255, 0.782 0.347, 0.61 0.428, 0.772 0.506, 0.608 0.573, 0.764 0.639, 0.606 0.696, 0.757 0.752, 0.605 0.8, 1 0.928, 0.808 1, 0.603 0.924, 0.993 0.783, 0.759 0.711, 0.987 0.653
+      }
+      draw name opening-ray-3 at 124 600 size 262 1048 rotate 0 opacity 1 {
+        z 290
+        group opening
+        fill transparent
+        stroke #4e7182 1.4 solid
+        stroke-cap round
+        points 0 0.511, 0.449 0.573, 0 0.645, 0.467 0.719, 0 0.803, 0.487 0.891, 0 0.991, 0.043 1, 0.489 0.909, 0 0.82, 0.469 0.736, 0 0.661, 0.451 0.589, 0 0.527, 0.436 0.466, 0 0.413, 0.424 0.363, 0 0.319, 0.414 0.277, 0 0.242, 0.406 0.207, 0 0.179, 1 0.11, 0 0.041, 0.593 0, 1 0.028, 0 0.097, 1 0.166, 0.406 0.207, 1 0.239, 0.413 0.27, 1 0.292, 0.418 0.314, 1 0.328, 0.422 0.341, 1 0.345
+      }
+      draw name room-empty-border at 124 600 size 1048 1048 rotate 0 opacity 1 {
+        z 300
+        group room-empty
+        fill transparent
+        stroke #a6bbcc 4 solid
+        stroke-cap round
+        points 0 0.475, 0 0, 1 0, 1 1, 0 1, 0 0.525
+      }
+      ellipse name room-empty-slit at 117.6 1117.6 size 12.8 12.8 rotate 0 opacity 1 {
+        z 310
+        group room-empty
+        fill #f1bd63
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      draw name room-empty-ray-1 at 124 600 size 1048 1048 rotate 0 opacity 1 {
+        z 320
+        group room-empty
+        fill transparent
+        stroke #c8e3ed 3.2 solid
+        stroke-cap round
+        points 0 0.485, 0.941 0, 1 0.03, 0 0.545, 0.883 1, 1 0.94, 0 0.425, 0.825 0, 1 0.09, 0 0.605, 0.767 1, 1 0.88, 0 0.365, 0.709 0, 1 0.15, 0 0.665, 0.651 1, 1 0.82, 0 0.305, 0.593 0, 1 0.21, 0 0.724, 0.535 1, 1 0.761, 0 0.246, 0.477 0, 1 0.269, 0 0.784, 0.419 1, 1 0.701, 0 0.186, 0.361 0, 1 0.329, 0 0.844, 0.303 1, 1 0.641
+      }
+      draw name room-empty-ray-2 at 124 600 size 1048 1048 rotate 0 opacity 1 {
+        z 330
+        group room-empty
+        fill transparent
+        stroke #c8e3ed 3.2 solid
+        stroke-cap round
+        points 0 0.475, 0.34 0, 1 0.922, 0.944 1, 0.228 0, 0 0.318, 0.488 1, 1 0.285, 0.796 0, 0.08 1, 0 0.888, 0.636 0, 1 0.509, 0.648 1, 0 0.094, 0.067 0, 0.783 1, 1 0.697, 0.501 0, 0 0.7, 0.215 1, 0.931 0, 1 0.096, 0.353 1, 0 0.507
+      }
+      draw name room-empty-ray-3 at 124 600 size 1048 1048 rotate 0 opacity 1 {
+        z 340
+        group room-empty
+        fill transparent
+        stroke #4e7182 1.4 solid
+        stroke-cap round
+        points 0 0.511, 0.88 1, 1 0.933, 0 0.377, 0.679 0, 1 0.178, 0 0.734, 0.478 1, 1 0.71, 0 0.154, 0.277 0, 1 0.402, 0 0.958, 0.076 1, 1 0.486, 0.125 0, 0 0.07, 1 0.626, 0.326 1, 0 0.819, 1 0.263, 0.528 0, 0 0.293, 1 0.849, 0.729 1, 0 0.595, 1 0.039, 0.93 0, 0 0.517
+      }
+      draw name room-empty-ray-4 at 124 1117.268 size 1048 530.732 rotate 0 opacity 1 {
+        z 350
+        group room-empty
+        fill transparent
+        stroke #4e7182 1.4 solid
+        stroke-cap round
+        points 0 0, 1 0.035, 0 0.071, 1 0.106, 0 0.141, 1 0.176, 0 0.212, 1 0.247, 0 0.282, 1 0.317, 0 0.353, 1 0.388, 0 0.423, 1 0.458, 0 0.494, 1 0.529, 0 0.564, 1 0.599, 0 0.635, 1 0.67, 0 0.705, 1 0.74, 0 0.776, 1 0.811, 0 0.846, 1 0.881, 0 0.917, 1 0.952, 0 0.987, 0.362 1, 1 0.978, 0 0.942, 1 0.907, 0 0.872, 1 0.836, 0 0.801
+      }
+      draw name room-empty-ray-5 at 124 600 size 1048 1048 rotate 0 opacity 1 {
+        z 360
+        group room-empty
+        fill transparent
+        stroke #4e7182 1.4 solid
+        stroke-cap round
+        points 0 0.48, 0.224 0, 0.69 1, 1 0.335, 0.844 0, 0.378 1, 0 0.19, 0.089 0, 0.555 1, 1 0.045, 0.979 0, 0.513 1, 0.047 0, 0 0.1, 0.42 1, 0.886 0, 1 0.245, 0.648 1, 0.182 0, 0 0.39, 0.284 1, 0.751 0, 1 0.535, 0.783 1, 0.317 0, 0 0.68, 0.149 1, 0.615 0, 1 0.825, 0.918 1, 0.452 0, 0 0.97, 0.014 1, 0.48 0, 0.946 1, 1 0.885
+      }
+      draw name room-empty-ray-6 at 124 600 size 1048 1048 rotate 0 opacity 1 {
+        z 370
+        group room-empty
+        fill transparent
+        stroke #4e7182 1.4 solid
+        stroke-cap round
+        points 0 0.501, 0.3 0, 0.9 1, 1 0.832, 0.501 0, 0 0.837, 0.098 1, 0.697 0, 1 0.506, 0.704 1, 0.105 0, 0 0.175, 0.494 1, 1 0.156, 0.906 0, 0.307 1, 0 0.487
+      }
+      draw name room-empty-ray-7 at 124 1143.386 size 1048 504.614 rotate 0 opacity 1 {
+        z 380
+        group room-empty
+        fill transparent
+        stroke #4e7182 1.4 solid
+        stroke-cap round
+        points 0 0, 1 0.995, 0.995 1, 0 0.01
+      }
+      draw name room-empty-ray-8 at 124 1104.361 size 1048 32.723 rotate 0 opacity 1 {
+        z 390
+        group room-empty
+        fill transparent
+        stroke #4e7182 1.4 solid
+        stroke-cap round
+        points 0 0, 1 0.5, 0 1
+      }
+      draw name room-empty-ray-9 at 124 600 size 1048 1048 rotate 0 opacity 1 {
+        z 400
+        group room-empty
+        fill transparent
+        stroke #4e7182 1.4 solid
+        stroke-cap round
+        points 0 0.485, 1 0.808, 0.405 1, 0 0.869, 1 0.547, 0 0.224, 0.694 0, 1 0.099, 0 0.422, 1 0.744, 0.208 1, 0 0.933, 1 0.61, 0 0.288, 0.891 0, 1 0.035, 0 0.358, 1 0.681, 0.01 1, 0 0.997, 1 0.674, 0 0.351, 1 0.028, 0.912 0, 0 0.294, 1 0.617, 0 0.94, 0.187 1, 1 0.738, 0 0.415, 1 0.092, 0.715 0, 0 0.231, 1 0.553, 0 0.876, 0.384 1
+      }
+      draw name room-empty-ray-10 at 124 600 size 1048 1048 rotate 0 opacity 1 {
+        z 410
+        group room-empty
+        fill transparent
+        stroke #4e7182 1.4 solid
+        stroke-cap round
+        points 0 0.491, 1 0.556, 0 0.621, 1 0.686, 0 0.751, 1 0.816, 0 0.881, 1 0.946, 0.177 1, 0 0.988, 1 0.923, 0 0.858, 1 0.793, 0 0.728, 1 0.663, 0 0.598, 1 0.533, 0 0.468, 1 0.403, 0 0.337, 1 0.272, 0 0.207, 1 0.142, 0 0.077, 1 0.012, 0.816 0, 0 0.053, 1 0.118, 0 0.183, 1 0.248, 0 0.314, 1 0.379, 0 0.444, 1 0.509, 0 0.574, 1 0.639
+      }
+      draw name room-empty-ray-11 at 124 600 size 1048 1048 rotate 0 opacity 1 {
+        z 420
+        group room-empty
+        fill transparent
+        stroke #4e7182 1.4 solid
+        stroke-cap round
+        points 0 0.509, 0.545 1, 1 0.591, 0.344 0, 0 0.309, 0.767 1, 1 0.791, 0.122 0, 0 0.11, 0.989 1, 1 0.99, 0 0.09, 0.1 0, 1 0.81, 0.789 1, 0 0.29, 0.322 0, 1 0.61, 0.567 1, 0 0.489
+      }
+      draw name room-empty-ray-12 at 124 600 size 1048 1048 rotate 0 opacity 1 {
+        z 430
+        group room-empty
+        fill transparent
+        stroke #4e7182 1.4 solid
+        stroke-cap round
+        points 0 0.504, 0.207 1, 0.623 0, 1 0.906, 0.961 1, 0.545 0, 0.129 1, 0 0.691, 0.288 0, 0.704 1, 1 0.289, 0.88 0, 0.464 1, 0.047 0, 0 0.114, 0.369 1, 0.785 0, 1 0.516, 0.799 1, 0.382 0, 0 0.919, 0.034 1, 0.45 0, 0.866 1, 1 0.679, 0.717 0, 0.301 1, 0 0.276, 0.115 0, 0.531 1, 0.947 0, 1 0.126, 0.636 1, 0.22 0, 0 0.529, 0.196 1
+      }
+      draw name room-empty-ray-13 at 124 600 size 1048 536.202 rotate 0 opacity 1 {
+        z 440
+        group room-empty
+        fill transparent
+        stroke #4e7182 1.4 solid
+        stroke-cap round
+        points 0 0.978, 1 0.912, 0 0.846, 1 0.78, 0 0.714, 1 0.649, 0 0.583, 1 0.517, 0 0.451, 1 0.385, 0 0.319, 1 0.253, 0 0.187, 1 0.121, 0 0.055, 0.835 0, 1 0.011, 0 0.077, 1 0.143, 0 0.209, 1 0.275, 0 0.341, 1 0.407, 0 0.472, 1 0.538, 0 0.604, 1 0.67, 0 0.736, 1 0.802, 0 0.868, 1 0.934, 0 1
+      }
+      draw name room-empty-ray-14 at 124 600 size 1048 1048 rotate 0 opacity 1 {
+        z 450
+        group room-empty
+        fill transparent
+        stroke #4e7182 1.4 solid
+        stroke-cap round
+        points 0 0.524, 0.931 1, 1 0.965, 0 0.453, 0.885 0, 1 0.059, 0 0.571, 0.839 1, 1 0.917, 0 0.406, 0.793 0, 1 0.106, 0 0.618, 0.747 1, 1 0.87, 0 0.359, 0.701 0, 1 0.153, 0 0.665, 0.655 1, 1 0.823, 0 0.311, 0.609 0, 1 0.2, 0 0.712, 0.563 1, 1 0.776, 0 0.264, 0.517 0, 1 0.247, 0 0.759, 0.471 1, 1 0.729, 0 0.217, 0.425 0, 1 0.295
+      }
+      draw name room-empty-ray-15 at 124 600 size 1048 545.321 rotate 0 opacity 1 {
+        z 460
+        group room-empty
+        fill transparent
+        stroke #4e7182 1.4 solid
+        stroke-cap round
+        points 0 0.995, 1 0.871, 0 0.746, 1 0.621, 0 0.497, 1 0.372, 0 0.247, 1 0.122, 0.018 0, 0 0.002, 1 0.127, 0 0.252, 1 0.376, 0 0.501, 1 0.626, 0 0.751, 1 0.875, 0 1
+      }
+      draw name room-empty-ray-16 at 124 600 size 1048 1048 rotate 0 opacity 1 {
+        z 470
+        group room-empty
+        fill transparent
+        stroke #4e7182 1.4 solid
+        stroke-cap round
+        points 0 0.512, 1 0.669, 0 0.825, 1 0.981, 0.879 1, 0 0.863, 1 0.706, 0 0.55, 1 0.394, 0 0.238, 1 0.081, 0.479 0, 0 0.075, 1 0.231, 0 0.387, 1 0.544, 0 0.7, 1 0.856, 0.079 1, 0 0.988, 1 0.831, 0 0.675, 1 0.519, 0 0.363, 1 0.206, 0 0.05, 0.321 0, 1 0.106, 0 0.262, 1 0.419, 0 0.575, 1 0.731, 0 0.887, 0.721 1, 1 0.956, 0 0.8
+      }
+      draw name room-empty-ray-17 at 124 600 size 1048 1048 rotate 0 opacity 1 {
+        z 480
+        group room-empty
+        fill transparent
+        stroke #4e7182 1.4 solid
+        stroke-cap round
+        points 0 0.483, 1 0.335, 0 0.187, 1 0.038, 0.742 0, 0 0.11, 1 0.258, 0 0.407, 1 0.555, 0 0.703, 1 0.852, 0 1, 0.001 1, 1 0.852, 0 0.703, 1 0.555, 0 0.407, 1 0.259, 0 0.11, 0.743 0, 1 0.038, 0 0.186, 1 0.335, 0 0.483
+      }
+      draw name room-empty-ray-18 at 124 1098.119 size 1048 549.881 rotate 0 opacity 1 {
+        z 490
+        group room-empty
+        fill transparent
+        stroke #4e7182 1.4 solid
+        stroke-cap round
+        points 0 0.083, 1 0.562, 0.086 1, 0 0.959, 1 0.479, 0 0
+      }
+      draw name room-empty-ray-19 at 124 600 size 1048 1048 rotate 0 opacity 1 {
+        z 500
+        group room-empty
+        fill transparent
+        stroke #4e7182 1.4 solid
+        stroke-cap round
+        points 0 0.478, 0.729 0, 1 0.177, 0 0.832, 0.256 1, 1 0.513, 0.217 0, 0 0.142, 1 0.797, 0.69 1, 0 0.548, 0.836 0, 1 0.107, 0 0.762, 0.363 1, 1 0.583, 0.11 0, 0 0.072, 1 0.727, 0.583 1, 0 0.618, 0.944 0, 1 0.037, 0 0.692, 0.471 1, 1 0.653, 0.003 0, 0 0.002, 1 0.657, 0.476 1, 0 0.688, 1 0.033, 0.949 0, 0 0.622, 0.578 1, 1 0.724
+      }
+      draw name room-maze-border at 124 600 size 1048 1048 rotate 0 opacity 1 {
+        z 510
+        group room-maze
+        fill transparent
+        stroke #a6bbcc 4 solid
+        stroke-cap round
+        points 0 0.475, 0 0, 1 0, 1 1, 0 1, 0 0.525
+      }
+      ellipse name room-maze-slit at 117.6 1117.6 size 12.8 12.8 rotate 0 opacity 1 {
+        z 520
+        group room-maze
+        fill #f1bd63
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      draw name room-maze-mirror-1 at 228.8 767.68 size 26.2 880.32 rotate 0 opacity 1 {
+        z 530
+        group room-maze
+        fill transparent
+        stroke #8fa5b4 3.3 solid
+        stroke-cap round
+        points 0 0, 1 1
+      }
+      draw name room-maze-mirror-2 at 386 600 size 0.02 880.32 rotate 0 opacity 1 {
+        z 540
+        group room-maze
+        fill transparent
+        stroke #8fa5b4 3.3 solid
+        stroke-cap round
+        points 0 0, 0 1
+      }
+      draw name room-maze-mirror-3 at 517 767.68 size 7.336 880.32 rotate 0 opacity 1 {
+        z 550
+        group room-maze
+        fill transparent
+        stroke #8fa5b4 3.3 solid
+        stroke-cap round
+        points 1 0, 0 1
+      }
+      draw name room-maze-mirror-4 at 614.464 600 size 33.536 880.32 rotate 0 opacity 1 {
+        z 560
+        group room-maze
+        fill transparent
+        stroke #8fa5b4 3.3 solid
+        stroke-cap round
+        points 1 0, 0 1
+      }
+      draw name room-maze-mirror-5 at 752.8 767.68 size 26.2 880.32 rotate 0 opacity 1 {
+        z 570
+        group room-maze
+        fill transparent
+        stroke #8fa5b4 3.3 solid
+        stroke-cap round
+        points 0 0, 1 1
+      }
+      draw name room-maze-mirror-6 at 910 600 size 32.488 880.32 rotate 0 opacity 1 {
+        z 580
+        group room-maze
+        fill transparent
+        stroke #8fa5b4 3.3 solid
+        stroke-cap round
+        points 0 0, 1 1
+      }
+      draw name room-maze-mirror-7 at 1008.512 767.68 size 32.488 880.32 rotate 0 opacity 1 {
+        z 590
+        group room-maze
+        fill transparent
+        stroke #8fa5b4 3.3 solid
+        stroke-cap round
+        points 0 0, 1 1
+      }
+      draw name room-maze-ray-1 at 124 600 size 262 507.782 rotate 0 opacity 1 {
+        z 600
+        group room-maze
+        fill transparent
+        stroke #f1bd63 3.2 solid
+        stroke-cap round
+        points 0 1, 0.432 0.885, 0 0.787, 0.421 0.691, 0 0.61, 0.412 0.531, 0 0.466, 0.404 0.402, 0 0.352, 1 0.227, 0 0.102, 0.815 0, 1 0.023, 0 0.148, 1 0.273, 0.401 0.348, 1 0.403, 0.407 0.458, 1 0.495, 0.412 0.531, 1 0.549, 0.414 0.567, 1 0.566, 0.414 0.566, 1 0.548, 0.412 0.53, 1 0.493, 0.407 0.457, 1 0.401, 0.401 0.345, 1 0.27, 0 0.145, 1 0.019, 0.847 0, 0 0.106, 1 0.232
+      }
+      draw name room-maze-ray-2 at 124 600 size 652.758 1048 rotate 0 opacity 1 {
+        z 610
+        group room-maze
+        fill transparent
+        stroke #f1bd63 3.2 solid
+        stroke-cap round
+        points 0 0.475, 0.169 0.329, 0 0.199, 0.259 0, 0.401 0.11, 0.167 0.29, 0.401 0.45, 0.182 0.6, 0.401 0.733, 0.194 0.858, 0.458 1, 0.603 0.922, 0.401 0.81, 0.606 0.696, 0.401 0.579, 0.609 0.459, 0.401 0.336, 0.613 0.21, 0.401 0.081, 0.533 0, 0.793 0.16, 0.612 0.255, 0.782 0.347, 0.61 0.428, 0.772 0.506, 0.608 0.573, 0.764 0.639, 0.606 0.696, 0.757 0.752, 0.605 0.8, 1 0.928, 0.808 1, 0.603 0.924, 0.993 0.783, 0.759 0.711, 0.987 0.653
+      }
+      draw name room-maze-ray-3 at 124 600 size 262 1048 rotate 0 opacity 1 {
+        z 620
+        group room-maze
+        fill transparent
+        stroke #4e7182 1.4 solid
+        stroke-cap round
+        points 0 0.511, 0.449 0.573, 0 0.645, 0.467 0.719, 0 0.803, 0.487 0.891, 0 0.991, 0.043 1, 0.489 0.909, 0 0.82, 0.469 0.736, 0 0.661, 0.451 0.589, 0 0.527, 0.436 0.466, 0 0.413, 0.424 0.363, 0 0.319, 0.414 0.277, 0 0.242, 0.406 0.207, 0 0.179, 1 0.11, 0 0.041, 0.593 0, 1 0.028, 0 0.097, 1 0.166, 0.406 0.207, 1 0.239, 0.413 0.27, 1 0.292, 0.418 0.314, 1 0.328, 0.422 0.341, 1 0.345
+      }
+      draw name room-maze-ray-4 at 124 1117.268 size 115.266 10.993 rotate 0 opacity 1 {
+        z 630
+        group room-maze
+        fill transparent
+        stroke #4e7182 1.4 solid
+        stroke-cap round
+        points 0 0, 1 0.187, 0 1
+      }
+      draw name room-maze-ray-5 at 124 600 size 790.132 1048 rotate 0 opacity 1 {
+        z 640
+        group room-maze
+        fill transparent
+        stroke #4e7182 1.4 solid
+        stroke-cap round
+        points 0 0.48, 0.137 0.259, 0 0.069, 0.049 0, 0.332 0.393, 0.152 0.644, 0.445 1, 0.498 0.935, 0.332 0.725, 0.503 0.509, 0.332 0.284, 0.548 0, 0.656 0.141, 0.505 0.308, 0.64 0.463, 0.502 0.597, 0.627 0.724, 0.499 0.834, 0.685 1, 0.824 0.876, 0.627 0.719, 0.813 0.592, 0.639 0.487, 0.805 0.401, 0.647 0.33, 0.8 0.272, 0.652 0.224, 0.797 0.187, 0.655 0.157, 1 0.107, 0.659 0.076, 0.998 0.066, 0.659 0.074, 1 0.101, 0.656 0.149, 0.796 0.177
+      }
+      draw name room-maze-ray-6 at 124 600 size 654.425 1048 rotate 0 opacity 1 {
+        z 650
+        group room-maze
+        fill transparent
+        stroke #4e7182 1.4 solid
+        stroke-cap round
+        points 0 0.501, 0.168 0.326, 0 0.173, 0.189 0, 0.4 0.193, 0.172 0.402, 0.4 0.587, 0.189 0.758, 0.528 1, 0.601 0.948, 0.4 0.799, 0.605 0.648, 0.4 0.491, 0.609 0.331, 0.4 0.166, 0.61 0, 0.792 0.144, 0.61 0.267, 0.777 0.384, 0.607 0.486, 0.765 0.584, 0.605 0.67, 0.755 0.752, 0.603 0.824, 0.962 1, 1 0.982, 0.603 0.81, 0.755 0.747, 0.605 0.673, 0.764 0.598, 0.607 0.511, 0.775 0.422, 0.61 0.319, 0.788 0.211, 0.486 0, 0.4 0.06
+      }
+      draw name room-maze-ray-7 at 124 867.718 size 130.194 780.282 rotate 0 opacity 1 {
+        z 660
+        group room-maze
+        fill transparent
+        stroke #4e7182 1.4 solid
+        stroke-cap round
+        points 0 0.353, 0.904 0.426, 0 0.509, 0.934 0.596, 0 0.695, 0.97 0.797, 0 0.914, 0.712 1, 1 0.965, 0 0.859, 0.963 0.757, 0 0.668, 0.932 0.582, 0 0.508, 0.905 0.435, 0 0.374, 0.884 0.313, 0 0.263, 0.866 0.214, 0 0.174, 0.852 0.135, 0 0.105, 0.841 0.075, 0 0.054, 0.834 0.033, 0 0.021, 0.829 0.008, 0 0.004, 0.828 0, 0 0.004, 0.829 0.008, 0 0.02, 0.834 0.033, 0 0.054, 0.841 0.075, 0 0.104
+      }
+      draw name room-maze-ray-8 at 124 1104.361 size 114.874 10.439 rotate 0 opacity 1 {
+        z 670
+        group room-maze
+        fill transparent
+        stroke #4e7182 1.4 solid
+        stroke-cap round
+        points 0 0, 1 0.172, 0 1
+      }
+      draw name room-maze-ray-9 at 124 1108.575 size 130.715 539.425 rotate 0 opacity 1 {
+        z 680
+        group room-maze
+        fill transparent
+        stroke #4e7182 1.4 solid
+        stroke-cap round
+        points 0 0, 0.888 0.069, 0 0.153, 0.909 0.239, 0 0.34, 0.934 0.445, 0 0.565, 0.964 0.69, 0 0.834, 1 0.982, 0.895 1, 0 0.849, 0.964 0.685, 0 0.542, 0.929 0.404, 0 0.284, 0.9 0.167, 0 0.067
+      }
+      draw name room-maze-ray-10 at 124 1114.263 size 115.338 21.945 rotate 0 opacity 1 {
+        z 690
+        group room-maze
+        fill transparent
+        stroke #4e7182 1.4 solid
+        stroke-cap round
+        points 0 0, 1 0.342, 0 1
+      }
+      draw name room-maze-ray-11 at 124 600 size 262 1048 rotate 0 opacity 1 {
+        z 700
+        group room-maze
+        fill transparent
+        stroke #4e7182 1.4 solid
+        stroke-cap round
+        points 0 0.509, 0.454 0.611, 0 0.726, 0.482 0.848, 0 0.986, 0.049 1, 0.485 0.875, 0 0.752, 0.457 0.637, 0 0.534, 0.433 0.436, 0 0.35, 0.413 0.268, 0 0.195, 1 0.019, 0.893 0, 0 0.157, 0.408 0.229, 0 0.311, 0.428 0.396, 0 0.492
+      }
+      draw name room-maze-ray-12 at 124 600 size 399.406 1048 rotate 0 opacity 1 {
+        z 710
+        group room-maze
+        fill transparent
+        stroke #4e7182 1.4 solid
+        stroke-cap round
+        points 0 0.504, 0.312 0.789, 0.119 1, 0 0.87, 0.293 0.549, 0 0.281, 0.307 0, 0.656 0.32, 0.3 0.645, 0.755 1, 0.988 0.818, 0.656 0.547, 1 0.267, 0.687 0, 0.656 0.027, 0.999 0.319, 0.656 0.598, 0.987 0.868, 0.818 1, 0.296 0.592, 0.656 0.263, 0.369 0, 0 0.338, 0.298 0.61, 0 0.936, 0.059 1, 0.307 0.728, 0 0.447, 0.266 0.204, 0.005 0, 0 0.004, 0.266 0.212, 0 0.456, 0.307 0.737, 0.068 1, 0 0.926
+      }
+      draw name room-maze-ray-13 at 124 1120.637 size 115.305 3.89 rotate 0 opacity 1 {
+        z 720
+        group room-maze
+        fill transparent
+        stroke #4e7182 1.4 solid
+        stroke-cap round
+        points 0 1, 1 0, 0 0.764
+      }
+      draw name room-maze-ray-14 at 124 772.023 size 129.044 875.977 rotate 0 opacity 1 {
+        z 730
+        group room-maze
+        fill transparent
+        stroke #4e7182 1.4 solid
+        stroke-cap round
+        points 0 0.43, 0.914 0.499, 0 0.578, 0.947 0.661, 0 0.754, 0.985 0.852, 0 0.963, 0.332 1, 1 0.925, 0 0.826, 0.961 0.731, 0 0.647, 0.928 0.567, 0 0.497, 0.9 0.429, 0 0.371, 0.877 0.314, 0 0.266, 0.858 0.22, 0 0.181, 0.842 0.144, 0 0.114, 0.83 0.085, 0 0.063, 0.822 0.042, 0 0.028, 0.816 0.014, 0 0.007, 0.813 0, 0 0, 0.813 0.001, 0 0.008, 0.816 0.016, 0 0.031, 0.822 0.045, 0 0.068
+      }
+      draw name room-maze-ray-15 at 124 1134.699 size 115.741 8.124 rotate 0 opacity 1 {
+        z 740
+        group room-maze
+        fill transparent
+        stroke #4e7182 1.4 solid
+        stroke-cap round
+        points 0 1, 1 0.075, 0 0
+      }
+      draw name room-maze-ray-16 at 124 1123.115 size 129.075 524.886 rotate 0 opacity 1 {
+        z 750
+        group room-maze
+        fill transparent
+        stroke #4e7182 1.4 solid
+        stroke-cap round
+        points 0 0.026, 0.901 0.061, 0 0.109, 0.913 0.158, 0 0.221, 0.928 0.286, 0 0.365, 0.948 0.445, 0 0.542, 0.971 0.641, 0 0.757, 1 0.877, 0.108 1, 0 0.985, 0.996 0.847, 0 0.728, 0.968 0.612, 0 0.514, 0.944 0.417, 0 0.337, 0.925 0.258, 0 0.194, 0.91 0.131, 0 0.083, 0.898 0.035, 0 0
+      }
+      draw name room-maze-ray-17 at 124 1062.892 size 114.416 45.221 rotate 0 opacity 1 {
+        z 760
+        group room-maze
+        fill transparent
+        stroke #4e7182 1.4 solid
+        stroke-cap round
+        points 0 0.961, 1 0.586, 0 0.363, 0.994 0.142, 0 0.071, 0.993 0, 0 0.079, 0.995 0.157, 0 0.386, 1 0.617, 0 1
+      }
+      draw name room-maze-ray-18 at 124 1116.571 size 129.131 531.429 rotate 0 opacity 1 {
+        z 770
+        group room-maze
+        fill transparent
+        stroke #4e7182 1.4 solid
+        stroke-cap round
+        points 0 0.051, 0.905 0.106, 0 0.176, 0.922 0.246, 0 0.332, 0.943 0.42, 0 0.523, 0.969 0.63, 0 0.754, 1 0.882, 0.196 1, 0 0.971, 0.993 0.825, 0 0.698, 0.962 0.575, 0 0.469, 0.937 0.366, 0 0.279, 0.916 0.194, 0 0.124, 0.899 0.055, 0 0
+      }
+      draw name room-maze-ray-19 at 124 600 size 262 604.708 rotate 0 opacity 1 {
+        z 780
+        group room-maze
+        fill transparent
+        stroke #4e7182 1.4 solid
+        stroke-cap round
+        points 0 0.828, 0.429 0.706, 0 0.599, 0.415 0.496, 0 0.407, 0.403 0.32, 0 0.246, 1 0.062, 0.662 0, 0 0.122, 1 0.306, 0.409 0.414, 1 0.505, 0.422 0.594, 1 0.667, 0.432 0.738, 1 0.794, 0.439 0.849, 1 0.889, 0.445 0.929, 1 0.954, 0.448 0.979, 1 0.989, 0.45 1, 1 0.996, 0.449 0.993, 1 0.975, 0.447 0.957, 1 0.925, 0.442 0.892, 1 0.845, 0.436 0.797, 1 0.733, 0.427 0.669, 1 0.589, 0.416 0.507
+      }
+      draw name room-ending-border at 124 600 size 1048 1048 rotate 0 opacity 1 {
+        z 790
+        group room-ending
+        fill transparent
+        stroke #a6bbcc 4 solid
+        stroke-cap round
+        points 0 0.475, 0 0, 1 0, 1 1, 0 1, 0 0.525
+      }
+      ellipse name room-ending-slit at 117.6 1117.6 size 12.8 12.8 rotate 0 opacity 1 {
+        z 800
+        group room-ending
+        fill #f1bd63
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      draw name room-ending-mirror-1 at 228.8 767.68 size 26.2 880.32 rotate 0 opacity 1 {
+        z 810
+        group room-ending
+        fill transparent
+        stroke #8fa5b4 3.3 solid
+        stroke-cap round
+        points 0 0, 1 1
+      }
+      draw name room-ending-mirror-2 at 386 600 size 0.02 880.32 rotate 0 opacity 1 {
+        z 820
+        group room-ending
+        fill transparent
+        stroke #8fa5b4 3.3 solid
+        stroke-cap round
+        points 0 0, 0 1
+      }
+      draw name room-ending-mirror-3 at 517 767.68 size 7.336 880.32 rotate 0 opacity 1 {
+        z 830
+        group room-ending
+        fill transparent
+        stroke #8fa5b4 3.3 solid
+        stroke-cap round
+        points 1 0, 0 1
+      }
+      draw name room-ending-mirror-4 at 614.464 600 size 33.536 880.32 rotate 0 opacity 1 {
+        z 840
+        group room-ending
+        fill transparent
+        stroke #8fa5b4 3.3 solid
+        stroke-cap round
+        points 1 0, 0 1
+      }
+      draw name room-ending-mirror-5 at 752.8 767.68 size 26.2 880.32 rotate 0 opacity 1 {
+        z 850
+        group room-ending
+        fill transparent
+        stroke #8fa5b4 3.3 solid
+        stroke-cap round
+        points 0 0, 1 1
+      }
+      draw name room-ending-mirror-6 at 910 600 size 32.488 880.32 rotate 0 opacity 1 {
+        z 860
+        group room-ending
+        fill transparent
+        stroke #8fa5b4 3.3 solid
+        stroke-cap round
+        points 0 0, 1 1
+      }
+      draw name room-ending-mirror-7 at 1008.512 767.68 size 32.488 880.32 rotate 0 opacity 1 {
+        z 870
+        group room-ending
+        fill transparent
+        stroke #8fa5b4 3.3 solid
+        stroke-cap round
+        points 0 0, 1 1
+      }
+      draw name room-ending-ray-1 at 124 600 size 262 507.782 rotate 0 opacity 1 {
+        z 880
+        group room-ending
+        fill transparent
+        stroke #f1bd63 3.2 solid
+        stroke-cap round
+        points 0 1, 0.432 0.885, 0 0.787, 0.421 0.691, 0 0.61, 0.412 0.531, 0 0.466, 0.404 0.402, 0 0.352, 1 0.227, 0 0.102, 0.815 0, 1 0.023, 0 0.148, 1 0.273, 0.401 0.348, 1 0.403, 0.407 0.458, 1 0.495, 0.412 0.531, 1 0.549, 0.414 0.567, 1 0.566, 0.414 0.566, 1 0.548, 0.412 0.53, 1 0.493, 0.407 0.457, 1 0.401, 0.401 0.345, 1 0.27, 0 0.145, 1 0.019, 0.847 0, 0 0.106, 1 0.232
+      }
+      draw name room-ending-ray-2 at 124 600 size 652.758 1048 rotate 0 opacity 1 {
+        z 890
+        group room-ending
+        fill transparent
+        stroke #f1bd63 3.2 solid
+        stroke-cap round
+        points 0 0.475, 0.169 0.329, 0 0.199, 0.259 0, 0.401 0.11, 0.167 0.29, 0.401 0.45, 0.182 0.6, 0.401 0.733, 0.194 0.858, 0.458 1, 0.603 0.922, 0.401 0.81, 0.606 0.696, 0.401 0.579, 0.609 0.459, 0.401 0.336, 0.613 0.21, 0.401 0.081, 0.533 0, 0.793 0.16, 0.612 0.255, 0.782 0.347, 0.61 0.428, 0.772 0.506, 0.608 0.573, 0.764 0.639, 0.606 0.696, 0.757 0.752, 0.605 0.8, 1 0.928, 0.808 1, 0.603 0.924, 0.993 0.783, 0.759 0.711, 0.987 0.653
+      }
+      draw name room-ending-ray-3 at 124 600 size 262 1048 rotate 0 opacity 1 {
+        z 900
+        group room-ending
+        fill transparent
+        stroke #4e7182 1.4 solid
+        stroke-cap round
+        points 0 0.511, 0.449 0.573, 0 0.645, 0.467 0.719, 0 0.803, 0.487 0.891, 0 0.991, 0.043 1, 0.489 0.909, 0 0.82, 0.469 0.736, 0 0.661, 0.451 0.589, 0 0.527, 0.436 0.466, 0 0.413, 0.424 0.363, 0 0.319, 0.414 0.277, 0 0.242, 0.406 0.207, 0 0.179, 1 0.11, 0 0.041, 0.593 0, 1 0.028, 0 0.097, 1 0.166, 0.406 0.207, 1 0.239, 0.413 0.27, 1 0.292, 0.418 0.314, 1 0.328, 0.422 0.341, 1 0.345
+      }
+      draw name room-ending-ray-4 at 124 1117.268 size 115.266 10.993 rotate 0 opacity 1 {
+        z 910
+        group room-ending
+        fill transparent
+        stroke #4e7182 1.4 solid
+        stroke-cap round
+        points 0 0, 1 0.187, 0 1
+      }
+      draw name room-ending-ray-5 at 124 600 size 790.132 1048 rotate 0 opacity 1 {
+        z 920
+        group room-ending
+        fill transparent
+        stroke #4e7182 1.4 solid
+        stroke-cap round
+        points 0 0.48, 0.137 0.259, 0 0.069, 0.049 0, 0.332 0.393, 0.152 0.644, 0.445 1, 0.498 0.935, 0.332 0.725, 0.503 0.509, 0.332 0.284, 0.548 0, 0.656 0.141, 0.505 0.308, 0.64 0.463, 0.502 0.597, 0.627 0.724, 0.499 0.834, 0.685 1, 0.824 0.876, 0.627 0.719, 0.813 0.592, 0.639 0.487, 0.805 0.401, 0.647 0.33, 0.8 0.272, 0.652 0.224, 0.797 0.187, 0.655 0.157, 1 0.107, 0.659 0.076, 0.998 0.066, 0.659 0.074, 1 0.101, 0.656 0.149, 0.796 0.177
+      }
+      draw name room-ending-ray-6 at 124 600 size 654.425 1048 rotate 0 opacity 1 {
+        z 930
+        group room-ending
+        fill transparent
+        stroke #4e7182 1.4 solid
+        stroke-cap round
+        points 0 0.501, 0.168 0.326, 0 0.173, 0.189 0, 0.4 0.193, 0.172 0.402, 0.4 0.587, 0.189 0.758, 0.528 1, 0.601 0.948, 0.4 0.799, 0.605 0.648, 0.4 0.491, 0.609 0.331, 0.4 0.166, 0.61 0, 0.792 0.144, 0.61 0.267, 0.777 0.384, 0.607 0.486, 0.765 0.584, 0.605 0.67, 0.755 0.752, 0.603 0.824, 0.962 1, 1 0.982, 0.603 0.81, 0.755 0.747, 0.605 0.673, 0.764 0.598, 0.607 0.511, 0.775 0.422, 0.61 0.319, 0.788 0.211, 0.486 0, 0.4 0.06
+      }
+      draw name room-ending-ray-7 at 124 867.718 size 130.194 780.282 rotate 0 opacity 1 {
+        z 940
+        group room-ending
+        fill transparent
+        stroke #4e7182 1.4 solid
+        stroke-cap round
+        points 0 0.353, 0.904 0.426, 0 0.509, 0.934 0.596, 0 0.695, 0.97 0.797, 0 0.914, 0.712 1, 1 0.965, 0 0.859, 0.963 0.757, 0 0.668, 0.932 0.582, 0 0.508, 0.905 0.435, 0 0.374, 0.884 0.313, 0 0.263, 0.866 0.214, 0 0.174, 0.852 0.135, 0 0.105, 0.841 0.075, 0 0.054, 0.834 0.033, 0 0.021, 0.829 0.008, 0 0.004, 0.828 0, 0 0.004, 0.829 0.008, 0 0.02, 0.834 0.033, 0 0.054, 0.841 0.075, 0 0.104
+      }
+      draw name story-chart-rule-0 at 172 1516 size 960 0.02 rotate 0 opacity 1 {
+        z 950
+        group story-chart
+        fill transparent
+        stroke #42586a 1.6 solid
+        stroke-cap round
+        points 0 0, 1 0
+      }
+      text name story-chart-percent-0 at 80 1492 size 76 46 rotate 0 opacity 1 {
+        z 960
+        group story-chart
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 26 #a6bbcc right
+        valign middle
+        line-height 1.12
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "0%"
+      }
+      draw name story-chart-rule-50 at 172 1111 size 960 0.02 rotate 0 opacity 1 {
+        z 970
+        group story-chart
+        fill transparent
+        stroke #42586a 1.6 solid
+        stroke-dash 8 10
+        stroke-cap round
+        points 0 0, 1 0
+      }
+      text name story-chart-percent-50 at 80 1087 size 76 46 rotate 0 opacity 1 {
+        z 980
+        group story-chart
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 26 #a6bbcc right
+        valign middle
+        line-height 1.12
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "50%"
+      }
+      draw name story-chart-rule-100 at 172 706 size 960 0.02 rotate 0 opacity 1 {
+        z 990
+        group story-chart
+        fill transparent
+        stroke #42586a 1.6 solid
+        stroke-cap round
+        points 0 0, 1 0
+      }
+      text name story-chart-percent-100 at 80 682 size 76 46 rotate 0 opacity 1 {
+        z 1000
+        group story-chart
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 26 #a6bbcc right
+        valign middle
+        line-height 1.12
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "100%"
+      }
+      text name story-chart-tick-0 at 128 1530 size 88 48 rotate 0 opacity 1 {
+        z 1010
+        group story-chart
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 26 #a6bbcc center
+        valign middle
+        line-height 1.12
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "0"
+      }
+      text name story-chart-tick-100 at 448 1530 size 88 48 rotate 0 opacity 1 {
+        z 1020
+        group story-chart
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 26 #a6bbcc center
+        valign middle
+        line-height 1.12
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "100"
+      }
+      text name story-chart-tick-200 at 768 1530 size 88 48 rotate 0 opacity 1 {
+        z 1030
+        group story-chart
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 26 #a6bbcc center
+        valign middle
+        line-height 1.12
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "200"
+      }
+      text name story-chart-tick-300 at 1088 1530 size 88 48 rotate 0 opacity 1 {
+        z 1040
+        group story-chart
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 26 #a6bbcc center
+        valign middle
+        line-height 1.12
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "300"
+      }
+      text name story-chart-x-unit at 828 1582 size 304 52 rotate 0 opacity 1 {
+        z 1050
+        group story-chart
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 30 #a6bbcc right
+        valign middle
+        line-height 1.12
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "이동 거리 (m)"
+      }
+      text name story-chart-y-unit at 172 624 size 960 52 rotate 0 opacity 1 {
+        z 1060
+        group story-chart
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 30 #a6bbcc left
+        valign middle
+        line-height 1.12
+        text-padding 0
+        font-weight 600
+        font-style normal
+        underline false
+        content "아직 상자에 남은 광선"
+      }
+      draw name story-chart-curve-0 at 172 706 size 960 795.288 rotate 0 opacity 1 {
+        z 1070
+        group story-chart
+        fill transparent
+        stroke #c8e3ed 5 solid
+        stroke-cap round
+        points 0 0, 0.001 0, 0.002 0, 0.003 0, 0.003 0, 0.004 0, 0.005 0, 0.006 0, 0.007 0, 0.008 0.03, 0.008 0.031, 0.009 0.031, 0.01 0.04, 0.011 0.04, 0.012 0.04, 0.013 0.044, 0.013 0.044, 0.014 0.056, 0.015 0.058, 0.016 0.058, 0.017 0.062, 0.018 0.065, 0.018 0.066, 0.019 0.066, 0.02 0.066, 0.021 0.074, 0.022 0.085, 0.023 0.085, 0.023 0.085, 0.024 0.09, 0.025 0.091, 0.026 0.091, 0.027 0.095, 0.028 0.103, 0.028 0.103, 0.029 0.108, 0.03 0.108, 0.031 0.111, 0.032 0.114, 0.033 0.114, 0.033 0.116, 0.034 0.127, 0.035 0.132, 0.036 0.134, 0.037 0.138, 0.038 0.139, 0.038 0.139, 0.039 0.144, 0.04 0.144, 0.041 0.152, 0.042 0.153, 0.043 0.153, 0.043 0.157, 0.044 0.159, 0.045 0.161, 0.046 0.163, 0.047 0.166, 0.048 0.173, 0.048 0.177, 0.049 0.18, 0.05 0.185, 0.051 0.188, 0.052 0.189, 0.053 0.191, 0.053 0.191, 0.054 0.196, 0.055 0.202, 0.056 0.204, 0.057 0.207, 0.058 0.211, 0.058 0.214, 0.059 0.215, 0.06 0.217, 0.061 0.223, 0.062 0.229, 0.063 0.232, 0.063 0.233, 0.064 0.234, 0.065 0.238, 0.066 0.241, 0.067 0.241, 0.07 0.253, 0.073 0.262, 0.077 0.283, 0.08 0.292, 0.083 0.303, 0.087 0.308, 0.09 0.331, 0.093 0.342, 0.097 0.354, 0.1 0.362, 0.103 0.378, 0.107 0.386, 0.11 0.398, 0.113 0.408, 0.117 0.428, 0.12 0.436, 0.123 0.449, 0.127 0.458, 0.13 0.476, 0.133 0.487, 0.137 0.499, 0.14 0.509, 0.143 0.523, 0.147 0.534, 0.15 0.546, 0.153 0.553, 0.157 0.57, 0.16 0.582, 0.163 0.592, 0.167 0.601, 0.17 0.615, 0.173 0.625, 0.177 0.635, 0.18 0.642, 0.183 0.655, 0.187 0.662, 0.19 0.672, 0.193 0.68, 0.197 0.691, 0.2 0.699, 0.203 0.708, 0.207 0.714, 0.21 0.725, 0.213 0.732, 0.217 0.739, 0.22 0.745, 0.223 0.753, 0.227 0.759, 0.23 0.766, 0.233 0.77, 0.237 0.777, 0.24 0.782, 0.243 0.789, 0.247 0.793, 0.25 0.799, 0.253 0.804, 0.257 0.809, 0.26 0.814, 0.263 0.819, 0.267 0.823, 0.27 0.828, 0.273 0.831, 0.277 0.836, 0.28 0.839, 0.283 0.843, 0.287 0.846, 0.29 0.849, 0.293 0.853, 0.297 0.856, 0.3 0.859, 0.303 0.863, 0.307 0.865, 0.31 0.869, 0.313 0.871, 0.317 0.874, 0.32 0.876, 0.323 0.879, 0.327 0.882, 0.33 0.885, 0.333 0.887, 0.337 0.889, 0.34 0.891, 0.343 0.894, 0.347 0.895, 0.35 0.897, 0.353 0.899, 0.357 0.901, 0.36 0.903, 0.363 0.905, 0.367 0.907, 0.37 0.909, 0.373 0.911, 0.377 0.912, 0.38 0.914, 0.383 0.916, 0.387 0.917, 0.39 0.918, 0.393 0.92, 0.397 0.922, 0.4 0.923, 0.403 0.925, 0.407 0.926, 0.41 0.927, 0.413 0.928, 0.417 0.93, 0.42 0.931, 0.423 0.932, 0.427 0.934, 0.43 0.935, 0.433 0.936, 0.437 0.937, 0.44 0.938, 0.443 0.939, 0.447 0.94, 0.45 0.941, 0.453 0.942, 0.457 0.943, 0.46 0.944, 0.463 0.945, 0.467 0.946, 0.47 0.947, 0.473 0.948, 0.477 0.949, 0.48 0.95, 0.483 0.95, 0.487 0.951, 0.49 0.952, 0.493 0.953, 0.497 0.954, 0.5 0.954, 0.503 0.955, 0.507 0.956, 0.51 0.957, 0.513 0.957, 0.517 0.958, 0.52 0.959, 0.523 0.959, 0.527 0.96, 0.53 0.961, 0.533 0.961, 0.537 0.962, 0.54 0.963, 0.543 0.963, 0.547 0.964, 0.55 0.964, 0.553 0.965, 0.557 0.966, 0.56 0.966, 0.563 0.967, 0.567 0.967, 0.57 0.968, 0.573 0.968, 0.577 0.969, 0.58 0.969, 0.583 0.97, 0.587 0.97, 0.59 0.971, 0.593 0.971, 0.597 0.972, 0.6 0.972, 0.603 0.973, 0.607 0.973, 0.61 0.974, 0.613 0.974, 0.617 0.974, 0.62 0.975, 0.623 0.975, 0.627 0.976, 0.63 0.976, 0.633 0.976, 0.637 0.977, 0.64 0.977, 0.643 0.978, 0.647 0.978, 0.65 0.978, 0.653 0.979, 0.657 0.979, 0.66 0.979, 0.663 0.98, 0.667 0.98, 0.67 0.98, 0.673 0.981, 0.677 0.981, 0.68 0.981, 0.683 0.982, 0.687 0.982, 0.69 0.982, 0.693 0.983, 0.697 0.983, 0.7 0.983, 0.703 0.984, 0.707 0.984, 0.71 0.984, 0.713 0.984, 0.717 0.985, 0.72 0.985, 0.723 0.985, 0.727 0.986, 0.73 0.986, 0.733 0.986, 0.737 0.986, 0.74 0.987, 0.743 0.987, 0.747 0.987, 0.75 0.988, 0.753 0.988, 0.757 0.988, 0.76 0.988, 0.763 0.989, 0.767 0.989, 0.77 0.989, 0.773 0.989, 0.777 0.989, 0.78 0.99, 0.783 0.99, 0.787 0.99, 0.79 0.99, 0.793 0.99, 0.797 0.991, 0.8 0.991, 0.803 0.991, 0.807 0.991, 0.81 0.991, 0.813 0.992, 0.817 0.992, 0.82 0.992, 0.823 0.992, 0.827 0.992, 0.83 0.993, 0.833 0.993, 0.837 0.993, 0.84 0.993, 0.843 0.993, 0.847 0.994, 0.85 0.994, 0.853 0.994, 0.857 0.994, 0.86 0.994, 0.863 0.994, 0.867 0.995, 0.87 0.995, 0.873 0.995, 0.877 0.995, 0.88 0.995, 0.883 0.995, 0.887 0.996, 0.89 0.996, 0.893 0.996, 0.897 0.996, 0.9 0.996, 0.903 0.996, 0.907 0.996, 0.91 0.997, 0.913 0.997, 0.917 0.997, 0.92 0.997, 0.923 0.997, 0.927 0.997, 0.93 0.997, 0.933 0.998, 0.937 0.998, 0.94 0.998, 0.943 0.998, 0.947 0.998, 0.95 0.998, 0.953 0.998, 0.957 0.998, 0.96 0.999, 0.963 0.999, 0.967 0.999, 0.97 0.999, 0.973 0.999, 0.977 0.999, 0.98 0.999, 0.983 0.999, 0.987 1, 0.99 1, 0.993 1, 0.997 1, 1 1
+      }
+      draw name story-chart-curve-1 at 172 706 size 960 772.164 rotate 0 opacity 1 {
+        z 1080
+        group story-chart
+        fill transparent
+        stroke #f1bd63 5 solid
+        stroke-cap round
+        points 0 0, 0.001 0.118, 0.002 0.12, 0.003 0.124, 0.003 0.13, 0.004 0.164, 0.005 0.187, 0.006 0.253, 0.007 0.291, 0.008 0.323, 0.008 0.357, 0.009 0.392, 0.01 0.447, 0.011 0.479, 0.012 0.487, 0.013 0.491, 0.013 0.491, 0.014 0.502, 0.015 0.513, 0.016 0.529, 0.017 0.543, 0.018 0.55, 0.018 0.553, 0.019 0.555, 0.02 0.556, 0.021 0.564, 0.022 0.569, 0.023 0.574, 0.023 0.583, 0.024 0.601, 0.025 0.611, 0.026 0.617, 0.027 0.62, 0.028 0.625, 0.028 0.627, 0.029 0.633, 0.03 0.64, 0.031 0.642, 0.032 0.647, 0.033 0.652, 0.033 0.654, 0.034 0.658, 0.035 0.661, 0.036 0.669, 0.037 0.675, 0.038 0.679, 0.038 0.682, 0.039 0.688, 0.04 0.692, 0.041 0.695, 0.042 0.699, 0.043 0.702, 0.043 0.707, 0.044 0.71, 0.045 0.712, 0.046 0.713, 0.047 0.715, 0.048 0.717, 0.048 0.718, 0.049 0.722, 0.05 0.723, 0.051 0.724, 0.052 0.729, 0.053 0.73, 0.053 0.734, 0.054 0.736, 0.055 0.737, 0.056 0.739, 0.057 0.743, 0.058 0.745, 0.058 0.748, 0.059 0.75, 0.06 0.752, 0.061 0.754, 0.062 0.756, 0.063 0.758, 0.063 0.76, 0.064 0.762, 0.065 0.764, 0.066 0.765, 0.067 0.768, 0.07 0.776, 0.073 0.783, 0.077 0.788, 0.08 0.792, 0.083 0.797, 0.087 0.802, 0.09 0.806, 0.093 0.81, 0.097 0.814, 0.1 0.819, 0.103 0.824, 0.107 0.827, 0.11 0.831, 0.113 0.834, 0.117 0.837, 0.12 0.84, 0.123 0.843, 0.127 0.845, 0.13 0.848, 0.133 0.851, 0.137 0.854, 0.14 0.856, 0.143 0.858, 0.147 0.861, 0.15 0.863, 0.153 0.866, 0.157 0.868, 0.16 0.87, 0.163 0.873, 0.167 0.875, 0.17 0.877, 0.173 0.879, 0.177 0.881, 0.18 0.883, 0.183 0.884, 0.187 0.886, 0.19 0.888, 0.193 0.889, 0.197 0.89, 0.2 0.892, 0.203 0.894, 0.207 0.895, 0.21 0.896, 0.213 0.898, 0.217 0.899, 0.22 0.901, 0.223 0.902, 0.227 0.904, 0.23 0.905, 0.233 0.906, 0.237 0.907, 0.24 0.909, 0.243 0.91, 0.247 0.911, 0.25 0.912, 0.253 0.913, 0.257 0.914, 0.26 0.915, 0.263 0.916, 0.267 0.917, 0.27 0.918, 0.273 0.92, 0.277 0.92, 0.28 0.922, 0.283 0.923, 0.287 0.924, 0.29 0.925, 0.293 0.926, 0.297 0.926, 0.3 0.927, 0.303 0.928, 0.307 0.929, 0.31 0.93, 0.313 0.931, 0.317 0.932, 0.32 0.932, 0.323 0.933, 0.327 0.934, 0.33 0.935, 0.333 0.936, 0.337 0.936, 0.34 0.937, 0.343 0.938, 0.347 0.939, 0.35 0.939, 0.353 0.94, 0.357 0.941, 0.36 0.942, 0.363 0.942, 0.367 0.943, 0.37 0.944, 0.373 0.944, 0.377 0.945, 0.38 0.946, 0.383 0.946, 0.387 0.947, 0.39 0.947, 0.393 0.948, 0.397 0.949, 0.4 0.949, 0.403 0.95, 0.407 0.95, 0.41 0.951, 0.413 0.951, 0.417 0.952, 0.42 0.953, 0.423 0.953, 0.427 0.954, 0.43 0.954, 0.433 0.955, 0.437 0.955, 0.44 0.956, 0.443 0.956, 0.447 0.957, 0.45 0.957, 0.453 0.958, 0.457 0.958, 0.46 0.959, 0.463 0.959, 0.467 0.96, 0.47 0.96, 0.473 0.961, 0.477 0.961, 0.48 0.962, 0.483 0.962, 0.487 0.962, 0.49 0.963, 0.493 0.963, 0.497 0.964, 0.5 0.964, 0.503 0.965, 0.507 0.965, 0.51 0.965, 0.513 0.966, 0.517 0.966, 0.52 0.967, 0.523 0.967, 0.527 0.967, 0.53 0.968, 0.533 0.968, 0.537 0.968, 0.54 0.969, 0.543 0.969, 0.547 0.97, 0.55 0.97, 0.553 0.97, 0.557 0.971, 0.56 0.971, 0.563 0.971, 0.567 0.972, 0.57 0.972, 0.573 0.972, 0.577 0.973, 0.58 0.973, 0.583 0.973, 0.587 0.974, 0.59 0.974, 0.593 0.974, 0.597 0.975, 0.6 0.975, 0.603 0.975, 0.607 0.976, 0.61 0.976, 0.613 0.976, 0.617 0.977, 0.62 0.977, 0.623 0.977, 0.627 0.977, 0.63 0.978, 0.633 0.978, 0.637 0.978, 0.64 0.979, 0.643 0.979, 0.647 0.979, 0.65 0.979, 0.653 0.98, 0.657 0.98, 0.66 0.98, 0.663 0.981, 0.667 0.981, 0.67 0.981, 0.673 0.981, 0.677 0.982, 0.68 0.982, 0.683 0.982, 0.687 0.982, 0.69 0.983, 0.693 0.983, 0.697 0.983, 0.7 0.983, 0.703 0.984, 0.707 0.984, 0.71 0.984, 0.713 0.984, 0.717 0.985, 0.72 0.985, 0.723 0.985, 0.727 0.985, 0.73 0.985, 0.733 0.986, 0.737 0.986, 0.74 0.986, 0.743 0.986, 0.747 0.987, 0.75 0.987, 0.753 0.987, 0.757 0.987, 0.76 0.988, 0.763 0.988, 0.767 0.988, 0.77 0.988, 0.773 0.988, 0.777 0.989, 0.78 0.989, 0.783 0.989, 0.787 0.989, 0.79 0.989, 0.793 0.99, 0.797 0.99, 0.8 0.99, 0.803 0.99, 0.807 0.99, 0.81 0.99, 0.813 0.991, 0.817 0.991, 0.82 0.991, 0.823 0.991, 0.827 0.991, 0.83 0.992, 0.833 0.992, 0.837 0.992, 0.84 0.992, 0.843 0.992, 0.847 0.993, 0.85 0.993, 0.853 0.993, 0.857 0.993, 0.86 0.993, 0.863 0.993, 0.867 0.994, 0.87 0.994, 0.873 0.994, 0.877 0.994, 0.88 0.994, 0.883 0.995, 0.887 0.995, 0.89 0.995, 0.893 0.995, 0.897 0.995, 0.9 0.995, 0.903 0.996, 0.907 0.996, 0.91 0.996, 0.913 0.996, 0.917 0.996, 0.92 0.996, 0.923 0.997, 0.927 0.997, 0.93 0.997, 0.933 0.997, 0.937 0.997, 0.94 0.997, 0.943 0.997, 0.947 0.998, 0.95 0.998, 0.953 0.998, 0.957 0.998, 0.96 0.998, 0.963 0.998, 0.967 0.999, 0.97 0.999, 0.973 0.999, 0.977 0.999, 0.98 0.999, 0.983 0.999, 0.987 0.999, 0.99 1, 0.993 1, 0.997 1, 1 1
+      }
+      text name chart-origin at 148 1660 size 1050 76 rotate 0 opacity 1 {
+        z 1090
+        group story-chart
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 34 #a6bbcc left
+        valign middle
+        line-height 1.12
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "곡선은 이 파일에서 재계산한 2,000,000개 표본입니다."
+      }
+      ellipse name story-marker-0 at 296.437 1101 size 20 20 rotate 0 opacity 1 {
+        z 1100
+        group story-chart
+        fill #c8e3ed
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name story-legend-0 at 164 534 size 460 60 rotate 0 opacity 1 {
+        z 1110
+        group story-chart
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 36 #c8e3ed left
+        valign middle
+        line-height 1.12
+        text-padding 0
+        font-weight 600
+        font-style normal
+        underline false
+        content "빈 상자"
+      }
+      ellipse name story-marker-1 at 177.104 1101 size 20 20 rotate 0 opacity 1 {
+        z 1120
+        group story-chart
+        fill #f1bd63
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name story-legend-1 at 648 534 size 460 60 rotate 0 opacity 1 {
+        z 1130
+        group story-chart
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 36 #f1bd63 left
+        valign middle
+        line-height 1.12
+        text-padding 0
+        font-weight 600
+        font-style normal
+        underline false
+        content "미로"
+      }
+      text name theory-equation at 106 720 size 1084 214 rotate 0 opacity 1 {
+        z 1140
+        group theory
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 84 #edf3f7 center
+        valign middle
+        line-height 1.12
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "$\\langle \\ell\\rangle=\\pi A/w$"
+        math auto
+      }
+      text name theory-evaluation at 122 1012 size 1052 112 rotate 0 opacity 1 {
+        z 1150
+        group theory
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 54 #f1bd63 center
+        valign middle
+        line-height 1.12
+        text-padding 0
+        font-weight 600
+        font-style normal
+        underline false
+        content "π × 1 m² / 0.05 m ≈ 62.8 m"
+      }
+      draw name theory-rule at 230 1228 size 836 0.02 rotate 0 opacity 1 {
+        z 1160
+        group theory
+        fill transparent
+        stroke #42586a 2 solid
+        stroke-cap round
+        points 0 0, 1 0
+      }
+      text name area-label at 180 1296 size 934 92 rotate 0 opacity 1 {
+        z 1170
+        group theory
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 44 #edf3f7 left
+        valign middle
+        line-height 1.12
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "A   빛이 갈 수 있는 면적"
+      }
+      text name slit-label at 180 1414 size 934 92 rotate 0 opacity 1 {
+        z 1180
+        group theory
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 44 #edf3f7 left
+        valign middle
+        line-height 1.12
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "w   입구의 폭"
+      }
+      draw name caption-rule at 96 1798 size 1104 0.02 rotate 0 opacity 1 {
+        z 1190
+        fill transparent
+        stroke #42586a 2 solid
+        stroke-cap round
+        points 0 0, 1 0
+      }
+      text name caption-0 at 96 1856 size 1104 156 rotate 0 opacity 1 {
+        z 1200
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 46 #edf3f7 left
+        valign middle
+        line-height 1.12
+        text-padding 0
+        font-weight 600
+        font-style normal
+        underline false
+        content "작은 입구로 빛을 들여보냅니다."
+      }
+      text name caption-1 at 96 1856 size 1104 156 rotate 0 opacity 1 {
+        z 1210
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 46 #edf3f7 left
+        valign middle
+        line-height 1.12
+        text-padding 0
+        font-weight 600
+        font-style normal
+        underline false
+        content "벽에 부딪힐 때마다 같은 각도로 반사합니다."
+      }
+      text name caption-2 at 96 1856 size 1104 156 rotate 0 opacity 1 {
+        z 1220
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 46 #edf3f7 left
+        valign middle
+        line-height 1.12
+        text-padding 0
+        font-weight 600
+        font-style normal
+        underline false
+        content "빈 상자에서 원본의 평균 이동 거리는 62.7 m였습니다."
+      }
+      text name caption-3 at 96 1856 size 1104 156 rotate 0 opacity 1 {
+        z 1230
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 46 #edf3f7 left
+        valign middle
+        line-height 1.12
+        text-padding 0
+        font-weight 600
+        font-style normal
+        underline false
+        content "눈앞에 거울이 하나 더 있으면 무슨 일이 생길까요?"
+      }
+      text name caption-4 at 96 1856 size 1104 156 rotate 0 opacity 1 {
+        z 1240
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 46 #edf3f7 left
+        valign middle
+        line-height 1.12
+        text-padding 0
+        font-weight 600
+        font-style normal
+        underline false
+        content "원본 미로의 평균은 62.5 m. 차이는 0.2 m입니다."
+      }
+      text name caption-5 at 96 1856 size 1104 156 rotate 0 opacity 1 {
+        z 1250
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 46 #edf3f7 left
+        valign middle
+        line-height 1.12
+        text-padding 0
+        font-weight 600
+        font-style normal
+        underline false
+        content "이번에는 평균 대신, 절반이 빠져나간 거리를 봅니다."
+      }
+      text name caption-6 at 96 1856 size 1104 156 rotate 0 opacity 1 {
+        z 1260
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 46 #edf3f7 left
+        valign middle
+        line-height 1.12
+        text-padding 0
+        font-weight 600
+        font-style normal
+        underline false
+        content "50% 선에서 두 곡선이 만나는 위치를 비교하세요."
+      }
+      text name caption-7 at 96 1856 size 1104 156 rotate 0 opacity 1 {
+        z 1270
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 46 #edf3f7 left
+        valign middle
+        line-height 1.12
+        text-padding 0
+        font-weight 600
+        font-style normal
+        underline false
+        content "입구로 들어오는 각도의 분포까지 정해야 합니다."
+      }
+      text name caption-8 at 96 1856 size 1104 156 rotate 0 opacity 1 {
+        z 1280
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 46 #edf3f7 left
+        valign middle
+        line-height 1.12
+        text-padding 0
+        font-weight 600
+        font-style normal
+        underline false
+        content "두께가 없는 거울은 접근 가능한 면적을 바꾸지 않습니다."
+      }
+      text name caption-9 at 96 1856 size 1104 156 rotate 0 opacity 1 {
+        z 1290
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 46 #edf3f7 left
+        valign middle
+        line-height 1.12
+        text-padding 0
+        font-weight 600
+        font-style normal
+        underline false
+        content "미로에서는 절반이 일찍 나가도 긴 꼬리가 평균을 끌어올립니다."
+      }
+      rect name open-experiment at 92 2072 size 500 96 rotate 0 opacity 1 {
+        z 1300
+        fill #203341
+        radius 16
+        stroke transparent 2 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name open-experiment-label at 98 2072 size 488 96 rotate 0 opacity 1 {
+        z 1310
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 34 #edf3f7 center
+        valign middle
+        line-height 1.12
+        text-padding 0
+        font-weight 600
+        font-style normal
+        underline false
+        content "탈출 비율 실험 →"
+      }
+    }
+
+    animate {
+      @fps 30
+      @range 0f 2160f
+      animate empty.opacity 0 -> 0 from 0f to 1f ease linear
+      animate empty-mean.opacity 0 -> 0 from 0f to 1f ease linear
+      animate finish.opacity 0 -> 0 from 0f to 1f ease linear
+      animate maze.opacity 0 -> 0 from 0f to 1f ease linear
+      animate mean.opacity 0 -> 0 from 0f to 1f ease linear
+      animate median.opacity 0 -> 0 from 0f to 1f ease linear
+      animate room-empty.opacity 0 -> 0 from 0f to 1f ease linear
+      animate room-ending.opacity 0 -> 0 from 0f to 1f ease linear
+      animate room-maze.opacity 0 -> 0 from 0f to 1f ease linear
+      animate story-chart.opacity 0 -> 0 from 0f to 1f ease linear
+      animate theorem.opacity 0 -> 0 from 0f to 1f ease linear
+      animate theory.opacity 0 -> 0 from 0f to 1f ease linear
+      animate caption-1.opacity 0 -> 0 from 0f to 1f ease linear
+      animate caption-2.opacity 0 -> 0 from 0f to 1f ease linear
+      animate caption-3.opacity 0 -> 0 from 0f to 1f ease linear
+      animate caption-4.opacity 0 -> 0 from 0f to 1f ease linear
+      animate caption-5.opacity 0 -> 0 from 0f to 1f ease linear
+      animate caption-6.opacity 0 -> 0 from 0f to 1f ease linear
+      animate caption-7.opacity 0 -> 0 from 0f to 1f ease linear
+      animate caption-8.opacity 0 -> 0 from 0f to 1f ease linear
+      animate caption-9.opacity 0 -> 0 from 0f to 1f ease linear
+      animate opening-ray-1.strokeProgress 0 -> 0 from 0f to 1f ease linear
+      animate opening-ray-1.strokeProgress 0 -> 1 from 0f to 145f ease linear
+      animate opening-ray-2.strokeProgress 0 -> 0 from 0f to 1f ease linear
+      animate opening-ray-3.strokeProgress 0 -> 0 from 0f to 1f ease linear
+      animate room-empty-ray-1.strokeProgress 0 -> 0 from 0f to 1f ease linear
+      animate room-empty-ray-10.strokeProgress 0 -> 0 from 0f to 1f ease linear
+      animate room-empty-ray-11.strokeProgress 0 -> 0 from 0f to 1f ease linear
+      animate room-empty-ray-12.strokeProgress 0 -> 0 from 0f to 1f ease linear
+      animate room-empty-ray-13.strokeProgress 0 -> 0 from 0f to 1f ease linear
+      animate room-empty-ray-14.strokeProgress 0 -> 0 from 0f to 1f ease linear
+      animate room-empty-ray-15.strokeProgress 0 -> 0 from 0f to 1f ease linear
+      animate room-empty-ray-16.strokeProgress 0 -> 0 from 0f to 1f ease linear
+      animate room-empty-ray-17.strokeProgress 0 -> 0 from 0f to 1f ease linear
+      animate room-empty-ray-18.strokeProgress 0 -> 0 from 0f to 1f ease linear
+      animate room-empty-ray-19.strokeProgress 0 -> 0 from 0f to 1f ease linear
+      animate room-empty-ray-2.strokeProgress 0 -> 0 from 0f to 1f ease linear
+      animate room-empty-ray-3.strokeProgress 0 -> 0 from 0f to 1f ease linear
+      animate room-empty-ray-4.strokeProgress 0 -> 0 from 0f to 1f ease linear
+      animate room-empty-ray-5.strokeProgress 0 -> 0 from 0f to 1f ease linear
+      animate room-empty-ray-6.strokeProgress 0 -> 0 from 0f to 1f ease linear
+      animate room-empty-ray-7.strokeProgress 0 -> 0 from 0f to 1f ease linear
+      animate room-empty-ray-8.strokeProgress 0 -> 0 from 0f to 1f ease linear
+      animate room-empty-ray-9.strokeProgress 0 -> 0 from 0f to 1f ease linear
+      animate room-ending-ray-1.strokeProgress 0 -> 0 from 0f to 1f ease linear
+      animate room-ending-ray-2.strokeProgress 0 -> 0 from 0f to 1f ease linear
+      animate room-ending-ray-3.strokeProgress 0 -> 0 from 0f to 1f ease linear
+      animate room-ending-ray-4.strokeProgress 0 -> 0 from 0f to 1f ease linear
+      animate room-ending-ray-5.strokeProgress 0 -> 0 from 0f to 1f ease linear
+      animate room-ending-ray-6.strokeProgress 0 -> 0 from 0f to 1f ease linear
+      animate room-ending-ray-7.strokeProgress 0 -> 0 from 0f to 1f ease linear
+      animate room-maze-ray-1.strokeProgress 0 -> 0 from 0f to 1f ease linear
+      animate room-maze-ray-10.strokeProgress 0 -> 0 from 0f to 1f ease linear
+      animate room-maze-ray-11.strokeProgress 0 -> 0 from 0f to 1f ease linear
+      animate room-maze-ray-12.strokeProgress 0 -> 0 from 0f to 1f ease linear
+      animate room-maze-ray-13.strokeProgress 0 -> 0 from 0f to 1f ease linear
+      animate room-maze-ray-14.strokeProgress 0 -> 0 from 0f to 1f ease linear
+      animate room-maze-ray-15.strokeProgress 0 -> 0 from 0f to 1f ease linear
+      animate room-maze-ray-16.strokeProgress 0 -> 0 from 0f to 1f ease linear
+      animate room-maze-ray-17.strokeProgress 0 -> 0 from 0f to 1f ease linear
+      animate room-maze-ray-18.strokeProgress 0 -> 0 from 0f to 1f ease linear
+      animate room-maze-ray-19.strokeProgress 0 -> 0 from 0f to 1f ease linear
+      animate room-maze-ray-2.strokeProgress 0 -> 0 from 0f to 1f ease linear
+      animate room-maze-ray-3.strokeProgress 0 -> 0 from 0f to 1f ease linear
+      animate room-maze-ray-4.strokeProgress 0 -> 0 from 0f to 1f ease linear
+      animate room-maze-ray-5.strokeProgress 0 -> 0 from 0f to 1f ease linear
+      animate room-maze-ray-6.strokeProgress 0 -> 0 from 0f to 1f ease linear
+      animate room-maze-ray-7.strokeProgress 0 -> 0 from 0f to 1f ease linear
+      animate room-maze-ray-8.strokeProgress 0 -> 0 from 0f to 1f ease linear
+      animate room-maze-ray-9.strokeProgress 0 -> 0 from 0f to 1f ease linear
+      animate opening-ray-2.strokeProgress 0 -> 1 from 2f to 146f ease linear
+      animate opening-ray-3.strokeProgress 0 -> 1 from 5f to 147f ease linear
+      animate opening.opacity 1 -> 0 from 176f to 180f ease linear
+      animate question.opacity 1 -> 0 from 176f to 180f ease linear
+      animate caption-0.opacity 1 -> 0 from 176f to 180f ease linear
+      animate empty.opacity 0 -> 1 from 180f to 184f ease linear
+      animate room-empty.opacity 0 -> 1 from 180f to 184f ease linear
+      animate caption-1.opacity 0 -> 1 from 180f to 184f ease linear
+      animate room-empty-ray-1.strokeProgress 0 -> 1 from 180f to 450f ease linear
+      animate room-empty-ray-2.strokeProgress 0 -> 1 from 182f to 451f ease linear
+      animate room-empty-ray-3.strokeProgress 0 -> 1 from 185f to 452f ease linear
+      animate room-empty-ray-4.strokeProgress 0 -> 1 from 187f to 453f ease linear
+      animate room-empty-ray-5.strokeProgress 0 -> 1 from 190f to 454f ease linear
+      animate room-empty-ray-6.strokeProgress 0 -> 1 from 192f to 455f ease linear
+      animate room-empty-ray-7.strokeProgress 0 -> 1 from 195f to 456f ease linear
+      animate room-empty-ray-8.strokeProgress 0 -> 1 from 197f to 457f ease linear
+      animate room-empty-ray-9.strokeProgress 0 -> 1 from 200f to 458f ease linear
+      animate room-empty-ray-10.strokeProgress 0 -> 1 from 202f to 459f ease linear
+      animate room-empty-ray-11.strokeProgress 0 -> 1 from 205f to 460f ease linear
+      animate room-empty-ray-12.strokeProgress 0 -> 1 from 207f to 461f ease linear
+      animate room-empty-ray-13.strokeProgress 0 -> 1 from 210f to 462f ease linear
+      animate room-empty-ray-14.strokeProgress 0 -> 1 from 212f to 463f ease linear
+      animate room-empty-ray-15.strokeProgress 0 -> 1 from 215f to 464f ease linear
+      animate room-empty-ray-16.strokeProgress 0 -> 1 from 217f to 465f ease linear
+      animate room-empty-ray-17.strokeProgress 0 -> 1 from 220f to 466f ease linear
+      animate room-empty-ray-18.strokeProgress 0 -> 1 from 222f to 467f ease linear
+      animate room-empty-ray-19.strokeProgress 0 -> 1 from 225f to 468f ease linear
+      animate empty.opacity 1 -> 0 from 356f to 360f ease linear
+      animate caption-1.opacity 1 -> 0 from 356f to 360f ease linear
+      animate empty-mean.opacity 0 -> 1 from 360f to 364f ease linear
+      animate caption-2.opacity 0 -> 1 from 360f to 364f ease linear
+      animate empty-mean.opacity 1 -> 0 from 536f to 540f ease linear
+      animate room-empty.opacity 1 -> 0 from 536f to 540f ease linear
+      animate caption-2.opacity 1 -> 0 from 536f to 540f ease linear
+      animate maze.opacity 0 -> 1 from 540f to 544f ease linear
+      animate room-maze.opacity 0 -> 1 from 540f to 544f ease linear
+      animate caption-3.opacity 0 -> 1 from 540f to 544f ease linear
+      animate room-maze-ray-1.strokeProgress 0 -> 1 from 540f to 870f ease linear
+      animate room-maze-ray-2.strokeProgress 0 -> 1 from 542f to 871f ease linear
+      animate room-maze-ray-3.strokeProgress 0 -> 1 from 545f to 872f ease linear
+      animate room-maze-ray-4.strokeProgress 0 -> 1 from 547f to 873f ease linear
+      animate room-maze-ray-5.strokeProgress 0 -> 1 from 550f to 874f ease linear
+      animate room-maze-ray-6.strokeProgress 0 -> 1 from 552f to 875f ease linear
+      animate room-maze-ray-7.strokeProgress 0 -> 1 from 555f to 876f ease linear
+      animate room-maze-ray-8.strokeProgress 0 -> 1 from 557f to 877f ease linear
+      animate room-maze-ray-9.strokeProgress 0 -> 1 from 560f to 878f ease linear
+      animate room-maze-ray-10.strokeProgress 0 -> 1 from 562f to 879f ease linear
+      animate room-maze-ray-11.strokeProgress 0 -> 1 from 565f to 880f ease linear
+      animate room-maze-ray-12.strokeProgress 0 -> 1 from 567f to 881f ease linear
+      animate room-maze-ray-13.strokeProgress 0 -> 1 from 570f to 882f ease linear
+      animate room-maze-ray-14.strokeProgress 0 -> 1 from 572f to 883f ease linear
+      animate room-maze-ray-15.strokeProgress 0 -> 1 from 575f to 884f ease linear
+      animate room-maze-ray-16.strokeProgress 0 -> 1 from 577f to 885f ease linear
+      animate room-maze-ray-17.strokeProgress 0 -> 1 from 580f to 886f ease linear
+      animate room-maze-ray-18.strokeProgress 0 -> 1 from 582f to 887f ease linear
+      animate room-maze-ray-19.strokeProgress 0 -> 1 from 585f to 888f ease linear
+      animate maze.opacity 1 -> 0 from 776f to 780f ease linear
+      animate caption-3.opacity 1 -> 0 from 776f to 780f ease linear
+      animate mean.opacity 0 -> 1 from 780f to 784f ease linear
+      animate caption-4.opacity 0 -> 1 from 780f to 784f ease linear
+      animate mean.opacity 1 -> 0 from 956f to 960f ease linear
+      animate room-maze.opacity 1 -> 0 from 956f to 960f ease linear
+      animate caption-4.opacity 1 -> 0 from 956f to 960f ease linear
+      animate median.opacity 0 -> 1 from 960f to 964f ease linear
+      animate story-chart.opacity 0 -> 1 from 960f to 964f ease linear
+      animate caption-5.opacity 0 -> 1 from 960f to 964f ease linear
+      animate story-chart-curve-0.strokeProgress 0 -> 1 from 960f to 1195f ease linear
+      animate story-chart-curve-1.strokeProgress 0 -> 1 from 960f to 1195f ease linear
+      animate caption-5.opacity 1 -> 0 from 1196f to 1200f ease linear
+      animate caption-6.opacity 0 -> 1 from 1200f to 1204f ease linear
+      animate median.opacity 1 -> 0 from 1436f to 1440f ease linear
+      animate story-chart.opacity 1 -> 0 from 1436f to 1440f ease linear
+      animate caption-6.opacity 1 -> 0 from 1436f to 1440f ease linear
+      animate theorem.opacity 0 -> 1 from 1440f to 1444f ease linear
+      animate theory.opacity 0 -> 1 from 1440f to 1444f ease linear
+      animate caption-7.opacity 0 -> 1 from 1440f to 1444f ease linear
+      animate caption-7.opacity 1 -> 0 from 1616f to 1620f ease linear
+      animate caption-8.opacity 0 -> 1 from 1620f to 1624f ease linear
+      animate theorem.opacity 1 -> 0 from 1796f to 1800f ease linear
+      animate theory.opacity 1 -> 0 from 1796f to 1800f ease linear
+      animate caption-8.opacity 1 -> 0 from 1796f to 1800f ease linear
+      animate finish.opacity 0 -> 1 from 1800f to 1804f ease linear
+      animate room-ending.opacity 0 -> 1 from 1800f to 1804f ease linear
+      animate caption-9.opacity 0 -> 1 from 1800f to 1804f ease linear
+      animate room-ending-ray-1.strokeProgress 0 -> 1 from 1800f to 2020f ease linear
+      animate room-ending-ray-2.strokeProgress 0 -> 1 from 1802f to 2021f ease linear
+      animate room-ending-ray-3.strokeProgress 0 -> 1 from 1805f to 2022f ease linear
+      animate room-ending-ray-4.strokeProgress 0 -> 1 from 1807f to 2023f ease linear
+      animate room-ending-ray-5.strokeProgress 0 -> 1 from 1810f to 2024f ease linear
+      animate room-ending-ray-6.strokeProgress 0 -> 1 from 1812f to 2025f ease linear
+      animate room-ending-ray-7.strokeProgress 0 -> 1 from 1815f to 2026f ease linear
+    }
+  }
+
+  slide experiment "탈출 비율로 분포 읽기" {
+    scene {
+      canvas #0d1723 size 1296 2304
+      text name exp-title at 88 182 size 1128 124 rotate 0 opacity 1 {
+        z 0
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 86 #edf3f7 left
+        valign middle
+        line-height 1.12
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "빛의 탈출 분포"
+      }
+      text name exp-setup at 92 332 size 1116 88 rotate 0 opacity 1 {
+        z 10
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 40 #a6bbcc left
+        valign middle
+        line-height 1.12
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "두 상자에 같은 위치와 각도로 광선을 넣었습니다."
+      }
+      text name exp-sample at 94 94 size 1114 60 rotate 0 opacity 1 {
+        z 20
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 32 #a6bbcc left
+        valign middle
+        line-height 1.12
+        text-padding 0
+        font-weight 600
+        font-style normal
+        underline false
+        content "수치 실험   /   조건당 2,000,000개"
+      }
+      draw name exp-swatch-0 at 138 512 size 68 0.02 rotate 0 opacity 1 {
+        z 30
+        fill transparent
+        stroke #c8e3ed 6 solid
+        stroke-cap round
+        points 0 0, 1 0
+      }
+      text name exp-series-0 at 226 480 size 220 60 rotate 0 opacity 1 {
+        z 40
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 34 #c8e3ed left
+        valign middle
+        line-height 1.12
+        text-padding 0
+        font-weight 600
+        font-style normal
+        underline false
+        content "빈 상자"
+      }
+      draw name exp-swatch-1 at 490 512 size 68 0.02 rotate 0 opacity 1 {
+        z 50
+        fill transparent
+        stroke #f1bd63 6 solid
+        stroke-cap round
+        points 0 0, 1 0
+      }
+      text name exp-series-1 at 578 480 size 220 60 rotate 0 opacity 1 {
+        z 60
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 34 #f1bd63 left
+        valign middle
+        line-height 1.12
+        text-padding 0
+        font-weight 600
+        font-style normal
+        underline false
+        content "거울 미로"
+      }
+      draw name exp-chart-rule-0 at 174 1336 size 962 0.02 rotate 0 opacity 1 {
+        z 70
+        group exp-chart
+        fill transparent
+        stroke #42586a 1.6 solid
+        stroke-cap round
+        points 0 0, 1 0
+      }
+      text name exp-chart-percent-0 at 82 1312 size 76 46 rotate 0 opacity 1 {
+        z 80
+        group exp-chart
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 26 #a6bbcc right
+        valign middle
+        line-height 1.12
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "0%"
+      }
+      draw name exp-chart-rule-50 at 174 1002 size 962 0.02 rotate 0 opacity 1 {
+        z 90
+        group exp-chart
+        fill transparent
+        stroke #42586a 1.6 solid
+        stroke-dash 8 10
+        stroke-cap round
+        points 0 0, 1 0
+      }
+      text name exp-chart-percent-50 at 82 978 size 76 46 rotate 0 opacity 1 {
+        z 100
+        group exp-chart
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 26 #a6bbcc right
+        valign middle
+        line-height 1.12
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "50%"
+      }
+      draw name exp-chart-rule-100 at 174 668 size 962 0.02 rotate 0 opacity 1 {
+        z 110
+        group exp-chart
+        fill transparent
+        stroke #42586a 1.6 solid
+        stroke-cap round
+        points 0 0, 1 0
+      }
+      text name exp-chart-percent-100 at 82 644 size 76 46 rotate 0 opacity 1 {
+        z 120
+        group exp-chart
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 26 #a6bbcc right
+        valign middle
+        line-height 1.12
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "100%"
+      }
+      text name exp-chart-tick-0 at 130 1350 size 88 48 rotate 0 opacity 1 {
+        z 130
+        group exp-chart
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 26 #a6bbcc center
+        valign middle
+        line-height 1.12
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "0"
+      }
+      text name exp-chart-tick-100 at 450.667 1350 size 88 48 rotate 0 opacity 1 {
+        z 140
+        group exp-chart
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 26 #a6bbcc center
+        valign middle
+        line-height 1.12
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "100"
+      }
+      text name exp-chart-tick-200 at 771.333 1350 size 88 48 rotate 0 opacity 1 {
+        z 150
+        group exp-chart
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 26 #a6bbcc center
+        valign middle
+        line-height 1.12
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "200"
+      }
+      text name exp-chart-tick-300 at 1092 1350 size 88 48 rotate 0 opacity 1 {
+        z 160
+        group exp-chart
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 26 #a6bbcc center
+        valign middle
+        line-height 1.12
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "300"
+      }
+      text name exp-chart-x-unit at 832 1402 size 304 52 rotate 0 opacity 1 {
+        z 170
+        group exp-chart
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 30 #a6bbcc right
+        valign middle
+        line-height 1.12
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "이동 거리 (m)"
+      }
+      text name exp-chart-y-unit at 174 586 size 962 52 rotate 0 opacity 1 {
+        z 180
+        group exp-chart
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 30 #a6bbcc left
+        valign middle
+        line-height 1.12
+        text-padding 0
+        font-weight 600
+        font-style normal
+        underline false
+        content "아직 상자에 남은 광선"
+      }
+      draw name exp-chart-curve-0 at 174 668 size 962 655.867 rotate 0 opacity 1 {
+        z 190
+        group exp-chart
+        fill transparent
+        stroke #c8e3ed 5 solid
+        stroke-cap round
+        points 0 0, 0.001 0, 0.002 0, 0.003 0, 0.003 0, 0.004 0, 0.005 0, 0.006 0, 0.007 0, 0.008 0.03, 0.008 0.031, 0.009 0.031, 0.01 0.04, 0.011 0.04, 0.012 0.04, 0.013 0.044, 0.013 0.044, 0.014 0.056, 0.015 0.058, 0.016 0.058, 0.017 0.062, 0.018 0.065, 0.018 0.066, 0.019 0.066, 0.02 0.066, 0.021 0.074, 0.022 0.085, 0.023 0.085, 0.023 0.085, 0.024 0.09, 0.025 0.091, 0.026 0.091, 0.027 0.095, 0.028 0.103, 0.028 0.103, 0.029 0.108, 0.03 0.108, 0.031 0.111, 0.032 0.114, 0.033 0.114, 0.033 0.116, 0.034 0.127, 0.035 0.132, 0.036 0.134, 0.037 0.138, 0.038 0.139, 0.038 0.139, 0.039 0.144, 0.04 0.144, 0.041 0.152, 0.042 0.153, 0.043 0.153, 0.043 0.157, 0.044 0.159, 0.045 0.161, 0.046 0.163, 0.047 0.166, 0.048 0.173, 0.048 0.177, 0.049 0.18, 0.05 0.185, 0.051 0.188, 0.052 0.189, 0.053 0.191, 0.053 0.191, 0.054 0.196, 0.055 0.202, 0.056 0.204, 0.057 0.207, 0.058 0.211, 0.058 0.214, 0.059 0.215, 0.06 0.217, 0.061 0.223, 0.062 0.229, 0.063 0.232, 0.063 0.233, 0.064 0.234, 0.065 0.238, 0.066 0.241, 0.067 0.241, 0.07 0.253, 0.073 0.262, 0.077 0.283, 0.08 0.292, 0.083 0.303, 0.087 0.308, 0.09 0.331, 0.093 0.342, 0.097 0.354, 0.1 0.362, 0.103 0.378, 0.107 0.386, 0.11 0.398, 0.113 0.408, 0.117 0.428, 0.12 0.436, 0.123 0.449, 0.127 0.458, 0.13 0.476, 0.133 0.487, 0.137 0.499, 0.14 0.509, 0.143 0.523, 0.147 0.534, 0.15 0.546, 0.153 0.553, 0.157 0.57, 0.16 0.582, 0.163 0.592, 0.167 0.601, 0.17 0.615, 0.173 0.625, 0.177 0.635, 0.18 0.642, 0.183 0.655, 0.187 0.662, 0.19 0.672, 0.193 0.68, 0.197 0.691, 0.2 0.699, 0.203 0.708, 0.207 0.714, 0.21 0.725, 0.213 0.732, 0.217 0.739, 0.22 0.745, 0.223 0.753, 0.227 0.759, 0.23 0.766, 0.233 0.77, 0.237 0.777, 0.24 0.782, 0.243 0.789, 0.247 0.793, 0.25 0.799, 0.253 0.804, 0.257 0.809, 0.26 0.814, 0.263 0.819, 0.267 0.823, 0.27 0.828, 0.273 0.831, 0.277 0.836, 0.28 0.839, 0.283 0.843, 0.287 0.846, 0.29 0.849, 0.293 0.853, 0.297 0.856, 0.3 0.859, 0.303 0.863, 0.307 0.865, 0.31 0.869, 0.313 0.871, 0.317 0.874, 0.32 0.876, 0.323 0.879, 0.327 0.882, 0.33 0.885, 0.333 0.887, 0.337 0.889, 0.34 0.891, 0.343 0.894, 0.347 0.895, 0.35 0.897, 0.353 0.899, 0.357 0.901, 0.36 0.903, 0.363 0.905, 0.367 0.907, 0.37 0.909, 0.373 0.911, 0.377 0.912, 0.38 0.914, 0.383 0.916, 0.387 0.917, 0.39 0.918, 0.393 0.92, 0.397 0.922, 0.4 0.923, 0.403 0.925, 0.407 0.926, 0.41 0.927, 0.413 0.928, 0.417 0.93, 0.42 0.931, 0.423 0.932, 0.427 0.934, 0.43 0.935, 0.433 0.936, 0.437 0.937, 0.44 0.938, 0.443 0.939, 0.447 0.94, 0.45 0.941, 0.453 0.942, 0.457 0.943, 0.46 0.944, 0.463 0.945, 0.467 0.946, 0.47 0.947, 0.473 0.948, 0.477 0.949, 0.48 0.95, 0.483 0.95, 0.487 0.951, 0.49 0.952, 0.493 0.953, 0.497 0.954, 0.5 0.954, 0.503 0.955, 0.507 0.956, 0.51 0.957, 0.513 0.957, 0.517 0.958, 0.52 0.959, 0.523 0.959, 0.527 0.96, 0.53 0.961, 0.533 0.961, 0.537 0.962, 0.54 0.963, 0.543 0.963, 0.547 0.964, 0.55 0.964, 0.553 0.965, 0.557 0.966, 0.56 0.966, 0.563 0.967, 0.567 0.967, 0.57 0.968, 0.573 0.968, 0.577 0.969, 0.58 0.969, 0.583 0.97, 0.587 0.97, 0.59 0.971, 0.593 0.971, 0.597 0.972, 0.6 0.972, 0.603 0.973, 0.607 0.973, 0.61 0.974, 0.613 0.974, 0.617 0.974, 0.62 0.975, 0.623 0.975, 0.627 0.976, 0.63 0.976, 0.633 0.976, 0.637 0.977, 0.64 0.977, 0.643 0.978, 0.647 0.978, 0.65 0.978, 0.653 0.979, 0.657 0.979, 0.66 0.979, 0.663 0.98, 0.667 0.98, 0.67 0.98, 0.673 0.981, 0.677 0.981, 0.68 0.981, 0.683 0.982, 0.687 0.982, 0.69 0.982, 0.693 0.983, 0.697 0.983, 0.7 0.983, 0.703 0.984, 0.707 0.984, 0.71 0.984, 0.713 0.984, 0.717 0.985, 0.72 0.985, 0.723 0.985, 0.727 0.986, 0.73 0.986, 0.733 0.986, 0.737 0.986, 0.74 0.987, 0.743 0.987, 0.747 0.987, 0.75 0.988, 0.753 0.988, 0.757 0.988, 0.76 0.988, 0.763 0.989, 0.767 0.989, 0.77 0.989, 0.773 0.989, 0.777 0.989, 0.78 0.99, 0.783 0.99, 0.787 0.99, 0.79 0.99, 0.793 0.99, 0.797 0.991, 0.8 0.991, 0.803 0.991, 0.807 0.991, 0.81 0.991, 0.813 0.992, 0.817 0.992, 0.82 0.992, 0.823 0.992, 0.827 0.992, 0.83 0.993, 0.833 0.993, 0.837 0.993, 0.84 0.993, 0.843 0.993, 0.847 0.994, 0.85 0.994, 0.853 0.994, 0.857 0.994, 0.86 0.994, 0.863 0.994, 0.867 0.995, 0.87 0.995, 0.873 0.995, 0.877 0.995, 0.88 0.995, 0.883 0.995, 0.887 0.996, 0.89 0.996, 0.893 0.996, 0.897 0.996, 0.9 0.996, 0.903 0.996, 0.907 0.996, 0.91 0.997, 0.913 0.997, 0.917 0.997, 0.92 0.997, 0.923 0.997, 0.927 0.997, 0.93 0.997, 0.933 0.998, 0.937 0.998, 0.94 0.998, 0.943 0.998, 0.947 0.998, 0.95 0.998, 0.953 0.998, 0.957 0.998, 0.96 0.999, 0.963 0.999, 0.967 0.999, 0.97 0.999, 0.973 0.999, 0.977 0.999, 0.98 0.999, 0.983 0.999, 0.987 1, 0.99 1, 0.993 1, 0.997 1, 1 1
+      }
+      draw name exp-chart-curve-1 at 174 668 size 962 636.797 rotate 0 opacity 1 {
+        z 200
+        group exp-chart
+        fill transparent
+        stroke #f1bd63 5 solid
+        stroke-cap round
+        points 0 0, 0.001 0.118, 0.002 0.12, 0.003 0.124, 0.003 0.13, 0.004 0.164, 0.005 0.187, 0.006 0.253, 0.007 0.291, 0.008 0.323, 0.008 0.357, 0.009 0.392, 0.01 0.447, 0.011 0.479, 0.012 0.487, 0.013 0.491, 0.013 0.491, 0.014 0.502, 0.015 0.513, 0.016 0.529, 0.017 0.543, 0.018 0.55, 0.018 0.553, 0.019 0.555, 0.02 0.556, 0.021 0.564, 0.022 0.569, 0.023 0.574, 0.023 0.583, 0.024 0.601, 0.025 0.611, 0.026 0.617, 0.027 0.62, 0.028 0.625, 0.028 0.627, 0.029 0.633, 0.03 0.64, 0.031 0.642, 0.032 0.647, 0.033 0.652, 0.033 0.654, 0.034 0.658, 0.035 0.661, 0.036 0.669, 0.037 0.675, 0.038 0.679, 0.038 0.682, 0.039 0.688, 0.04 0.692, 0.041 0.695, 0.042 0.699, 0.043 0.702, 0.043 0.707, 0.044 0.71, 0.045 0.712, 0.046 0.713, 0.047 0.715, 0.048 0.717, 0.048 0.718, 0.049 0.722, 0.05 0.723, 0.051 0.724, 0.052 0.729, 0.053 0.73, 0.053 0.734, 0.054 0.736, 0.055 0.737, 0.056 0.739, 0.057 0.743, 0.058 0.745, 0.058 0.748, 0.059 0.75, 0.06 0.752, 0.061 0.754, 0.062 0.756, 0.063 0.758, 0.063 0.76, 0.064 0.762, 0.065 0.764, 0.066 0.765, 0.067 0.768, 0.07 0.776, 0.073 0.783, 0.077 0.788, 0.08 0.792, 0.083 0.797, 0.087 0.802, 0.09 0.806, 0.093 0.81, 0.097 0.814, 0.1 0.819, 0.103 0.824, 0.107 0.827, 0.11 0.831, 0.113 0.834, 0.117 0.837, 0.12 0.84, 0.123 0.843, 0.127 0.845, 0.13 0.848, 0.133 0.851, 0.137 0.854, 0.14 0.856, 0.143 0.858, 0.147 0.861, 0.15 0.863, 0.153 0.866, 0.157 0.868, 0.16 0.87, 0.163 0.873, 0.167 0.875, 0.17 0.877, 0.173 0.879, 0.177 0.881, 0.18 0.883, 0.183 0.884, 0.187 0.886, 0.19 0.888, 0.193 0.889, 0.197 0.89, 0.2 0.892, 0.203 0.894, 0.207 0.895, 0.21 0.896, 0.213 0.898, 0.217 0.899, 0.22 0.901, 0.223 0.902, 0.227 0.904, 0.23 0.905, 0.233 0.906, 0.237 0.907, 0.24 0.909, 0.243 0.91, 0.247 0.911, 0.25 0.912, 0.253 0.913, 0.257 0.914, 0.26 0.915, 0.263 0.916, 0.267 0.917, 0.27 0.918, 0.273 0.92, 0.277 0.92, 0.28 0.922, 0.283 0.923, 0.287 0.924, 0.29 0.925, 0.293 0.926, 0.297 0.926, 0.3 0.927, 0.303 0.928, 0.307 0.929, 0.31 0.93, 0.313 0.931, 0.317 0.932, 0.32 0.932, 0.323 0.933, 0.327 0.934, 0.33 0.935, 0.333 0.936, 0.337 0.936, 0.34 0.937, 0.343 0.938, 0.347 0.939, 0.35 0.939, 0.353 0.94, 0.357 0.941, 0.36 0.942, 0.363 0.942, 0.367 0.943, 0.37 0.944, 0.373 0.944, 0.377 0.945, 0.38 0.946, 0.383 0.946, 0.387 0.947, 0.39 0.947, 0.393 0.948, 0.397 0.949, 0.4 0.949, 0.403 0.95, 0.407 0.95, 0.41 0.951, 0.413 0.951, 0.417 0.952, 0.42 0.953, 0.423 0.953, 0.427 0.954, 0.43 0.954, 0.433 0.955, 0.437 0.955, 0.44 0.956, 0.443 0.956, 0.447 0.957, 0.45 0.957, 0.453 0.958, 0.457 0.958, 0.46 0.959, 0.463 0.959, 0.467 0.96, 0.47 0.96, 0.473 0.961, 0.477 0.961, 0.48 0.962, 0.483 0.962, 0.487 0.962, 0.49 0.963, 0.493 0.963, 0.497 0.964, 0.5 0.964, 0.503 0.965, 0.507 0.965, 0.51 0.965, 0.513 0.966, 0.517 0.966, 0.52 0.967, 0.523 0.967, 0.527 0.967, 0.53 0.968, 0.533 0.968, 0.537 0.968, 0.54 0.969, 0.543 0.969, 0.547 0.97, 0.55 0.97, 0.553 0.97, 0.557 0.971, 0.56 0.971, 0.563 0.971, 0.567 0.972, 0.57 0.972, 0.573 0.972, 0.577 0.973, 0.58 0.973, 0.583 0.973, 0.587 0.974, 0.59 0.974, 0.593 0.974, 0.597 0.975, 0.6 0.975, 0.603 0.975, 0.607 0.976, 0.61 0.976, 0.613 0.976, 0.617 0.977, 0.62 0.977, 0.623 0.977, 0.627 0.977, 0.63 0.978, 0.633 0.978, 0.637 0.978, 0.64 0.979, 0.643 0.979, 0.647 0.979, 0.65 0.979, 0.653 0.98, 0.657 0.98, 0.66 0.98, 0.663 0.981, 0.667 0.981, 0.67 0.981, 0.673 0.981, 0.677 0.982, 0.68 0.982, 0.683 0.982, 0.687 0.982, 0.69 0.983, 0.693 0.983, 0.697 0.983, 0.7 0.983, 0.703 0.984, 0.707 0.984, 0.71 0.984, 0.713 0.984, 0.717 0.985, 0.72 0.985, 0.723 0.985, 0.727 0.985, 0.73 0.985, 0.733 0.986, 0.737 0.986, 0.74 0.986, 0.743 0.986, 0.747 0.987, 0.75 0.987, 0.753 0.987, 0.757 0.987, 0.76 0.988, 0.763 0.988, 0.767 0.988, 0.77 0.988, 0.773 0.988, 0.777 0.989, 0.78 0.989, 0.783 0.989, 0.787 0.989, 0.79 0.989, 0.793 0.99, 0.797 0.99, 0.8 0.99, 0.803 0.99, 0.807 0.99, 0.81 0.99, 0.813 0.991, 0.817 0.991, 0.82 0.991, 0.823 0.991, 0.827 0.991, 0.83 0.992, 0.833 0.992, 0.837 0.992, 0.84 0.992, 0.843 0.992, 0.847 0.993, 0.85 0.993, 0.853 0.993, 0.857 0.993, 0.86 0.993, 0.863 0.993, 0.867 0.994, 0.87 0.994, 0.873 0.994, 0.877 0.994, 0.88 0.994, 0.883 0.995, 0.887 0.995, 0.89 0.995, 0.893 0.995, 0.897 0.995, 0.9 0.995, 0.903 0.996, 0.907 0.996, 0.91 0.996, 0.913 0.996, 0.917 0.996, 0.92 0.996, 0.923 0.997, 0.927 0.997, 0.93 0.997, 0.933 0.997, 0.937 0.997, 0.94 0.997, 0.943 0.997, 0.947 0.998, 0.95 0.998, 0.953 0.998, 0.957 0.998, 0.96 0.998, 0.963 0.998, 0.967 0.999, 0.97 0.999, 0.973 0.999, 0.977 0.999, 0.98 0.999, 0.983 0.999, 0.987 0.999, 0.99 1, 0.993 1, 0.997 1, 1 1
+      }
+      ellipse name crossing-0 at 296.717 990 size 24 24 rotate 0 opacity 1 {
+        z 210
+        fill #c8e3ed
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name readout-0 at 92 1678 size 548 106 rotate 0 opacity 1 {
+        z 220
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 46 #c8e3ed left
+        valign middle
+        line-height 1.12
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "빈 상자   42.0 m"
+      }
+      ellipse name crossing-1 at 177.135 990 size 24 24 rotate 0 opacity 1 {
+        z 230
+        fill #f1bd63
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name readout-1 at 652 1678 size 548 106 rotate 0 opacity 1 {
+        z 240
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 46 #f1bd63 left
+        valign middle
+        line-height 1.12
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "거울 미로   4.7 m"
+      }
+      draw name cursor-line at 174 1002 size 962 0.02 rotate 0 opacity 1 {
+        z 250
+        fill transparent
+        stroke #8ea6ad 2.2 solid
+        stroke-dash 8 10
+        stroke-cap round
+        points 0 0, 1 0
+      }
+      text name pct-text at 92 1472 size 1116 74 rotate 0 opacity 1 {
+        z 260
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 44 #edf3f7 left
+        valign middle
+        line-height 1.12
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "탈출 50%   ·   아직 안에 50%"
+      }
+      rect name percentile-rail at 112 1602 size 1072 8 rotate 0 opacity 1 {
+        z 270
+        fill #42586a
+        radius 4
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name percentile-thumb at 632 1590 size 32 32 rotate 0 opacity 1 {
+        z 280
+        fill #f1bd63
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      rect name percentile-area at 96 1572 size 1104 68 rotate 0 opacity 1 {
+        z 290
+        fill transparent
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name recomputed at 92 1840 size 1112 120 rotate 0 opacity 1 {
+        z 300
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 38 #a6bbcc left
+        valign middle
+        line-height 1.12
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "재계산 평균   빈 상자 62.7 m   ·   미로 62.7 m"
+      }
+      rect name first-tenth at 92 2072 size 420 96 rotate 0 opacity 1 {
+        z 310
+        fill #203341
+        radius 16
+        stroke transparent 2 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name first-tenth-label at 98 2072 size 408 96 rotate 0 opacity 1 {
+        z 320
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 34 #edf3f7 center
+        valign middle
+        line-height 1.12
+        text-padding 0
+        font-weight 600
+        font-style normal
+        underline false
+        content "10% 먼저 보기"
+      }
+      rect name back-to-story at 470 2200 size 356 74 rotate 0 opacity 1 {
+        z 330
+        fill #203341
+        radius 16
+        stroke transparent 2 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name back-to-story-label at 476 2200 size 344 74 rotate 0 opacity 1 {
+        z 340
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 32 #edf3f7 center
+        valign middle
+        line-height 1.12
+        text-padding 0
+        font-weight 600
+        font-style normal
+        underline false
+        content "← 설명으로"
+      }
+      rect name half at 788 2072 size 406 96 rotate 0 opacity 1 {
+        z 350
+        fill #574327
+        radius 16
+        stroke transparent 2 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name half-label at 794 2072 size 394 96 rotate 0 opacity 1 {
+        z 360
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 34 #ffdfa4 center
+        valign middle
+        line-height 1.12
+        text-padding 0
+        font-weight 600
+        font-style normal
+        underline false
+        content "50%로 복원"
+      }
+    }
+
+    animate {
+      @fps 30
+      @range 0f 2160f
+    }
+  }
+}

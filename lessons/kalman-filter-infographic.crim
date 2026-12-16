@@ -1,0 +1,2271 @@
+crim 0.1
+deck "Kalman Filter Infographic" {
+  editor {
+    slide story
+    zoom 100
+    pan 0 0
+  }
+
+  slide story "Kalman filter, step by step" {
+    scene {
+      canvas #fbfaf6 size 1000 1160
+      text name title at 182 42 size 520 38 rotate 0 opacity 1 {
+        z 0
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 31 #171717 left
+        valign top
+        line-height 1.05
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "Kalman filter, step by step"
+      }
+      text name subtitle at 184 88 size 720 42 rotate 0 opacity 1 {
+        z 10
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 15 #57534e left
+        valign top
+        line-height 1.35
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "Read it as a trust loop. Predict first, compare with the sensor, then move only as much as the gain allows."
+      }
+      rect name timeline_axis at 151 150 size 3 915 rotate 0 opacity 1 {
+        z 20
+        fill #d6d3d1
+        radius 2
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      rect name trust_loop_chip at 738 43 size 132 40 rotate 0 opacity 1 {
+        z 30
+        fill #ffffff
+        radius 12
+        shadow #e7e5e4 6 0 3
+        stroke #e7e5e4 1 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name trust_loop_label at 753 52 size 95 10 rotate 0 opacity 1 {
+        z 40
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 9.5 #78716c left
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "TRUST LOOP"
+      }
+      arrow name trust_loop_predict_to_measure from trust_loop_predict.right to trust_loop_measure.left {
+        z 50
+        head none
+        path straight
+        stroke #d6d3d1 1 solid
+        opacity 1
+      }
+      arrow name trust_loop_measure_to_gain from trust_loop_measure.right to trust_loop_gain.left {
+        z 60
+        head none
+        path straight
+        stroke #d6d3d1 1 solid
+        opacity 1
+      }
+      arrow name trust_loop_gain_to_update from trust_loop_gain.right to trust_loop_update.left {
+        z 70
+        head none
+        path straight
+        stroke #d6d3d1 1 solid
+        opacity 1
+      }
+      ellipse name trust_loop_predict at 754 66 size 8 8 rotate 0 opacity 1 {
+        z 80
+        anchors all
+        fill #eef2ff
+        stroke #818cf8 1 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name trust_loop_measure at 784 66 size 8 8 rotate 0 opacity 1 {
+        z 90
+        anchors all
+        fill #dff7ef
+        stroke #0f766e 1 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name trust_loop_gain at 814 66 size 8 8 rotate 0 opacity 1 {
+        z 100
+        anchors all
+        fill #fff7ed
+        stroke #f59e0b 1 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name trust_loop_update at 844 66 size 8 8 rotate 0 opacity 1 {
+        z 110
+        anchors all
+        fill #fee2e2
+        stroke #ef4444 1 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name dot0 at 130 140 size 44 44 rotate 0 opacity 1 {
+        z 120
+        fill #e7e5e4
+        stroke #d6d3d1 1 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name num0 at 145 155 size 14 12 rotate 0 opacity 1 {
+        z 130
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 13 #44403c center
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "0"
+      }
+      text name meta0 at 196 144 size 130 14 rotate 0 opacity 1 {
+        z 140
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 12 #78716c left
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "ONCE"
+      }
+      text name head0 at 196 164 size 320 26 rotate 0 opacity 1 {
+        z 150
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 23 #171717 left
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "Initialise"
+      }
+      text name formula0 at 196 201 size 245 18 rotate 0 opacity 1 {
+        z 160
+        fill transparent
+        stroke transparent 0 solid
+        font "Menlo" 14 #292524 left
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "x₀, P₀"
+      }
+      text name copy0 at 196 228 size 710 34 rotate 0 opacity 1 {
+        z 170
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 15 #44403c left
+        valign top
+        line-height 1.35
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "Pick a starting estimate and uncertainty. Large P₀ means: I have almost no idea yet."
+      }
+      rect name pill0 at 196 264 size 129 25 rotate 0 opacity 1 {
+        z 180
+        fill #f5f3ef
+        radius 13
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name pill0_text at 211 271 size 99 11 rotate 0 opacity 1 {
+        z 190
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 11 #57534e center
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "prior state"
+      }
+      ellipse name dot1 at 130 300 size 44 44 rotate 0 opacity 1 {
+        z 200
+        fill #e0e7ff
+        stroke #c7d2fe 1 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name num1 at 145 315 size 14 12 rotate 0 opacity 1 {
+        z 210
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 13 #4f46e5 center
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "1"
+      }
+      text name meta1 at 196 304 size 130 14 rotate 0 opacity 1 {
+        z 220
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 12 #4f46e5 left
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "PREDICT"
+      }
+      text name head1 at 196 324 size 320 26 rotate 0 opacity 1 {
+        z 230
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 23 #171717 left
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "Project forward"
+      }
+      text name formula1 at 196 361 size 245 18 rotate 0 opacity 1 {
+        z 240
+        fill transparent
+        stroke transparent 0 solid
+        font "Menlo" 14 #292524 left
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "P⁻ = P + Q"
+      }
+      text name copy1 at 196 388 size 710 34 rotate 0 opacity 1 {
+        z 250
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 15 #44403c left
+        valign top
+        line-height 1.35
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "Before seeing any measurement, inflate uncertainty by process noise Q. The world may have changed since the last update."
+      }
+      rect name pill1 at 196 424 size 183 25 rotate 0 opacity 1 {
+        z 260
+        fill #eef2ff
+        radius 13
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name pill1_text at 211 431 size 153 11 rotate 0 opacity 1 {
+        z 270
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 11 #4f46e5 center
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "uncertainty grows"
+      }
+      ellipse name dot2 at 130 460 size 44 44 rotate 0 opacity 1 {
+        z 280
+        fill #ccfbf1
+        stroke #99f6e4 1 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name num2 at 145 475 size 14 12 rotate 0 opacity 1 {
+        z 290
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 13 #0f766e center
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "2"
+      }
+      text name meta2 at 196 464 size 130 14 rotate 0 opacity 1 {
+        z 300
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 12 #0f766e left
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "MEASURE"
+      }
+      text name head2 at 196 484 size 320 26 rotate 0 opacity 1 {
+        z 310
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 23 #171717 left
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "Receive measurement"
+      }
+      text name formula2 at 196 521 size 245 18 rotate 0 opacity 1 {
+        z 320
+        fill transparent
+        stroke transparent 0 solid
+        font "Menlo" 14 #292524 left
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "z = true + noise(R)"
+      }
+      text name copy2 at 196 548 size 710 34 rotate 0 opacity 1 {
+        z 330
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 15 #44403c left
+        valign top
+        line-height 1.35
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "The sensor fires and returns z, the true state corrupted by measurement noise R."
+      }
+      rect name pill2 at 196 584 size 183 25 rotate 0 opacity 1 {
+        z 340
+        fill #dff7ef
+        radius 13
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name pill2_text at 211 591 size 153 11 rotate 0 opacity 1 {
+        z 350
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 11 #0f766e center
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "noisy observation"
+      }
+      ellipse name dot3 at 130 620 size 44 44 rotate 0 opacity 1 {
+        z 360
+        fill #ffedd5
+        stroke #fed7aa 1 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name num3 at 145 635 size 14 12 rotate 0 opacity 1 {
+        z 370
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 13 #92400e center
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "3"
+      }
+      text name meta3 at 196 624 size 130 14 rotate 0 opacity 1 {
+        z 380
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 12 #92400e left
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "KALMAN GAIN"
+      }
+      text name head3 at 196 644 size 320 26 rotate 0 opacity 1 {
+        z 390
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 23 #171717 left
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "Compute gain K"
+      }
+      text name formula3 at 196 681 size 245 18 rotate 0 opacity 1 {
+        z 400
+        fill transparent
+        stroke transparent 0 solid
+        font "Menlo" 14 #292524 left
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "K = P⁻ / (P⁻ + R)"
+      }
+      text name copy3 at 196 708 size 710 34 rotate 0 opacity 1 {
+        z 410
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 15 #44403c left
+        valign top
+        line-height 1.35
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "K answers how much to move toward the measurement. High P⁻ trusts z; low P⁻ stays put."
+      }
+      rect name pill3 at 196 744 size 129 25 rotate 0 opacity 1 {
+        z 420
+        fill #fff7ed
+        radius 13
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name pill3_text at 211 751 size 99 11 rotate 0 opacity 1 {
+        z 430
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 11 #92400e center
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "0 <= K <= 1"
+      }
+      ellipse name dot4 at 130 780 size 44 44 rotate 0 opacity 1 {
+        z 440
+        fill #fee2e2
+        stroke #fecaca 1 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name num4 at 145 795 size 14 12 rotate 0 opacity 1 {
+        z 450
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 13 #b91c1c center
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "4"
+      }
+      text name meta4 at 196 784 size 130 14 rotate 0 opacity 1 {
+        z 460
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 12 #b91c1c left
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "UPDATE x"
+      }
+      text name head4 at 196 804 size 320 26 rotate 0 opacity 1 {
+        z 470
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 23 #171717 left
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "Blend estimate"
+      }
+      text name formula4 at 196 841 size 245 18 rotate 0 opacity 1 {
+        z 480
+        fill transparent
+        stroke transparent 0 solid
+        font "Menlo" 14 #292524 left
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "x⁺ = x⁻ + K(z − x⁻)"
+      }
+      text name copy4 at 196 868 size 710 34 rotate 0 opacity 1 {
+        z 490
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 15 #44403c left
+        valign top
+        line-height 1.35
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "Nudge the prediction toward the measurement by K times innovation. z − x⁻ is the surprise."
+      }
+      rect name pill4 at 196 904 size 147 25 rotate 0 opacity 1 {
+        z 500
+        fill #fee2e2
+        radius 13
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name pill4_text at 211 911 size 117 11 rotate 0 opacity 1 {
+        z 510
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 11 #b91c1c center
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "state updated"
+      }
+      ellipse name dot5 at 130 940 size 44 44 rotate 0 opacity 1 {
+        z 520
+        fill #ede9fe
+        stroke #ddd6fe 1 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name num5 at 145 955 size 14 12 rotate 0 opacity 1 {
+        z 530
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 13 #5b21b6 center
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "5"
+      }
+      text name meta5 at 196 944 size 130 14 rotate 0 opacity 1 {
+        z 540
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 12 #5b21b6 left
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "UPDATE P"
+      }
+      text name head5 at 196 964 size 320 26 rotate 0 opacity 1 {
+        z 550
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 23 #171717 left
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "Shrink uncertainty"
+      }
+      text name formula5 at 196 1001 size 245 18 rotate 0 opacity 1 {
+        z 560
+        fill transparent
+        stroke transparent 0 solid
+        font "Menlo" 14 #292524 left
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "P⁺ = (1 − K)P⁻"
+      }
+      text name copy5 at 196 1028 size 710 34 rotate 0 opacity 1 {
+        z 570
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 15 #44403c left
+        valign top
+        line-height 1.35
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "The measurement gave us information, so P shrinks. P⁺ feeds back as the prior for the next cycle."
+      }
+      rect name pill5 at 196 1064 size 201 25 rotate 0 opacity 1 {
+        z 580
+        fill #f5edff
+        radius 13
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name pill5_text at 211 1071 size 171 11 rotate 0 opacity 1 {
+        z 590
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 11 #5b21b6 center
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "uncertainty shrinks"
+      }
+    }
+
+    animate {
+      @fps 30
+      @range 0f 150f
+    }
+  }
+
+  slide equation "Equation, unpacked" {
+    scene {
+      canvas #f8f7f2 size 1000 1000
+      rect name equation_section at 74.268 224.146 size 884.146 198.049 rotate 0 opacity 1 {
+        z 0
+        fill #efeee8
+        radius 14.146
+        shadow #e7e5e4 10.61 0 5.305
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 29.268 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 9.756
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name equation_title at 102.561 248.902 size 371.341 21.22 rotate 0 opacity 1 {
+        z 10
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 17.683 #78716c left
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "THE EQUATION, UNPACKED"
+      }
+      text name eq_xplus at 123.78 305.487 size 88.415 53.049 rotate 0 opacity 1 {
+        z 20
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 45.976 #4f46e5 center
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "x⁺"
+      }
+      text name eq_xplus_label at 109.634 363.841 size 120.244 35.366 rotate 0 opacity 1 {
+        z 30
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 15.915 #78716c center
+        valign top
+        line-height 1.1
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "updated\nestimate"
+      }
+      text name eq_equals at 233.415 312.561 size 38.902 42.439 rotate 0 opacity 1 {
+        z 40
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 38.902 #78716c center
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "="
+      }
+      text name eq_xminus at 314.756 305.487 size 88.415 53.049 rotate 0 opacity 1 {
+        z 50
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 45.976 #78716c center
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "x⁻"
+      }
+      text name eq_xminus_label at 300.61 363.841 size 120.244 35.366 rotate 0 opacity 1 {
+        z 60
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 15.915 #78716c center
+        valign top
+        line-height 1.1
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "prior\nprediction"
+      }
+      text name eq_plus at 435 312.561 size 38.902 42.439 rotate 0 opacity 1 {
+        z 70
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 38.902 #78716c center
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "+"
+      }
+      text name eq_k at 516.341 305.487 size 70.732 53.049 rotate 0 opacity 1 {
+        z 80
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 45.976 #f59e0b center
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "K"
+      }
+      text name eq_k_label at 498.659 363.841 size 109.634 35.366 rotate 0 opacity 1 {
+        z 90
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 15.915 #78716c center
+        valign top
+        line-height 1.1
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "gain\n0..1"
+      }
+      text name eq_open at 604.756 305.487 size 35.366 53.049 rotate 0 opacity 1 {
+        z 100
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 45.976 #78716c center
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "("
+      }
+      text name eq_z at 664.878 305.487 size 74.268 53.049 rotate 0 opacity 1 {
+        z 110
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 45.976 #0f766e center
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "z"
+      }
+      text name eq_minus at 739.146 312.561 size 38.902 42.439 rotate 0 opacity 1 {
+        z 120
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 38.902 #78716c center
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "-"
+      }
+      text name eq_xminus2 at 802.805 305.487 size 81.341 53.049 rotate 0 opacity 1 {
+        z 130
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 45.976 #78716c center
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "x⁻"
+      }
+      text name eq_close at 884.146 305.487 size 35.366 53.049 rotate 0 opacity 1 {
+        z 140
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 45.976 #78716c center
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content ")"
+      }
+      text name eq_innovation_label at 636.585 365.609 size 265.244 21.22 rotate 0 opacity 1 {
+        z 150
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 15.915 #0f766e center
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "(z − x⁻) is the innovation"
+      }
+      rect name bars_section at 74.268 446.951 size 884.146 233.415 rotate 0 opacity 1 {
+        z 160
+        fill #efeee8
+        radius 14.146
+        shadow #e7e5e4 10.61 0 5.305
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 29.268 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 9.756
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name bars_title at 102.561 475.244 size 318.293 19.451 rotate 0 opacity 1 {
+        z 170
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 17.683 #78716c left
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "HOW K SHIFTS THE ESTIMATE"
+      }
+      text name bar_label_xminus at 113.171 533.597 size 38.902 17.683 rotate 0 opacity 1 {
+        z 180
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 15.915 #78716c right
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "x⁻"
+      }
+      rect name xminus_bar_bg at 176.829 524.756 size 565.854 35.366 rotate 0 opacity 1 {
+        z 190
+        fill #ffffff
+        radius 8.841
+        stroke #d6d3d1 1.768 solid
+        font "\"Segoe UI\", sans-serif" 29.268 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 9.756
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      rect name xminus_bar at 176.829 524.756 size 190.976 35.366 rotate 0 opacity 1 {
+        z 200
+        fill #d7d5ce
+        radius 8.841
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 29.268 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 9.756
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name xminus_value at 205.122 533.597 size 53.049 17.683 rotate 0 opacity 1 {
+        z 210
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 15.915 #57534e left
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "2.0"
+      }
+      text name bar_label_z at 113.171 583.109 size 38.902 17.683 rotate 0 opacity 1 {
+        z 220
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 15.915 #0f766e right
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "z"
+      }
+      rect name z_bar_bg at 176.829 574.268 size 565.854 35.366 rotate 0 opacity 1 {
+        z 230
+        fill #ffffff
+        radius 8.841
+        stroke #d6d3d1 1.768 solid
+        font "\"Segoe UI\", sans-serif" 29.268 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 9.756
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      rect name z_bar at 176.829 574.268 size 452.683 35.366 rotate 0 opacity 1 {
+        z 240
+        fill #99e2d0
+        radius 8.841
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 29.268 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 9.756
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name z_value at 205.122 583.109 size 53.049 17.683 rotate 0 opacity 1 {
+        z 250
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 15.915 #075e54 left
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "5.0"
+      }
+      text name bar_label_xplus at 113.171 632.622 size 38.902 17.683 rotate 0 opacity 1 {
+        z 260
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 15.915 #4f46e5 right
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "x⁺"
+      }
+      rect name xplus_bar_bg at 176.829 623.78 size 565.854 35.366 rotate 0 opacity 1 {
+        z 270
+        fill #ffffff
+        radius 8.841
+        stroke #d6d3d1 1.768 solid
+        font "\"Segoe UI\", sans-serif" 29.268 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 9.756
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      rect name xplus_bar at 176.829 623.78 size 339.512 35.366 rotate 0 opacity 1 {
+        z 280
+        fill #c4bdf1
+        radius 8.841
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 29.268 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 9.756
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name xplus_value at 205.122 632.622 size 67.195 17.683 rotate 0 opacity 1 {
+        z 290
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 15.915 #4f46e5 left
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "3.50"
+      }
+      rect name k_slider_line at 169.756 669.756 size 604.756 3.537 rotate 0 opacity 1 {
+        z 300
+        fill #d6d3d1
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 29.268 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 9.756
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name k_slider_dot at 472.134 653.841 size 35.366 35.366 rotate 0 opacity 1 {
+        z 310
+        fill #ffffff
+        stroke #c8c5bd 1.768 solid
+        font "\"Segoe UI\", sans-serif" 29.268 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 9.756
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name k_label at 81.341 659.146 size 74.268 21.22 rotate 0 opacity 1 {
+        z 320
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 15.915 #292524 left
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "K ="
+      }
+      text name k_value at 834.634 659.146 size 74.268 21.22 rotate 0 opacity 1 {
+        z 330
+        fill transparent
+        stroke transparent 0 solid
+        font "Menlo" 15.915 #171717 left
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "0.50"
+      }
+      rect name rule_left at 95.488 708.658 size 406.707 74.268 rotate 0 opacity 1 {
+        z 340
+        fill #ffffff
+        radius 10.61
+        shadow #e7e5e4 8.841 0 3.537
+        stroke #d6d3d1 1.768 solid
+        font "\"Segoe UI\", sans-serif" 29.268 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 9.756
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name rule_left_copy at 120.244 724.573 size 350.122 42.439 rotate 0 opacity 1 {
+        z 350
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 15.915 #57534e left
+        valign top
+        line-height 1.25
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "K → 0: trust prediction\nP⁻ ≪ R, sensor is noisy."
+      }
+      rect name rule_right at 537.561 708.658 size 406.707 74.268 rotate 0 opacity 1 {
+        z 360
+        fill #ffffff
+        radius 10.61
+        shadow #e7e5e4 8.841 0 3.537
+        stroke #d6d3d1 1.768 solid
+        font "\"Segoe UI\", sans-serif" 29.268 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 9.756
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name rule_right_copy at 562.317 724.573 size 350.122 42.439 rotate 0 opacity 1 {
+        z 370
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 15.915 #57534e left
+        valign top
+        line-height 1.25
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "K → 1: trust measurement\nP⁻ ≫ R, prior is uncertain."
+      }
+    }
+
+    animate {
+      @fps 30
+      @range 0f 150f
+    }
+  }
+
+  slide actors "The actors" {
+    scene {
+      canvas #fbfaf6 size 1000 1000
+      rect name actor_section at 74.268 227.683 size 884.146 526.951 rotate 0 opacity 1 {
+        z 0
+        fill #efeee8
+        radius 14.146
+        shadow #e7e5e4 10.61 0 5.305
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 29.268 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 9.756
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name title at 102.561 255.975 size 282.927 21.22 rotate 0 opacity 1 {
+        z 10
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 17.683 #78716c left
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "THE CORE VARIABLES"
+      }
+      rect name actor_prediction at 102.561 305.487 size 251.098 153.659 rotate 0 opacity 1 {
+        z 20
+        fill #ffffff
+        radius 12.378
+        shadow #e7e5e4 10.61 0 5.305
+        stroke #d7dde8 1.768 solid
+        font "\"Segoe UI\", sans-serif" 29.268 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 9.756
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name actor_prediction_symbol at 127.317 328.475 size 77.805 42.439 rotate 0 opacity 1 {
+        z 30
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 44.207 #78716c left
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "x⁻"
+      }
+      text name actor_prediction_title at 127.317 381.524 size 198.049 21.22 rotate 0 opacity 1 {
+        z 40
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 19.451 #171717 left
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "Prediction"
+      }
+      text name actor_prediction_body at 127.317 408.048 size 183.902 46.341 rotate 0 opacity 1 {
+        z 50
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 15.915 #44403c left
+        valign top
+        line-height 1.2
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "What we expected before the sensor fired."
+      }
+      rect name actor_measurement at 399.634 305.487 size 251.098 153.659 rotate 0 opacity 1 {
+        z 60
+        fill #ffffff
+        radius 12.378
+        shadow #e7e5e4 10.61 0 5.305
+        stroke #d7dde8 1.768 solid
+        font "\"Segoe UI\", sans-serif" 29.268 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 9.756
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name actor_measurement_symbol at 424.39 328.475 size 77.805 42.439 rotate 0 opacity 1 {
+        z 70
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 44.207 #0f766e left
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "z"
+      }
+      text name actor_measurement_title at 424.39 381.524 size 198.049 21.22 rotate 0 opacity 1 {
+        z 80
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 19.451 #171717 left
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "Measurement"
+      }
+      text name actor_measurement_body at 424.39 408.048 size 183.902 46.341 rotate 0 opacity 1 {
+        z 90
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 15.915 #44403c left
+        valign top
+        line-height 1.2
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "What the sensor actually read. Useful, but noisy."
+      }
+      rect name actor_gain at 696.707 305.487 size 251.098 153.659 rotate 0 opacity 1 {
+        z 100
+        fill #ffffff
+        radius 12.378
+        shadow #e7e5e4 10.61 0 5.305
+        stroke #d7dde8 1.768 solid
+        font "\"Segoe UI\", sans-serif" 29.268 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 9.756
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name actor_gain_symbol at 721.463 328.475 size 77.805 42.439 rotate 0 opacity 1 {
+        z 110
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 44.207 #f59e0b left
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "K"
+      }
+      text name actor_gain_title at 721.463 381.524 size 198.049 21.22 rotate 0 opacity 1 {
+        z 120
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 19.451 #171717 left
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "Kalman gain"
+      }
+      text name actor_gain_body at 721.463 408.048 size 183.902 46.341 rotate 0 opacity 1 {
+        z 130
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 15.915 #44403c left
+        valign top
+        line-height 1.2
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "The referee. Weighs which source to trust."
+      }
+      rect name innovation_card at 102.561 478.78 size 845.244 91.951 rotate 0 opacity 1 {
+        z 140
+        fill #ffffff
+        radius 12.378
+        shadow #e7e5e4 10.61 0 5.305
+        stroke #d7dde8 1.768 solid
+        font "\"Segoe UI\", sans-serif" 29.268 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 9.756
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name innovation_symbol at 130.854 503.536 size 169.756 42.439 rotate 0 opacity 1 {
+        z 150
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 38.902 #4f46e5 left
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "(z − x⁻)"
+      }
+      text name innovation_title at 325.366 501.768 size 205.122 21.22 rotate 0 opacity 1 {
+        z 160
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 19.451 #171717 left
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "Innovation"
+      }
+      text name innovation_body at 325.366 530.061 size 530.488 24.756 rotate 0 opacity 1 {
+        z 170
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 15.915 #44403c left
+        valign top
+        line-height 1.25
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "The surprise. How far off was the prediction? K scales this gap."
+      }
+      rect name updated_card at 102.561 606.097 size 845.244 102.561 rotate 0 opacity 1 {
+        z 180
+        fill #ffffff
+        radius 12.378
+        shadow #e7e5e4 10.61 0 5.305
+        stroke #4f46e5 1.768 solid
+        font "\"Segoe UI\", sans-serif" 29.268 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 9.756
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name updated_symbol at 141.463 637.927 size 99.024 45.976 rotate 0 opacity 1 {
+        z 190
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 42.439 #4f46e5 left
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "x⁺"
+      }
+      text name updated_title at 279.39 634.39 size 229.878 21.22 rotate 0 opacity 1 {
+        z 200
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 19.451 #171717 left
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "Updated estimate"
+      }
+      text name updated_body at 279.39 662.683 size 530.488 28.293 rotate 0 opacity 1 {
+        z 210
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 15.915 #44403c left
+        valign top
+        line-height 1.25
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "Prediction nudged by K times innovation. This becomes the next prior."
+      }
+    }
+
+    animate {
+      @fps 30
+      @range 0f 150f
+    }
+  }
+
+  slide blend_graph "Estimate blend graph" {
+    scene {
+      canvas #fbfaf6 size 1000 1000
+      arrow name pred_to_innovation from pred_node.right to innovation_node.left {
+        z 0
+        path straight
+        stroke #78716c 1.768 solid
+        opacity 1
+      }
+      arrow name measure_to_innovation from measure_node.left to innovation_node.right {
+        z 10
+        path straight
+        stroke #78716c 1.768 solid
+        opacity 1
+      }
+      arrow name innovation_to_multiply from innovation_node.bottom to multiply_node.top {
+        z 20
+        path straight
+        stroke #78716c 1.768 solid
+        opacity 1
+      }
+      arrow name gain_to_multiply from gain_node.right to multiply_node.left {
+        z 30
+        path straight
+        stroke #78716c 1.768 solid
+        opacity 1
+      }
+      arrow name multiply_to_plus from multiply_node.bottom to plus_node.top {
+        z 40
+        path straight
+        stroke #78716c 1.768 solid
+        opacity 1
+      }
+      arrow name pred_to_plus from pred_node.bottom to plus_node.left {
+        z 50
+        path elbow control 213.415 631.707
+        stroke #78716c 1.768 solid
+        opacity 1
+      }
+      arrow name plus_to_output from plus_node.bottom to output_node.top {
+        z 60
+        path straight
+        stroke #78716c 1.768 solid
+        opacity 1
+      }
+      arrow name rules_to_multiply from side_note_card.left to multiply_node.right {
+        z 70
+        path straight
+        stroke #a8a29e 1.463 dashed
+        opacity 1
+      }
+      text name title at 60.122 220.609 size 318.293 22.988 rotate 0 opacity 1 {
+        z 80
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 17.683 #78716c left
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "HOW THE ESTIMATE MOVES"
+      }
+      rect name pred_node at 81.341 284.268 size 265.244 70.732 rotate 0 opacity 1 {
+        z 90
+        anchors all
+        fill #eef2ff
+        radius 12.378
+        shadow #e7e5e4 10.61 0 5.305
+        stroke #818cf8 1.768 solid
+        font "\"Segoe UI\", sans-serif" 29.268 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 9.756
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name pred_text at 116.707 294.878 size 194.512 49.512 rotate 0 opacity 1 {
+        z 100
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 19.451 #4f46e5 center
+        valign top
+        line-height 1.15
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "x⁻\nprior prediction"
+      }
+      rect name innovation_node at 403.659 280.731 size 243.902 77.805 rotate 0 opacity 1 {
+        z 110
+        anchors all
+        fill #efeee8
+        radius 12.378
+        shadow #e7e5e4 10.61 0 5.305
+        stroke #a8a29e 1.768 solid
+        font "\"Segoe UI\", sans-serif" 29.268 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 9.756
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name innovation_text at 428.049 293.109 size 195.122 53.049 rotate 0 opacity 1 {
+        z 120
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 19.451 #57534e center
+        valign top
+        line-height 1.15
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "z − x⁻\ninnovation"
+      }
+      rect name measure_node at 710.976 284.268 size 231.707 70.732 rotate 0 opacity 1 {
+        z 130
+        anchors all
+        fill #dff7ef
+        radius 12.378
+        shadow #e7e5e4 10.61 0 5.305
+        stroke #0f766e 1.768 solid
+        font "\"Segoe UI\", sans-serif" 29.268 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 9.756
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name measure_text at 734.146 294.878 size 185.366 49.512 rotate 0 opacity 1 {
+        z 140
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 19.451 #0f766e center
+        valign top
+        line-height 1.15
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "z\nsensor measurement"
+      }
+      rect name gain_node at 247.561 475.244 size 233.415 70.732 rotate 0 opacity 1 {
+        z 150
+        anchors all
+        fill #fff7ed
+        radius 12.378
+        shadow #e7e5e4 10.61 0 5.305
+        stroke #f59e0b 1.768 solid
+        font "\"Segoe UI\", sans-serif" 29.268 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 9.756
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name gain_text at 275.854 485.853 size 176.829 53.049 rotate 0 opacity 1 {
+        z 160
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 19.451 #92400e center
+        valign top
+        line-height 1.15
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "K\nKalman gain"
+      }
+      rect name multiply_node at 515.854 476.829 size 60.976 60.976 rotate 0 opacity 1 {
+        z 170
+        anchors all
+        fill #efeee8
+        radius 14.634
+        shadow #e7e5e4 6.098 0 2.439
+        stroke #a8a29e 1.585 solid
+        font "\"Segoe UI\", sans-serif" 29.268 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 9.756
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name multiply_text at 515.854 476.829 size 60.976 60.976 rotate 0 opacity 1 {
+        z 180
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 24.756 #44403c center
+        valign middle
+        line-height 1
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "×"
+      }
+      rect name plus_node at 515.854 601.219 size 60.976 60.976 rotate 0 opacity 1 {
+        z 190
+        anchors all
+        fill #efeee8
+        radius 14.634
+        shadow #e7e5e4 6.098 0 2.439
+        stroke #a8a29e 1.585 solid
+        font "\"Segoe UI\", sans-serif" 29.268 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 9.756
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name plus_text at 515.854 601.219 size 60.976 60.976 rotate 0 opacity 1 {
+        z 200
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 24.756 #44403c center
+        valign middle
+        line-height 1
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "+"
+      }
+      rect name output_node at 378.049 729.268 size 297.561 51.22 rotate 0 opacity 1 {
+        z 210
+        anchors all
+        fill #fee2e2
+        radius 12.378
+        shadow #e7e5e4 10.61 0 5.305
+        stroke #ef4444 1.768 solid
+        font "\"Segoe UI\", sans-serif" 29.268 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 9.756
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name output_text at 395.122 740.244 size 263.415 29.268 rotate 0 opacity 1 {
+        z 220
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 17.683 #991b1b center
+        valign middle
+        line-height 1
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "x⁺ = x⁻ + K(z − x⁻)"
+      }
+      rect name side_note_card at 717.073 460.975 size 229.268 148.78 rotate 0 opacity 1 {
+        z 230
+        anchors all
+        fill #ffffff
+        radius 12.378
+        shadow #e7e5e4 10.61 0 5.305
+        stroke #d6d3d1 1.768 solid
+        font "\"Segoe UI\", sans-serif" 29.268 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 9.756
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name side_note_title at 745.122 478.048 size 158.537 17.683 rotate 0 opacity 1 {
+        z 240
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 14.146 #78716c left
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "GAIN RULES"
+      }
+      ellipse name side_rule_dot0 at 746.341 512.195 size 9.756 9.756 rotate 0 opacity 1 {
+        z 250
+        fill #e7e5e4
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 29.268 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 9.756
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name side_rule0 at 767.073 504.878 size 141.463 20.732 rotate 0 opacity 1 {
+        z 260
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 15.244 #44403c left
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "K = 0: no move"
+      }
+      ellipse name side_rule_dot1 at 746.341 546.341 size 9.756 9.756 rotate 0 opacity 1 {
+        z 270
+        fill #99e2d0
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 29.268 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 9.756
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name side_rule1 at 767.073 539.024 size 151.22 20.732 rotate 0 opacity 1 {
+        z 280
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 15.244 #0f766e left
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "K = 1: jump to z"
+      }
+      ellipse name side_rule_dot2 at 746.341 580.487 size 9.756 9.756 rotate 0 opacity 1 {
+        z 290
+        fill #c4bdf1
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 29.268 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 9.756
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name side_rule2 at 767.073 573.17 size 158.537 20.732 rotate 0 opacity 1 {
+        z 300
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 15.244 #4f46e5 left
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "K = .5: midpoint"
+      }
+    }
+
+    animate {
+      @fps 30
+      @range 0f 150f
+    }
+  }
+
+  slide loop "Computation flow and loop" {
+    scene {
+      canvas #fbfaf6 size 1000 1000
+      text name title at 60.122 220.609 size 318.293 22.988 rotate 0 opacity 1 {
+        z 0
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 17.683 #78716c left
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "COMPUTATION FLOW"
+      }
+      rect name repeat_frame at 99.024 312.561 size 859.39 427.927 rotate 0 opacity 1 {
+        z 10
+        fill transparent
+        radius 17.683
+        stroke #a8a29e 1.768 dashed
+        font "\"Segoe UI\", sans-serif" 29.268 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 9.756
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name repeat_label at 134.39 337.317 size 95.488 17.683 rotate 0 opacity 1 {
+        z 20
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 14.146 #57534e left
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "repeat"
+      }
+      arrow name init_to_predict from init_node.bottom to predict_node.top {
+        z 30
+        path straight
+        stroke #78716c 1.768 solid
+        opacity 1
+      }
+      arrow name predict_to_measure from predict_node.bottom to measure_node.top {
+        z 40
+        path straight
+        stroke #78716c 1.768 solid
+        opacity 1
+      }
+      arrow name measure_to_gain from measure_node.bottom to gain_node.top {
+        z 50
+        path straight
+        stroke #78716c 1.768 solid
+        opacity 1
+      }
+      arrow name gain_to_update_x from gain_node.bottom to update_x_node.top {
+        z 60
+        path elbow
+        stroke #78716c 1.768 solid
+        opacity 1
+      }
+      arrow name gain_to_update_p from gain_node.bottom to update_p_node.top {
+        z 70
+        path elbow
+        stroke #78716c 1.768 solid
+        opacity 1
+      }
+      arrow name x_loop from update_x_node.left to predict_node.left {
+        z 80
+        path elbow control 126.829 547.561
+        stroke #78716c 1.768 dashed
+        opacity 1
+      }
+      arrow name p_loop from update_p_node.right to predict_node.right {
+        z 90
+        path elbow control 902.439 547.561
+        stroke #78716c 1.768 dashed
+        opacity 1
+      }
+      rect name init_node at 410.244 263.048 size 311.22 77.805 rotate 0 opacity 1 {
+        z 100
+        anchors all
+        fill #efeee8
+        radius 14.146
+        shadow #e7e5e4 12.378 0 5.305
+        stroke #a8a29e 1.768 solid
+        font "\"Segoe UI\", sans-serif" 29.268 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 9.756
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name init_text at 442.073 277.195 size 247.561 53.049 rotate 0 opacity 1 {
+        z 110
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 19.451 #57534e center
+        valign top
+        line-height 1.15
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "Initialise\nset x₀, P₀"
+      }
+      rect name predict_node at 357.195 379.756 size 417.317 74.268 rotate 0 opacity 1 {
+        z 120
+        anchors all
+        fill #eef2ff
+        radius 14.146
+        shadow #e7e5e4 12.378 0 5.305
+        stroke #818cf8 1.768 solid
+        font "\"Segoe UI\", sans-serif" 29.268 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 9.756
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name predict_text at 392.561 392.134 size 346.585 53.049 rotate 0 opacity 1 {
+        z 130
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 19.451 #4f46e5 center
+        valign top
+        line-height 1.15
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "Predict\nP⁻ = P + Q"
+      }
+      rect name measure_node at 357.195 484.085 size 417.317 74.268 rotate 0 opacity 1 {
+        z 140
+        anchors all
+        fill #dff7ef
+        radius 14.146
+        shadow #e7e5e4 12.378 0 5.305
+        stroke #0f766e 1.768 solid
+        font "\"Segoe UI\", sans-serif" 29.268 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 9.756
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name measure_text at 392.561 496.463 size 346.585 53.049 rotate 0 opacity 1 {
+        z 150
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 19.451 #0f766e center
+        valign top
+        line-height 1.15
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "Measure\nreceive z with noise R"
+      }
+      rect name gain_node at 357.195 588.414 size 417.317 74.268 rotate 0 opacity 1 {
+        z 160
+        anchors all
+        fill #fff7ed
+        radius 14.146
+        shadow #e7e5e4 12.378 0 5.305
+        stroke #f59e0b 1.768 solid
+        font "\"Segoe UI\", sans-serif" 29.268 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 9.756
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name gain_text at 392.561 600.792 size 346.585 53.049 rotate 0 opacity 1 {
+        z 170
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 19.451 #92400e center
+        valign top
+        line-height 1.15
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "Kalman gain\nK = P⁻ / (P⁻ + R)"
+      }
+      rect name update_x_node at 162.683 694.512 size 325.366 60.122 rotate 0 opacity 1 {
+        z 180
+        anchors all
+        fill #fee2e2
+        radius 14.146
+        shadow #e7e5e4 12.378 0 5.305
+        stroke #ef4444 1.768 solid
+        font "\"Segoe UI\", sans-serif" 29.268 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 9.756
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name update_x_text at 183.902 712.195 size 282.927 21.22 rotate 0 opacity 1 {
+        z 190
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 15.915 #991b1b center
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "Update x: x⁺ = x⁻ + K(z−x⁻)"
+      }
+      rect name update_p_node at 573.171 694.512 size 311.22 60.122 rotate 0 opacity 1 {
+        z 200
+        anchors all
+        fill #f5edff
+        radius 14.146
+        shadow #e7e5e4 12.378 0 5.305
+        stroke #8b5cf6 1.768 solid
+        font "\"Segoe UI\", sans-serif" 29.268 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 9.756
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name update_p_text at 587.317 712.195 size 282.927 21.22 rotate 0 opacity 1 {
+        z 210
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 15.915 #5b21b6 center
+        valign top
+        line-height 1.4
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "Update P: P⁺ = (1−K)P⁻"
+      }
+      rect name loop_note_left_card at 123.171 585.366 size 153.659 73.171 rotate 0 opacity 1 {
+        z 220
+        fill #ffffff
+        radius 9.756
+        shadow #e7e5e4 7.317 0 3.659
+        stroke #d6d3d1 1.22 solid
+        font "\"Segoe UI\", sans-serif" 29.268 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 9.756
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name loop_note_left at 137.927 599.024 size 127.317 49.512 rotate 0 opacity 1 {
+        z 230
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 14.146 #57534e left
+        valign top
+        line-height 1.15
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "x⁺, P⁺\nbecome next prior"
+      }
+      rect name loop_note_right_card at 775.61 396.341 size 173.171 92.683 rotate 0 opacity 1 {
+        z 240
+        fill #ffffff
+        radius 9.756
+        shadow #e7e5e4 7.317 0 3.659
+        stroke #d6d3d1 1.22 solid
+        font "\"Segoe UI\", sans-serif" 29.268 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 9.756
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name loop_note_right at 792.683 413.414 size 136.585 63.415 rotate 0 opacity 1 {
+        z 250
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 15.915 #57534e left
+        valign top
+        line-height 1.15
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "K=0 stay\nK=1 jump\nK=.5 midpoint"
+      }
+    }
+
+    animate {
+      @fps 30
+      @range 0f 150f
+    }
+  }
+}

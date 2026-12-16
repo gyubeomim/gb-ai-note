@@ -35,8 +35,24 @@
   }
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 
-  fetch(new URL('notes.json', root), { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (notes) {
+  // A normal reload can get a fresh HTML shell but a cached Pages manifest.
+  // Use the same version as the index and keep anchors and other query options.
+  var manifest = new URL('notes.json', root);
+  manifest.searchParams.set('check', String(Date.now()));
+  fetch(manifest, {cache:'no-store'}).then(function (r) {
+    if (!r.ok) throw new Error('notes');
+    return r.json();
+  }).then(function (notes) {
     var n = notes.filter(function (x) { return (x.file || x.id + '.html') === file; })[0];
+    var url = new URL(location.href);
+    var revision = n && Date.parse(n.updated);
+    var seen = url.searchParams.get('gbv');
+    var navigation = performance.getEntriesByType('navigation')[0];
+    if (revision && (seen !== null || (navigation && navigation.type === 'reload')) && Number(seen) < revision) {
+      url.searchParams.set('gbv', String(revision));
+      location.replace(url.href);
+      return;
+    }
     var selector = n && (n.tags || []).indexOf('crimate') >= 0
       ? 'figure img, figure video' : '[data-crimate-animation] img, [data-crimate-animation] video';
     var media = Array.from(document.querySelectorAll(selector)).filter(function (item) {

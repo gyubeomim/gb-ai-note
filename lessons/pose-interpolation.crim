@@ -1,0 +1,1058 @@
+crim 0.1
+
+deck "pose-interpolation" {
+  slide figure "Camera pose interpolation" {
+    scene {
+      canvas #ffffff size 760 334
+      arrow name line1 from 104 126 to 632 78 {
+        z 10
+        stroke #a6a6a6 1.3 dashed
+        head none
+      }
+      draw name first-face-0 at 131.02 94.8 size 20.93 55.54 {
+        z 20
+        group first
+        svg-path "M0 0.64818 L0.70855 0 L1 0.3673 L0.40325 1 Z"
+        fill #d2d2d2
+        stroke #3b3838 0.93 solid
+        stroke-join round
+      }
+      draw name first-face-1 at 104 94.8 size 41.85 36 {
+        z 30
+        group first
+        svg-path "M0 0.86667 L1 0 L0.64564 1 Z"
+        fill #d2d2d2
+        stroke #3b3838 0.93 solid
+        stroke-join round
+      }
+      draw name first-face-2 at 104 126 size 35.46 24.34 {
+        z 40
+        group first
+        svg-path "M0 0 L0.76199 0.19721 L1 1 Z"
+        fill #c2c2c2
+        stroke #3b3838 0.93 solid
+        stroke-join round
+      }
+      draw name first-x-shaft at 83.42 126 size 20.58 25.97 {
+        z 50
+        group first
+        svg-path "M1 0 L0 1"
+        fill transparent
+        stroke #ff0000 1.6 solid
+        stroke-cap round
+        stroke-join round
+      }
+      draw name first-x-tip at 80.3 148.21 size 6.95 7.7 {
+        z 60
+        group first
+        svg-path "M0 1 L0.34101 0 L1 0.47273 Z"
+        fill #ff0000
+        stroke transparent 0 solid
+        stroke-join round
+      }
+      draw name first-y-shaft at 104 126 size 3.51 38.78 {
+        z 70
+        group first
+        svg-path "M0 0 L1 1"
+        fill transparent
+        stroke #00b050 1.6 solid
+        stroke-cap round
+        stroke-join round
+      }
+      draw name first-y-tip at 104.37 162.05 size 5.83 7.73 {
+        z 80
+        group first
+        svg-path "M0.61578 1 L0 0.06856 L1 0 Z"
+        fill #00b050
+        stroke transparent 0 solid
+        stroke-join round
+      }
+      draw name first-z-shaft at 104 122.1 size 39.96 3.9 {
+        z 90
+        group first
+        svg-path "M0 1 L1 0"
+        fill transparent
+        stroke #0070c0 1.6 solid
+        stroke-cap round
+        stroke-join round
+      }
+      draw name first-z-tip at 141.21 119.43 size 7.75 5.82 {
+        z 100
+        group first
+        svg-path "M1 0.37457 L0.07355 1 L0 0 Z"
+        fill #0070c0
+        stroke transparent 0 solid
+        stroke-join round
+      }
+      draw name last-face-0 at 637.64 88.23 size 45.55 32.41 {
+        z 110
+        group last
+        svg-path "M0.19473 0.40296 L1 0 L0.75675 0.56094 L0 1 Z"
+        fill #d2d2d2
+        stroke #3b3838 0.93 solid
+        stroke-join round
+      }
+      draw name last-face-1 at 632 78 size 51.19 23.29 {
+        z 120
+        group last
+        svg-path "M0 0 L1 0.43924 L0.28345 1 Z"
+        fill #d2d2d2
+        stroke #3b3838 0.93 solid
+        stroke-join round
+      }
+      draw name last-face-2 at 632 78 size 14.51 42.64 {
+        z 130
+        group last
+        svg-path "M0 0 L1 0.5462 L0.3887 1 Z"
+        fill #c2c2c2
+        stroke #3b3838 0.93 solid
+        stroke-join round
+      }
+      draw name last-x-shaft at 598.93 78 size 33.07 2.08 {
+        z 140
+        group last
+        svg-path "M1 0 L0 1"
+        fill transparent
+        stroke #ff0000 1.6 solid
+        stroke-cap round
+        stroke-join round
+      }
+      draw name last-x-tip at 593.91 77.01 size 7.67 5.84 {
+        z 150
+        group last
+        svg-path "M0 0.58048 L0.95306 0 L1 1 Z"
+        fill #ff0000
+        stroke transparent 0 solid
+        stroke-join round
+      }
+      draw name last-y-shaft at 605.53 78 size 26.47 28.56 {
+        z 160
+        group last
+        svg-path "M1 0 L0 1"
+        fill transparent
+        stroke #00b050 1.6 solid
+        stroke-cap round
+        stroke-join round
+      }
+      draw name last-y-tip at 602.11 102.75 size 7.25 7.49 {
+        z 170
+        group last
+        svg-path "M0 1 L0.40828 0 L1 0.53138 Z"
+        fill #00b050
+        stroke transparent 0 solid
+        stroke-join round
+      }
+      draw name last-z-shaft at 632 78 size 29.64 27.08 {
+        z 180
+        group last
+        svg-path "M0 0 L1 1"
+        fill transparent
+        stroke #0070c0 1.6 solid
+        stroke-cap round
+        stroke-join round
+      }
+      draw name last-z-tip at 657.84 101.25 size 7.51 7.22 {
+        z 190
+        group last
+        svg-path "M1 1 L0 0.59834 L0.52463 0 Z"
+        fill #0070c0
+        stroke transparent 0 solid
+        stroke-join round
+      }
+      draw name middle-face-0 at 390.5 90.52 size 28.42 48.14 {
+        z 200
+        group middle
+        svg-path "M0.00809 0.55775 L1 0 L0.90429 0.43872 L0 1 Z"
+        fill #d2d2d2
+        stroke #3b3838 0.93 solid
+        stroke-join round
+      }
+      draw name middle-face-1 at 368 90.52 size 50.92 26.85 {
+        z 210
+        group middle
+        svg-path "M0 0.42756 L1 0 L0.44639 1 Z"
+        fill #d2d2d2
+        stroke #3b3838 0.93 solid
+        stroke-join round
+      }
+      draw name middle-face-2 at 368 102 size 22.73 36.66 {
+        z 220
+        group middle
+        svg-path "M0 0 L1 0.41926 L0.98988 1 Z"
+        fill #c2c2c2
+        stroke #3b3838 0.93 solid
+        stroke-join round
+      }
+      draw name middle-x-shaft at 338.64 102 size 29.36 15.36 {
+        z 230
+        group middle
+        svg-path "M1 0 L0 1"
+        fill transparent
+        stroke #ff0000 1.6 solid
+        stroke-cap round
+        stroke-join round
+      }
+      draw name middle-x-tip at 334.18 113.62 size 8.01 6.06 {
+        z 240
+        group middle
+        svg-path "M0 1 L0.66042 0 L1 0.85479 Z"
+        fill #ff0000
+        stroke transparent 0 solid
+        stroke-join round
+      }
+      draw name middle-y-shaft at 355.43 102 size 12.57 36.86 {
+        z 250
+        group middle
+        svg-path "M1 0 L0 1"
+        fill transparent
+        stroke #00b050 1.6 solid
+        stroke-cap round
+        stroke-join round
+      }
+      draw name middle-y-tip at 353.46 135.57 size 5.54 8.04 {
+        z 260
+        group middle
+        svg-path "M0.06318 1 L0 0 L1 0.23507 Z"
+        fill #00b050
+        stroke transparent 0 solid
+        stroke-join round
+      }
+      draw name middle-z-shaft at 368 102 size 38.09 12.69 {
+        z 270
+        group middle
+        svg-path "M0 0 L1 1"
+        fill transparent
+        stroke #0070c0 1.6 solid
+        stroke-cap round
+        stroke-join round
+      }
+      draw name middle-z-tip at 402.82 111.13 size 8.04 5.55 {
+        z 280
+        group middle
+        svg-path "M1 0.92613 L0 1 L0.2301 0 Z"
+        fill #0070c0
+        stroke transparent 0 solid
+        stroke-join round
+      }
+      text name text1 at 37 182 size 134 36 {
+        z 290
+        content "\\(\\bbox[#d0dcf0,2px]{\\mathbf p_0}\\)"
+        font "Georgia, Times New Roman, Pretendard, serif" 19 #0c0c0c center
+        valign middle
+        text-padding 0
+        stroke transparent 0 solid
+        fill transparent
+        math auto
+      }
+      text name text2 at 269 158 size 198 36 {
+        z 300
+        content "\\(\\bbox[#d4e0cc,2px]{\\mathbf p(1/2)}\\)"
+        font "Georgia, Times New Roman, Pretendard, serif" 19 #0c0c0c center
+        valign middle
+        text-padding 0
+        stroke transparent 0 solid
+        fill transparent
+        math auto
+      }
+      text name text3 at 565 134 size 134 36 {
+        z 310
+        content "\\(\\bbox[#fadecb,2px]{\\mathbf p_1}\\)"
+        font "Georgia, Times New Roman, Pretendard, serif" 19 #0c0c0c center
+        valign middle
+        text-padding 0
+        stroke transparent 0 solid
+        fill transparent
+        math auto
+      }
+      text name text4 at 27.5 231.5 size 705 41 {
+        z 320
+        content "\\(\\bbox[#d4e0cc,2px]{\\mathbf p(t)}=(1-t)\\bbox[#d0dcf0,2px]{\\mathbf p_0}+t\\bbox[#fadecb,2px]{\\mathbf p_1},\\qquad 0\\leq t\\leq 1\\)"
+        font "Georgia, Times New Roman, Pretendard, serif" 22 #0c0c0c center
+        valign middle
+        text-padding 0
+        stroke transparent 0 solid
+        fill transparent
+        math auto
+      }
+      text name text5 at 100.5 281.5 size 559 37 {
+        z 330
+        content "\\(\\theta(t)=(1-t)\\theta_0+t\\theta_1,\\qquad |\\theta_1-\\theta_0| < \\pi\\)"
+        font "Georgia, Times New Roman, Pretendard, serif" 20 #0c0c0c center
+        valign middle
+        text-padding 0
+        stroke transparent 0 solid
+        fill transparent
+        math auto
+      }
+      draw name tracked-face-0 at 131.02 94.8 size 20.93 55.54 {
+        z 340
+        group tracked
+        svg-path "M0 0.64818 L0.70855 0 L1 0.3673 L0.40325 1 Z"
+        fill #d2d2d2
+        stroke #3b3838 0.93 solid
+        stroke-join round
+      }
+      draw name tracked-face-1 at 104 94.8 size 41.85 36 {
+        z 350
+        group tracked
+        svg-path "M0 0.86667 L1 0 L0.64564 1 Z"
+        fill #d2d2d2
+        stroke #3b3838 0.93 solid
+        stroke-join round
+      }
+      draw name tracked-face-2 at 104 126 size 35.46 24.34 {
+        z 360
+        group tracked
+        svg-path "M0 0 L0.76199 0.19721 L1 1 Z"
+        fill #c2c2c2
+        stroke #3b3838 0.93 solid
+        stroke-join round
+      }
+      draw name tracked-x-shaft at 83.42 126 size 20.58 25.97 {
+        z 370
+        group tracked
+        svg-path "M1 0 L0 1"
+        fill transparent
+        stroke #ff0000 1.6 solid
+        stroke-cap round
+        stroke-join round
+      }
+      draw name tracked-x-tip at 80.3 148.21 size 6.95 7.7 {
+        z 380
+        group tracked
+        svg-path "M0 1 L0.34101 0 L1 0.47273 Z"
+        fill #ff0000
+        stroke transparent 0 solid
+        stroke-join round
+      }
+      draw name tracked-y-shaft at 104 126 size 3.51 38.78 {
+        z 390
+        group tracked
+        svg-path "M0 0 L1 1"
+        fill transparent
+        stroke #00b050 1.6 solid
+        stroke-cap round
+        stroke-join round
+      }
+      draw name tracked-y-tip at 104.37 162.05 size 5.83 7.73 {
+        z 400
+        group tracked
+        svg-path "M0.61578 1 L0 0.06856 L1 0 Z"
+        fill #00b050
+        stroke transparent 0 solid
+        stroke-join round
+      }
+      draw name tracked-z-shaft at 104 122.1 size 39.96 3.9 {
+        z 410
+        group tracked
+        svg-path "M0 1 L1 0"
+        fill transparent
+        stroke #0070c0 1.6 solid
+        stroke-cap round
+        stroke-join round
+      }
+      draw name tracked-z-tip at 141.21 119.43 size 7.75 5.82 {
+        z 420
+        group tracked
+        svg-path "M1 0.37457 L0.07355 1 L0 0 Z"
+        fill #0070c0
+        stroke transparent 0 solid
+        stroke-join round
+      }
+      text name current at 21 56 size 166 36 {
+        z 430
+        content "\\(\\bbox[#d4e0cc,2px]{\\mathbf p(t)}\\)"
+        font "Georgia, Times New Roman, Pretendard, serif" 19 #0c0c0c center
+        valign middle
+        text-padding 0
+        stroke transparent 0 solid
+        fill transparent
+        math auto
+      }
+    }
+    animate {
+      @fps 30
+      @range 0f 169f
+      animate tracked-face-0.x 131.02 -> 153.1169 from 12f to 17f ease linear
+      animate tracked-face-0.y 94.8 -> 94.1103 from 12f to 17f ease linear
+      animate tracked-face-0.rotation 0 -> 2 from 12f to 17f ease linear
+      animate tracked-face-0.x 153.1169 -> 175.168 from 17f to 22f ease linear
+      animate tracked-face-0.y 94.1103 -> 93.4232 from 17f to 22f ease linear
+      animate tracked-face-0.rotation 2 -> 4 from 17f to 22f ease linear
+      animate tracked-face-0.x 175.168 -> 197.1732 from 22f to 27f ease linear
+      animate tracked-face-0.y 93.4232 -> 92.737 from 22f to 27f ease linear
+      animate tracked-face-0.rotation 4 -> 6 from 22f to 27f ease linear
+      animate tracked-face-0.x 197.1732 -> 219.1326 from 27f to 32f ease linear
+      animate tracked-face-0.y 92.737 -> 92.0503 from 27f to 32f ease linear
+      animate tracked-face-0.rotation 6 -> 8 from 27f to 32f ease linear
+      animate tracked-face-0.x 219.1326 -> 241.0461 from 32f to 37f ease linear
+      animate tracked-face-0.y 92.0503 -> 91.3613 from 32f to 37f ease linear
+      animate tracked-face-0.rotation 8 -> 10 from 32f to 37f ease linear
+      animate tracked-face-0.x 241.0461 -> 262.914 from 37f to 42f ease linear
+      animate tracked-face-0.y 91.3613 -> 90.6685 from 37f to 42f ease linear
+      animate tracked-face-0.rotation 10 -> 12 from 37f to 42f ease linear
+      animate tracked-face-0.x 262.914 -> 284.7363 from 42f to 47f ease linear
+      animate tracked-face-0.y 90.6685 -> 89.9703 from 42f to 47f ease linear
+      animate tracked-face-0.rotation 12 -> 14 from 42f to 47f ease linear
+      animate tracked-face-0.x 284.7363 -> 306.5133 from 47f to 52f ease linear
+      animate tracked-face-0.y 89.9703 -> 89.2651 from 47f to 52f ease linear
+      animate tracked-face-0.rotation 14 -> 16 from 47f to 52f ease linear
+      animate tracked-face-0.x 306.5133 -> 328.2453 from 52f to 57f ease linear
+      animate tracked-face-0.y 89.2651 -> 88.5514 from 52f to 57f ease linear
+      animate tracked-face-0.rotation 16 -> 18 from 52f to 57f ease linear
+      animate tracked-face-0.x 328.2453 -> 349.9325 from 57f to 62f ease linear
+      animate tracked-face-0.y 88.5514 -> 87.8275 from 57f to 62f ease linear
+      animate tracked-face-0.rotation 18 -> 20 from 57f to 62f ease linear
+      animate tracked-face-0.x 349.9325 -> 371.5754 from 62f to 67f ease linear
+      animate tracked-face-0.y 87.8275 -> 87.0919 from 62f to 67f ease linear
+      animate tracked-face-0.rotation 20 -> 22 from 62f to 67f ease linear
+      animate tracked-face-0.x 371.5754 -> 393.1744 from 67f to 72f ease linear
+      animate tracked-face-0.y 87.0919 -> 86.3431 from 67f to 72f ease linear
+      animate tracked-face-0.rotation 22 -> 24 from 67f to 72f ease linear
+      animate tracked-face-0.x 393.1744 -> 414.7299 from 72f to 77f ease linear
+      animate tracked-face-0.y 86.3431 -> 85.5795 from 72f to 77f ease linear
+      animate tracked-face-0.rotation 24 -> 26 from 72f to 77f ease linear
+      animate tracked-face-0.x 414.7299 -> 436.2426 from 77f to 82f ease linear
+      animate tracked-face-0.y 85.5795 -> 84.7996 from 77f to 82f ease linear
+      animate tracked-face-0.rotation 26 -> 28 from 77f to 82f ease linear
+      animate tracked-face-0.x 436.2426 -> 457.713 from 82f to 87f ease linear
+      animate tracked-face-0.y 84.7996 -> 84.002 from 82f to 87f ease linear
+      animate tracked-face-0.rotation 28 -> 30 from 82f to 87f ease linear
+      animate tracked-face-0.x 457.713 -> 479.1417 from 87f to 92f ease linear
+      animate tracked-face-0.y 84.002 -> 83.1852 from 87f to 92f ease linear
+      animate tracked-face-0.rotation 30 -> 32 from 87f to 92f ease linear
+      animate tracked-face-0.x 479.1417 -> 500.5295 from 92f to 97f ease linear
+      animate tracked-face-0.y 83.1852 -> 82.3477 from 92f to 97f ease linear
+      animate tracked-face-0.rotation 32 -> 34 from 92f to 97f ease linear
+      animate tracked-face-0.x 500.5295 -> 521.8771 from 97f to 102f ease linear
+      animate tracked-face-0.y 82.3477 -> 81.4882 from 97f to 102f ease linear
+      animate tracked-face-0.rotation 34 -> 36 from 97f to 102f ease linear
+      animate tracked-face-0.x 521.8771 -> 543.1853 from 102f to 107f ease linear
+      animate tracked-face-0.y 81.4882 -> 80.6052 from 102f to 107f ease linear
+      animate tracked-face-0.rotation 36 -> 38 from 102f to 107f ease linear
+      animate tracked-face-0.x 543.1853 -> 564.4549 from 107f to 112f ease linear
+      animate tracked-face-0.y 80.6052 -> 79.6974 from 107f to 112f ease linear
+      animate tracked-face-0.rotation 38 -> 40 from 107f to 112f ease linear
+      animate tracked-face-0.x 564.4549 -> 585.6869 from 112f to 117f ease linear
+      animate tracked-face-0.y 79.6974 -> 78.7634 from 112f to 117f ease linear
+      animate tracked-face-0.rotation 40 -> 42 from 112f to 117f ease linear
+      animate tracked-face-0.x 585.6869 -> 606.8821 from 117f to 122f ease linear
+      animate tracked-face-0.y 78.7634 -> 77.8019 from 117f to 122f ease linear
+      animate tracked-face-0.rotation 42 -> 44 from 117f to 122f ease linear
+      animate tracked-face-0.x 606.8821 -> 628.0416 from 122f to 127f ease linear
+      animate tracked-face-0.y 77.8019 -> 76.8118 from 122f to 127f ease linear
+      animate tracked-face-0.rotation 44 -> 46 from 122f to 127f ease linear
+      animate tracked-face-0.x 628.0416 -> 649.1663 from 127f to 132f ease linear
+      animate tracked-face-0.y 76.8118 -> 75.7917 from 127f to 132f ease linear
+      animate tracked-face-0.rotation 46 -> 48 from 127f to 132f ease linear
+      animate tracked-face-1.x 104 -> 126.4479 from 12f to 17f ease linear
+      animate tracked-face-1.y 94.8 -> 93.5383 from 12f to 17f ease linear
+      animate tracked-face-1.rotation 0 -> 2 from 12f to 17f ease linear
+      animate tracked-face-1.x 126.4479 -> 148.8698 from 17f to 22f ease linear
+      animate tracked-face-1.y 93.5383 -> 92.2918 from 17f to 22f ease linear
+      animate tracked-face-1.rotation 2 -> 4 from 17f to 22f ease linear
+      animate tracked-face-1.x 148.8698 -> 171.2651 from 22f to 27f ease linear
+      animate tracked-face-1.y 92.2918 -> 91.0596 from 22f to 27f ease linear
+      animate tracked-face-1.rotation 4 -> 6 from 22f to 27f ease linear
+      animate tracked-face-1.x 171.2651 -> 193.6334 from 27f to 32f ease linear
+      animate tracked-face-1.y 91.0596 -> 89.8407 from 27f to 32f ease linear
+      animate tracked-face-1.rotation 6 -> 8 from 27f to 32f ease linear
+      animate tracked-face-1.x 193.6334 -> 215.9743 from 32f to 37f ease linear
+      animate tracked-face-1.y 89.8407 -> 88.6341 from 32f to 37f ease linear
+      animate tracked-face-1.rotation 8 -> 10 from 32f to 37f ease linear
+      animate tracked-face-1.x 215.9743 -> 238.2872 from 37f to 42f ease linear
+      animate tracked-face-1.y 88.6341 -> 87.439 from 37f to 42f ease linear
+      animate tracked-face-1.rotation 10 -> 12 from 37f to 42f ease linear
+      animate tracked-face-1.x 238.2872 -> 260.5718 from 42f to 47f ease linear
+      animate tracked-face-1.y 87.439 -> 86.2543 from 42f to 47f ease linear
+      animate tracked-face-1.rotation 12 -> 14 from 42f to 47f ease linear
+      animate tracked-face-1.x 260.5718 -> 282.8278 from 47f to 52f ease linear
+      animate tracked-face-1.y 86.2543 -> 85.0791 from 47f to 52f ease linear
+      animate tracked-face-1.rotation 14 -> 16 from 47f to 52f ease linear
+      animate tracked-face-1.x 282.8278 -> 305.0549 from 52f to 57f ease linear
+      animate tracked-face-1.y 85.0791 -> 83.9122 from 52f to 57f ease linear
+      animate tracked-face-1.rotation 16 -> 18 from 52f to 57f ease linear
+      animate tracked-face-1.x 305.0549 -> 327.2527 from 57f to 62f ease linear
+      animate tracked-face-1.y 83.9122 -> 82.7528 from 57f to 62f ease linear
+      animate tracked-face-1.rotation 18 -> 20 from 57f to 62f ease linear
+      animate tracked-face-1.x 327.2527 -> 349.4211 from 62f to 67f ease linear
+      animate tracked-face-1.y 82.7528 -> 81.5998 from 62f to 67f ease linear
+      animate tracked-face-1.rotation 20 -> 22 from 62f to 67f ease linear
+      animate tracked-face-1.x 349.4211 -> 371.5599 from 67f to 72f ease linear
+      animate tracked-face-1.y 81.5998 -> 80.4522 from 67f to 72f ease linear
+      animate tracked-face-1.rotation 22 -> 24 from 67f to 72f ease linear
+      animate tracked-face-1.x 371.5599 -> 393.6688 from 72f to 77f ease linear
+      animate tracked-face-1.y 80.4522 -> 79.3088 from 72f to 77f ease linear
+      animate tracked-face-1.rotation 24 -> 26 from 72f to 77f ease linear
+      animate tracked-face-1.x 393.6688 -> 415.7477 from 77f to 82f ease linear
+      animate tracked-face-1.y 79.3088 -> 78.1688 from 77f to 82f ease linear
+      animate tracked-face-1.rotation 26 -> 28 from 77f to 82f ease linear
+      animate tracked-face-1.x 415.7477 -> 437.7966 from 82f to 87f ease linear
+      animate tracked-face-1.y 78.1688 -> 77.031 from 82f to 87f ease linear
+      animate tracked-face-1.rotation 28 -> 30 from 82f to 87f ease linear
+      animate tracked-face-1.x 437.7966 -> 459.8153 from 87f to 92f ease linear
+      animate tracked-face-1.y 77.031 -> 75.8943 from 87f to 92f ease linear
+      animate tracked-face-1.rotation 30 -> 32 from 87f to 92f ease linear
+      animate tracked-face-1.x 459.8153 -> 481.804 from 92f to 97f ease linear
+      animate tracked-face-1.y 75.8943 -> 74.7578 from 92f to 97f ease linear
+      animate tracked-face-1.rotation 32 -> 34 from 92f to 97f ease linear
+      animate tracked-face-1.x 481.804 -> 503.7624 from 97f to 102f ease linear
+      animate tracked-face-1.y 74.7578 -> 73.6204 from 97f to 102f ease linear
+      animate tracked-face-1.rotation 34 -> 36 from 97f to 102f ease linear
+      animate tracked-face-1.x 503.7624 -> 525.6909 from 102f to 107f ease linear
+      animate tracked-face-1.y 73.6204 -> 72.481 from 102f to 107f ease linear
+      animate tracked-face-1.rotation 36 -> 38 from 102f to 107f ease linear
+      animate tracked-face-1.x 525.6909 -> 547.5893 from 107f to 112f ease linear
+      animate tracked-face-1.y 72.481 -> 71.3385 from 107f to 112f ease linear
+      animate tracked-face-1.rotation 38 -> 40 from 107f to 112f ease linear
+      animate tracked-face-1.x 547.5893 -> 569.4578 from 112f to 117f ease linear
+      animate tracked-face-1.y 71.3385 -> 70.192 from 112f to 117f ease linear
+      animate tracked-face-1.rotation 40 -> 42 from 112f to 117f ease linear
+      animate tracked-face-1.x 569.4578 -> 591.2967 from 117f to 122f ease linear
+      animate tracked-face-1.y 70.192 -> 69.0404 from 117f to 122f ease linear
+      animate tracked-face-1.rotation 42 -> 44 from 117f to 122f ease linear
+      animate tracked-face-1.x 591.2967 -> 613.106 from 122f to 127f ease linear
+      animate tracked-face-1.y 69.0404 -> 67.8827 from 122f to 127f ease linear
+      animate tracked-face-1.rotation 44 -> 46 from 122f to 127f ease linear
+      animate tracked-face-1.x 613.106 -> 634.8861 from 127f to 132f ease linear
+      animate tracked-face-1.y 67.8827 -> 66.7178 from 127f to 132f ease linear
+      animate tracked-face-1.rotation 46 -> 48 from 127f to 132f ease linear
+      animate tracked-face-2.x 104 -> 125.5645 from 12f to 17f ease linear
+      animate tracked-face-2.y 126 -> 124.6114 from 12f to 17f ease linear
+      animate tracked-face-2.rotation 0 -> 2 from 12f to 17f ease linear
+      animate tracked-face-2.x 125.5645 -> 147.1079 from 17f to 22f ease linear
+      animate tracked-face-2.y 124.6114 -> 123.2071 from 17f to 22f ease linear
+      animate tracked-face-2.rotation 2 -> 4 from 17f to 22f ease linear
+      animate tracked-face-2.x 147.1079 -> 168.6308 from 22f to 27f ease linear
+      animate tracked-face-2.y 123.2071 -> 121.7866 from 22f to 27f ease linear
+      animate tracked-face-2.rotation 4 -> 6 from 22f to 27f ease linear
+      animate tracked-face-2.x 168.6308 -> 190.1337 from 27f to 32f ease linear
+      animate tracked-face-2.y 121.7866 -> 120.3491 from 27f to 32f ease linear
+      animate tracked-face-2.rotation 6 -> 8 from 27f to 32f ease linear
+      animate tracked-face-2.x 190.1337 -> 211.6173 from 32f to 37f ease linear
+      animate tracked-face-2.y 120.3491 -> 118.8939 from 32f to 37f ease linear
+      animate tracked-face-2.rotation 8 -> 10 from 32f to 37f ease linear
+      animate tracked-face-2.x 211.6173 -> 233.0823 from 37f to 42f ease linear
+      animate tracked-face-2.y 118.8939 -> 117.4203 from 37f to 42f ease linear
+      animate tracked-face-2.rotation 10 -> 12 from 37f to 42f ease linear
+      animate tracked-face-2.x 233.0823 -> 254.5292 from 42f to 47f ease linear
+      animate tracked-face-2.y 117.4203 -> 115.9278 from 42f to 47f ease linear
+      animate tracked-face-2.rotation 12 -> 14 from 42f to 47f ease linear
+      animate tracked-face-2.x 254.5292 -> 275.9587 from 47f to 52f ease linear
+      animate tracked-face-2.y 115.9278 -> 114.4156 from 47f to 52f ease linear
+      animate tracked-face-2.rotation 14 -> 16 from 47f to 52f ease linear
+      animate tracked-face-2.x 275.9587 -> 297.3715 from 52f to 57f ease linear
+      animate tracked-face-2.y 114.4156 -> 112.8832 from 52f to 57f ease linear
+      animate tracked-face-2.rotation 16 -> 18 from 52f to 57f ease linear
+      animate tracked-face-2.x 297.3715 -> 318.7684 from 57f to 62f ease linear
+      animate tracked-face-2.y 112.8832 -> 111.3301 from 57f to 62f ease linear
+      animate tracked-face-2.rotation 18 -> 20 from 57f to 62f ease linear
+      animate tracked-face-2.x 318.7684 -> 340.15 from 62f to 67f ease linear
+      animate tracked-face-2.y 111.3301 -> 109.7556 from 62f to 67f ease linear
+      animate tracked-face-2.rotation 20 -> 22 from 62f to 67f ease linear
+      animate tracked-face-2.x 340.15 -> 361.5172 from 67f to 72f ease linear
+      animate tracked-face-2.y 109.7556 -> 108.1593 from 67f to 72f ease linear
+      animate tracked-face-2.rotation 22 -> 24 from 67f to 72f ease linear
+      animate tracked-face-2.x 361.5172 -> 382.8706 from 72f to 77f ease linear
+      animate tracked-face-2.y 108.1593 -> 106.5406 from 72f to 77f ease linear
+      animate tracked-face-2.rotation 24 -> 26 from 72f to 77f ease linear
+      animate tracked-face-2.x 382.8706 -> 404.2112 from 77f to 82f ease linear
+      animate tracked-face-2.y 106.5406 -> 104.8992 from 77f to 82f ease linear
+      animate tracked-face-2.rotation 26 -> 28 from 77f to 82f ease linear
+      animate tracked-face-2.x 404.2112 -> 425.5396 from 82f to 87f ease linear
+      animate tracked-face-2.y 104.8992 -> 103.2345 from 82f to 87f ease linear
+      animate tracked-face-2.rotation 28 -> 30 from 82f to 87f ease linear
+      animate tracked-face-2.x 425.5396 -> 446.8568 from 87f to 92f ease linear
+      animate tracked-face-2.y 103.2345 -> 101.5462 from 87f to 92f ease linear
+      animate tracked-face-2.rotation 30 -> 32 from 87f to 92f ease linear
+      animate tracked-face-2.x 446.8568 -> 468.1635 from 92f to 97f ease linear
+      animate tracked-face-2.y 101.5462 -> 99.8339 from 92f to 97f ease linear
+      animate tracked-face-2.rotation 32 -> 34 from 92f to 97f ease linear
+      animate tracked-face-2.x 468.1635 -> 489.4605 from 97f to 102f ease linear
+      animate tracked-face-2.y 99.8339 -> 98.0972 from 97f to 102f ease linear
+      animate tracked-face-2.rotation 34 -> 36 from 97f to 102f ease linear
+      animate tracked-face-2.x 489.4605 -> 510.7488 from 102f to 107f ease linear
+      animate tracked-face-2.y 98.0972 -> 96.3358 from 102f to 107f ease linear
+      animate tracked-face-2.rotation 36 -> 38 from 102f to 107f ease linear
+      animate tracked-face-2.x 510.7488 -> 532.0292 from 107f to 112f ease linear
+      animate tracked-face-2.y 96.3358 -> 94.5494 from 107f to 112f ease linear
+      animate tracked-face-2.rotation 38 -> 40 from 107f to 112f ease linear
+      animate tracked-face-2.x 532.0292 -> 553.3026 from 112f to 117f ease linear
+      animate tracked-face-2.y 94.5494 -> 92.7378 from 112f to 117f ease linear
+      animate tracked-face-2.rotation 40 -> 42 from 112f to 117f ease linear
+      animate tracked-face-2.x 553.3026 -> 574.5699 from 117f to 122f ease linear
+      animate tracked-face-2.y 92.7378 -> 90.9007 from 117f to 122f ease linear
+      animate tracked-face-2.rotation 42 -> 44 from 117f to 122f ease linear
+      animate tracked-face-2.x 574.5699 -> 595.8319 from 122f to 127f ease linear
+      animate tracked-face-2.y 90.9007 -> 89.0379 from 122f to 127f ease linear
+      animate tracked-face-2.rotation 44 -> 46 from 122f to 127f ease linear
+      animate tracked-face-2.x 595.8319 -> 617.0896 from 127f to 132f ease linear
+      animate tracked-face-2.y 89.0379 -> 87.1493 from 127f to 132f ease linear
+      animate tracked-face-2.rotation 46 -> 48 from 127f to 132f ease linear
+      animate tracked-x-shaft.x 83.42 -> 104.9731 from 12f to 17f ease linear
+      animate tracked-x-shaft.y 126 -> 123.633 from 12f to 17f ease linear
+      animate tracked-x-shaft.rotation 0 -> 2 from 12f to 17f ease linear
+      animate tracked-x-shaft.x 104.9731 -> 126.5393 from 17f to 22f ease linear
+      animate tracked-x-shaft.y 123.633 -> 121.2506 from 17f to 22f ease linear
+      animate tracked-x-shaft.rotation 2 -> 4 from 17f to 22f ease linear
+      animate tracked-x-shaft.x 126.5393 -> 148.1191 from 22f to 27f ease linear
+      animate tracked-x-shaft.y 121.2506 -> 118.8533 from 22f to 27f ease linear
+      animate tracked-x-shaft.rotation 4 -> 6 from 22f to 27f ease linear
+      animate tracked-x-shaft.x 148.1191 -> 169.713 from 27f to 32f ease linear
+      animate tracked-x-shaft.y 118.8533 -> 116.4415 from 27f to 32f ease linear
+      animate tracked-x-shaft.rotation 6 -> 8 from 27f to 32f ease linear
+      animate tracked-x-shaft.x 169.713 -> 191.3215 from 32f to 37f ease linear
+      animate tracked-x-shaft.y 116.4415 -> 114.0159 from 32f to 37f ease linear
+      animate tracked-x-shaft.rotation 8 -> 10 from 32f to 37f ease linear
+      animate tracked-x-shaft.x 191.3215 -> 212.9451 from 37f to 42f ease linear
+      animate tracked-x-shaft.y 114.0159 -> 111.5768 from 37f to 42f ease linear
+      animate tracked-x-shaft.rotation 10 -> 12 from 37f to 42f ease linear
+      animate tracked-x-shaft.x 212.9451 -> 234.5843 from 42f to 47f ease linear
+      animate tracked-x-shaft.y 111.5768 -> 109.1249 from 42f to 47f ease linear
+      animate tracked-x-shaft.rotation 12 -> 14 from 42f to 47f ease linear
+      animate tracked-x-shaft.x 234.5843 -> 256.2395 from 47f to 52f ease linear
+      animate tracked-x-shaft.y 109.1249 -> 106.6607 from 47f to 52f ease linear
+      animate tracked-x-shaft.rotation 14 -> 16 from 47f to 52f ease linear
+      animate tracked-x-shaft.x 256.2395 -> 277.911 from 52f to 57f ease linear
+      animate tracked-x-shaft.y 106.6607 -> 104.1847 from 52f to 57f ease linear
+      animate tracked-x-shaft.rotation 16 -> 18 from 52f to 57f ease linear
+      animate tracked-x-shaft.x 277.911 -> 299.5994 from 57f to 62f ease linear
+      animate tracked-x-shaft.y 104.1847 -> 101.6975 from 57f to 62f ease linear
+      animate tracked-x-shaft.rotation 18 -> 20 from 57f to 62f ease linear
+      animate tracked-x-shaft.x 299.5994 -> 321.305 from 62f to 67f ease linear
+      animate tracked-x-shaft.y 101.6975 -> 99.1998 from 62f to 67f ease linear
+      animate tracked-x-shaft.rotation 20 -> 22 from 62f to 67f ease linear
+      animate tracked-x-shaft.x 321.305 -> 343.0281 from 67f to 72f ease linear
+      animate tracked-x-shaft.y 99.1998 -> 96.6921 from 67f to 72f ease linear
+      animate tracked-x-shaft.rotation 22 -> 24 from 67f to 72f ease linear
+      animate tracked-x-shaft.x 343.0281 -> 364.7692 from 72f to 77f ease linear
+      animate tracked-x-shaft.y 96.6921 -> 94.175 from 72f to 77f ease linear
+      animate tracked-x-shaft.rotation 24 -> 26 from 72f to 77f ease linear
+      animate tracked-x-shaft.x 364.7692 -> 386.5284 from 77f to 82f ease linear
+      animate tracked-x-shaft.y 94.175 -> 91.6492 from 77f to 82f ease linear
+      animate tracked-x-shaft.rotation 26 -> 28 from 77f to 82f ease linear
+      animate tracked-x-shaft.x 386.5284 -> 408.3061 from 82f to 87f ease linear
+      animate tracked-x-shaft.y 91.6492 -> 89.1153 from 82f to 87f ease linear
+      animate tracked-x-shaft.rotation 28 -> 30 from 82f to 87f ease linear
+      animate tracked-x-shaft.x 408.3061 -> 430.1026 from 87f to 92f ease linear
+      animate tracked-x-shaft.y 89.1153 -> 86.574 from 87f to 92f ease linear
+      animate tracked-x-shaft.rotation 30 -> 32 from 87f to 92f ease linear
+      animate tracked-x-shaft.x 430.1026 -> 451.9181 from 92f to 97f ease linear
+      animate tracked-x-shaft.y 86.574 -> 84.026 from 92f to 97f ease linear
+      animate tracked-x-shaft.rotation 32 -> 34 from 92f to 97f ease linear
+      animate tracked-x-shaft.x 451.9181 -> 473.7528 from 97f to 102f ease linear
+      animate tracked-x-shaft.y 84.026 -> 81.4718 from 97f to 102f ease linear
+      animate tracked-x-shaft.rotation 34 -> 36 from 97f to 102f ease linear
+      animate tracked-x-shaft.x 473.7528 -> 495.607 from 102f to 107f ease linear
+      animate tracked-x-shaft.y 81.4718 -> 78.9122 from 102f to 107f ease linear
+      animate tracked-x-shaft.rotation 36 -> 38 from 102f to 107f ease linear
+      animate tracked-x-shaft.x 495.607 -> 517.4808 from 107f to 112f ease linear
+      animate tracked-x-shaft.y 78.9122 -> 76.3478 from 107f to 112f ease linear
+      animate tracked-x-shaft.rotation 38 -> 40 from 107f to 112f ease linear
+      animate tracked-x-shaft.x 517.4808 -> 539.3744 from 112f to 117f ease linear
+      animate tracked-x-shaft.y 76.3478 -> 73.7794 from 112f to 117f ease linear
+      animate tracked-x-shaft.rotation 40 -> 42 from 112f to 117f ease linear
+      animate tracked-x-shaft.x 539.3744 -> 561.2879 from 117f to 122f ease linear
+      animate tracked-x-shaft.y 73.7794 -> 71.2076 from 117f to 122f ease linear
+      animate tracked-x-shaft.rotation 42 -> 44 from 117f to 122f ease linear
+      animate tracked-x-shaft.x 561.2879 -> 583.2213 from 122f to 127f ease linear
+      animate tracked-x-shaft.y 71.2076 -> 68.6331 from 122f to 127f ease linear
+      animate tracked-x-shaft.rotation 44 -> 46 from 122f to 127f ease linear
+      animate tracked-x-shaft.x 583.2213 -> 605.1749 from 127f to 132f ease linear
+      animate tracked-x-shaft.y 68.6331 -> 66.0567 from 127f to 132f ease linear
+      animate tracked-x-shaft.rotation 46 -> 48 from 127f to 132f ease linear
+      animate tracked-x-tip.x 80.3 -> 101.4028 from 12f to 17f ease linear
+      animate tracked-x-tip.y 148.21 -> 145.4883 from 12f to 17f ease linear
+      animate tracked-x-tip.rotation 0 -> 2 from 12f to 17f ease linear
+      animate tracked-x-tip.x 101.4028 -> 122.5314 from 17f to 22f ease linear
+      animate tracked-x-tip.y 145.4883 -> 142.7357 from 17f to 22f ease linear
+      animate tracked-x-tip.rotation 2 -> 4 from 17f to 22f ease linear
+      animate tracked-x-tip.x 122.5314 -> 143.6868 from 22f to 27f ease linear
+      animate tracked-x-tip.y 142.7357 -> 139.9532 from 22f to 27f ease linear
+      animate tracked-x-tip.rotation 4 -> 6 from 22f to 27f ease linear
+      animate tracked-x-tip.x 143.6868 -> 164.87 from 27f to 32f ease linear
+      animate tracked-x-tip.y 139.9532 -> 137.1416 from 27f to 32f ease linear
+      animate tracked-x-tip.rotation 6 -> 8 from 27f to 32f ease linear
+      animate tracked-x-tip.x 164.87 -> 186.082 from 32f to 37f ease linear
+      animate tracked-x-tip.y 137.1416 -> 134.3021 from 32f to 37f ease linear
+      animate tracked-x-tip.rotation 8 -> 10 from 32f to 37f ease linear
+      animate tracked-x-tip.x 186.082 -> 207.3238 from 37f to 42f ease linear
+      animate tracked-x-tip.y 134.3021 -> 131.4355 from 37f to 42f ease linear
+      animate tracked-x-tip.rotation 10 -> 12 from 37f to 42f ease linear
+      animate tracked-x-tip.x 207.3238 -> 228.5963 from 42f to 47f ease linear
+      animate tracked-x-tip.y 131.4355 -> 128.543 from 42f to 47f ease linear
+      animate tracked-x-tip.rotation 12 -> 14 from 42f to 47f ease linear
+      animate tracked-x-tip.x 228.5963 -> 249.9004 from 47f to 52f ease linear
+      animate tracked-x-tip.y 128.543 -> 125.6257 from 47f to 52f ease linear
+      animate tracked-x-tip.rotation 14 -> 16 from 47f to 52f ease linear
+      animate tracked-x-tip.x 249.9004 -> 271.2369 from 52f to 57f ease linear
+      animate tracked-x-tip.y 125.6257 -> 122.6847 from 52f to 57f ease linear
+      animate tracked-x-tip.rotation 16 -> 18 from 52f to 57f ease linear
+      animate tracked-x-tip.x 271.2369 -> 292.6067 from 57f to 62f ease linear
+      animate tracked-x-tip.y 122.6847 -> 119.721 from 57f to 62f ease linear
+      animate tracked-x-tip.rotation 18 -> 20 from 57f to 62f ease linear
+      animate tracked-x-tip.x 292.6067 -> 314.0105 from 62f to 67f ease linear
+      animate tracked-x-tip.y 119.721 -> 116.736 from 62f to 67f ease linear
+      animate tracked-x-tip.rotation 20 -> 22 from 62f to 67f ease linear
+      animate tracked-x-tip.x 314.0105 -> 335.449 from 67f to 72f ease linear
+      animate tracked-x-tip.y 116.736 -> 113.7307 from 67f to 72f ease linear
+      animate tracked-x-tip.rotation 22 -> 24 from 67f to 72f ease linear
+      animate tracked-x-tip.x 335.449 -> 356.9229 from 72f to 77f ease linear
+      animate tracked-x-tip.y 113.7307 -> 110.7065 from 72f to 77f ease linear
+      animate tracked-x-tip.rotation 24 -> 26 from 72f to 77f ease linear
+      animate tracked-x-tip.x 356.9229 -> 378.433 from 77f to 82f ease linear
+      animate tracked-x-tip.y 110.7065 -> 107.6646 from 77f to 82f ease linear
+      animate tracked-x-tip.rotation 26 -> 28 from 77f to 82f ease linear
+      animate tracked-x-tip.x 378.433 -> 399.9796 from 82f to 87f ease linear
+      animate tracked-x-tip.y 107.6646 -> 104.6061 from 82f to 87f ease linear
+      animate tracked-x-tip.rotation 28 -> 30 from 82f to 87f ease linear
+      animate tracked-x-tip.x 399.9796 -> 421.5635 from 87f to 92f ease linear
+      animate tracked-x-tip.y 104.6061 -> 101.5325 from 87f to 92f ease linear
+      animate tracked-x-tip.rotation 30 -> 32 from 87f to 92f ease linear
+      animate tracked-x-tip.x 421.5635 -> 443.1851 from 92f to 97f ease linear
+      animate tracked-x-tip.y 101.5325 -> 98.445 from 92f to 97f ease linear
+      animate tracked-x-tip.rotation 32 -> 34 from 92f to 97f ease linear
+      animate tracked-x-tip.x 443.1851 -> 464.8449 from 97f to 102f ease linear
+      animate tracked-x-tip.y 98.445 -> 95.345 from 97f to 102f ease linear
+      animate tracked-x-tip.rotation 34 -> 36 from 97f to 102f ease linear
+      animate tracked-x-tip.x 464.8449 -> 486.5433 from 102f to 107f ease linear
+      animate tracked-x-tip.y 95.345 -> 92.2338 from 102f to 107f ease linear
+      animate tracked-x-tip.rotation 36 -> 38 from 102f to 107f ease linear
+      animate tracked-x-tip.x 486.5433 -> 508.2807 from 107f to 112f ease linear
+      animate tracked-x-tip.y 92.2338 -> 89.1127 from 107f to 112f ease linear
+      animate tracked-x-tip.rotation 38 -> 40 from 107f to 112f ease linear
+      animate tracked-x-tip.x 508.2807 -> 530.0574 from 112f to 117f ease linear
+      animate tracked-x-tip.y 89.1127 -> 85.9832 from 112f to 117f ease linear
+      animate tracked-x-tip.rotation 40 -> 42 from 112f to 117f ease linear
+      animate tracked-x-tip.x 530.0574 -> 551.8736 from 117f to 122f ease linear
+      animate tracked-x-tip.y 85.9832 -> 82.8465 from 117f to 122f ease linear
+      animate tracked-x-tip.rotation 42 -> 44 from 117f to 122f ease linear
+      animate tracked-x-tip.x 551.8736 -> 573.7295 from 122f to 127f ease linear
+      animate tracked-x-tip.y 82.8465 -> 79.7041 from 122f to 127f ease linear
+      animate tracked-x-tip.rotation 44 -> 46 from 122f to 127f ease linear
+      animate tracked-x-tip.x 573.7295 -> 595.6255 from 127f to 132f ease linear
+      animate tracked-x-tip.y 79.7041 -> 76.5574 from 127f to 132f ease linear
+      animate tracked-x-tip.rotation 46 -> 48 from 127f to 132f ease linear
+      animate tracked-y-shaft.x 104 -> 125.3222 from 12f to 17f ease linear
+      animate tracked-y-shaft.y 126 -> 124.0494 from 12f to 17f ease linear
+      animate tracked-y-shaft.rotation 0 -> 2 from 12f to 17f ease linear
+      animate tracked-y-shaft.x 125.3222 -> 146.6431 from 17f to 22f ease linear
+      animate tracked-y-shaft.y 124.0494 -> 122.0752 from 17f to 22f ease linear
+      animate tracked-y-shaft.rotation 2 -> 4 from 17f to 22f ease linear
+      animate tracked-y-shaft.x 146.6431 -> 167.9636 from 22f to 27f ease linear
+      animate tracked-y-shaft.y 122.0752 -> 120.0772 from 22f to 27f ease linear
+      animate tracked-y-shaft.rotation 4 -> 6 from 22f to 27f ease linear
+      animate tracked-y-shaft.x 167.9636 -> 189.2844 from 27f to 32f ease linear
+      animate tracked-y-shaft.y 120.0772 -> 118.0555 from 27f to 32f ease linear
+      animate tracked-y-shaft.rotation 6 -> 8 from 27f to 32f ease linear
+      animate tracked-y-shaft.x 189.2844 -> 210.6063 from 32f to 37f ease linear
+      animate tracked-y-shaft.y 118.0555 -> 116.0102 from 32f to 37f ease linear
+      animate tracked-y-shaft.rotation 8 -> 10 from 32f to 37f ease linear
+      animate tracked-y-shaft.x 210.6063 -> 231.9302 from 37f to 42f ease linear
+      animate tracked-y-shaft.y 116.0102 -> 113.9412 from 37f to 42f ease linear
+      animate tracked-y-shaft.rotation 10 -> 12 from 37f to 42f ease linear
+      animate tracked-y-shaft.x 231.9302 -> 253.257 from 42f to 47f ease linear
+      animate tracked-y-shaft.y 113.9412 -> 111.8486 from 42f to 47f ease linear
+      animate tracked-y-shaft.rotation 12 -> 14 from 42f to 47f ease linear
+      animate tracked-y-shaft.x 253.257 -> 274.5874 from 47f to 52f ease linear
+      animate tracked-y-shaft.y 111.8486 -> 109.7326 from 47f to 52f ease linear
+      animate tracked-y-shaft.rotation 14 -> 16 from 47f to 52f ease linear
+      animate tracked-y-shaft.x 274.5874 -> 295.9223 from 52f to 57f ease linear
+      animate tracked-y-shaft.y 109.7326 -> 107.5933 from 52f to 57f ease linear
+      animate tracked-y-shaft.rotation 16 -> 18 from 52f to 57f ease linear
+      animate tracked-y-shaft.x 295.9223 -> 317.2624 from 57f to 62f ease linear
+      animate tracked-y-shaft.y 107.5933 -> 105.4309 from 57f to 62f ease linear
+      animate tracked-y-shaft.rotation 18 -> 20 from 57f to 62f ease linear
+      animate tracked-y-shaft.x 317.2624 -> 338.6086 from 62f to 67f ease linear
+      animate tracked-y-shaft.y 105.4309 -> 103.2455 from 62f to 67f ease linear
+      animate tracked-y-shaft.rotation 20 -> 22 from 62f to 67f ease linear
+      animate tracked-y-shaft.x 338.6086 -> 359.9616 from 67f to 72f ease linear
+      animate tracked-y-shaft.y 103.2455 -> 101.0375 from 67f to 72f ease linear
+      animate tracked-y-shaft.rotation 22 -> 24 from 67f to 72f ease linear
+      animate tracked-y-shaft.x 359.9616 -> 381.3224 from 72f to 77f ease linear
+      animate tracked-y-shaft.y 101.0375 -> 98.807 from 72f to 77f ease linear
+      animate tracked-y-shaft.rotation 24 -> 26 from 72f to 77f ease linear
+      animate tracked-y-shaft.x 381.3224 -> 402.6915 from 77f to 82f ease linear
+      animate tracked-y-shaft.y 98.807 -> 96.5543 from 77f to 82f ease linear
+      animate tracked-y-shaft.rotation 26 -> 28 from 77f to 82f ease linear
+      animate tracked-y-shaft.x 402.6915 -> 424.0699 from 82f to 87f ease linear
+      animate tracked-y-shaft.y 96.5543 -> 94.2797 from 82f to 87f ease linear
+      animate tracked-y-shaft.rotation 28 -> 30 from 82f to 87f ease linear
+      animate tracked-y-shaft.x 424.0699 -> 445.4582 from 87f to 92f ease linear
+      animate tracked-y-shaft.y 94.2797 -> 91.9837 from 87f to 92f ease linear
+      animate tracked-y-shaft.rotation 30 -> 32 from 87f to 92f ease linear
+      animate tracked-y-shaft.x 445.4582 -> 466.8572 from 92f to 97f ease linear
+      animate tracked-y-shaft.y 91.9837 -> 89.6664 from 92f to 97f ease linear
+      animate tracked-y-shaft.rotation 32 -> 34 from 92f to 97f ease linear
+      animate tracked-y-shaft.x 466.8572 -> 488.2677 from 97f to 102f ease linear
+      animate tracked-y-shaft.y 89.6664 -> 87.3284 from 97f to 102f ease linear
+      animate tracked-y-shaft.rotation 34 -> 36 from 97f to 102f ease linear
+      animate tracked-y-shaft.x 488.2677 -> 509.6903 from 102f to 107f ease linear
+      animate tracked-y-shaft.y 87.3284 -> 84.97 from 102f to 107f ease linear
+      animate tracked-y-shaft.rotation 36 -> 38 from 102f to 107f ease linear
+      animate tracked-y-shaft.x 509.6903 -> 531.1258 from 107f to 112f ease linear
+      animate tracked-y-shaft.y 84.97 -> 82.5917 from 107f to 112f ease linear
+      animate tracked-y-shaft.rotation 38 -> 40 from 107f to 112f ease linear
+      animate tracked-y-shaft.x 531.1258 -> 552.5748 from 112f to 117f ease linear
+      animate tracked-y-shaft.y 82.5917 -> 80.1939 from 112f to 117f ease linear
+      animate tracked-y-shaft.rotation 40 -> 42 from 112f to 117f ease linear
+      animate tracked-y-shaft.x 552.5748 -> 574.038 from 117f to 122f ease linear
+      animate tracked-y-shaft.y 80.1939 -> 77.7771 from 117f to 122f ease linear
+      animate tracked-y-shaft.rotation 42 -> 44 from 117f to 122f ease linear
+      animate tracked-y-shaft.x 574.038 -> 595.5161 from 122f to 127f ease linear
+      animate tracked-y-shaft.y 77.7771 -> 75.3419 from 122f to 127f ease linear
+      animate tracked-y-shaft.rotation 44 -> 46 from 122f to 127f ease linear
+      animate tracked-y-shaft.x 595.5161 -> 617.0097 from 127f to 132f ease linear
+      animate tracked-y-shaft.y 75.3419 -> 72.8887 from 127f to 132f ease linear
+      animate tracked-y-shaft.rotation 46 -> 48 from 127f to 132f ease linear
+      animate tracked-y-tip.x 104.37 -> 124.975 from 12f to 17f ease linear
+      animate tracked-y-tip.y 162.05 -> 160.1403 from 12f to 17f ease linear
+      animate tracked-y-tip.rotation 0 -> 2 from 12f to 17f ease linear
+      animate tracked-y-tip.x 124.975 -> 145.5777 from 17f to 22f ease linear
+      animate tracked-y-tip.y 160.1403 -> 158.1819 from 17f to 22f ease linear
+      animate tracked-y-tip.rotation 2 -> 4 from 17f to 22f ease linear
+      animate tracked-y-tip.x 145.5777 -> 166.1798 from 22f to 27f ease linear
+      animate tracked-y-tip.y 158.1819 -> 156.1747 from 22f to 27f ease linear
+      animate tracked-y-tip.rotation 4 -> 6 from 22f to 27f ease linear
+      animate tracked-y-tip.x 166.1798 -> 186.7829 from 27f to 32f ease linear
+      animate tracked-y-tip.y 156.1747 -> 154.1187 from 27f to 32f ease linear
+      animate tracked-y-tip.rotation 6 -> 8 from 27f to 32f ease linear
+      animate tracked-y-tip.x 186.7829 -> 207.3889 from 32f to 37f ease linear
+      animate tracked-y-tip.y 154.1187 -> 152.014 from 32f to 37f ease linear
+      animate tracked-y-tip.rotation 8 -> 10 from 32f to 37f ease linear
+      animate tracked-y-tip.x 207.3889 -> 227.9994 from 37f to 42f ease linear
+      animate tracked-y-tip.y 152.014 -> 149.8608 from 37f to 42f ease linear
+      animate tracked-y-tip.rotation 10 -> 12 from 37f to 42f ease linear
+      animate tracked-y-tip.x 227.9994 -> 248.6161 from 42f to 47f ease linear
+      animate tracked-y-tip.y 149.8608 -> 147.6591 from 42f to 47f ease linear
+      animate tracked-y-tip.rotation 12 -> 14 from 42f to 47f ease linear
+      animate tracked-y-tip.x 248.6161 -> 269.2407 from 47f to 52f ease linear
+      animate tracked-y-tip.y 147.6591 -> 145.4092 from 47f to 52f ease linear
+      animate tracked-y-tip.rotation 14 -> 16 from 47f to 52f ease linear
+      animate tracked-y-tip.x 269.2407 -> 289.8748 from 52f to 57f ease linear
+      animate tracked-y-tip.y 145.4092 -> 143.1115 from 52f to 57f ease linear
+      animate tracked-y-tip.rotation 16 -> 18 from 52f to 57f ease linear
+      animate tracked-y-tip.x 289.8748 -> 310.5202 from 57f to 62f ease linear
+      animate tracked-y-tip.y 143.1115 -> 140.7664 from 57f to 62f ease linear
+      animate tracked-y-tip.rotation 18 -> 20 from 57f to 62f ease linear
+      animate tracked-y-tip.x 310.5202 -> 331.1784 from 62f to 67f ease linear
+      animate tracked-y-tip.y 140.7664 -> 138.3741 from 62f to 67f ease linear
+      animate tracked-y-tip.rotation 20 -> 22 from 62f to 67f ease linear
+      animate tracked-y-tip.x 331.1784 -> 351.8511 from 67f to 72f ease linear
+      animate tracked-y-tip.y 138.3741 -> 135.9353 from 67f to 72f ease linear
+      animate tracked-y-tip.rotation 22 -> 24 from 67f to 72f ease linear
+      animate tracked-y-tip.x 351.8511 -> 372.54 from 72f to 77f ease linear
+      animate tracked-y-tip.y 135.9353 -> 133.4504 from 72f to 77f ease linear
+      animate tracked-y-tip.rotation 24 -> 26 from 72f to 77f ease linear
+      animate tracked-y-tip.x 372.54 -> 393.2465 from 77f to 82f ease linear
+      animate tracked-y-tip.y 133.4504 -> 130.9201 from 77f to 82f ease linear
+      animate tracked-y-tip.rotation 26 -> 28 from 77f to 82f ease linear
+      animate tracked-y-tip.x 393.2465 -> 413.9724 from 82f to 87f ease linear
+      animate tracked-y-tip.y 130.9201 -> 128.3449 from 82f to 87f ease linear
+      animate tracked-y-tip.rotation 28 -> 30 from 82f to 87f ease linear
+      animate tracked-y-tip.x 413.9724 -> 434.7191 from 87f to 92f ease linear
+      animate tracked-y-tip.y 128.3449 -> 125.7256 from 87f to 92f ease linear
+      animate tracked-y-tip.rotation 30 -> 32 from 87f to 92f ease linear
+      animate tracked-y-tip.x 434.7191 -> 455.4882 from 92f to 97f ease linear
+      animate tracked-y-tip.y 125.7256 -> 123.063 from 92f to 97f ease linear
+      animate tracked-y-tip.rotation 32 -> 34 from 92f to 97f ease linear
+      animate tracked-y-tip.x 455.4882 -> 476.2812 from 97f to 102f ease linear
+      animate tracked-y-tip.y 123.063 -> 120.3578 from 97f to 102f ease linear
+      animate tracked-y-tip.rotation 34 -> 36 from 97f to 102f ease linear
+      animate tracked-y-tip.x 476.2812 -> 497.0995 from 102f to 107f ease linear
+      animate tracked-y-tip.y 120.3578 -> 117.6109 from 102f to 107f ease linear
+      animate tracked-y-tip.rotation 36 -> 38 from 102f to 107f ease linear
+      animate tracked-y-tip.x 497.0995 -> 517.9446 from 107f to 112f ease linear
+      animate tracked-y-tip.y 117.6109 -> 114.8232 from 107f to 112f ease linear
+      animate tracked-y-tip.rotation 38 -> 40 from 107f to 112f ease linear
+      animate tracked-y-tip.x 517.9446 -> 538.8179 from 112f to 117f ease linear
+      animate tracked-y-tip.y 114.8232 -> 111.9957 from 112f to 117f ease linear
+      animate tracked-y-tip.rotation 40 -> 42 from 112f to 117f ease linear
+      animate tracked-y-tip.x 538.8179 -> 559.7207 from 117f to 122f ease linear
+      animate tracked-y-tip.y 111.9957 -> 109.1294 from 117f to 122f ease linear
+      animate tracked-y-tip.rotation 42 -> 44 from 117f to 122f ease linear
+      animate tracked-y-tip.x 559.7207 -> 580.6545 from 122f to 127f ease linear
+      animate tracked-y-tip.y 109.1294 -> 106.2253 from 122f to 127f ease linear
+      animate tracked-y-tip.rotation 44 -> 46 from 122f to 127f ease linear
+      animate tracked-y-tip.x 580.6545 -> 601.6205 from 127f to 132f ease linear
+      animate tracked-y-tip.y 106.2253 -> 103.2846 from 127f to 132f ease linear
+      animate tracked-y-tip.rotation 46 -> 48 from 127f to 132f ease linear
+      animate tracked-z-shaft.x 104 -> 126.0559 from 12f to 17f ease linear
+      animate tracked-z-shaft.y 122.1 -> 120.7985 from 12f to 17f ease linear
+      animate tracked-z-shaft.rotation 0 -> 2 from 12f to 17f ease linear
+      animate tracked-z-shaft.x 126.0559 -> 148.0874 from 17f to 22f ease linear
+      animate tracked-z-shaft.y 120.7985 -> 119.4985 from 17f to 22f ease linear
+      animate tracked-z-shaft.rotation 2 -> 4 from 17f to 22f ease linear
+      animate tracked-z-shaft.x 148.0874 -> 170.0944 from 22f to 27f ease linear
+      animate tracked-z-shaft.y 119.4985 -> 118.1992 from 22f to 27f ease linear
+      animate tracked-z-shaft.rotation 4 -> 6 from 22f to 27f ease linear
+      animate tracked-z-shaft.x 170.0944 -> 192.0769 from 27f to 32f ease linear
+      animate tracked-z-shaft.y 118.1992 -> 116.8997 from 27f to 32f ease linear
+      animate tracked-z-shaft.rotation 6 -> 8 from 27f to 32f ease linear
+      animate tracked-z-shaft.x 192.0769 -> 214.0351 from 32f to 37f ease linear
+      animate tracked-z-shaft.y 116.8997 -> 115.5991 from 32f to 37f ease linear
+      animate tracked-z-shaft.rotation 8 -> 10 from 32f to 37f ease linear
+      animate tracked-z-shaft.x 214.0351 -> 235.9688 from 37f to 42f ease linear
+      animate tracked-z-shaft.y 115.5991 -> 114.2967 from 37f to 42f ease linear
+      animate tracked-z-shaft.rotation 10 -> 12 from 37f to 42f ease linear
+      animate tracked-z-shaft.x 235.9688 -> 257.8783 from 42f to 47f ease linear
+      animate tracked-z-shaft.y 114.2967 -> 112.9915 from 42f to 47f ease linear
+      animate tracked-z-shaft.rotation 12 -> 14 from 42f to 47f ease linear
+      animate tracked-z-shaft.x 257.8783 -> 279.7635 from 47f to 52f ease linear
+      animate tracked-z-shaft.y 112.9915 -> 111.6828 from 47f to 52f ease linear
+      animate tracked-z-shaft.rotation 14 -> 16 from 47f to 52f ease linear
+      animate tracked-z-shaft.x 279.7635 -> 301.6247 from 52f to 57f ease linear
+      animate tracked-z-shaft.y 111.6828 -> 110.3696 from 52f to 57f ease linear
+      animate tracked-z-shaft.rotation 16 -> 18 from 52f to 57f ease linear
+      animate tracked-z-shaft.x 301.6247 -> 323.462 from 57f to 62f ease linear
+      animate tracked-z-shaft.y 110.3696 -> 109.0512 from 57f to 62f ease linear
+      animate tracked-z-shaft.rotation 18 -> 20 from 57f to 62f ease linear
+      animate tracked-z-shaft.x 323.462 -> 345.2756 from 62f to 67f ease linear
+      animate tracked-z-shaft.y 109.0512 -> 107.7266 from 62f to 67f ease linear
+      animate tracked-z-shaft.rotation 20 -> 22 from 62f to 67f ease linear
+      animate tracked-z-shaft.x 345.2756 -> 367.0658 from 67f to 72f ease linear
+      animate tracked-z-shaft.y 107.7266 -> 106.3952 from 67f to 72f ease linear
+      animate tracked-z-shaft.rotation 22 -> 24 from 67f to 72f ease linear
+      animate tracked-z-shaft.x 367.0658 -> 388.8327 from 72f to 77f ease linear
+      animate tracked-z-shaft.y 106.3952 -> 105.056 from 72f to 77f ease linear
+      animate tracked-z-shaft.rotation 24 -> 26 from 72f to 77f ease linear
+      animate tracked-z-shaft.x 388.8327 -> 410.5768 from 77f to 82f ease linear
+      animate tracked-z-shaft.y 105.056 -> 103.7083 from 77f to 82f ease linear
+      animate tracked-z-shaft.rotation 26 -> 28 from 77f to 82f ease linear
+      animate tracked-z-shaft.x 410.5768 -> 432.2982 from 82f to 87f ease linear
+      animate tracked-z-shaft.y 103.7083 -> 102.3513 from 82f to 87f ease linear
+      animate tracked-z-shaft.rotation 28 -> 30 from 82f to 87f ease linear
+      animate tracked-z-shaft.x 432.2982 -> 453.9973 from 87f to 92f ease linear
+      animate tracked-z-shaft.y 102.3513 -> 100.9841 from 87f to 92f ease linear
+      animate tracked-z-shaft.rotation 30 -> 32 from 87f to 92f ease linear
+      animate tracked-z-shaft.x 453.9973 -> 475.6746 from 92f to 97f ease linear
+      animate tracked-z-shaft.y 100.9841 -> 99.6061 from 92f to 97f ease linear
+      animate tracked-z-shaft.rotation 32 -> 34 from 92f to 97f ease linear
+      animate tracked-z-shaft.x 475.6746 -> 497.3303 from 97f to 102f ease linear
+      animate tracked-z-shaft.y 99.6061 -> 98.2164 from 97f to 102f ease linear
+      animate tracked-z-shaft.rotation 34 -> 36 from 97f to 102f ease linear
+      animate tracked-z-shaft.x 497.3303 -> 518.965 from 102f to 107f ease linear
+      animate tracked-z-shaft.y 98.2164 -> 96.8143 from 102f to 107f ease linear
+      animate tracked-z-shaft.rotation 36 -> 38 from 102f to 107f ease linear
+      animate tracked-z-shaft.x 518.965 -> 540.579 from 107f to 112f ease linear
+      animate tracked-z-shaft.y 96.8143 -> 95.3991 from 107f to 112f ease linear
+      animate tracked-z-shaft.rotation 38 -> 40 from 107f to 112f ease linear
+      animate tracked-z-shaft.x 540.579 -> 562.1728 from 112f to 117f ease linear
+      animate tracked-z-shaft.y 95.3991 -> 93.9701 from 112f to 117f ease linear
+      animate tracked-z-shaft.rotation 40 -> 42 from 112f to 117f ease linear
+      animate tracked-z-shaft.x 562.1728 -> 583.747 from 117f to 122f ease linear
+      animate tracked-z-shaft.y 93.9701 -> 92.5266 from 117f to 122f ease linear
+      animate tracked-z-shaft.rotation 42 -> 44 from 117f to 122f ease linear
+      animate tracked-z-shaft.x 583.747 -> 605.302 from 122f to 127f ease linear
+      animate tracked-z-shaft.y 92.5266 -> 91.0678 from 122f to 127f ease linear
+      animate tracked-z-shaft.rotation 44 -> 46 from 122f to 127f ease linear
+      animate tracked-z-shaft.x 605.302 -> 626.8384 from 127f to 132f ease linear
+      animate tracked-z-shaft.y 91.0678 -> 89.5932 from 127f to 132f ease linear
+      animate tracked-z-shaft.rotation 46 -> 48 from 127f to 132f ease linear
+      animate tracked-z-tip.x 141.21 -> 163.3127 from 12f to 17f ease linear
+      animate tracked-z-tip.y 119.43 -> 118.8661 from 12f to 17f ease linear
+      animate tracked-z-tip.rotation 0 -> 2 from 12f to 17f ease linear
+      animate tracked-z-tip.x 163.3127 -> 185.3652 from 17f to 22f ease linear
+      animate tracked-z-tip.y 118.8661 -> 118.3049 from 17f to 22f ease linear
+      animate tracked-z-tip.rotation 2 -> 4 from 17f to 22f ease linear
+      animate tracked-z-tip.x 185.3652 -> 207.3675 from 22f to 27f ease linear
+      animate tracked-z-tip.y 118.3049 -> 117.7446 from 22f to 27f ease linear
+      animate tracked-z-tip.rotation 4 -> 6 from 22f to 27f ease linear
+      animate tracked-z-tip.x 207.3675 -> 229.3195 from 27f to 32f ease linear
+      animate tracked-z-tip.y 117.7446 -> 117.1835 from 27f to 32f ease linear
+      animate tracked-z-tip.rotation 6 -> 8 from 27f to 32f ease linear
+      animate tracked-z-tip.x 229.3195 -> 251.2214 from 32f to 37f ease linear
+      animate tracked-z-tip.y 117.1835 -> 116.6199 from 32f to 37f ease linear
+      animate tracked-z-tip.rotation 8 -> 10 from 32f to 37f ease linear
+      animate tracked-z-tip.x 251.2214 -> 273.0732 from 37f to 42f ease linear
+      animate tracked-z-tip.y 116.6199 -> 116.052 from 37f to 42f ease linear
+      animate tracked-z-tip.rotation 10 -> 12 from 37f to 42f ease linear
+      animate tracked-z-tip.x 273.0732 -> 294.875 from 42f to 47f ease linear
+      animate tracked-z-tip.y 116.052 -> 115.4781 from 42f to 47f ease linear
+      animate tracked-z-tip.rotation 12 -> 14 from 42f to 47f ease linear
+      animate tracked-z-tip.x 294.875 -> 316.6273 from 47f to 52f ease linear
+      animate tracked-z-tip.y 115.4781 -> 114.8963 from 47f to 52f ease linear
+      animate tracked-z-tip.rotation 14 -> 16 from 47f to 52f ease linear
+      animate tracked-z-tip.x 316.6273 -> 338.3302 from 52f to 57f ease linear
+      animate tracked-z-tip.y 114.8963 -> 114.3051 from 52f to 57f ease linear
+      animate tracked-z-tip.rotation 16 -> 18 from 52f to 57f ease linear
+      animate tracked-z-tip.x 338.3302 -> 359.9841 from 57f to 62f ease linear
+      animate tracked-z-tip.y 114.3051 -> 113.7026 from 57f to 62f ease linear
+      animate tracked-z-tip.rotation 18 -> 20 from 57f to 62f ease linear
+      animate tracked-z-tip.x 359.9841 -> 381.5894 from 62f to 67f ease linear
+      animate tracked-z-tip.y 113.7026 -> 113.0872 from 62f to 67f ease linear
+      animate tracked-z-tip.rotation 20 -> 22 from 62f to 67f ease linear
+      animate tracked-z-tip.x 381.5894 -> 403.1467 from 67f to 72f ease linear
+      animate tracked-z-tip.y 113.0872 -> 112.4572 from 67f to 72f ease linear
+      animate tracked-z-tip.rotation 22 -> 24 from 67f to 72f ease linear
+      animate tracked-z-tip.x 403.1467 -> 424.6564 from 72f to 77f ease linear
+      animate tracked-z-tip.y 112.4572 -> 111.8109 from 72f to 77f ease linear
+      animate tracked-z-tip.rotation 24 -> 26 from 72f to 77f ease linear
+      animate tracked-z-tip.x 424.6564 -> 446.1192 from 77f to 82f ease linear
+      animate tracked-z-tip.y 111.8109 -> 111.1467 from 77f to 82f ease linear
+      animate tracked-z-tip.rotation 26 -> 28 from 77f to 82f ease linear
+      animate tracked-z-tip.x 446.1192 -> 467.5357 from 82f to 87f ease linear
+      animate tracked-z-tip.y 111.1467 -> 110.4628 from 82f to 87f ease linear
+      animate tracked-z-tip.rotation 28 -> 30 from 82f to 87f ease linear
+      animate tracked-z-tip.x 467.5357 -> 488.9066 from 87f to 92f ease linear
+      animate tracked-z-tip.y 110.4628 -> 109.7579 from 87f to 92f ease linear
+      animate tracked-z-tip.rotation 30 -> 32 from 87f to 92f ease linear
+      animate tracked-z-tip.x 488.9066 -> 510.2327 from 92f to 97f ease linear
+      animate tracked-z-tip.y 109.7579 -> 109.0302 from 92f to 97f ease linear
+      animate tracked-z-tip.rotation 32 -> 34 from 92f to 97f ease linear
+      animate tracked-z-tip.x 510.2327 -> 531.5148 from 97f to 102f ease linear
+      animate tracked-z-tip.y 109.0302 -> 108.2782 from 97f to 102f ease linear
+      animate tracked-z-tip.rotation 34 -> 36 from 97f to 102f ease linear
+      animate tracked-z-tip.x 531.5148 -> 552.7537 from 102f to 107f ease linear
+      animate tracked-z-tip.y 108.2782 -> 107.5003 from 102f to 107f ease linear
+      animate tracked-z-tip.rotation 36 -> 38 from 102f to 107f ease linear
+      animate tracked-z-tip.x 552.7537 -> 573.9505 from 107f to 112f ease linear
+      animate tracked-z-tip.y 107.5003 -> 106.6952 from 107f to 112f ease linear
+      animate tracked-z-tip.rotation 38 -> 40 from 107f to 112f ease linear
+      animate tracked-z-tip.x 573.9505 -> 595.1061 from 112f to 117f ease linear
+      animate tracked-z-tip.y 106.6952 -> 105.8613 from 112f to 117f ease linear
+      animate tracked-z-tip.rotation 40 -> 42 from 112f to 117f ease linear
+      animate tracked-z-tip.x 595.1061 -> 616.2215 from 117f to 122f ease linear
+      animate tracked-z-tip.y 105.8613 -> 104.9973 from 117f to 122f ease linear
+      animate tracked-z-tip.rotation 42 -> 44 from 117f to 122f ease linear
+      animate tracked-z-tip.x 616.2215 -> 637.2978 from 122f to 127f ease linear
+      animate tracked-z-tip.y 104.9973 -> 104.1016 from 122f to 127f ease linear
+      animate tracked-z-tip.rotation 44 -> 46 from 122f to 127f ease linear
+      animate tracked-z-tip.x 637.2978 -> 658.3361 from 127f to 132f ease linear
+      animate tracked-z-tip.y 104.1016 -> 103.1731 from 127f to 132f ease linear
+      animate tracked-z-tip.rotation 46 -> 48 from 127f to 132f ease linear
+      animate tracked-face-0.opacity 0 -> 1 from 0f to 12f ease out
+      animate tracked-face-1.opacity 0 -> 1 from 0f to 12f ease out
+      animate tracked-face-2.opacity 0 -> 1 from 0f to 12f ease out
+      animate tracked-x-shaft.opacity 0 -> 1 from 0f to 12f ease out
+      animate tracked-x-tip.opacity 0 -> 1 from 0f to 12f ease out
+      animate tracked-y-shaft.opacity 0 -> 1 from 0f to 12f ease out
+      animate tracked-y-tip.opacity 0 -> 1 from 0f to 12f ease out
+      animate tracked-z-shaft.opacity 0 -> 1 from 0f to 12f ease out
+      animate tracked-z-tip.opacity 0 -> 1 from 0f to 12f ease out
+      animate tracked-face-0.opacity 1 -> 0 from 132f to 144f ease in
+      animate tracked-face-1.opacity 1 -> 0 from 132f to 144f ease in
+      animate tracked-face-2.opacity 1 -> 0 from 132f to 144f ease in
+      animate tracked-x-shaft.opacity 1 -> 0 from 132f to 144f ease in
+      animate tracked-x-tip.opacity 1 -> 0 from 132f to 144f ease in
+      animate tracked-y-shaft.opacity 1 -> 0 from 132f to 144f ease in
+      animate tracked-y-tip.opacity 1 -> 0 from 132f to 144f ease in
+      animate tracked-z-shaft.opacity 1 -> 0 from 132f to 144f ease in
+      animate tracked-z-tip.opacity 1 -> 0 from 132f to 144f ease in
+      animate current.x 21 -> 549 from 12f to 132f ease linear
+      animate current.y 56 -> 8 from 12f to 132f ease linear
+      animate current.opacity 0 -> 1 from 0f to 12f ease out
+      animate current.opacity 1 -> 0 from 132f to 144f ease in
+      animate middle-face-0.opacity 0 -> 1 from 132f to 144f ease out
+      animate middle-face-1.opacity 0 -> 1 from 132f to 144f ease out
+      animate middle-face-2.opacity 0 -> 1 from 132f to 144f ease out
+      animate middle-x-shaft.opacity 0 -> 1 from 132f to 144f ease out
+      animate middle-x-tip.opacity 0 -> 1 from 132f to 144f ease out
+      animate middle-y-shaft.opacity 0 -> 1 from 132f to 144f ease out
+      animate middle-y-tip.opacity 0 -> 1 from 132f to 144f ease out
+      animate middle-z-shaft.opacity 0 -> 1 from 132f to 144f ease out
+      animate middle-z-tip.opacity 0 -> 1 from 132f to 144f ease out
+      animate text2.opacity 0 -> 1 from 132f to 144f ease out
+    }
+  }
+}

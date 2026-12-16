@@ -1,0 +1,77 @@
+crim 0.1
+
+deck "animated" {
+  slide figure "figure" {
+    scene {
+      canvas #ffffff size 520 240
+      arrow name line1 from 80 114 to 440 78 {
+        z 10
+        stroke #a6a6a6 1.6 solid
+        head none
+      }
+      ellipse name ellipse1 at 76 110 size 8 8 {
+        z 20
+        fill #2f528f
+        stroke transparent 0 solid
+      }
+      text name text1 at 35 121.5 size 90 37 {
+        z 30
+        content "\\(p_0\\)"
+        font "Georgia, Times New Roman, Pretendard, serif" 20 #2f528f center
+        valign middle
+        text-padding 0
+        stroke transparent 0 solid
+        fill transparent
+        math auto
+      }
+      ellipse name ellipse2 at 436 74 size 8 8 {
+        z 40
+        fill #2f528f
+        stroke transparent 0 solid
+      }
+      text name text2 at 395 85.5 size 90 37 {
+        z 50
+        content "\\(p_1\\)"
+        font "Georgia, Times New Roman, Pretendard, serif" 20 #2f528f center
+        valign middle
+        text-padding 0
+        stroke transparent 0 solid
+        fill transparent
+        math auto
+      }
+      ellipse name ellipse3 at 75 109 size 10 10 {
+        z 60
+        fill #c55a11
+        stroke transparent 0 solid
+      }
+      text name text3 at 18.5 69.5 size 123 37 {
+        z 70
+        content "\\(p(t)\\)"
+        font "Georgia, Times New Roman, Pretendard, serif" 20 #c55a11 center
+        valign middle
+        text-padding 0
+        stroke transparent 0 solid
+        fill transparent
+        math auto
+      }
+      text name text4 at 56 173.5 size 408 37 {
+        z 80
+        content "\\(p(t) = (1-t)p_0 + t p_1\\)"
+        font "Georgia, Times New Roman, Pretendard, serif" 20 #0c0c0c center
+        valign middle
+        text-padding 0
+        stroke transparent 0 solid
+        fill transparent
+        math auto
+      }
+    }
+    animate {
+      @fps 30
+      @range 0f 120f
+      animate ellipse3.x 75 -> 435 from 12f to 102f ease linear
+      animate ellipse3.y 109 -> 73 from 12f to 102f ease linear
+      animate text3.x 18.5 -> 378.5 from 12f to 102f ease linear
+      animate text3.y 69.5 -> 33.5 from 12f to 102f ease linear
+    }
+  }
+}

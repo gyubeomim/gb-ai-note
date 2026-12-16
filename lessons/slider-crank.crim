@@ -1,0 +1,127 @@
+crim 0.1
+deck "회전 운동을 직선 운동으로 바꾸려면?" {
+  interaction {
+    experience single
+    state number radius 45 range 20 60 end
+    bind parameter motionInput state radius
+    bind parameter text format "반지름 {0:.0f} mm" { state radius }
+    bind thumb x add 296 multiply 8.35 state radius
+    control slider adjust object radius-hit label "반지름 mm" state radius range 20 60 step 5 end
+    bind adjust value state radius
+    on change control adjust change { set radius event-value experiment enter 0 }
+    control button again object restart label "다시 보기" end
+    on repeat control again click { experiment enter 0 }
+    control button home object home label "설명으로 복귀" end
+    on return-guide control home click { set radius 45 experiment resume }
+  }
+  slide crank "회전 운동을 직선 운동으로 바꾸려면?" {
+    scene {
+      canvas #ffffff size 1360 1000
+      palette "alida-style" "alida-style" {
+        paper-source #ffffff
+        paper #ffffff
+        ink #0c0c0c
+        guide #a6a6a6
+        outline #3b3838
+        frame #2f528f
+        axr #ff0000
+        axg #00b050
+        axb #0070c0
+        face #d2d2d2
+        light #dbdbdb
+        shade #c2c2c2
+        initial #d0dcf0
+        sample #d4e0cc
+        result #fadecb
+        factor #a9c09a
+        plane #b4c7e7
+        plane_s #3b4a66
+        ray #5b7fce
+        navy #0b2a5b
+        orange #c55a11
+        red #c00000
+        yellow #fff2a8
+        arrow #bfbfbf
+      }
+      compact below 780 size 780 1424 {
+        move heading by -290 -20
+        move apparatus by 22 -49
+        move data by -636 472
+        move controls by -120 414
+        move buttons by -735 500
+      }
+      text name title at 263 36 size 834 76 { group heading z 0 fill transparent stroke transparent 0 solid content "Slider-crank mechanism" font "Georgia, Times New Roman, Pretendard, serif" 40 #3b3838 center font-weight 400 valign middle line-height 1.15 text-padding 0 paint textColor outline #3b3838 }
+      text name intro at 268 118 size 824 48 { group heading z 1 fill transparent stroke transparent 0 solid content "크랭크의 반지름과 피스톤의 이동 거리" font "Pretendard" 26 #3b3838 center font-weight 400 valign middle line-height 1.15 text-padding 0 opacity 0.80 paint textColor outline #3b3838 }
+      text name crank-label at 59 181 size 253 55 { group apparatus z 2 fill transparent stroke transparent 0 solid content "크랭크" font "Pretendard" 26 #2f528f center font-weight 400 valign middle line-height 1.15 text-padding 0 paint textColor frame #2f528f }
+      text name piston-label at 430 181 size 222 55 { group apparatus z 3 fill transparent stroke transparent 0 solid content "피스톤" font "Pretendard" 26 #c55a11 center font-weight 400 valign middle line-height 1.15 text-padding 0 paint textColor orange #c55a11 }
+      draw name axis at 42 383 size 650 0.01 { group apparatus z 4 fill transparent stroke #a6a6a6 1.4 solid paint stroke guide #a6a6a6 points 0 0, 1 0 stroke-dash 8 8 }
+      ellipse name orbit at 92.25 286.25 size 193.5 193.5 { group apparatus z 5 fill transparent stroke #a6a6a6 1.4 solid paint stroke guide #a6a6a6 stroke-dash 7 6 }
+      rect name top at 321.0 332.7 size 378 2.6 { group apparatus z 6 fill #a6a6a6 stroke transparent 0 solid paint fill guide #a6a6a6 radius 1 }
+      rect name bottom at 321.0 430.7 size 378 2.6 { group apparatus z 7 fill #a6a6a6 stroke transparent 0 solid paint fill guide #a6a6a6 radius 1 }
+      rect name piston at 547.75 340 size 78 86 { group apparatus z 8 fill #ffffff stroke #c55a11 2.6 solid paint fill paper #ffffff paint stroke orange #c55a11 radius 3 }
+      rect name arm at 189.0 379.0 size 96.75 8 { group apparatus z 9 fill #2f528f stroke transparent 0 solid paint fill frame #2f528f attach axle anchor 0.5 0.5 origin 189 383 pin 0 0.5 world radius 4 }
+      rect name rod at 285.75 380.5 size 301 5 { group apparatus z 10 fill #3b3838 stroke transparent 0 solid paint fill outline #3b3838 attach arm anchor 1 0.5 origin 285.75 383 pin 0 0.5 world radius 2 }
+      ellipse name axle at 179.0 373.0 size 20 20 { group apparatus z 11 fill #ffffff stroke #2f528f 3 solid paint fill paper #ffffff paint stroke frame #2f528f  }
+      ellipse name pin at 275.75 373.0 size 20 20 { group apparatus z 12 fill #ffffff stroke #2f528f 3 solid paint fill paper #ffffff paint stroke frame #2f528f attach arm anchor 1 0.5 origin 285.75 383 pin 0.5 0.5 world }
+      ellipse name end at 576.75 373.0 size 20 20 { group apparatus z 13 fill #ffffff stroke #c55a11 3 solid paint fill paper #ffffff paint stroke orange #c55a11 attach piston anchor 0.5 0.5 origin 586.75 383 pin 0.5 0.5 }
+      draw name zero at 92 734 size 586 0.01 { group apparatus z 14 fill transparent stroke #a6a6a6 1.4 solid paint stroke guide #a6a6a6 points 0 0, 1 0  }
+      draw name tick at 92 581 size 0.01 153 { group apparatus z 15 fill transparent stroke #a6a6a6 1.4 solid paint stroke guide #a6a6a6 points 0 0, 0 1  }
+      text name plot-label at 119 526 size 478 46 { group apparatus z 16 fill transparent stroke transparent 0 solid content "피스톤 변위 (mm)" font "Pretendard" 26 #3b3838 center font-weight 400 valign middle line-height 1.15 text-padding 0 paint textColor outline #3b3838 }
+      text name zero-text at 42 711 size 42 43 { group apparatus z 17 fill transparent stroke transparent 0 solid content "0" font "Pretendard" 26 #3b3838 center font-weight 400 valign middle line-height 1.15 text-padding 0 opacity 0.80 paint textColor outline #3b3838 }
+      text name max-text at 8 562 size 76 43 { group apparatus z 18 fill transparent stroke transparent 0 solid content "120" font "Pretendard" 26 #3b3838 center font-weight 400 valign middle line-height 1.15 text-padding 0 opacity 0.80 paint textColor outline #3b3838 }
+      text name sec-text at 567 741 size 112 43 { group apparatus z 19 fill transparent stroke transparent 0 solid content "8 s" font "Pretendard" 26 #3b3838 right font-weight 400 valign middle line-height 1.15 text-padding 0 opacity 0.80 paint textColor outline #3b3838 }
+      draw name graph at 92 584 size 586 150 { group apparatus z 20 fill transparent stroke #c55a11 2.6 solid paint stroke orange #c55a11 points 0 0, 1 1  }
+      ellipse name cursor at 86.0 616.0 size 12 12 { group apparatus z 21 fill #c55a11 stroke transparent 0 solid paint fill orange #c55a11  }
+      text name row-r at 754 286 size 290 50 { group data z 23 fill transparent stroke transparent 0 solid content "크랭크 반지름" font "Pretendard" 26 #3b3838 left font-weight 400 valign middle line-height 1.15 text-padding 0 opacity 0.80 paint textColor outline #3b3838 }
+      text name r at 1037 286 size 260 50 { group data z 24 fill transparent stroke transparent 0 solid content "45 mm" font "Pretendard" 26 #3b3838 right font-weight 400 valign middle line-height 1.15 text-padding 0 paint textColor outline #3b3838 }
+      text name row-l at 754 349 size 290 50 { group data z 25 fill transparent stroke transparent 0 solid content "연결봉 길이" font "Pretendard" 26 #3b3838 left font-weight 400 valign middle line-height 1.15 text-padding 0 opacity 0.80 paint textColor outline #3b3838 }
+      text name l at 1037 349 size 260 50 { group data z 26 fill transparent stroke transparent 0 solid content "140 mm" font "Pretendard" 26 #3b3838 right font-weight 400 valign middle line-height 1.15 text-padding 0 paint textColor outline #3b3838 }
+      text name row-s at 754 412 size 290 50 { group data z 27 fill transparent stroke transparent 0 solid content "현재 변위" font "Pretendard" 26 #3b3838 left font-weight 400 valign middle line-height 1.15 text-padding 0 opacity 0.80 paint textColor outline #3b3838 }
+      text name s at 1037 412 size 260 50 { group data z 28 fill transparent stroke transparent 0 solid content "90.0 mm" font "Pretendard" 29 #c55a11 right font-weight 400 valign middle line-height 1.15 text-padding 0 paint textColor orange #c55a11 }
+      text name row-stroke-text at 754 475 size 290 50 { group data z 29 fill transparent stroke transparent 0 solid content "이동 범위" font "Pretendard" 26 #3b3838 left font-weight 400 valign middle line-height 1.15 text-padding 0 opacity 0.80 paint textColor outline #3b3838 }
+      text name stroke-text at 1037 475 size 260 50 { group data z 30 fill transparent stroke transparent 0 solid content "90 mm" font "Pretendard" 26 #3b3838 right font-weight 400 valign middle line-height 1.15 text-padding 0 paint textColor outline #3b3838 }
+      rect name rule at 754 548 size 543 1.4 { group data z 31 fill #dbdbdb stroke transparent 0 solid paint fill light #dbdbdb  }
+      text name formula at 754 562 size 543 59 { group data z 32 fill transparent stroke transparent 0 solid content "이동 범위 = 2 × 반지름" font "Pretendard" 29 #3b3838 left font-weight 400 valign middle line-height 1.15 text-padding 0 paint textColor outline #3b3838 }
+      text name note at 754 629 size 562 46 { group data z 33 fill transparent stroke transparent 0 solid content "피스톤이 맨 왼쪽에 있을 때를 기준으로 한다." font "Pretendard" 26 #3b3838 left font-weight 400 valign middle line-height 1.15 text-padding 0 opacity 0.80 paint textColor outline #3b3838 }
+      text name time-caption at 754 702 size 232 44 { group data z 34 fill transparent stroke transparent 0 solid content "경과 시간" font "Pretendard" 26 #3b3838 left font-weight 400 valign middle line-height 1.15 text-padding 0 opacity 0.80 paint textColor outline #3b3838 }
+      text name timer at 1050 702 size 247 44 { group data z 35 fill transparent stroke transparent 0 solid content "0.00 s" font "Pretendard" 26 #3b3838 right font-weight 400 valign middle line-height 1.15 text-padding 0 opacity 0.80 paint textColor outline #3b3838 }
+      rect name scale at 754 766 size 543 2 { group data z 36 fill #dbdbdb stroke transparent 0 solid paint fill light #dbdbdb  }
+      rect name elapsed at 754 766 size 0.01 2 { group data z 37 fill #2f528f stroke transparent 0 solid paint fill frame #2f528f  }
+      text name parameter at 128 842 size 238 60 { group controls z 38 fill transparent stroke transparent 0 solid content "반지름 45 mm" font "Pretendard" 26 #2f528f right font-weight 400 valign middle line-height 1.15 text-padding 0 paint textColor frame #2f528f }
+      text name min-label at 376 842 size 74 60 { group controls z 39 fill transparent stroke transparent 0 solid content "20" font "Pretendard" 26 #3b3838 center font-weight 400 valign middle line-height 1.15 text-padding 0 opacity 0.80 paint textColor outline #3b3838 }
+      text name max-label at 825 842 size 66 60 { group controls z 40 fill transparent stroke transparent 0 solid content "60" font "Pretendard" 26 #3b3838 center font-weight 400 valign middle line-height 1.15 text-padding 0 opacity 0.80 paint textColor outline #3b3838 }
+      rect name track at 474 870.5 size 334 3 { group controls z 41 fill #c2c2c2 stroke transparent 0 solid paint fill shade #c2c2c2 radius 1.5 }
+      ellipse name thumb at 671.75 861 size 22 22 { group controls z 42 fill #2f528f stroke transparent 0 solid paint fill frame #2f528f  }
+      rect name radius-hit at 463 836 size 356 72 { group controls z 43 fill transparent stroke transparent 0 solid  }
+      rect name restart at 944 842 size 149 60 { group buttons z 44 fill transparent stroke #c2c2c2 1.4 solid paint stroke shade #c2c2c2 radius 6 }
+      text name restart-label at 944 842 size 149 60 { group buttons z 45 fill transparent stroke transparent 0 solid content "다시 보기" font "Pretendard" 26 #3b3838 center font-weight 400 valign middle line-height 1.15 text-padding 0 paint textColor outline #3b3838 }
+      rect name home at 1112 842 size 193 60 { group buttons z 46 fill transparent stroke #c2c2c2 1.4 solid paint stroke shade #c2c2c2 radius 6 }
+      text name home-label at 1112 842 size 193 60 { group buttons z 47 fill transparent stroke transparent 0 solid content "설명으로 복귀" font "Pretendard" 26 #3b3838 center font-weight 400 valign middle line-height 1.15 text-padding 0 paint textColor outline #3b3838 }
+    }
+    animate {
+      @fps 30
+      @range 0f 240f
+      motion demo from 0f to 240f {
+        slider-crank radius-mm 45 rod-mm 140 rpm 15 input parameter
+        follow orbit.width stroke scale 2.15 offset 0
+        follow orbit.height stroke scale 2.15 offset 0
+        follow orbit.x radius scale -2.15 offset 189
+        follow orbit.y radius scale -2.15 offset 383
+        follow piston.x position scale 2.15 offset 150
+        follow arm.width radius scale 2.15 offset 0
+        follow arm.rotation angle scale 1 offset 0
+        follow rod.width rod scale 2.15 offset 0
+        follow rod.rotation rodAngle scale 1 offset 0
+        trace graph time travel scale 73.25 -1.25 offset 92 734
+        follow cursor.x time scale 73.25 offset 86
+        follow cursor.y travel scale -1.25 offset 728
+        readout r radius scale 1 digits 0 suffix " mm"
+        readout l rod scale 1 digits 0 suffix " mm"
+        readout s travel scale 1 digits 1 suffix " mm"
+        readout stroke-text stroke scale 1 digits 0 suffix " mm"
+        readout timer time scale 1 digits 2 suffix " s"
+        follow elapsed.width time scale 67.875 offset 0.01
+      }
+    }
+  }
+}

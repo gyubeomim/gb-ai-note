@@ -1,0 +1,2091 @@
+crim 0.1
+deck "행렬을 움직여 이해하기 · MathBook × Crimate" {
+  lecturer { name "Cream" anchor bottom-left size 120 margin 72 accent #087f8c mode bubble bubble-width 1580 font-size 28 }
+  interaction {
+    experience deck
+    state bool introRunning false  end
+    state string introStatus "재생하면 기저와 점이 함께 이동합니다"  end
+    state number shearK 0 range -1 1 end
+    state bool showOriginal true  end
+    state number scaleX 1 range 0.5 2 end
+    state number scaleY 1 range -1 2 end
+    state enum answer "none" choices "none" "different" "same" "origin" end
+    state bool quizRunning false  end
+    state bool quizDone false  end
+    derive shearAbs choose less-than state shearK 0 { case "true" subtract 0 state shearK fallback state shearK }
+    derive scaleAbsY choose less-than state scaleY 0 { case "true" subtract 0 state scaleY fallback state scaleY }
+    derive det multiply state scaleX state scaleY
+    derive area choose less-than derived det 0 { case "true" subtract 0 derived det fallback derived det }
+    derive orientation choose equal state scaleY 0 { case "true" "선으로 축소" fallback choose less-than state scaleY 0 { case "true" "방향 반전" fallback "방향 유지" } }
+    derive quizFeedback choose state answer { case "none" "답을 고르고 두 점의 이동을 확인하세요." case "different" "y 좌표는 0이 됩니다. x 좌표를 비교해 보세요." case "origin" "x 좌표 1은 그대로 남습니다." case "same" choose state quizDone { case "true" "두 점이 겹칩니다. 원래 y 값은 복원할 수 없습니다." fallback "두 점이 (1, 0)으로 이동합니다." } }
+    control button intro-play object intro-play-button label "설명 재생"  end
+    control button intro-reset object intro-reset-button label "설명 처음으로"  end
+    on intro-start control intro-play click { set introRunning true set introStatus "기저가 이동하면 모든 격자와 점도 이동합니다" restart basis-motion }
+    on intro-stop control intro-reset click { stop basis-motion set introRunning false set introStatus "재생하면 기저와 점이 함께 이동합니다" }
+    bind intro-play enabled equal state introRunning false
+    bind intro-status text state introStatus
+    on intro-complete sequence basis-motion complete { set introRunning false set introStatus "두 열을 알면 모든 점의 도착점을 압니다" }
+    sequence basis-motion fps 30 range 0f 300f objects basis.lecturer intro-grid-h-n2 intro-grid-v-n2-pos intro-grid-h-n1 intro-grid-v-n1-pos intro-grid-h-p0 intro-grid-v-p0-pos intro-grid-h-p1 intro-grid-v-p1-pos intro-grid-h-p2 intro-grid-v-p2-pos intro-area-left-pos intro-area-mid intro-area-right-pos intro-edge-top intro-basis-y-pos intro-basis-y-dot intro-basis-y-label intro-basis-y-final intro-v intro-v-label end
+    bind shear-ghost-h-n2 visible state showOriginal
+    bind shear-ghost-v-n2 visible state showOriginal
+    bind shear-grid-h-n2 x add 410 multiply -210 state shearK
+    bind shear-grid-v-n2-pos x subtract 410 multiply 210 derived shearAbs
+    bind shear-grid-v-n2-pos width multiply 420 derived shearAbs
+    bind shear-grid-v-n2-neg x subtract 410 multiply 210 derived shearAbs
+    bind shear-grid-v-n2-neg width multiply 420 derived shearAbs
+    bind shear-grid-v-n2-pos visible greater-than-or-equal state shearK 0
+    bind shear-grid-v-n2-neg visible less-than state shearK 0
+    bind shear-ghost-h-n1 visible state showOriginal
+    bind shear-ghost-v-n1 visible state showOriginal
+    bind shear-grid-h-n1 x add 410 multiply -105 state shearK
+    bind shear-grid-v-n1-pos x subtract 515 multiply 210 derived shearAbs
+    bind shear-grid-v-n1-pos width multiply 420 derived shearAbs
+    bind shear-grid-v-n1-neg x subtract 515 multiply 210 derived shearAbs
+    bind shear-grid-v-n1-neg width multiply 420 derived shearAbs
+    bind shear-grid-v-n1-pos visible greater-than-or-equal state shearK 0
+    bind shear-grid-v-n1-neg visible less-than state shearK 0
+    bind shear-ghost-h-p0 visible state showOriginal
+    bind shear-ghost-v-p0 visible state showOriginal
+    bind shear-grid-h-p0 x add 410 multiply 0 state shearK
+    bind shear-grid-v-p0-pos x subtract 620 multiply 210 derived shearAbs
+    bind shear-grid-v-p0-pos width multiply 420 derived shearAbs
+    bind shear-grid-v-p0-neg x subtract 620 multiply 210 derived shearAbs
+    bind shear-grid-v-p0-neg width multiply 420 derived shearAbs
+    bind shear-grid-v-p0-pos visible greater-than-or-equal state shearK 0
+    bind shear-grid-v-p0-neg visible less-than state shearK 0
+    bind shear-ghost-h-p1 visible state showOriginal
+    bind shear-ghost-v-p1 visible state showOriginal
+    bind shear-grid-h-p1 x add 410 multiply 105 state shearK
+    bind shear-grid-v-p1-pos x subtract 725 multiply 210 derived shearAbs
+    bind shear-grid-v-p1-pos width multiply 420 derived shearAbs
+    bind shear-grid-v-p1-neg x subtract 725 multiply 210 derived shearAbs
+    bind shear-grid-v-p1-neg width multiply 420 derived shearAbs
+    bind shear-grid-v-p1-pos visible greater-than-or-equal state shearK 0
+    bind shear-grid-v-p1-neg visible less-than state shearK 0
+    bind shear-ghost-h-p2 visible state showOriginal
+    bind shear-ghost-v-p2 visible state showOriginal
+    bind shear-grid-h-p2 x add 410 multiply 210 state shearK
+    bind shear-grid-v-p2-pos x subtract 830 multiply 210 derived shearAbs
+    bind shear-grid-v-p2-pos width multiply 420 derived shearAbs
+    bind shear-grid-v-p2-neg x subtract 830 multiply 210 derived shearAbs
+    bind shear-grid-v-p2-neg width multiply 420 derived shearAbs
+    bind shear-grid-v-p2-pos visible greater-than-or-equal state shearK 0
+    bind shear-grid-v-p2-neg visible less-than state shearK 0
+    bind shear-area-left-pos width multiply 105 derived shearAbs
+    bind shear-area-right-pos width multiply 105 derived shearAbs
+    bind shear-area-left-neg width multiply 105 derived shearAbs
+    bind shear-area-right-neg width multiply 105 derived shearAbs
+    bind shear-area-left-pos visible greater-than-or-equal state shearK 0
+    bind shear-area-right-pos visible greater-than-or-equal state shearK 0
+    bind shear-area-left-neg visible less-than state shearK 0
+    bind shear-area-right-neg visible less-than state shearK 0
+    bind shear-area-left-neg x add 620 multiply 105 state shearK
+    bind shear-area-right-neg x add 725 multiply 105 state shearK
+    bind shear-area-mid x add 620 choose greater-than state shearK 0 { case "true" multiply 105 state shearK fallback 0 }
+    bind shear-area-mid width multiply 105 subtract 1 derived shearAbs
+    bind shear-edge-top x add 620 multiply 105 state shearK
+    bind shear-basis-y-pos x add 620 choose less-than state shearK 0 { case "true" multiply 105 state shearK fallback 0 }
+    bind shear-basis-y-pos width multiply 105 derived shearAbs
+    bind shear-basis-y-neg x add 620 choose less-than state shearK 0 { case "true" multiply 105 state shearK fallback 0 }
+    bind shear-basis-y-neg width multiply 105 derived shearAbs
+    bind shear-basis-y-pos visible greater-than-or-equal state shearK 0
+    bind shear-basis-y-neg visible less-than state shearK 0
+    bind shear-basis-y-dot x subtract add 620 multiply 105 state shearK 8
+    bind shear-basis-y-label x add 636 multiply 105 state shearK
+    bind shear-basis-y-label text format "a₂ = ({0}, 1)" { state shearK }
+    bind shear-v x subtract add 830 multiply 105 state shearK 10
+    bind shear-v-label x add 850 multiply 105 state shearK
+    bind shear-v-label text format "Av = ({0}, 1)" { add 2 state shearK }
+    control checkbox original-toggle object original-toggle-button label "원래 격자 표시" state showOriginal end
+    on toggle-original control original-toggle change { set showOriginal event-value }
+    bind original-toggle selected state showOriginal
+    bind shear-matrix text format "$A=\\begin{bmatrix}1 & {0}\\\\0 & 1\\end{bmatrix}$" { state shearK }
+    bind shear-slider-label text format "전단 k = {0}" { state shearK }
+    bind shear-slider-thumb x subtract add 1250 multiply 540 divide subtract state shearK -1 2 14
+    control slider shear-slider object shear-slider-hit label "전단 k" state shearK range -1 1 step 0.25 end
+    on shear-slider-change control shear-slider change { set shearK event-value }
+    bind shear-slider value state shearK
+    control button shear-left object shear-left-button label "왼쪽"  end
+    on shear-left-select control shear-left click { set shearK -1 }
+    control button shear-reset object shear-reset-button label "처음"  end
+    on shear-reset-select control shear-reset click { set shearK 0 }
+    control button shear-right object shear-right-button label "오른쪽"  end
+    on shear-right-select control shear-right click { set shearK 1 }
+    bind shear-point-result text format "v = (2, 1)  →  Av = ({0}, 1)" { add 2 state shearK }
+    bind area-grid-h-n3 x subtract 620 multiply 135 state scaleX
+    bind area-grid-h-n3 width multiply 270 state scaleX
+    bind area-grid-h-n3 y subtract 620 multiply -135 state scaleY
+    bind area-grid-v-n3 x add 620 multiply -135 state scaleX
+    bind area-grid-v-n3 y subtract 620 multiply 135 derived scaleAbsY
+    bind area-grid-v-n3 height multiply 270 derived scaleAbsY
+    bind area-grid-h-n2 x subtract 620 multiply 135 state scaleX
+    bind area-grid-h-n2 width multiply 270 state scaleX
+    bind area-grid-h-n2 y subtract 620 multiply -90 state scaleY
+    bind area-grid-v-n2 x add 620 multiply -90 state scaleX
+    bind area-grid-v-n2 y subtract 620 multiply 135 derived scaleAbsY
+    bind area-grid-v-n2 height multiply 270 derived scaleAbsY
+    bind area-grid-h-n1 x subtract 620 multiply 135 state scaleX
+    bind area-grid-h-n1 width multiply 270 state scaleX
+    bind area-grid-h-n1 y subtract 620 multiply -45 state scaleY
+    bind area-grid-v-n1 x add 620 multiply -45 state scaleX
+    bind area-grid-v-n1 y subtract 620 multiply 135 derived scaleAbsY
+    bind area-grid-v-n1 height multiply 270 derived scaleAbsY
+    bind area-grid-h-p0 x subtract 620 multiply 135 state scaleX
+    bind area-grid-h-p0 width multiply 270 state scaleX
+    bind area-grid-h-p0 y subtract 620 multiply 0 state scaleY
+    bind area-grid-v-p0 x add 620 multiply 0 state scaleX
+    bind area-grid-v-p0 y subtract 620 multiply 135 derived scaleAbsY
+    bind area-grid-v-p0 height multiply 270 derived scaleAbsY
+    bind area-grid-h-p1 x subtract 620 multiply 135 state scaleX
+    bind area-grid-h-p1 width multiply 270 state scaleX
+    bind area-grid-h-p1 y subtract 620 multiply 45 state scaleY
+    bind area-grid-v-p1 x add 620 multiply 45 state scaleX
+    bind area-grid-v-p1 y subtract 620 multiply 135 derived scaleAbsY
+    bind area-grid-v-p1 height multiply 270 derived scaleAbsY
+    bind area-grid-h-p2 x subtract 620 multiply 135 state scaleX
+    bind area-grid-h-p2 width multiply 270 state scaleX
+    bind area-grid-h-p2 y subtract 620 multiply 90 state scaleY
+    bind area-grid-v-p2 x add 620 multiply 90 state scaleX
+    bind area-grid-v-p2 y subtract 620 multiply 135 derived scaleAbsY
+    bind area-grid-v-p2 height multiply 270 derived scaleAbsY
+    bind area-grid-h-p3 x subtract 620 multiply 135 state scaleX
+    bind area-grid-h-p3 width multiply 270 state scaleX
+    bind area-grid-h-p3 y subtract 620 multiply 135 state scaleY
+    bind area-grid-v-p3 x add 620 multiply 135 state scaleX
+    bind area-grid-v-p3 y subtract 620 multiply 135 derived scaleAbsY
+    bind area-grid-v-p3 height multiply 270 derived scaleAbsY
+    bind area-grid-h-n3 opacity 0.45
+    bind area-grid-v-n3 opacity 0.45
+    bind area-grid-h-n2 opacity 0.45
+    bind area-grid-v-n2 opacity 0.45
+    bind area-grid-h-n1 opacity 0.45
+    bind area-grid-v-n1 opacity 0.45
+    bind area-grid-h-p0 opacity 0.45
+    bind area-grid-v-p0 opacity 0.45
+    bind area-grid-h-p1 opacity 0.45
+    bind area-grid-v-p1 opacity 0.45
+    bind area-grid-h-p2 opacity 0.45
+    bind area-grid-v-p2 opacity 0.45
+    bind area-grid-h-p3 opacity 0.45
+    bind area-grid-v-p3 opacity 0.45
+    bind area-cell width multiply 90 state scaleX
+    bind area-cell height multiply 90 derived scaleAbsY
+    bind area-cell y subtract 620 choose greater-than state scaleY 0 { case "true" multiply 90 state scaleY fallback 0 }
+    bind area-cell fill choose less-than state scaleY 0 { case "true" #efb4bd fallback #b4e3df }
+    bind area-basis-x width multiply 90 state scaleX
+    bind area-basis-y-up height multiply 90 derived scaleAbsY
+    bind area-basis-y-down height multiply 90 derived scaleAbsY
+    bind area-basis-y-up y subtract 620 multiply 90 state scaleY
+    bind area-basis-y-up visible greater-than state scaleY 0
+    bind area-basis-y-down visible less-than state scaleY 0
+    bind area-y-dot y subtract subtract 620 multiply 90 state scaleY 8
+    bind area-x-value x add 638 multiply 90 state scaleX
+    bind area-x-value text format "a₁ = ({0}, 0)" { state scaleX }
+    bind area-y-value y subtract subtract 620 multiply 90 state scaleY 48
+    bind area-y-value text format "a₂ = (0, {0})" { state scaleY }
+    bind area-orientation text derived orientation
+    bind area-orientation visible greater-than-or-equal state scaleY 0
+    bind area-orientation-negative visible less-than state scaleY 0
+    bind area-matrix text format "$A=\\begin{bmatrix}{0} & 0\\\\0 & {1}\\end{bmatrix}$" { state scaleX state scaleY }
+    bind scale-x-slider-label text format "가로 배율 = {0}" { state scaleX }
+    bind scale-x-slider-thumb x subtract add 1250 multiply 540 divide subtract state scaleX 0.5 1.5 14
+    control slider scale-x-slider object scale-x-slider-hit label "가로 배율" state scaleX range 0.5 2 step 0.5 end
+    on scale-x-slider-change control scale-x-slider change { set scaleX event-value }
+    bind scale-x-slider value state scaleX
+    bind scale-y-slider-label text format "세로 배율 = {0}" { state scaleY }
+    bind scale-y-slider-thumb x subtract add 1250 multiply 540 divide subtract state scaleY -1 3 14
+    control slider scale-y-slider object scale-y-slider-hit label "세로 배율" state scaleY range -1 2 step 0.25 end
+    on scale-y-slider-change control scale-y-slider change { set scaleY event-value }
+    bind scale-y-slider value state scaleY
+    control button area-double object area-double-button label "넓이 2배"  end
+    on area-double-select control area-double click { set scaleX 2 set scaleY 1 }
+    control button area-reflect object area-reflect-button label "반사"  end
+    on area-reflect-select control area-reflect click { set scaleX 1 set scaleY -1 }
+    control button area-project object area-project-button label "투영"  end
+    on area-project-select control area-project click { set scaleX 1 set scaleY 0 }
+    bind area-result text format "det A = {0}   ·   넓이 {1}배" { derived det derived area }
+    bind quiz-p-label text choose equal state answer "same" { case "true" "P → (1, 0)" fallback "P = (1, 1)" }
+    bind quiz-q-label text choose equal state answer "same" { case "true" "Q → (1, 0)" fallback "Q = (1, 2)" }
+    control button quiz-different object quiz-different-button label "서로 다른 두 점"  end
+    on quiz-different-answer control quiz-different click { stop projection-motion set quizDone false set answer "different" set quizRunning false }
+    bind quiz-different selected equal state answer "different"
+    bind quiz-different enabled equal state quizRunning false
+    control button quiz-same object quiz-same-button label "같은 점 (1, 0)"  end
+    on quiz-same-answer control quiz-same click { stop projection-motion set quizDone false set answer "same" set quizRunning true restart projection-motion }
+    bind quiz-same selected equal state answer "same"
+    bind quiz-same enabled equal state quizRunning false
+    control button quiz-origin object quiz-origin-button label "원점 (0, 0)"  end
+    on quiz-origin-answer control quiz-origin click { stop projection-motion set quizDone false set answer "origin" set quizRunning false }
+    bind quiz-origin selected equal state answer "origin"
+    bind quiz-origin enabled equal state quizRunning false
+    bind quiz-feedback text derived quizFeedback
+    control button quiz-reset object quiz-reset-button label "다시 풀기"  end
+    on quiz-reset-answer control quiz-reset click { stop projection-motion set answer "none" set quizRunning false set quizDone false }
+    on projection-complete sequence projection-motion complete { set quizRunning false set quizDone true }
+    sequence projection-motion fps 30 range 0f 150f objects quiz.lecturer quiz-unit-cell quiz-p quiz-q quiz-p-label quiz-q-label end
+  }
+  slide basis "행렬의 두 열은 두 기저벡터의 도착점" {
+    scene {
+      canvas #f4f7fb size 1920 1080
+      text name basis-eyebrow at 80 38 size 1500 35 {
+        z 0
+        content "MATHBOOK → CRIMATE  /  LINEAR MAPS"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 20 #087f8c left
+        font-weight 600
+        line-height 1.3
+      }
+      text name basis-title at 80 91 size 1740 80 {
+        z 1
+        content "행렬의 두 열은 두 기저벡터의 도착점"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 56 #142b45 left
+        font-weight 700
+        line-height 1.3
+      }
+      text name basis-subtitle at 80 181 size 1740 45 {
+        z 2
+        content "벡터를 따로 계산하기 전에, 가로·세로 한 칸이 어디로 가는지 봅니다."
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 28 #587086 left
+        font-weight 400
+        line-height 1.3
+      }
+      rect name basis-plot-card at 80 260 size 1100 648 {
+        z 3
+        fill #ffffff
+        stroke transparent 0 solid
+        radius 28
+        stroke #dce5ef 1.5 solid
+      }
+      rect name basis-controls-card at 1212 260 size 628 648 {
+        z 4
+        fill #ffffff
+        stroke transparent 0 solid
+        radius 28
+        stroke #dce5ef 1.5 solid
+      }
+      text name basis-source at 80 1022 size 1580 30 {
+        z 5
+        content "내용 참고: MathBook 03 · mathbook.euiyun.com/chapters/linalg.html  /  Crimate용 재구성"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 17 #587086 left
+        font-weight 400
+        line-height 1.3
+      }
+      text name basis-page at 1740 1014 size 100 40 {
+        z 6
+        content "1 / 4"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 25 #587086 left
+        font-weight 600
+        line-height 1.3
+        font "Pretendard" 25 #587086 right
+      }
+      text name basis-plot-title at 122 292 size 980 42 {
+        z 7
+        content "단위 격자 → 전단 k = 1"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 27 #142b45 left
+        font-weight 600
+        line-height 1.3
+      }
+      draw name intro-ghost-h-n2 at 410 845 size 420 0.01 {
+        z 8
+        stroke #c5d1de 1.5 solid
+        stroke-cap round
+        stroke-dash 4 7
+        points 0 0, 1 1
+      }
+      draw name intro-ghost-v-n2 at 410 425 size 0.01 420 {
+        z 9
+        stroke #c5d1de 1.5 solid
+        stroke-cap round
+        stroke-dash 4 7
+        points 0 0, 1 1
+      }
+      draw name intro-grid-h-n2 at 410 845 size 420 0.01 {
+        z 10
+        stroke #92bdc4 1.7 solid
+        stroke-cap round
+        points 0 0, 1 1
+      }
+      draw name intro-grid-v-n2-pos at 409.995 425 size 0.01 420 {
+        z 11
+        stroke #92bdc4 1.7 solid
+        points 1 0, 0 1
+      }
+      draw name intro-ghost-h-n1 at 410 740 size 420 0.01 {
+        z 12
+        stroke #c5d1de 1.5 solid
+        stroke-cap round
+        stroke-dash 4 7
+        points 0 0, 1 1
+      }
+      draw name intro-ghost-v-n1 at 515 425 size 0.01 420 {
+        z 13
+        stroke #c5d1de 1.5 solid
+        stroke-cap round
+        stroke-dash 4 7
+        points 0 0, 1 1
+      }
+      draw name intro-grid-h-n1 at 410 740 size 420 0.01 {
+        z 14
+        stroke #92bdc4 1.7 solid
+        stroke-cap round
+        points 0 0, 1 1
+      }
+      draw name intro-grid-v-n1-pos at 514.995 425 size 0.01 420 {
+        z 15
+        stroke #92bdc4 1.7 solid
+        points 1 0, 0 1
+      }
+      draw name intro-ghost-h-p0 at 410 635 size 420 0.01 {
+        z 16
+        stroke #c5d1de 1.5 solid
+        stroke-cap round
+        stroke-dash 4 7
+        points 0 0, 1 1
+      }
+      draw name intro-ghost-v-p0 at 620 425 size 0.01 420 {
+        z 17
+        stroke #c5d1de 1.5 solid
+        stroke-cap round
+        stroke-dash 4 7
+        points 0 0, 1 1
+      }
+      draw name intro-grid-h-p0 at 410 635 size 420 0.01 {
+        z 18
+        stroke #92bdc4 1.7 solid
+        stroke-cap round
+        points 0 0, 1 1
+      }
+      draw name intro-grid-v-p0-pos at 619.995 425 size 0.01 420 {
+        z 19
+        stroke #92bdc4 1.7 solid
+        points 1 0, 0 1
+      }
+      draw name intro-ghost-h-p1 at 410 530 size 420 0.01 {
+        z 20
+        stroke #c5d1de 1.5 solid
+        stroke-cap round
+        stroke-dash 4 7
+        points 0 0, 1 1
+      }
+      draw name intro-ghost-v-p1 at 725 425 size 0.01 420 {
+        z 21
+        stroke #c5d1de 1.5 solid
+        stroke-cap round
+        stroke-dash 4 7
+        points 0 0, 1 1
+      }
+      draw name intro-grid-h-p1 at 410 530 size 420 0.01 {
+        z 22
+        stroke #92bdc4 1.7 solid
+        stroke-cap round
+        points 0 0, 1 1
+      }
+      draw name intro-grid-v-p1-pos at 724.995 425 size 0.01 420 {
+        z 23
+        stroke #92bdc4 1.7 solid
+        points 1 0, 0 1
+      }
+      draw name intro-ghost-h-p2 at 410 425 size 420 0.01 {
+        z 24
+        stroke #c5d1de 1.5 solid
+        stroke-cap round
+        stroke-dash 4 7
+        points 0 0, 1 1
+      }
+      draw name intro-ghost-v-p2 at 830 425 size 0.01 420 {
+        z 25
+        stroke #c5d1de 1.5 solid
+        stroke-cap round
+        stroke-dash 4 7
+        points 0 0, 1 1
+      }
+      draw name intro-grid-h-p2 at 410 425 size 420 0.01 {
+        z 26
+        stroke #92bdc4 1.7 solid
+        stroke-cap round
+        points 0 0, 1 1
+      }
+      draw name intro-grid-v-p2-pos at 829.995 425 size 0.01 420 {
+        z 27
+        stroke #92bdc4 1.7 solid
+        points 1 0, 0 1
+      }
+      draw name intro-area-left-pos at 620 530 size 0.01 105 {
+        z 28
+        fill #b4e3df
+        stroke transparent 0 solid
+        points 0 1, 1 0, 1 1, 0 1
+      }
+      rect name intro-area-mid at 620 530 size 105 105 {
+        z 29
+        fill #b4e3df
+        stroke transparent 0 solid
+      }
+      draw name intro-area-right-pos at 725 530 size 0.01 105 {
+        z 30
+        fill #b4e3df
+        stroke transparent 0 solid
+        points 0 0, 1 0, 0 1, 0 0
+      }
+      draw name intro-edge-top at 620 530 size 105 0.01 {
+        z 31
+        stroke #087f8c 3 solid
+        stroke-cap round
+        points 0 0, 1 1
+      }
+      draw name intro-axis-x at 160 635 size 940 0.01 {
+        z 32
+        stroke #9bafc1 2 solid
+        stroke-cap round
+        head arrow
+        points 0 0, 1 1
+      }
+      draw name intro-axis-y at 620 352 size 0.01 498 {
+        z 33
+        stroke #9bafc1 2 solid
+        stroke-cap round
+        head arrow
+        points 0 1, 1 0
+      }
+      text name intro-x-label at 1096 645 size 45 35 {
+        z 34
+        content "x"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 24 #587086 left
+        font-weight 400
+        line-height 1.3
+      }
+      text name intro-y-label at 635 333 size 45 35 {
+        z 35
+        content "y"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 24 #587086 left
+        font-weight 400
+        line-height 1.3
+      }
+      text name intro-origin at 590 645 size 45 35 {
+        z 36
+        content "0"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 22 #587086 left
+        font-weight 400
+        line-height 1.3
+      }
+      text name intro-tick-x at 716 648 size 50 35 {
+        z 37
+        content "1"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 21 #587086 left
+        font-weight 400
+        line-height 1.3
+      }
+      text name intro-tick-y at 591 518 size 40 35 {
+        z 38
+        content "1"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 21 #587086 left
+        font-weight 400
+        line-height 1.3
+      }
+      draw name intro-basis-x at 620 635 size 105 0.01 {
+        z 39
+        stroke #087f8c 5 solid
+        stroke-cap round
+        head arrow
+        group intro-bases
+        points 0 0, 1 1
+      }
+      text name intro-basis-x-label at 737 659 size 200 40 {
+        z 40
+        content "a₁ = (1, 0)"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 24 #087f8c left
+        font-weight 600
+        line-height 1.3
+        group intro-bases
+      }
+      draw name intro-basis-y-pos at 620 530 size 0.01 105 {
+        z 41
+        stroke #7559c4 5 solid
+        group intro-bases
+        head arrow
+        points 0 1, 1 0
+      }
+      ellipse name intro-basis-y-dot at 612 522 size 16 16 {
+        z 42
+        fill #7559c4
+        stroke #ffffff 3 solid
+        group intro-bases
+      }
+      text name intro-basis-y-label at 636 478 size 230 42 {
+        z 43
+        content "세로 기저"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 24 #7559c4 left
+        font-weight 600
+        line-height 1.3
+        group intro-bases
+      }
+      text name intro-basis-y-final at 741 478 size 235 42 {
+        z 44
+        content "a₂ = (1, 1)"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 24 #7559c4 left
+        font-weight 600
+        line-height 1.3
+        group intro-bases
+      }
+      ellipse name intro-v-start at 823 523 size 14 14 {
+        z 45
+        fill #d8b575
+        stroke #ffffff 3 solid
+        fill-opacity 0.35
+      }
+      ellipse name intro-v at 820 520 size 20 20 {
+        z 46
+        fill #c77c14
+        stroke #ffffff 3 solid
+      }
+      text name intro-v-label at 951 534 size 200 45 {
+        z 47
+        content "Av = (3, 1)"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 25 #c77c14 left
+        font-weight 600
+        line-height 1.3
+      }
+      text name basis-matrix-title at 1250 303 size 540 35 {
+        z 48
+        content "COLUMN VIEW  /  열로 읽기"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 21 #587086 left
+        font-weight 600
+        line-height 1.3
+      }
+      text name basis-matrix at 1250 365 size 540 120 {
+        z 49
+        content "$A=\\begin{bmatrix}1 & 1\\\\0 & 1\\end{bmatrix}$"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 52 #142b45 left
+        font-weight 400
+        line-height 1.3
+        math auto
+      }
+      text name basis-first-col at 1250 527 size 540 46 {
+        z 50
+        content "1열 a₁ = (1, 0)"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 30 #087f8c left
+        font-weight 600
+        line-height 1.3
+      }
+      text name basis-second-col at 1250 594 size 540 46 {
+        z 51
+        content "2열 a₂ = (1, 1)"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 30 #7559c4 left
+        font-weight 600
+        line-height 1.3
+      }
+      rect name basis-equation-bg at 1250 670 size 540 76 {
+        z 52
+        fill #fff5df
+        stroke transparent 0 solid
+        radius 16
+      }
+      text name basis-equation at 1270 689 size 500 45 {
+        z 53
+        content "v = (2, 1)  →  Av = 2a₁ + a₂ = (3, 1)"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 25 #c77c14 left
+        font-weight 600
+        line-height 1.3
+      }
+      rect name intro-play-button at 1250 773 size 350 60 {
+        z 54
+        fill #087f8c
+        stroke #087f8c 1.5 solid
+        radius 14
+        text "설명 재생"
+        font "Pretendard" 25 #ffffff center
+        font-weight 600
+        valign middle
+        text-padding 10
+      }
+      rect name intro-reset-button at 1620 773 size 170 60 {
+        z 55
+        fill #eef4f7
+        stroke #dce5ef 1.5 solid
+        radius 14
+        text "처음으로"
+        font "Pretendard" 25 #142b45 center
+        font-weight 600
+        valign middle
+        text-padding 10
+      }
+      text name intro-status at 1250 854 size 540 40 {
+        z 56
+        content "재생하면 기저와 점이 함께 이동합니다"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 22 #587086 left
+        font-weight 400
+        line-height 1.3
+      }
+    }
+    animate {
+      @fps 30
+      @range 0f 300f
+      animate intro-grid-h-n2.x 410 -> 200 from 60f to 210f ease in-out
+      animate intro-grid-v-n2-pos.x 410 -> 200 from 60f to 210f ease in-out
+      animate intro-grid-v-n2-pos.width 0.01 -> 420 from 60f to 210f ease in-out
+      animate intro-grid-h-n1.x 410 -> 305 from 60f to 210f ease in-out
+      animate intro-grid-v-n1-pos.x 515 -> 305 from 60f to 210f ease in-out
+      animate intro-grid-v-n1-pos.width 0.01 -> 420 from 60f to 210f ease in-out
+      animate intro-grid-h-p0.x 410 -> 410 from 60f to 210f ease in-out
+      animate intro-grid-v-p0-pos.x 620 -> 410 from 60f to 210f ease in-out
+      animate intro-grid-v-p0-pos.width 0.01 -> 420 from 60f to 210f ease in-out
+      animate intro-grid-h-p1.x 410 -> 515 from 60f to 210f ease in-out
+      animate intro-grid-v-p1-pos.x 725 -> 515 from 60f to 210f ease in-out
+      animate intro-grid-v-p1-pos.width 0.01 -> 420 from 60f to 210f ease in-out
+      animate intro-grid-h-p2.x 410 -> 620 from 60f to 210f ease in-out
+      animate intro-grid-v-p2-pos.x 830 -> 620 from 60f to 210f ease in-out
+      animate intro-grid-v-p2-pos.width 0.01 -> 420 from 60f to 210f ease in-out
+      animate intro-area-left-pos.width 0.01 -> 105 from 60f to 210f ease in-out
+      animate intro-area-mid.x 620 -> 725 from 60f to 210f ease in-out
+      animate intro-area-mid.width 105 -> 0.01 from 60f to 210f ease in-out
+      animate intro-area-right-pos.width 0.01 -> 105 from 60f to 210f ease in-out
+      animate intro-edge-top.x 620 -> 725 from 60f to 210f ease in-out
+      animate intro-basis-y-pos.width 0.01 -> 105 from 60f to 210f ease in-out
+      animate intro-basis-y-dot.x 612 -> 717 from 60f to 210f ease in-out
+      animate intro-basis-y-label.x 636 -> 741 from 60f to 210f ease in-out
+      animate intro-basis-y-label.opacity 1 -> 0 from 195f to 210f ease in-out
+      animate intro-basis-y-final.opacity 0 -> 1 from 210f to 240f ease in-out
+      animate intro-v.x 820 -> 925 from 60f to 210f ease in-out
+      animate intro-v-label.opacity 0 -> 1 from 210f to 270f ease in-out
+      say "행렬의 두 열은 가로와 세로 기저벡터가 도착하는 곳입니다." from 0f to 60f pose explain at 300 888 move 0f focus intro-bases effect spotlight phrases {
+        phrase "행렬의 두 열은" from 0f to 18f
+        phrase "가로와 세로 기저벡터가" from 18f to 38f
+        phrase "도착하는 곳입니다." from 38f to 60f
+      }
+      say "보라색 기저를 오른쪽으로 옮기면 격자와 금색 점도 같은 규칙으로 이동합니다." from 60f to 210f pose point at 560 888 move 24f focus intro-basis-y-dot effect pulse phrases {
+        phrase "보라색 기저를 오른쪽으로 옮기면" from 60f to 120f
+        phrase "격자와 금색 점도" from 120f to 160f
+        phrase "같은 규칙으로 이동합니다." from 160f to 210f
+      }
+      say "첫 열을 두 번, 둘째 열을 한 번 더하면 입력 (2, 1)은 (3, 1)에 도착합니다." from 210f to 300f pose celebrate at 920 888 move 24f focus intro-v effect spotlight phrases {
+        phrase "첫 열을 두 번, 둘째 열을 한 번 더하면" from 210f to 245f
+        phrase "입력 (2, 1)은" from 245f to 265f
+        phrase "(3, 1)에 도착합니다." from 265f to 300f
+      }
+    }
+  }
+
+  slide shear "모양이 기울어져도 넓이는 같을 수 있다" {
+    scene {
+      canvas #f4f7fb size 1920 1080
+      text name shear-eyebrow at 80 38 size 1500 35 {
+        z 0
+        content "MATHBOOK → CRIMATE  /  LINEAR MAPS"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 20 #087f8c left
+        font-weight 600
+        line-height 1.3
+      }
+      text name shear-title at 80 91 size 1740 80 {
+        z 1
+        content "모양이 기울어져도 넓이는 같을 수 있다"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 56 #142b45 left
+        font-weight 700
+        line-height 1.3
+      }
+      text name shear-subtitle at 80 181 size 1740 45 {
+        z 2
+        content "전단은 높이에 비례해 가로 위치만 바꿉니다: (x, y) → (x + ky, y)."
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 28 #587086 left
+        font-weight 400
+        line-height 1.3
+      }
+      rect name shear-plot-card at 80 260 size 1100 648 {
+        z 3
+        fill #ffffff
+        stroke transparent 0 solid
+        radius 28
+        stroke #dce5ef 1.5 solid
+      }
+      rect name shear-controls-card at 1212 260 size 628 648 {
+        z 4
+        fill #ffffff
+        stroke transparent 0 solid
+        radius 28
+        stroke #dce5ef 1.5 solid
+      }
+      text name shear-source at 80 1022 size 1580 30 {
+        z 5
+        content "내용 참고: MathBook 03 · mathbook.euiyun.com/chapters/linalg.html  /  Crimate용 재구성"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 17 #587086 left
+        font-weight 400
+        line-height 1.3
+      }
+      text name shear-page at 1740 1014 size 100 40 {
+        z 6
+        content "2 / 4"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 25 #587086 left
+        font-weight 600
+        line-height 1.3
+        font "Pretendard" 25 #587086 right
+      }
+      text name shear-plot-title at 122 292 size 850 42 {
+        z 7
+        content "기저 · 격자 · 점의 동시 변화"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 27 #142b45 left
+        font-weight 600
+        line-height 1.3
+      }
+      draw name shear-ghost-h-n2 at 410 845 size 420 0.01 {
+        z 8
+        stroke #c5d1de 1.5 solid
+        stroke-cap round
+        stroke-dash 4 7
+        points 0 0, 1 1
+      }
+      draw name shear-ghost-v-n2 at 410 425 size 0.01 420 {
+        z 9
+        stroke #c5d1de 1.5 solid
+        stroke-cap round
+        stroke-dash 4 7
+        points 0 0, 1 1
+      }
+      draw name shear-grid-h-n2 at 410 845 size 420 0.01 {
+        z 10
+        stroke #92bdc4 1.7 solid
+        stroke-cap round
+        points 0 0, 1 1
+      }
+      draw name shear-grid-v-n2-pos at 409.995 425 size 0.01 420 {
+        z 11
+        stroke #92bdc4 1.7 solid
+        points 1 0, 0 1
+      }
+      draw name shear-grid-v-n2-neg at 409.995 425 size 0.01 420 {
+        z 12
+        stroke #92bdc4 1.7 solid
+        points 0 0, 1 1
+      }
+      draw name shear-ghost-h-n1 at 410 740 size 420 0.01 {
+        z 13
+        stroke #c5d1de 1.5 solid
+        stroke-cap round
+        stroke-dash 4 7
+        points 0 0, 1 1
+      }
+      draw name shear-ghost-v-n1 at 515 425 size 0.01 420 {
+        z 14
+        stroke #c5d1de 1.5 solid
+        stroke-cap round
+        stroke-dash 4 7
+        points 0 0, 1 1
+      }
+      draw name shear-grid-h-n1 at 410 740 size 420 0.01 {
+        z 15
+        stroke #92bdc4 1.7 solid
+        stroke-cap round
+        points 0 0, 1 1
+      }
+      draw name shear-grid-v-n1-pos at 514.995 425 size 0.01 420 {
+        z 16
+        stroke #92bdc4 1.7 solid
+        points 1 0, 0 1
+      }
+      draw name shear-grid-v-n1-neg at 514.995 425 size 0.01 420 {
+        z 17
+        stroke #92bdc4 1.7 solid
+        points 0 0, 1 1
+      }
+      draw name shear-ghost-h-p0 at 410 635 size 420 0.01 {
+        z 18
+        stroke #c5d1de 1.5 solid
+        stroke-cap round
+        stroke-dash 4 7
+        points 0 0, 1 1
+      }
+      draw name shear-ghost-v-p0 at 620 425 size 0.01 420 {
+        z 19
+        stroke #c5d1de 1.5 solid
+        stroke-cap round
+        stroke-dash 4 7
+        points 0 0, 1 1
+      }
+      draw name shear-grid-h-p0 at 410 635 size 420 0.01 {
+        z 20
+        stroke #92bdc4 1.7 solid
+        stroke-cap round
+        points 0 0, 1 1
+      }
+      draw name shear-grid-v-p0-pos at 619.995 425 size 0.01 420 {
+        z 21
+        stroke #92bdc4 1.7 solid
+        points 1 0, 0 1
+      }
+      draw name shear-grid-v-p0-neg at 619.995 425 size 0.01 420 {
+        z 22
+        stroke #92bdc4 1.7 solid
+        points 0 0, 1 1
+      }
+      draw name shear-ghost-h-p1 at 410 530 size 420 0.01 {
+        z 23
+        stroke #c5d1de 1.5 solid
+        stroke-cap round
+        stroke-dash 4 7
+        points 0 0, 1 1
+      }
+      draw name shear-ghost-v-p1 at 725 425 size 0.01 420 {
+        z 24
+        stroke #c5d1de 1.5 solid
+        stroke-cap round
+        stroke-dash 4 7
+        points 0 0, 1 1
+      }
+      draw name shear-grid-h-p1 at 410 530 size 420 0.01 {
+        z 25
+        stroke #92bdc4 1.7 solid
+        stroke-cap round
+        points 0 0, 1 1
+      }
+      draw name shear-grid-v-p1-pos at 724.995 425 size 0.01 420 {
+        z 26
+        stroke #92bdc4 1.7 solid
+        points 1 0, 0 1
+      }
+      draw name shear-grid-v-p1-neg at 724.995 425 size 0.01 420 {
+        z 27
+        stroke #92bdc4 1.7 solid
+        points 0 0, 1 1
+      }
+      draw name shear-ghost-h-p2 at 410 425 size 420 0.01 {
+        z 28
+        stroke #c5d1de 1.5 solid
+        stroke-cap round
+        stroke-dash 4 7
+        points 0 0, 1 1
+      }
+      draw name shear-ghost-v-p2 at 830 425 size 0.01 420 {
+        z 29
+        stroke #c5d1de 1.5 solid
+        stroke-cap round
+        stroke-dash 4 7
+        points 0 0, 1 1
+      }
+      draw name shear-grid-h-p2 at 410 425 size 420 0.01 {
+        z 30
+        stroke #92bdc4 1.7 solid
+        stroke-cap round
+        points 0 0, 1 1
+      }
+      draw name shear-grid-v-p2-pos at 829.995 425 size 0.01 420 {
+        z 31
+        stroke #92bdc4 1.7 solid
+        points 1 0, 0 1
+      }
+      draw name shear-grid-v-p2-neg at 829.995 425 size 0.01 420 {
+        z 32
+        stroke #92bdc4 1.7 solid
+        points 0 0, 1 1
+      }
+      draw name shear-area-left-pos at 620 530 size 0.01 105 {
+        z 33
+        fill #b4e3df
+        stroke transparent 0 solid
+        group shear-unit-cell
+        points 0 1, 1 0, 1 1, 0 1
+      }
+      rect name shear-area-mid at 620 530 size 105 105 {
+        z 34
+        fill #b4e3df
+        stroke transparent 0 solid
+        group shear-unit-cell
+      }
+      draw name shear-area-right-pos at 725 530 size 0.01 105 {
+        z 35
+        fill #b4e3df
+        stroke transparent 0 solid
+        group shear-unit-cell
+        points 0 0, 1 0, 0 1, 0 0
+      }
+      draw name shear-area-left-neg at 620 530 size 0.01 105 {
+        z 36
+        fill #b4e3df
+        stroke transparent 0 solid
+        group shear-unit-cell
+        points 0 0, 1 0, 1 1, 0 0
+      }
+      draw name shear-area-right-neg at 725 530 size 0.01 105 {
+        z 37
+        fill #b4e3df
+        stroke transparent 0 solid
+        group shear-unit-cell
+        points 0 0, 1 1, 0 1, 0 0
+      }
+      draw name shear-edge-top at 620 530 size 105 0.01 {
+        z 38
+        stroke #087f8c 3 solid
+        stroke-cap round
+        points 0 0, 1 1
+      }
+      draw name shear-axis-x at 160 635 size 940 0.01 {
+        z 39
+        stroke #9bafc1 2 solid
+        stroke-cap round
+        head arrow
+        points 0 0, 1 1
+      }
+      draw name shear-axis-y at 620 352 size 0.01 498 {
+        z 40
+        stroke #9bafc1 2 solid
+        stroke-cap round
+        head arrow
+        points 0 1, 1 0
+      }
+      text name shear-x-label at 1096 645 size 45 35 {
+        z 41
+        content "x"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 24 #587086 left
+        font-weight 400
+        line-height 1.3
+      }
+      text name shear-y-label at 635 333 size 45 35 {
+        z 42
+        content "y"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 24 #587086 left
+        font-weight 400
+        line-height 1.3
+      }
+      text name shear-origin at 590 645 size 45 35 {
+        z 43
+        content "0"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 22 #587086 left
+        font-weight 400
+        line-height 1.3
+      }
+      text name shear-tick-x at 716 648 size 50 35 {
+        z 44
+        content "1"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 21 #587086 left
+        font-weight 400
+        line-height 1.3
+      }
+      text name shear-tick-y at 591 518 size 40 35 {
+        z 45
+        content "1"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 21 #587086 left
+        font-weight 400
+        line-height 1.3
+      }
+      draw name shear-basis-x at 620 635 size 105 0.01 {
+        z 46
+        stroke #087f8c 5 solid
+        stroke-cap round
+        head arrow
+        points 0 0, 1 1
+      }
+      text name shear-basis-x-label at 737 659 size 200 40 {
+        z 47
+        content "a₁ = (1, 0)"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 24 #087f8c left
+        font-weight 600
+        line-height 1.3
+      }
+      draw name shear-basis-y-pos at 620 530 size 0.01 105 {
+        z 48
+        stroke #7559c4 5 solid
+        head arrow
+        points 0 1, 1 0
+      }
+      ellipse name shear-basis-y-dot at 612 522 size 16 16 {
+        z 49
+        fill #7559c4
+        stroke #ffffff 3 solid
+      }
+      text name shear-basis-y-label at 636 478 size 230 42 {
+        z 50
+        content "a₂ = (0, 1)"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 24 #7559c4 left
+        font-weight 600
+        line-height 1.3
+      }
+      draw name shear-basis-y-neg at 620 530 size 0.01 105 {
+        z 51
+        stroke #7559c4 5 solid
+        head arrow
+        points 1 1, 0 0
+      }
+      ellipse name shear-v at 820 520 size 20 20 {
+        z 52
+        fill #c77c14
+        stroke #ffffff 3 solid
+      }
+      text name shear-v-label at 850 540 size 235 45 {
+        z 53
+        content "Av = (2, 1)"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 25 #c77c14 left
+        font-weight 600
+        line-height 1.3
+      }
+      rect name original-toggle-button at 130 824 size 315 60 {
+        z 54
+        fill #eef4f7
+        stroke #dce5ef 1.5 solid
+        radius 14
+        text "원래 격자 표시"
+        font "Pretendard" 25 #142b45 center
+        font-weight 600
+        valign middle
+        text-padding 10
+      }
+      text name shear-matrix-title at 1250 303 size 540 35 {
+        z 55
+        content "SHEAR  /  전단"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 21 #587086 left
+        font-weight 600
+        line-height 1.3
+      }
+      text name shear-matrix at 1250 355 size 540 105 {
+        z 56
+        content "$A=\\begin{bmatrix}1 & 0\\\\0 & 1\\end{bmatrix}$"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 46 #142b45 left
+        font-weight 400
+        line-height 1.3
+        math auto
+      }
+      text name shear-slider-label at 1250 480 size 540 44 {
+        z 57
+        content "전단 k = 0"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 28 #142b45 left
+        font-weight 600
+        line-height 1.3
+      }
+      rect name shear-slider-track at 1250 548 size 540 9 {
+        z 58
+        fill #dbe5ed
+        stroke transparent 0 solid
+        radius 4
+      }
+      rect name shear-slider-hit at 1250 523 size 540 60 {
+        z 59
+        fill transparent
+        stroke transparent 0 solid
+      }
+      ellipse name shear-slider-thumb at 1506 538 size 28 28 {
+        z 60
+        fill #087f8c
+        stroke #ffffff 3 solid
+      }
+      text name shear-slider-min at 1250 583 size 150 30 {
+        z 61
+        content "-1"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 19 #587086 left
+        font-weight 400
+        line-height 1.3
+      }
+      text name shear-slider-max at 1730 583 size 60 30 {
+        z 62
+        content "1"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 19 #587086 left
+        font-weight 400
+        line-height 1.3
+        font "Pretendard" 19 #587086 right
+      }
+      rect name shear-left-button at 1250 638 size 170 60 {
+        z 63
+        fill #eef4f7
+        stroke #dce5ef 1.5 solid
+        radius 14
+        text "왼쪽"
+        font "Pretendard" 25 #142b45 center
+        font-weight 600
+        valign middle
+        text-padding 10
+      }
+      rect name shear-reset-button at 1435 638 size 170 60 {
+        z 64
+        fill #eef4f7
+        stroke #dce5ef 1.5 solid
+        radius 14
+        text "처음"
+        font "Pretendard" 25 #142b45 center
+        font-weight 600
+        valign middle
+        text-padding 10
+      }
+      rect name shear-right-button at 1620 638 size 170 60 {
+        z 65
+        fill #eef4f7
+        stroke #dce5ef 1.5 solid
+        radius 14
+        text "오른쪽"
+        font "Pretendard" 25 #142b45 center
+        font-weight 600
+        valign middle
+        text-padding 10
+      }
+      text name shear-point-result at 1250 731 size 540 45 {
+        z 66
+        content "v = (2, 1)  →  Av = (2, 1)"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 28 #c77c14 left
+        font-weight 600
+        line-height 1.3
+      }
+      rect name shear-area-card at 1250 799 size 540 76 {
+        z 67
+        fill #e4f2f3
+        stroke transparent 0 solid
+        radius 16
+      }
+      text name shear-det at 1272 818 size 500 44 {
+        z 68
+        content "det A = 1   ·   넓이 1배"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 30 #087f8c left
+        font-weight 600
+        line-height 1.3
+      }
+    }
+    animate {
+      @fps 30
+      @range 0f 66f
+      say "k를 바꿔 보세요. 격자와 점은 움직여도 색칠한 한 칸의 넓이는 1입니다." from 0f to 66f pose explain at 380 888 move 0f focus shear-unit-cell effect pulse
+    }
+  }
+
+  slide area "행렬식의 크기는 넓이, 부호는 방향" {
+    scene {
+      canvas #f4f7fb size 1920 1080
+      text name area-eyebrow at 80 38 size 1500 35 {
+        z 0
+        content "MATHBOOK → CRIMATE  /  LINEAR MAPS"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 20 #087f8c left
+        font-weight 600
+        line-height 1.3
+      }
+      text name area-title at 80 91 size 1740 80 {
+        z 1
+        content "행렬식의 크기는 넓이, 부호는 방향"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 56 #142b45 left
+        font-weight 700
+        line-height 1.3
+      }
+      text name area-subtitle at 80 181 size 1740 45 {
+        z 2
+        content "같은 단위 정사각형을 늘리고, 뒤집고, 한 줄로 줄여 봅니다."
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 28 #587086 left
+        font-weight 400
+        line-height 1.3
+      }
+      rect name area-plot-card at 80 260 size 1100 648 {
+        z 3
+        fill #ffffff
+        stroke transparent 0 solid
+        radius 28
+        stroke #dce5ef 1.5 solid
+      }
+      rect name area-controls-card at 1212 260 size 628 648 {
+        z 4
+        fill #ffffff
+        stroke transparent 0 solid
+        radius 28
+        stroke #dce5ef 1.5 solid
+      }
+      text name area-source at 80 1022 size 1580 30 {
+        z 5
+        content "내용 참고: MathBook 03 · mathbook.euiyun.com/chapters/linalg.html  /  Crimate용 재구성"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 17 #587086 left
+        font-weight 400
+        line-height 1.3
+      }
+      text name area-page at 1740 1014 size 100 40 {
+        z 6
+        content "3 / 4"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 25 #587086 left
+        font-weight 600
+        line-height 1.3
+        font "Pretendard" 25 #587086 right
+      }
+      text name area-plot-title at 122 292 size 890 42 {
+        z 7
+        content "점선: 원래 한 칸    색: 변환된 한 칸"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 27 #142b45 left
+        font-weight 600
+        line-height 1.3
+      }
+      draw name area-ghost-h-n3 at 485 755 size 270 0.01 {
+        z 8
+        stroke #d2dce6 1.4 solid
+        stroke-cap round
+        stroke-dash 4 7
+        points 0 0, 1 1
+      }
+      draw name area-ghost-v-n3 at 485 485 size 0.01 270 {
+        z 9
+        stroke #d2dce6 1.4 solid
+        stroke-cap round
+        stroke-dash 4 7
+        points 0 0, 1 1
+      }
+      draw name area-grid-h-n3 at 485 755 size 270 0.01 {
+        z 10
+        stroke #9fc4c9 1.5 solid
+        stroke-cap round
+        points 0 0, 1 1
+      }
+      draw name area-grid-v-n3 at 485 485 size 0.01 270 {
+        z 11
+        stroke #9fc4c9 1.5 solid
+        stroke-cap round
+        points 0 0, 1 1
+      }
+      draw name area-ghost-h-n2 at 485 710 size 270 0.01 {
+        z 12
+        stroke #d2dce6 1.4 solid
+        stroke-cap round
+        stroke-dash 4 7
+        points 0 0, 1 1
+      }
+      draw name area-ghost-v-n2 at 530 485 size 0.01 270 {
+        z 13
+        stroke #d2dce6 1.4 solid
+        stroke-cap round
+        stroke-dash 4 7
+        points 0 0, 1 1
+      }
+      draw name area-grid-h-n2 at 485 710 size 270 0.01 {
+        z 14
+        stroke #9fc4c9 1.5 solid
+        stroke-cap round
+        points 0 0, 1 1
+      }
+      draw name area-grid-v-n2 at 530 485 size 0.01 270 {
+        z 15
+        stroke #9fc4c9 1.5 solid
+        stroke-cap round
+        points 0 0, 1 1
+      }
+      draw name area-ghost-h-n1 at 485 665 size 270 0.01 {
+        z 16
+        stroke #d2dce6 1.4 solid
+        stroke-cap round
+        stroke-dash 4 7
+        points 0 0, 1 1
+      }
+      draw name area-ghost-v-n1 at 575 485 size 0.01 270 {
+        z 17
+        stroke #d2dce6 1.4 solid
+        stroke-cap round
+        stroke-dash 4 7
+        points 0 0, 1 1
+      }
+      draw name area-grid-h-n1 at 485 665 size 270 0.01 {
+        z 18
+        stroke #9fc4c9 1.5 solid
+        stroke-cap round
+        points 0 0, 1 1
+      }
+      draw name area-grid-v-n1 at 575 485 size 0.01 270 {
+        z 19
+        stroke #9fc4c9 1.5 solid
+        stroke-cap round
+        points 0 0, 1 1
+      }
+      draw name area-ghost-h-p0 at 485 620 size 270 0.01 {
+        z 20
+        stroke #d2dce6 1.4 solid
+        stroke-cap round
+        stroke-dash 4 7
+        points 0 0, 1 1
+      }
+      draw name area-ghost-v-p0 at 620 485 size 0.01 270 {
+        z 21
+        stroke #d2dce6 1.4 solid
+        stroke-cap round
+        stroke-dash 4 7
+        points 0 0, 1 1
+      }
+      draw name area-grid-h-p0 at 485 620 size 270 0.01 {
+        z 22
+        stroke #9fc4c9 1.5 solid
+        stroke-cap round
+        points 0 0, 1 1
+      }
+      draw name area-grid-v-p0 at 620 485 size 0.01 270 {
+        z 23
+        stroke #9fc4c9 1.5 solid
+        stroke-cap round
+        points 0 0, 1 1
+      }
+      draw name area-ghost-h-p1 at 485 575 size 270 0.01 {
+        z 24
+        stroke #d2dce6 1.4 solid
+        stroke-cap round
+        stroke-dash 4 7
+        points 0 0, 1 1
+      }
+      draw name area-ghost-v-p1 at 665 485 size 0.01 270 {
+        z 25
+        stroke #d2dce6 1.4 solid
+        stroke-cap round
+        stroke-dash 4 7
+        points 0 0, 1 1
+      }
+      draw name area-grid-h-p1 at 485 575 size 270 0.01 {
+        z 26
+        stroke #9fc4c9 1.5 solid
+        stroke-cap round
+        points 0 0, 1 1
+      }
+      draw name area-grid-v-p1 at 665 485 size 0.01 270 {
+        z 27
+        stroke #9fc4c9 1.5 solid
+        stroke-cap round
+        points 0 0, 1 1
+      }
+      draw name area-ghost-h-p2 at 485 530 size 270 0.01 {
+        z 28
+        stroke #d2dce6 1.4 solid
+        stroke-cap round
+        stroke-dash 4 7
+        points 0 0, 1 1
+      }
+      draw name area-ghost-v-p2 at 710 485 size 0.01 270 {
+        z 29
+        stroke #d2dce6 1.4 solid
+        stroke-cap round
+        stroke-dash 4 7
+        points 0 0, 1 1
+      }
+      draw name area-grid-h-p2 at 485 530 size 270 0.01 {
+        z 30
+        stroke #9fc4c9 1.5 solid
+        stroke-cap round
+        points 0 0, 1 1
+      }
+      draw name area-grid-v-p2 at 710 485 size 0.01 270 {
+        z 31
+        stroke #9fc4c9 1.5 solid
+        stroke-cap round
+        points 0 0, 1 1
+      }
+      draw name area-ghost-h-p3 at 485 485 size 270 0.01 {
+        z 32
+        stroke #d2dce6 1.4 solid
+        stroke-cap round
+        stroke-dash 4 7
+        points 0 0, 1 1
+      }
+      draw name area-ghost-v-p3 at 755 485 size 0.01 270 {
+        z 33
+        stroke #d2dce6 1.4 solid
+        stroke-cap round
+        stroke-dash 4 7
+        points 0 0, 1 1
+      }
+      draw name area-grid-h-p3 at 485 485 size 270 0.01 {
+        z 34
+        stroke #9fc4c9 1.5 solid
+        stroke-cap round
+        points 0 0, 1 1
+      }
+      draw name area-grid-v-p3 at 755 485 size 0.01 270 {
+        z 35
+        stroke #9fc4c9 1.5 solid
+        stroke-cap round
+        points 0 0, 1 1
+      }
+      rect name area-ghost-cell at 620 530 size 90 90 {
+        z 36
+        fill transparent
+        stroke transparent 0 solid
+        stroke #a6b8c8 2 dashed
+      }
+      rect name area-cell at 620 530 size 90 90 {
+        z 37
+        fill #b4e3df
+        stroke transparent 0 solid
+        fill-opacity 0.75
+      }
+      draw name area-axis-x at 160 620 size 940 0.01 {
+        z 38
+        stroke #9bafc1 2 solid
+        stroke-cap round
+        head arrow
+        points 0 0, 1 1
+      }
+      draw name area-axis-y at 620 352 size 0.01 498 {
+        z 39
+        stroke #9bafc1 2 solid
+        stroke-cap round
+        head arrow
+        points 0 1, 1 0
+      }
+      text name area-x-label at 1096 630 size 45 35 {
+        z 40
+        content "x"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 24 #587086 left
+        font-weight 400
+        line-height 1.3
+      }
+      text name area-y-label at 635 333 size 45 35 {
+        z 41
+        content "y"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 24 #587086 left
+        font-weight 400
+        line-height 1.3
+      }
+      text name area-origin at 590 630 size 45 35 {
+        z 42
+        content "0"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 22 #587086 left
+        font-weight 400
+        line-height 1.3
+      }
+      text name area-tick-x at 701 633 size 50 35 {
+        z 43
+        content "1"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 21 #587086 left
+        font-weight 400
+        line-height 1.3
+      }
+      text name area-tick-y at 591 518 size 40 35 {
+        z 44
+        content "1"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 21 #587086 left
+        font-weight 400
+        line-height 1.3
+      }
+      draw name area-basis-x at 620 620 size 90 0.01 {
+        z 45
+        stroke #087f8c 5 solid
+        stroke-cap round
+        head arrow
+        points 0 0, 1 1
+      }
+      draw name area-basis-y-up at 620 530 size 0.01 90 {
+        z 46
+        stroke #7559c4 5 solid
+        stroke-cap round
+        head arrow
+        points 0 1, 1 0
+      }
+      draw name area-basis-y-down at 620 620 size 0.01 90 {
+        z 47
+        stroke #7559c4 5 solid
+        stroke-cap round
+        head arrow
+        points 0 0, 1 1
+      }
+      ellipse name area-y-dot at 612 522 size 16 16 {
+        z 48
+        fill #7559c4
+        stroke #ffffff 3 solid
+      }
+      text name area-x-value at 728 644 size 270 42 {
+        z 49
+        content "a₁ = (1, 0)"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 26 #087f8c left
+        font-weight 600
+        line-height 1.3
+      }
+      text name area-y-value at 340 482 size 260 42 {
+        z 50
+        content "a₂ = (0, 1)"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 26 #7559c4 left
+        font-weight 600
+        line-height 1.3
+      }
+      text name area-orientation at 132 830 size 425 45 {
+        z 51
+        content "방향 유지"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 32 #087f8c left
+        font-weight 600
+        line-height 1.3
+      }
+      text name area-orientation-negative at 132 830 size 425 45 {
+        z 52
+        content "방향 반전"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 32 #c34555 left
+        font-weight 600
+        line-height 1.3
+      }
+      text name area-matrix at 1250 302 size 540 105 {
+        z 53
+        content "$A=\\begin{bmatrix}1 & 0\\\\0 & 1\\end{bmatrix}$"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 46 #142b45 left
+        font-weight 400
+        line-height 1.3
+        math auto
+      }
+      text name scale-x-slider-label at 1250 437 size 540 44 {
+        z 54
+        content "가로 배율 = 1"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 28 #142b45 left
+        font-weight 600
+        line-height 1.3
+      }
+      rect name scale-x-slider-track at 1250 505 size 540 9 {
+        z 55
+        fill #dbe5ed
+        stroke transparent 0 solid
+        radius 4
+      }
+      rect name scale-x-slider-hit at 1250 480 size 540 60 {
+        z 56
+        fill transparent
+        stroke transparent 0 solid
+      }
+      ellipse name scale-x-slider-thumb at 1416 495 size 28 28 {
+        z 57
+        fill #087f8c
+        stroke #ffffff 3 solid
+      }
+      text name scale-x-slider-min at 1250 540 size 150 30 {
+        z 58
+        content "0.5"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 19 #587086 left
+        font-weight 400
+        line-height 1.3
+      }
+      text name scale-x-slider-max at 1730 540 size 60 30 {
+        z 59
+        content "2"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 19 #587086 left
+        font-weight 400
+        line-height 1.3
+        font "Pretendard" 19 #587086 right
+      }
+      text name scale-y-slider-label at 1250 598 size 540 44 {
+        z 60
+        content "세로 배율 = 1"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 28 #142b45 left
+        font-weight 600
+        line-height 1.3
+      }
+      rect name scale-y-slider-track at 1250 666 size 540 9 {
+        z 61
+        fill #dbe5ed
+        stroke transparent 0 solid
+        radius 4
+      }
+      rect name scale-y-slider-hit at 1250 641 size 540 60 {
+        z 62
+        fill transparent
+        stroke transparent 0 solid
+      }
+      ellipse name scale-y-slider-thumb at 1596 656 size 28 28 {
+        z 63
+        fill #7559c4
+        stroke #ffffff 3 solid
+      }
+      text name scale-y-slider-min at 1250 701 size 150 30 {
+        z 64
+        content "-1"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 19 #587086 left
+        font-weight 400
+        line-height 1.3
+      }
+      text name scale-y-slider-max at 1730 701 size 60 30 {
+        z 65
+        content "2"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 19 #587086 left
+        font-weight 400
+        line-height 1.3
+        font "Pretendard" 19 #587086 right
+      }
+      rect name area-double-button at 1250 765 size 170 60 {
+        z 66
+        fill #eef4f7
+        stroke #dce5ef 1.5 solid
+        radius 14
+        text "넓이 2배"
+        font "Pretendard" 25 #142b45 center
+        font-weight 600
+        valign middle
+        text-padding 10
+      }
+      rect name area-reflect-button at 1435 765 size 170 60 {
+        z 67
+        fill #eef4f7
+        stroke #dce5ef 1.5 solid
+        radius 14
+        text "반사"
+        font "Pretendard" 25 #142b45 center
+        font-weight 600
+        valign middle
+        text-padding 10
+      }
+      rect name area-project-button at 1620 765 size 170 60 {
+        z 68
+        fill #eef4f7
+        stroke #dce5ef 1.5 solid
+        radius 14
+        text "투영"
+        font "Pretendard" 25 #142b45 center
+        font-weight 600
+        valign middle
+        text-padding 10
+      }
+      text name area-result at 1250 849 size 540 42 {
+        z 69
+        content "det A = 1   ·   넓이 1배"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 29 #087f8c left
+        font-weight 600
+        line-height 1.3
+      }
+    }
+    animate {
+      @fps 30
+      @range 0f 66f
+      say "세로 배율을 0으로 만들면 넓이가 사라집니다. 음수로 내리면 방향이 뒤집힙니다." from 0f to 66f pose explain at 920 888 move 0f focus area-cell effect spotlight
+    }
+  }
+
+  slide quiz "투영 뒤, 두 점은 어디로 갈까?" {
+    scene {
+      canvas #f4f7fb size 1920 1080
+      text name quiz-eyebrow at 80 38 size 1500 35 {
+        z 0
+        content "MATHBOOK → CRIMATE  /  LINEAR MAPS"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 20 #087f8c left
+        font-weight 600
+        line-height 1.3
+      }
+      text name quiz-title at 80 91 size 1740 80 {
+        z 1
+        content "투영 뒤, 두 점은 어디로 갈까?"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 56 #142b45 left
+        font-weight 700
+        line-height 1.3
+      }
+      text name quiz-subtitle at 80 181 size 1740 45 {
+        z 2
+        content "행렬의 두 열을 읽고 P와 Q의 도착점을 예상해 보세요."
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 28 #587086 left
+        font-weight 400
+        line-height 1.3
+      }
+      rect name quiz-plot-card at 80 260 size 1100 648 {
+        z 3
+        fill #ffffff
+        stroke transparent 0 solid
+        radius 28
+        stroke #dce5ef 1.5 solid
+      }
+      rect name quiz-controls-card at 1212 260 size 628 648 {
+        z 4
+        fill #ffffff
+        stroke transparent 0 solid
+        radius 28
+        stroke #dce5ef 1.5 solid
+      }
+      text name quiz-source at 80 1022 size 1580 30 {
+        z 5
+        content "내용 참고: MathBook 03 · mathbook.euiyun.com/chapters/linalg.html  /  Crimate용 재구성"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 17 #587086 left
+        font-weight 400
+        line-height 1.3
+      }
+      text name quiz-page at 1740 1014 size 100 40 {
+        z 6
+        content "4 / 4"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 25 #587086 left
+        font-weight 600
+        line-height 1.3
+        font "Pretendard" 25 #587086 right
+      }
+      text name quiz-plot-title at 122 292 size 980 42 {
+        z 7
+        content "P = (1, 1), Q = (1, 2)"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 27 #142b45 left
+        font-weight 600
+        line-height 1.3
+      }
+      draw name quiz-gh-0 at 280 882 size 750 0.01 {
+        z 8
+        stroke #dbe4ed 1.5 solid
+        stroke-cap round
+        points 0 0, 1 1
+      }
+      draw name quiz-gv-0 at 360 350 size 0.01 490 {
+        z 9
+        stroke #dbe4ed 1.5 solid
+        stroke-cap round
+        points 0 0, 1 1
+      }
+      draw name quiz-gh-1 at 280 742 size 750 0.01 {
+        z 10
+        stroke #dbe4ed 1.5 solid
+        stroke-cap round
+        points 0 0, 1 1
+      }
+      draw name quiz-gv-1 at 500 350 size 0.01 490 {
+        z 11
+        stroke #dbe4ed 1.5 solid
+        stroke-cap round
+        points 0 0, 1 1
+      }
+      draw name quiz-gh-2 at 280 602 size 750 0.01 {
+        z 12
+        stroke #dbe4ed 1.5 solid
+        stroke-cap round
+        points 0 0, 1 1
+      }
+      draw name quiz-gv-2 at 640 350 size 0.01 490 {
+        z 13
+        stroke #dbe4ed 1.5 solid
+        stroke-cap round
+        points 0 0, 1 1
+      }
+      draw name quiz-gh-3 at 280 462 size 750 0.01 {
+        z 14
+        stroke #dbe4ed 1.5 solid
+        stroke-cap round
+        points 0 0, 1 1
+      }
+      draw name quiz-gv-3 at 780 350 size 0.01 490 {
+        z 15
+        stroke #dbe4ed 1.5 solid
+        stroke-cap round
+        points 0 0, 1 1
+      }
+      draw name quiz-axis-x at 160 742 size 940 0.01 {
+        z 16
+        stroke #9bafc1 2 solid
+        stroke-cap round
+        head arrow
+        points 0 0, 1 1
+      }
+      draw name quiz-axis-y at 500 352 size 0.01 498 {
+        z 17
+        stroke #9bafc1 2 solid
+        stroke-cap round
+        head arrow
+        points 0 1, 1 0
+      }
+      text name quiz-x-label at 1096 752 size 45 35 {
+        z 18
+        content "x"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 24 #587086 left
+        font-weight 400
+        line-height 1.3
+      }
+      text name quiz-y-label at 515 333 size 45 35 {
+        z 19
+        content "y"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 24 #587086 left
+        font-weight 400
+        line-height 1.3
+      }
+      text name quiz-origin at 470 752 size 45 35 {
+        z 20
+        content "0"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 22 #587086 left
+        font-weight 400
+        line-height 1.3
+      }
+      text name quiz-tick-x at 631 755 size 50 35 {
+        z 21
+        content "1"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 21 #587086 left
+        font-weight 400
+        line-height 1.3
+      }
+      text name quiz-tick-y at 471 590 size 40 35 {
+        z 22
+        content "1"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 21 #587086 left
+        font-weight 400
+        line-height 1.3
+      }
+      rect name quiz-unit-cell at 500 602 size 140 140 {
+        z 23
+        fill #cce7e8
+        stroke transparent 0 solid
+        fill-opacity 0.7
+      }
+      draw name quiz-guide at 640 462 size 0.01 280 {
+        z 24
+        stroke #acbccc 2 solid
+        stroke-cap round
+        stroke-dash 5 7
+        points 0 0, 1 1
+      }
+      ellipse name quiz-p-ghost at 631 593 size 18 18 {
+        z 25
+        fill #cee1e4
+        stroke #ffffff 3 solid
+      }
+      ellipse name quiz-q-ghost at 631 453 size 18 18 {
+        z 26
+        fill #e0d9ef
+        stroke #ffffff 3 solid
+      }
+      ellipse name quiz-p at 626 588 size 28 28 {
+        z 27
+        fill #087f8c
+        stroke #ffffff 3 solid
+        group quiz-pair
+      }
+      ellipse name quiz-q at 632 454 size 16 16 {
+        z 28
+        fill #7559c4
+        stroke #ffffff 3 solid
+        group quiz-pair
+      }
+      text name quiz-p-label at 665 572 size 300 45 {
+        z 29
+        content "P = (1, 1)"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 28 #087f8c left
+        font-weight 600
+        line-height 1.3
+        group quiz-pair
+      }
+      text name quiz-q-label at 665 432 size 300 45 {
+        z 30
+        content "Q = (1, 2)"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 28 #7559c4 left
+        font-weight 600
+        line-height 1.3
+        group quiz-pair
+      }
+      text name quiz-matrix at 1250 296 size 540 110 {
+        z 31
+        content "$A=\\begin{bmatrix}1 & 0\\\\0 & 0\\end{bmatrix}$"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 50 #142b45 left
+        font-weight 400
+        line-height 1.3
+        math auto
+      }
+      text name quiz-question at 1250 438 size 540 55 {
+        z 32
+        content "P와 Q는 어디로 갈까요?"
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 32 #142b45 left
+        font-weight 700
+        line-height 1.3
+      }
+      rect name quiz-different-button at 1250 518 size 540 60 {
+        z 33
+        fill #eef4f7
+        stroke #dce5ef 1.5 solid
+        radius 14
+        text "서로 다른 두 점"
+        font "Pretendard" 25 #142b45 center
+        font-weight 600
+        valign middle
+        text-padding 10
+      }
+      rect name quiz-same-button at 1250 600 size 540 60 {
+        z 34
+        fill #eef4f7
+        stroke #dce5ef 1.5 solid
+        radius 14
+        text "같은 점 (1, 0)"
+        font "Pretendard" 25 #142b45 center
+        font-weight 600
+        valign middle
+        text-padding 10
+      }
+      rect name quiz-origin-button at 1250 682 size 540 60 {
+        z 35
+        fill #eef4f7
+        stroke #dce5ef 1.5 solid
+        radius 14
+        text "원점 (0, 0)"
+        font "Pretendard" 25 #142b45 center
+        font-weight 600
+        valign middle
+        text-padding 10
+      }
+      text name quiz-feedback at 1250 773 size 540 84 {
+        z 36
+        content "답을 고르고 두 점의 이동을 확인하세요."
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 25 #587086 left
+        font-weight 600
+        line-height 1.3
+      }
+      rect name quiz-reset-button at 1250 840 size 200 60 {
+        z 37
+        fill #eef4f7
+        stroke #dce5ef 1.5 solid
+        radius 14
+        text "다시 풀기"
+        font "Pretendard" 25 #142b45 center
+        font-weight 600
+        valign middle
+        text-padding 10
+      }
+    }
+    animate {
+      @fps 30
+      @range 0f 150f
+      animate quiz-unit-cell.height 140 -> 0 from 30f to 105f ease in-out
+      animate quiz-unit-cell.y 602 -> 742 from 30f to 105f ease in-out
+      animate quiz-p.y 588 -> 728 from 30f to 105f ease in-out
+      animate quiz-q.y 454 -> 734 from 30f to 105f ease in-out
+      animate quiz-p-label.y 572 -> 762 from 30f to 105f ease in-out
+      animate quiz-q-label.y 432 -> 677 from 30f to 105f ease in-out
+      say "P와 Q의 가로 좌표는 모두 1입니다. 세로 좌표만 다릅니다." from 0f to 30f pose think at 280 888 move 0f focus quiz-pair effect ring phrases {
+        phrase "P와 Q의 가로 좌표는 모두 1입니다." from 0f to 15f
+        phrase "세로 좌표만 다릅니다." from 15f to 30f
+      }
+      say "투영은 가로 좌표를 그대로 두고, 두 점의 세로 좌표를 0으로 만듭니다." from 30f to 105f pose point at 500 888 move 18f focus quiz-q effect pulse phrases {
+        phrase "투영은 가로 좌표를 그대로 두고," from 30f to 65f
+        phrase "두 점의 세로 좌표를 0으로 만듭니다." from 65f to 105f
+      }
+      say "두 점이 겹쳤습니다. 출력만으로 원래 세로 좌표를 복원할 수 없습니다." from 105f to 150f pose explain at 300 888 move 18f focus quiz-p effect spotlight phrases {
+        phrase "두 점이 겹쳤습니다." from 105f to 122f
+        phrase "출력만으로 원래 세로 좌표를" from 122f to 138f
+        phrase "복원할 수 없습니다." from 138f to 150f
+      }
+    }
+  }
+}

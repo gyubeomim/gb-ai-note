@@ -1,0 +1,110 @@
+crim 0.1
+deck "두 원판이 부딪치면" {
+  interaction {
+    experience single
+    state number k 0.8 range 0 1 end
+    bind parameter motionInput state k
+    bind parameter text format "반발 계수  e = {0:.2f}" { state k }
+    bind handle x add 441 multiply 380 state k
+    control slider adjust object hit label "반발 계수" state k range 0 1 step 0.01 end
+    bind adjust value state k
+    on change control adjust change { set k event-value experiment enter 0 }
+    control button replay object again label "다시 보기" end
+    on rerun control replay click { experiment enter 0 }
+    control button restore object home label "설명으로 복귀" end
+    on reset control restore click { set k 0.8 experiment resume }
+  }
+  slide contact "두 원판이 부딪치면" {
+    scene {
+      canvas #ffffff size 1000 870
+      palette "alida-style" "alida-style" {
+        paper-source #ffffff
+        paper #ffffff
+        ink #0c0c0c
+        guide #a6a6a6
+        outline #3b3838
+        frame #2f528f
+        axr #ff0000
+        axg #00b050
+        axb #0070c0
+        face #d2d2d2
+        light #dbdbdb
+        shade #c2c2c2
+        initial #d0dcf0
+        sample #d4e0cc
+        result #fadecb
+        factor #a9c09a
+        plane #b4c7e7
+        plane_s #3b4a66
+        ray #5b7fce
+        navy #0b2a5b
+        orange #c55a11
+        red #c00000
+        yellow #fff2a8
+        arrow #bfbfbf
+      }
+      text name title at 40 22 size 920 62 { z 0 content "두 원판이 부딪치면" font "Pretendard" 46 #0c0c0c center font-weight 400 valign middle line-height 1.16 text-padding 0 paint textColor ink #0c0c0c fill transparent stroke transparent 0 solid }
+      text name caption at 20 92 size 960 62 { z 1 content "질량은 같고, 오른쪽 원판은 처음에 정지해 있다." font "Pretendard" 34 #3b3838 center font-weight 400 valign middle line-height 1.16 text-padding 0 paint textColor outline #3b3838 fill transparent stroke transparent 0 solid }
+      rect name ground at 65 381 size 870 3 { z 2 fill #3b3838 paint fill outline #3b3838 stroke transparent 0 solid }
+      rect name hatch0 at 73 393 size 22 2 { z 3 rotate -38 fill #a6a6a6 paint fill guide #a6a6a6 stroke transparent 0 solid }
+      rect name hatch1 at 113 393 size 22 2 { z 4 rotate -38 fill #a6a6a6 paint fill guide #a6a6a6 stroke transparent 0 solid }
+      rect name hatch2 at 153 393 size 22 2 { z 5 rotate -38 fill #a6a6a6 paint fill guide #a6a6a6 stroke transparent 0 solid }
+      rect name hatch3 at 193 393 size 22 2 { z 6 rotate -38 fill #a6a6a6 paint fill guide #a6a6a6 stroke transparent 0 solid }
+      rect name hatch4 at 233 393 size 22 2 { z 7 rotate -38 fill #a6a6a6 paint fill guide #a6a6a6 stroke transparent 0 solid }
+      rect name hatch5 at 273 393 size 22 2 { z 8 rotate -38 fill #a6a6a6 paint fill guide #a6a6a6 stroke transparent 0 solid }
+      rect name hatch6 at 313 393 size 22 2 { z 9 rotate -38 fill #a6a6a6 paint fill guide #a6a6a6 stroke transparent 0 solid }
+      rect name hatch7 at 353 393 size 22 2 { z 10 rotate -38 fill #a6a6a6 paint fill guide #a6a6a6 stroke transparent 0 solid }
+      rect name hatch8 at 393 393 size 22 2 { z 11 rotate -38 fill #a6a6a6 paint fill guide #a6a6a6 stroke transparent 0 solid }
+      rect name hatch9 at 433 393 size 22 2 { z 12 rotate -38 fill #a6a6a6 paint fill guide #a6a6a6 stroke transparent 0 solid }
+      rect name hatch10 at 473 393 size 22 2 { z 13 rotate -38 fill #a6a6a6 paint fill guide #a6a6a6 stroke transparent 0 solid }
+      rect name hatch11 at 513 393 size 22 2 { z 14 rotate -38 fill #a6a6a6 paint fill guide #a6a6a6 stroke transparent 0 solid }
+      rect name hatch12 at 553 393 size 22 2 { z 15 rotate -38 fill #a6a6a6 paint fill guide #a6a6a6 stroke transparent 0 solid }
+      rect name hatch13 at 593 393 size 22 2 { z 16 rotate -38 fill #a6a6a6 paint fill guide #a6a6a6 stroke transparent 0 solid }
+      rect name hatch14 at 633 393 size 22 2 { z 17 rotate -38 fill #a6a6a6 paint fill guide #a6a6a6 stroke transparent 0 solid }
+      rect name hatch15 at 673 393 size 22 2 { z 18 rotate -38 fill #a6a6a6 paint fill guide #a6a6a6 stroke transparent 0 solid }
+      rect name hatch16 at 713 393 size 22 2 { z 19 rotate -38 fill #a6a6a6 paint fill guide #a6a6a6 stroke transparent 0 solid }
+      rect name hatch17 at 753 393 size 22 2 { z 20 rotate -38 fill #a6a6a6 paint fill guide #a6a6a6 stroke transparent 0 solid }
+      rect name hatch18 at 793 393 size 22 2 { z 21 rotate -38 fill #a6a6a6 paint fill guide #a6a6a6 stroke transparent 0 solid }
+      rect name hatch19 at 833 393 size 22 2 { z 22 rotate -38 fill #a6a6a6 paint fill guide #a6a6a6 stroke transparent 0 solid }
+      rect name hatch20 at 873 393 size 22 2 { z 23 rotate -38 fill #a6a6a6 paint fill guide #a6a6a6 stroke transparent 0 solid }
+      rect name hatch21 at 913 393 size 22 2 { z 24 rotate -38 fill #a6a6a6 paint fill guide #a6a6a6 stroke transparent 0 solid }
+      ellipse name A at 68 237 size 144 144 { z 25 fill #ffffff paint fill paper #ffffff stroke #2f528f 4 solid paint stroke frame #2f528f }
+      ellipse name Adot at 134 303 size 12 12 { z 26 fill #2f528f paint fill frame #2f528f stroke transparent 0 solid attach A anchor 0.5 0.5 origin 140 309 pin 0.5 0.5 world }
+      ellipse name B at 518 237 size 144 144 { z 27 fill #ffffff paint fill paper #ffffff stroke #c55a11 4 solid paint stroke orange #c55a11 }
+      ellipse name Bdot at 584 303 size 12 12 { z 28 fill #c55a11 paint fill orange #c55a11 stroke transparent 0 solid attach B anchor 0.5 0.5 origin 590 309 pin 0.5 0.5 world }
+      text name left at 68 432 size 400 62 { z 29 content "파란 원판" font "Pretendard" 34 #2f528f center font-weight 400 valign middle line-height 1.16 text-padding 0 paint textColor frame #2f528f fill transparent stroke transparent 0 solid }
+      text name right at 532 432 size 400 62 { z 30 content "주황 원판" font "Pretendard" 34 #c55a11 center font-weight 400 valign middle line-height 1.16 text-padding 0 paint textColor orange #c55a11 fill transparent stroke transparent 0 solid }
+      text name vleft at 68 493 size 400 62 { z 31 content "1.00 m/s" font "Pretendard" 40 #2f528f center font-weight 400 valign middle line-height 1.16 text-padding 0 paint textColor frame #2f528f fill transparent stroke transparent 0 solid }
+      text name vright at 532 493 size 400 62 { z 32 content "0.00 m/s" font "Pretendard" 40 #c55a11 center font-weight 400 valign middle line-height 1.16 text-padding 0 paint textColor orange #c55a11 fill transparent stroke transparent 0 solid }
+      rect name time at 80 587 size 840 2 { z 33 fill #dbdbdb paint fill light #dbdbdb stroke transparent 0 solid }
+      rect name progress at 80 587 size 0.01 2 { z 34 fill #2f528f paint fill frame #2f528f stroke transparent 0 solid }
+      text name parameter at 46 632 size 320 62 { z 35 content "반발 계수  e = 0.80" font "Pretendard" 34 #3b3838 center font-weight 400 valign middle line-height 1.16 text-padding 0 paint textColor outline #3b3838 fill transparent stroke transparent 0 solid }
+      text name min at 354 632 size 86 62 { z 36 content "0" font "Pretendard" 34 #3b3838 center font-weight 400 valign middle line-height 1.16 text-padding 0 paint textColor outline #3b3838 fill transparent stroke transparent 0 solid }
+      text name max at 847 632 size 100 62 { z 37 content "1" font "Pretendard" 34 #3b3838 center font-weight 400 valign middle line-height 1.16 text-padding 0 paint textColor outline #3b3838 fill transparent stroke transparent 0 solid }
+      rect name rail at 454 661 size 380 4 { z 38 fill #c2c2c2 paint fill shade #c2c2c2 stroke transparent 0 solid }
+      ellipse name handle at 745 650 size 26 26 { z 39 fill #2f528f paint fill frame #2f528f stroke transparent 0 solid }
+      rect name hit at 441 619 size 406 88 { z 40 fill transparent stroke transparent 0 solid }
+      rect name again at 240 746 size 220 80 { z 41 fill transparent stroke #c2c2c2 1.5 solid paint stroke shade #c2c2c2 radius 6 }
+      text name again-text at 240 755 size 220 62 { z 42 content "다시 보기" font "Pretendard" 34 #3b3838 center font-weight 400 valign middle line-height 1.16 text-padding 0 paint textColor outline #3b3838 fill transparent stroke transparent 0 solid }
+      rect name home at 488 746 size 272 80 { z 43 fill transparent stroke #c2c2c2 1.5 solid paint stroke shade #c2c2c2 radius 6 }
+      text name home-text at 488 755 size 272 62 { z 44 content "설명으로 복귀" font "Pretendard" 34 #3b3838 center font-weight 400 valign middle line-height 1.16 text-padding 0 paint textColor outline #3b3838 fill transparent stroke transparent 0 solid }
+    }
+    animate {
+      @fps 30
+      @range 0f 96f
+      motion model from 0f to 96f {
+        disks gravity 9.8 floor 1.6 restitution 0.8 friction 0 input restitution parameter {
+          disk A 0.6 1.2 0.4 1 1 0 0
+          disk B 3.1 1.2 0.4 1 0 0 0
+        }
+        follow A.x AX scale 180 offset -40
+        follow A.y AY scale 180 offset 21
+        follow B.x BX scale 180 offset -40
+        follow B.y BY scale 180 offset 21
+        readout vleft AVx digits 2 suffix " m/s"
+        readout vright BVx digits 2 suffix " m/s"
+        follow progress.width time scale 262.5 offset 0.01
+      }
+    }
+  }
+}

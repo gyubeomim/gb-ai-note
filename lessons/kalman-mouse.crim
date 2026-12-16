@@ -1,0 +1,55 @@
+crim 0.1
+# Measurements and estimates share one coordinate system. The display starts
+# with a fixed example. A pointer stroke replaces it for the current session.
+deck "마우스 궤적과 칼만 필터" {
+  interaction {
+    experience single
+    state number sigma 12 range 1 48 end
+    state bool example true end
+    control kalman-tracker track object field label "마우스나 손가락으로 경로 그리기. 화살표 키로도 이동할 수 있습니다." end
+    control slider noise object range-area label "가정한 측정 잡음의 표준편차" state sigma range 1 48 step 1 end
+    control button reset object reset-box label "처음으로" end
+    on stroke control track change { set example false }
+    on tune control noise change { set sigma event-value }
+    on restore control reset click { set example true set sigma 12 }
+    bind track value state sigma
+    bind track selected state example
+    bind noise value state sigma
+    bind knob x add 645 multiply 25 subtract state sigma 1
+    bind track-fill width add 1 multiply 25 subtract state sigma 1
+    bind readout text format "측정 잡음  σ = {0:.0f}" { state sigma }
+    bind mode text choose state example { case "true" "예시 경로" fallback "직접 그린 경로" }
+    bind edit-hint opacity 0
+  }
+  slide mouse "마우스 궤적과 칼만 필터" {
+    scene {
+      canvas #ffffff size 1920 1400
+      rect name field at 40 166 size 1840 1022 { z 0 fill #f6f9fc stroke #c5d2dc 3 solid radius 18 }
+      draw name horizontal-a at 42 421.5 size 1836 0.01 { z 1 stroke #dce6ed 2 solid points 0 0, 1 0 }
+      draw name horizontal-b at 42 677 size 1836 0.01 { z 1 stroke #c1cfdb 3 solid stroke-dash 13 12 points 0 0, 1 0 }
+      draw name horizontal-c at 42 932.5 size 1836 0.01 { z 1 stroke #dce6ed 2 solid points 0 0, 1 0 }
+      draw name vertical-a at 270 168 size 0.01 1018 { z 1 stroke #dce6ed 2 solid points 0 0, 0 1 }
+      draw name vertical-b at 500 168 size 0.01 1018 { z 1 stroke #dce6ed 2 solid points 0 0, 0 1 }
+      draw name vertical-c at 730 168 size 0.01 1018 { z 1 stroke #dce6ed 2 solid points 0 0, 0 1 }
+      draw name vertical-d at 960 168 size 0.01 1018 { z 1 stroke #c1cfdb 3 solid stroke-dash 13 12 points 0 0, 0 1 }
+      draw name vertical-e at 1190 168 size 0.01 1018 { z 1 stroke #dce6ed 2 solid points 0 0, 0 1 }
+      draw name vertical-f at 1420 168 size 0.01 1018 { z 1 stroke #dce6ed 2 solid points 0 0, 0 1 }
+      draw name vertical-g at 1650 168 size 0.01 1018 { z 1 stroke #dce6ed 2 solid points 0 0, 0 1 }
+      text name edit-hint at 135 610 size 1650 110 { z 2 content "애니메이션 단계 제어를 켜고 여기에 그려 보세요." fill transparent stroke transparent 0 solid font "Pretendard" 58 #526678 center font-weight 600 valign middle text-padding 0 }
+      draw name raw-key at 45 84 size 86 0.01 { z 3 stroke #d0492c 7 solid stroke-cap round points 0 0, 1 0 }
+      ellipse name raw-dot at 72 68 size 32 32 { z 4 fill #d0492c stroke transparent 0 solid }
+      text name raw-label at 154 35 size 350 99 { z 5 content "측정 위치" fill transparent stroke transparent 0 solid font "Pretendard" 62 #ad3a24 left font-weight 700 valign middle text-padding 0 }
+      draw name estimate-key at 545 84 size 86 0.01 { z 3 stroke #007868 10 solid stroke-cap round points 0 0, 1 0 }
+      ellipse name estimate-dot at 566 62 size 44 44 { z 4 fill #007868 stroke transparent 0 solid }
+      text name estimate-label at 654 35 size 455 99 { z 5 content "칼만 추정" fill transparent stroke transparent 0 solid font "Pretendard" 62 #00695c left font-weight 700 valign middle text-padding 0 }
+      rect name reset-box at 1500 21 size 380 123 { z 4 fill #f1f5f9 stroke #9eb3c0 3 solid radius 22 }
+      text name reset-label at 1500 21 size 380 123 { z 5 content "처음으로" fill transparent stroke transparent 0 solid font "Pretendard" 59 #283e53 center font-weight 600 valign middle text-padding 0 }
+      text name mode at 83 190 size 680 92 { z 4 content "예시 경로" fill transparent stroke transparent 0 solid font "Pretendard" 46 #506778 left font-weight 600 valign middle text-padding 0 }
+      text name readout at 50 1220 size 610 130 { z 5 content "측정 잡음  σ = 12" fill transparent stroke transparent 0 solid font "Pretendard" 59 #243b4d left font-weight 600 valign middle text-padding 0 }
+      rect name track-base at 683 1277 size 1176 16 { z 5 fill #ccdae4 stroke transparent 0 solid radius 8 }
+      rect name track-fill at 683 1277 size 276 16 { z 6 fill #007868 stroke transparent 0 solid radius 8 }
+      ellipse name knob at 920 1247 size 76 76 { z 7 fill #007868 stroke #ffffff 7 solid }
+      rect name range-area at 646 1203 size 1249 165 { z 8 fill transparent stroke transparent 0 solid radius 0 }
+    }
+  }
+}

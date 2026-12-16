@@ -1,0 +1,107 @@
+crim 0.1
+deck "평면 링크 기구" {
+  interaction {
+    experience single
+    state number g 9.8 range 0 20 end
+    bind gravity motionInput state g
+    bind gravity text format "중력 {0:.1f} m/s²" { state g }
+    bind handle x add 447 multiply 19 state g
+    control slider adjust object hit label "중력 가속도 (m/s²)" state g range 0 20 step 0.1 end
+    bind adjust value state g
+    on change control adjust change { set g event-value experiment enter 0 }
+    control button replay object again label "다시 보기" end
+    on rerun control replay click { experiment enter 0 }
+    control button restore object home label "설명으로 복귀" end
+    on reset control restore click { set g 9.8 experiment resume }
+  }
+  slide mechanism "평면 링크 기구" {
+    scene {
+      canvas #ffffff size 1000 1000
+      palette "alida-style" "alida-style" {
+        paper-source #ffffff
+        paper #ffffff
+        ink #0c0c0c
+        guide #a6a6a6
+        outline #3b3838
+        frame #2f528f
+        axr #ff0000
+        axg #00b050
+        axb #0070c0
+        face #d2d2d2
+        light #dbdbdb
+        shade #c2c2c2
+        initial #d0dcf0
+        sample #d4e0cc
+        result #fadecb
+        factor #a9c09a
+        plane #b4c7e7
+        plane_s #3b4a66
+        ray #5b7fce
+        navy #0b2a5b
+        orange #c55a11
+        red #c00000
+        yellow #fff2a8
+        arrow #bfbfbf
+      }
+      text name title at 60 24 size 880 64 { z 0 fill transparent stroke transparent 0 solid content "Planar linkage" font "Georgia, Times New Roman, Pretendard, serif" 46 #3b3838 center font-weight 400 valign middle line-height 1.15 text-padding 0 paint textColor outline #3b3838 }
+      text name subtitle at 80 90 size 840 52 { z 1 fill transparent stroke transparent 0 solid content "주황색 점의 궤적과 속력" font "Pretendard" 34 #3b3838 center font-weight 400 valign middle line-height 1.15 text-padding 0 paint textColor outline #3b3838 }
+      rect name base-A at 220.01858493 204.91309273 size 72 3 { z 2 fill #3b3838 paint fill outline #3b3838 stroke transparent 0 solid }
+      rect name base-D at 704.84196359 204.91309273 size 72 3 { z 3 fill #3b3838 paint fill outline #3b3838 stroke transparent 0 solid }
+      draw name path at 907.5 467.32478206 size 1 1 { z 4 fill transparent stroke #c55a11 2.5 solid paint stroke orange #c55a11 opacity 0.55 points 0 0, 1 0 }
+      rect name rod-ab at 256.01858493 222.41309273 size 294.17397612 5 { z 5 fill #2f528f paint fill frame #2f528f stroke transparent 0 solid attach joint-A anchor 0.5 0.5 origin 256.01858493 224.91309273 pin 0 0.5 world radius 2 }
+      rect name rod-bc at 422.67662134 464.82478206 size 484.82337866 5 { z 6 fill #2f528f paint fill frame #2f528f stroke transparent 0 solid attach joint-B anchor 0.5 0.5 origin 422.67662134 467.32478206 pin 0 0.5 world radius 2 }
+      rect name rod-dc at 740.84196359 222.41309273 size 294.17397612 5 { z 7 fill #2f528f paint fill frame #2f528f stroke transparent 0 solid attach joint-D anchor 0.5 0.5 origin 740.84196359 224.91309273 pin 0 0.5 world radius 2 }
+      ellipse name joint-A at 247.01858493 215.91309273 size 18 18 { z 8 fill #3b3838 paint fill outline #3b3838 stroke transparent 0 solid }
+      ellipse name joint-B at 408.67662134 453.32478206 size 28 28 { z 9 fill #ffffff paint fill paper #ffffff stroke #2f528f 4 solid paint stroke frame #2f528f }
+      ellipse name joint-C at 893.5 453.32478206 size 28 28 { z 10 fill #ffffff paint fill paper #ffffff stroke #c55a11 4 solid paint stroke orange #c55a11 }
+      ellipse name tracer at 902.5 462.32478206 size 10 10 { z 11 fill #c55a11 paint fill orange #c55a11 stroke transparent 0 solid attach joint-C anchor 0.5 0.5 origin 907.5 467.32478206 pin 0.5 0.5 world }
+      ellipse name joint-D at 731.84196359 215.91309273 size 18 18 { z 12 fill #3b3838 paint fill outline #3b3838 stroke transparent 0 solid }
+      text name speed-label at 95 626 size 130 52 { z 13 fill transparent stroke transparent 0 solid content "속력" font "Pretendard" 34 #3b3838 left font-weight 400 valign middle line-height 1.15 text-padding 0 paint textColor outline #3b3838 }
+      text name speed at 225 626 size 225 52 { z 14 fill transparent stroke transparent 0 solid content "0.00 m/s" font "Pretendard" 34 #c55a11 right font-weight 400 valign middle line-height 1.15 text-padding 0 paint textColor orange #c55a11 }
+      text name time-label at 560 626 size 125 52 { z 15 fill transparent stroke transparent 0 solid content "시간" font "Pretendard" 34 #3b3838 left font-weight 400 valign middle line-height 1.15 text-padding 0 paint textColor outline #3b3838 }
+      text name clock at 708 626 size 192 52 { z 16 fill transparent stroke transparent 0 solid content "0.00 s" font "Pretendard" 34 #3b3838 right font-weight 400 valign middle line-height 1.15 text-padding 0 paint textColor outline #3b3838 }
+      rect name baseline at 100 705 size 800 2 { z 17 fill #dbdbdb paint fill light #dbdbdb stroke transparent 0 solid }
+      rect name progress at 100 705 size 0.01 2 { z 18 fill #2f528f paint fill frame #2f528f stroke transparent 0 solid }
+      text name gravity at 65 767 size 315 52 { z 19 fill transparent stroke transparent 0 solid content "중력 9.8 m/s²" font "Pretendard" 34 #2f528f left font-weight 400 valign middle line-height 1.15 text-padding 0 paint textColor frame #2f528f }
+      text name min at 365 767 size 70 52 { z 20 fill transparent stroke transparent 0 solid content "0" font "Pretendard" 34 #3b3838 center font-weight 400 valign middle line-height 1.15 text-padding 0 paint textColor outline #3b3838 }
+      text name max at 870 767 size 80 52 { z 21 fill transparent stroke transparent 0 solid content "20" font "Pretendard" 34 #3b3838 center font-weight 400 valign middle line-height 1.15 text-padding 0 paint textColor outline #3b3838 }
+      rect name rail at 460 791 size 380 4 { z 22 fill #c2c2c2 paint fill shade #c2c2c2 stroke transparent 0 solid }
+      ellipse name handle at 633.2 780 size 26 26 { z 23 fill #2f528f paint fill frame #2f528f stroke transparent 0 solid }
+      rect name hit at 447 750 size 406 86 { z 24 fill transparent stroke transparent 0 solid }
+      rect name again at 240 875 size 220 78 { z 25 fill transparent stroke #c2c2c2 1.5 solid paint stroke shade #c2c2c2 radius 6 }
+      text name again-text at 240 888 size 220 52 { z 26 fill transparent stroke transparent 0 solid content "다시 보기" font "Pretendard" 34 #3b3838 center font-weight 400 valign middle line-height 1.15 text-padding 0 paint textColor outline #3b3838 }
+      rect name home at 488 875 size 272 78 { z 27 fill transparent stroke #c2c2c2 1.5 solid paint stroke shade #c2c2c2 radius 6 }
+      text name home-text at 488 888 size 272 52 { z 28 fill transparent stroke transparent 0 solid content "설명으로 복귀" font "Pretendard" 34 #3b3838 center font-weight 400 valign middle line-height 1.15 text-padding 0 paint textColor outline #3b3838 }
+    }
+    animate {
+      @fps 30
+      @range 0f 240f
+      motion mechanism from 0f to 240f {
+        linkage gravity 9.8 drag 0.06 input gravity {
+          point A fixed 0.65 0.35 1
+          point B free 1.2 1.15 1
+          point C free 2.8 1.15 1
+          point D fixed 2.25 0.35 1
+          bar ab A B
+          bar bc B C
+          bar dc D C
+        }
+        trace path CX CY scale 303.01461166 303.01461166 offset 59.05908735 118.85797865
+        follow rod-ab.rotation abAngle
+        follow rod-bc.rotation bcAngle
+        follow rod-dc.rotation dcAngle
+        follow joint-A.x AX scale 303.01461166 offset 50.05908735
+        follow joint-A.y AY scale 303.01461166 offset 109.85797865
+        follow joint-B.x BX scale 303.01461166 offset 45.05908735
+        follow joint-B.y BY scale 303.01461166 offset 104.85797865
+        follow joint-C.x CX scale 303.01461166 offset 45.05908735
+        follow joint-C.y CY scale 303.01461166 offset 104.85797865
+        follow joint-D.x DX scale 303.01461166 offset 50.05908735
+        follow joint-D.y DY scale 303.01461166 offset 109.85797865
+        readout speed CSpeed digits 2 suffix " m/s"
+        readout clock time digits 2 suffix " s"
+        follow progress.width time scale 100 offset 0.01
+      }
+    }
+  }
+}

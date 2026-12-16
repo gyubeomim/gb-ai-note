@@ -1,0 +1,127 @@
+crim 0.1
+# Independent single-axis, linearized ball-and-beam model. x'' + 2*zeta*omega*x' + omega^2*x = 0.
+# The solid ball starts at rest 14 cm left of the target. Positive tilt is clockwise; omega = 2 rad/s.
+deck "공은 왜 중심을 지나칠까?" {
+  interaction {
+    experience single
+    state number damping 0.5 range 0 1.2 end
+    state bool exploring false end
+    bind ball motionInput state damping
+    bind gain-value text format "ζ = {0:.1f}" { state damping }
+    bind gain-thumb x add 76 multiply 743.3333333333 state damping
+    control slider gain object gain-hit label "속도 제동 강도" state damping range 0 1.2 step 0.1 end
+    bind stable-note visible greater-than-or-equal state damping 1
+    bind stable-note opacity 1
+    bind gain value state damping
+    on change-gain control gain change { set damping event-value set exploring true experiment enter 0 }
+    control button use-position object position label "위치만" end
+    on change-position control use-position click { set damping 0 set exploring true experiment enter 0 }
+    bind position fill choose equal state damping 0 { case "true" "#276fa2" fallback "#192d43" }
+    bind position stroke choose equal state damping 0 { case "true" "#50d6fa" fallback "#65819c" }
+    control button use-brake object brake label "속도 제동" end
+    on change-brake control use-brake click { set damping 0.5 set exploring true experiment enter 0 }
+    bind brake fill choose equal state damping 0.5 { case "true" "#276fa2" fallback "#192d43" }
+    bind brake stroke choose equal state damping 0.5 { case "true" "#50d6fa" fallback "#65819c" }
+    control button use-critical object critical label "임계 제동" end
+    on change-critical control use-critical click { set damping 1 set exploring true experiment enter 0 }
+    bind critical fill choose equal state damping 1 { case "true" "#276fa2" fallback "#192d43" }
+    bind critical stroke choose equal state damping 1 { case "true" "#50d6fa" fallback "#65819c" }
+    control button use-repeat object repeat label "다시 보기" end
+    on restart control use-repeat click { set exploring true experiment enter 0 }
+    control button use-resume object resume label "설명으로 돌아가기" end
+    on return-guide control use-resume click { set damping 0.5 set exploring false experiment resume }
+    bind resume visible state exploring
+    bind resume-text visible state exploring
+    bind resume opacity 1
+    bind resume-text opacity 1
+  }
+  slide balance "공은 왜 중심을 지나칠까?" {
+    direction size 1080 1920 {
+      event cross "첫 중심 통과" motion controlled rising-crossing position 0
+      event peak "첫 초과 거리" motion controlled first-maximum position
+      cue cross-ring highlight ball on cross offset 0 duration 7 ease smooth
+      cue peak-ring highlight ball on peak offset 0 duration 7 ease smooth
+      cue peak-mark compare ball on peak offset 0 duration 25 ease smooth before 0
+      cue peak-note caption ball on peak offset 0 duration 36 ease smooth text "공이 처음 방향을 바꾸는 곳" portrait 0.5 0.378
+    }
+    scene {
+      canvas #101e32 size 1080 1920
+      rect name paper at 0 0 size 1080 1920 { z 0 fill #101e32 stroke transparent 0 solid radius 0 }
+      rect name rule-top at 74 71 size 66 7 { z 1 fill #50d6fa stroke transparent 0 solid radius 3 }
+      text name topic at 75 91 size 630 54 { z 2 fill transparent stroke transparent 0 solid content "운동 제어  /  1축 볼 밸런서" font "Pretendard" 33 #b1c3d6 left font-weight 600 valign middle line-height 1.12 text-padding 0 }
+      text name question at 73 173 size 951 110 { z 3 fill transparent stroke transparent 0 solid content "공은 왜 중심을 지나칠까?" font "Pretendard" 72 #edf5ff left font-weight 700 valign middle line-height 1.12 text-padding 0 }
+      text name premise at 77 303 size 942 65 { z 4 fill transparent stroke transparent 0 solid content "같은 곳에서 출발해, 속도 제동만 바꿔 봅니다." font "Pretendard" 39 #b1c3d6 left font-weight 400 valign middle line-height 1.12 text-padding 0 }
+      draw name reference at 126 573 size 828 0.01 { z 5 fill transparent stroke #425973 3 solid stroke-cap round stroke-dash 9 12 smooth false points 0 0, 1 0 }
+      draw name target-axis at 540 437 size 0.01 220 { z 6 fill transparent stroke #7892ad 3 solid stroke-cap round stroke-dash 8 9 smooth false points 0 0, 0 1 }
+      text name target-label at 548 418 size 180 46 { z 7 fill transparent stroke transparent 0 solid content "목표점" font "Pretendard" 29 #b1c3d6 left font-weight 600 valign middle line-height 1.12 text-padding 0 }
+      draw name fulcrum at 496 581 size 88 63 { z 8 fill #486582 stroke #edf5ff 4 solid smooth false points 0.5 0, 1 1, 0 1, 0.5 0 }
+      rect name base at 457 642 size 166 11 { z 9 fill #c2d3e5 stroke transparent 0 solid radius 5 }
+      rect name beam at 122 573 size 836 9 { z 10 fill #c2d3e5 stroke transparent 0 solid radius 4 }
+      ellipse name axle at 531 569 size 18 18 { z 11 fill #101e32 stroke #edf5ff 3 solid }
+      ellipse name ball at 221 523 size 50 50 { z 12 fill #50d6fa stroke #a3efff 3 solid }
+      text name initial-label at 76 397 size 425 52 { z 13 fill transparent stroke transparent 0 solid content "출발 −14 cm · 정지" font "Pretendard" 30 #b1c3d6 left font-weight 400 valign middle line-height 1.12 text-padding 0 }
+      draw name rule-middle at 76 795 size 928 0.01 { z 14 fill transparent stroke #344c66 3 solid stroke-cap round smooth false points 0 0, 1 0 }
+      text name graph-heading at 76 820 size 670 70 { z 15 fill transparent stroke transparent 0 solid content "중심에서 잰 공의 위치 (cm)" font "Pretendard" 49 #edf5ff left font-weight 700 valign middle line-height 1.12 text-padding 0 }
+      draw name legend-dash at 80 932 size 63 0.01 { z 16 fill transparent stroke #ffb367 5 solid stroke-cap round stroke-dash 11 9 smooth false points 0 0, 1 0 }
+      text name legend-baseline at 159 901 size 325 61 { z 17 fill transparent stroke transparent 0 solid content "위치만 사용" font "Pretendard" 31 #ffb367 left font-weight 600 valign middle line-height 1.12 text-padding 0 }
+      draw name legend-line at 495 932 size 63 0.01 { z 18 fill transparent stroke #50d6fa 6 solid stroke-cap round smooth false points 0 0, 1 0 }
+      text name legend-experiment at 573 901 size 407 61 { z 19 fill transparent stroke transparent 0 solid content "현재 제동 조건" font "Pretendard" 31 #50d6fa left font-weight 600 valign middle line-height 1.12 text-padding 0 }
+      text name y-14 at 55 974 size 75 53 { z 20 fill transparent stroke transparent 0 solid content "+14" font "Pretendard" 29 #b1c3d6 right font-weight 400 valign middle line-height 1.12 text-padding 0 }
+      draw name grid-14 at 151 1000 size 803 0.01 { z 21 fill transparent stroke #344c66 2 solid stroke-cap round stroke-dash 4 10 smooth false points 0 0, 1 0 }
+      text name y-0 at 55 1086 size 75 53 { z 22 fill transparent stroke transparent 0 solid content "0" font "Pretendard" 29 #b1c3d6 right font-weight 400 valign middle line-height 1.12 text-padding 0 }
+      draw name grid-0 at 151 1112 size 803 0.01 { z 23 fill transparent stroke #748ca5 3 solid stroke-cap round smooth false points 0 0, 1 0 }
+      text name y-minus at 55 1198 size 75 53 { z 24 fill transparent stroke transparent 0 solid content "-14" font "Pretendard" 29 #b1c3d6 right font-weight 400 valign middle line-height 1.12 text-padding 0 }
+      draw name grid-minus at 151 1224 size 803 0.01 { z 25 fill transparent stroke #344c66 2 solid stroke-cap round stroke-dash 4 10 smooth false points 0 0, 1 0 }
+      draw name tick-0 at 151 1228 size 0.01 13 { z 26 fill transparent stroke #b1c3d6 2 solid stroke-cap round smooth false points 0 0, 0 1 }
+      text name time-0 at 105 1247 size 92 52 { z 27 fill transparent stroke transparent 0 solid content "0 s" font "Pretendard" 27 #b1c3d6 center font-weight 400 valign middle line-height 1.12 text-padding 0 }
+      draw name tick-3 at 552 1228 size 0.01 13 { z 28 fill transparent stroke #b1c3d6 2 solid stroke-cap round smooth false points 0 0, 0 1 }
+      text name time-3 at 506 1247 size 92 52 { z 29 fill transparent stroke transparent 0 solid content "3 s" font "Pretendard" 27 #b1c3d6 center font-weight 400 valign middle line-height 1.12 text-padding 0 }
+      draw name tick-6 at 954 1228 size 0.01 13 { z 30 fill transparent stroke #b1c3d6 2 solid stroke-cap round smooth false points 0 0, 0 1 }
+      text name time-6 at 908 1247 size 92 52 { z 31 fill transparent stroke transparent 0 solid content "6 s" font "Pretendard" 27 #b1c3d6 center font-weight 400 valign middle line-height 1.12 text-padding 0 }
+      draw name baseline-path at 151 1224 size 1 0.01 { z 32 fill transparent stroke #ffb367 5 solid stroke-cap round stroke-dash 13 10 smooth false points 0 0, 1 0 }
+      draw name run-path at 151 1224 size 1 0.01 { z 33 fill transparent stroke #50d6fa 6 solid stroke-cap round smooth false points 0 0, 1 0 }
+      ellipse name run-point at 143 1216 size 16 16 { z 34 fill #50d6fa stroke #101e32 2 solid }
+      rect name metric-panel at 74 1320 size 932 128 { z 35 fill #17384f stroke #30556e 2 solid radius 20 }
+      text name metric-label at 102 1336 size 525 94 { z 36 fill transparent stroke transparent 0 solid content "지금까지 중심을 지난 최대 거리" font "Pretendard" 34 #edf5ff left font-weight 600 valign middle line-height 1.12 text-padding 0 }
+      text name overshoot-value at 642 1333 size 324 96 { z 37 fill transparent stroke transparent 0 solid content "0.0 cm" font "Pretendard" 55 #50d6fa right font-weight 700 valign middle line-height 1.12 text-padding 0 }
+      text name gain-label at 77 1501 size 680 57 { z 38 fill transparent stroke transparent 0 solid content "속도 제동 강도" font "Pretendard" 36 #edf5ff left font-weight 600 valign middle line-height 1.12 text-padding 0 }
+      text name gain-value at 766 1500 size 225 59 { z 39 fill transparent stroke transparent 0 solid content "ζ = 0.5" font "Pretendard" 34 #50d6fa right font-weight 600 valign middle line-height 1.12 text-padding 0 }
+      rect name gain-track at 94 1611 size 892 7 { z 40 fill #617f99 stroke transparent 0 solid radius 4 }
+      ellipse name gain-thumb at 447.6667 1596 size 36 36 { z 41 fill #50d6fa stroke #101e32 3 solid }
+      rect name gain-hit at 76 1572 size 928 84 { z 42 fill transparent stroke transparent 0 solid radius 0 }
+      rect name position at 76 1692 size 215 86 { z 43 fill #192d43 stroke #65819c 2 solid radius 15 }
+      text name position-text at 76 1692 size 215 86 { z 44 fill transparent stroke transparent 0 solid content "위치만" font "Pretendard" 33 #edf5ff center font-weight 600 valign middle line-height 1.12 text-padding 0 }
+      rect name brake at 305 1692 size 242 86 { z 45 fill #276fa2 stroke #50d6fa 2 solid radius 15 }
+      text name brake-text at 305 1692 size 242 86 { z 46 fill transparent stroke transparent 0 solid content "속도 제동" font "Pretendard" 33 #edf5ff center font-weight 600 valign middle line-height 1.12 text-padding 0 }
+      rect name critical at 561 1692 size 242 86 { z 47 fill #192d43 stroke #65819c 2 solid radius 15 }
+      text name critical-text at 561 1692 size 242 86 { z 48 fill transparent stroke transparent 0 solid content "임계 제동" font "Pretendard" 33 #edf5ff center font-weight 600 valign middle line-height 1.12 text-padding 0 }
+      rect name repeat at 819 1692 size 187 86 { z 49 fill #29445d stroke #7892ad 2 solid radius 15 }
+      text name repeat-text at 819 1692 size 187 86 { z 50 fill transparent stroke transparent 0 solid content "다시 보기" font "Pretendard" 31 #ffffff center font-weight 600 valign middle line-height 1.12 text-padding 0 }
+      rect name resume at 707 1813 size 297 68 { opacity 0 z 51 fill #263e56 stroke transparent 0 solid radius 12 }
+      text name resume-text at 707 1813 size 297 68 { opacity 0 z 52 fill transparent stroke transparent 0 solid content "설명으로 돌아가기" font "Pretendard" 27 #edf5ff center font-weight 600 valign middle line-height 1.12 text-padding 0 }
+      text name speed-label at 708 397 size 100 52 { z 60 content "속도" fill transparent stroke transparent 0 solid font "Pretendard" 30 #b1c3d6 right valign middle text-padding 0 }
+      text name speed-value at 814 394 size 182 58 { z 61 content "0.0 cm/s" fill transparent stroke transparent 0 solid font "Pretendard" 33 #50d6fa right font-weight 600 valign middle text-padding 0 }
+      text name stable-note at 80 684 size 920 83 { opacity 0 z 62 content "공이 중심을 넘지 않고 가까워집니다." fill transparent stroke transparent 0 solid font "Pretendard" 37 #50d6fa center font-weight 600 valign middle text-padding 0 }
+      text name model at 76 1814 size 610 66 { z 53 fill transparent stroke transparent 0 solid content "작은 기울기 · 미끄럼 없는 구름 운동" font "Pretendard" 26 #b1c3d6 left font-weight 400 valign middle line-height 1.12 text-padding 0 }
+    }
+    animate {
+      @fps 30
+      @range 0f 180f
+      motion reference from 0f to 180f {
+        ball-balancer damping 0 frequency 2 position -0.14
+        trace baseline-path time position scale 133.83333333 -800 offset 151 1112
+      }
+      motion controlled from 0f to 180f {
+        ball-balancer damping 0.5 frequency 2 position -0.14 input ball
+        follow beam.rotation tilt
+        follow ball.x ballX scale 2100 offset 515
+        follow ball.y ballY scale 2100 offset 548
+        trace run-path time position scale 133.83333333 -800 offset 151 1112
+        follow run-point.x time scale 133.83333333 offset 143
+        follow run-point.y position scale -800 offset 1104
+        readout speed-value velocity scale 100 digits 1 suffix " cm/s"
+        readout overshoot-value overshoot scale 100 digits 1 suffix " cm"
+      }
+    }
+  }
+}

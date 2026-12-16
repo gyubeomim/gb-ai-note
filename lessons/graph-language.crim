@@ -1,0 +1,47 @@
+crim 0.1
+deck "Graph Language Example" {
+  editor {
+    slide graph_demo
+    zoom 100
+    pan 0 0
+  }
+
+  slide graph_demo "Agent-generated graph" {
+    scene {
+      canvas #f8fafc size 1000 1000
+      text name title at 137.5 256.25 size 725 56.25 rotate 0 opacity 1 {
+        z 0
+        fill transparent
+        stroke transparent 0 solid
+        font "Inter" 37.5 #0f172a left
+        valign middle
+        line-height 1
+        text-padding 0
+        font-weight 700
+        font-style normal
+        underline false
+        content "A concise graph declaration"
+      }
+      graph name response at 137.5 356.25 size 725 343.75 {
+        z 10
+        type sine
+        prompt "smooth signal response"
+        domain 0 6.283
+        range -2 2
+        samples 128
+        ticks 7 5
+        axes true
+        labels true
+        style cool
+        detail balanced
+        seed 42
+        parameters amplitude 1.5 frequency 1.25 phase 0
+      }
+    }
+
+    animate {
+      @fps 30
+      @range 0f 150f
+    }
+  }
+}

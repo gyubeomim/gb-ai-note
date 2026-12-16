@@ -1,0 +1,3916 @@
+crim 0.1
+deck "같은 시간, 다른 조건" {
+  slide ratio "톱니가 많으면 더 느리게 돌까?" {
+    scene {
+      palette "alida-style" "alida-style" {
+        paper-source #ffffff
+        arrow #bfbfbf
+        axb #0070c0
+        axg #00b050
+        axr #ff0000
+        face #d2d2d2
+        factor #a9c09a
+        frame #2f528f
+        guide #a6a6a6
+        initial #d0dcf0
+        ink #0c0c0c
+        light #dbdbdb
+        navy #0b2a5b
+        orange #c55a11
+        outline #3b3838
+        paper #ffffff
+        plane #b4c7e7
+        plane_s #3b4a66
+        ray #5b7fce
+        red #c00000
+        result #fadecb
+        sample #d4e0cc
+        shade #c2c2c2
+        yellow #fff2a8
+      }
+      canvas #ffffff size 1520 1000
+      compact below 800 size 780 1840 {
+        move heading by -370 -10
+        move second by -740 780
+        move footer by -370 780
+      }
+      text name subject at 385 16 size 750 76 rotate 0 opacity 1 {
+        z 0
+        group heading
+        paint textColor outline #3b3838
+        fill transparent
+        stroke transparent 0 solid
+        font "Georgia, Times New Roman, Pretendard, serif" 40 #3b3838 center
+        valign middle
+        line-height 1.15
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "Gear ratio"
+      }
+      text name context at 385 89 size 750 48 rotate 0 opacity 0.8 {
+        z 10
+        group heading
+        paint textColor outline #3b3838
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 26 #3b3838 center
+        valign middle
+        line-height 1.15
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "입력 기어의 톱니 수는 20개, 회전수는 15 rpm이다."
+      }
+      text name first-condition at 60 159 size 660 48 rotate 0 opacity 0.8 {
+        z 20
+        group first
+        paint textColor outline #3b3838
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 26 #3b3838 center
+        valign middle
+        line-height 1.15
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "출력 톱니 수  20개"
+      }
+      draw name first-drive at 182 344 size 220 220 rotate 0 opacity 1 {
+        z 30
+        group first
+        paint fill paper #ffffff
+        paint stroke frame #2f528f
+        fill #ffffff
+        stroke #2f528f 2.4 solid
+        stroke-join round
+        part gear teeth 20 clearance 0
+      }
+      ellipse name first-drive-pitch at 192 354 size 200 200 rotate 0 opacity 1 {
+        z 40
+        group first
+        attach first-drive anchor 0.5 0.5 origin 292 454 pin 0.5 0.5
+        paint stroke guide #a6a6a6
+        fill transparent
+        stroke #a6a6a6 1.4 solid
+        stroke-dash 7 6
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      rect name first-drive-hand at 292 452 size 74.8 4 rotate 0 opacity 1 {
+        z 50
+        group first
+        attach first-drive anchor 0.5 0.5 origin 292 454 pin 0 0.5
+        paint fill frame #2f528f
+        fill #2f528f
+        radius 2
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name first-drive-tip at 285.5 447.5 size 13 13 rotate 0 opacity 1 {
+        z 60
+        group first
+        attach first-drive anchor 0.84 0.5 origin 292 454 pin 0.5 0.5
+        paint fill frame #2f528f
+        fill #2f528f
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name first-drive-hub at 277.5 439.5 size 29 29 rotate 0 opacity 1 {
+        z 70
+        group first
+        attach first-drive anchor 0.5 0.5 origin 292 454 pin 0.5 0.5
+        paint fill paper #ffffff
+        paint stroke frame #2f528f
+        fill #ffffff
+        stroke #2f528f 2.6 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name first-drive-axis at 288.5 450.5 size 7 7 rotate 0 opacity 1 {
+        z 80
+        group first
+        attach first-drive anchor 0.5 0.5 origin 292 454 pin 0.5 0.5
+        paint fill frame #2f528f
+        fill #2f528f
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      draw name first-wheel at 382 244 size 420 420 rotate 0 opacity 1 {
+        z 90
+        group first
+        paint fill paper #ffffff
+        paint stroke orange #c55a11
+        fill #ffffff
+        stroke #c55a11 2.4 solid
+        stroke-join round
+        part gear teeth 40 clearance 0
+      }
+      ellipse name first-wheel-pitch at 392 254 size 400 400 rotate 0 opacity 1 {
+        z 100
+        group first
+        attach first-wheel anchor 0.5 0.5 origin 592 454 pin 0.5 0.5
+        paint stroke guide #a6a6a6
+        fill transparent
+        stroke #a6a6a6 1.4 solid
+        stroke-dash 7 6
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      rect name first-wheel-hand at 592 452 size 142.8 4 rotate 0 opacity 1 {
+        z 110
+        group first
+        attach first-wheel anchor 0.5 0.5 origin 592 454 pin 0 0.5
+        paint fill orange #c55a11
+        fill #c55a11
+        radius 2
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name first-wheel-tip at 585.5 447.5 size 13 13 rotate 0 opacity 1 {
+        z 120
+        group first
+        attach first-wheel anchor 0.84 0.5 origin 592 454 pin 0.5 0.5
+        paint fill orange #c55a11
+        fill #c55a11
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name first-wheel-hub at 577.5 439.5 size 29 29 rotate 0 opacity 1 {
+        z 130
+        group first
+        attach first-wheel anchor 0.5 0.5 origin 592 454 pin 0.5 0.5
+        paint fill paper #ffffff
+        paint stroke orange #c55a11
+        fill #ffffff
+        stroke #c55a11 2.6 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name first-wheel-axis at 588.5 450.5 size 7 7 rotate 0 opacity 1 {
+        z 140
+        group first
+        attach first-wheel anchor 0.5 0.5 origin 592 454 pin 0.5 0.5
+        paint fill orange #c55a11
+        fill #c55a11
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      draw name first-contact-line at 392 228 size 0.01 466 rotate 0 opacity 1 {
+        z 150
+        group first
+        paint stroke guide #a6a6a6
+        fill transparent
+        stroke #a6a6a6 1.4 solid
+        stroke-dash 7 8
+        points 0 0, 0 1
+      }
+      text name first-label at 212 793 size 195 50 rotate 0 opacity 0.8 {
+        z 160
+        group first
+        paint textColor outline #3b3838
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 26 #3b3838 left
+        valign middle
+        line-height 1.15
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "출력 회전수"
+      }
+      text name first-out-speed at 407 793 size 164 50 rotate 0 opacity 1 {
+        z 170
+        group first
+        paint textColor orange #c55a11
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 29 #c55a11 right
+        valign middle
+        line-height 1.15
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name second-condition at 800 159 size 660 48 rotate 0 opacity 0.8 {
+        z 180
+        group second
+        paint textColor outline #3b3838
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 26 #3b3838 center
+        valign middle
+        line-height 1.15
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "출력 톱니 수  40개"
+      }
+      draw name second-drive at 822 344 size 220 220 rotate 0 opacity 1 {
+        z 190
+        group second
+        paint fill paper #ffffff
+        paint stroke frame #2f528f
+        fill #ffffff
+        stroke #2f528f 2.4 solid
+        stroke-join round
+        part gear teeth 20 clearance 0
+      }
+      ellipse name second-drive-pitch at 832 354 size 200 200 rotate 0 opacity 1 {
+        z 200
+        group second
+        attach second-drive anchor 0.5 0.5 origin 932 454 pin 0.5 0.5
+        paint stroke guide #a6a6a6
+        fill transparent
+        stroke #a6a6a6 1.4 solid
+        stroke-dash 7 6
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      rect name second-drive-hand at 932 452 size 74.8 4 rotate 0 opacity 1 {
+        z 210
+        group second
+        attach second-drive anchor 0.5 0.5 origin 932 454 pin 0 0.5
+        paint fill frame #2f528f
+        fill #2f528f
+        radius 2
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name second-drive-tip at 925.5 447.5 size 13 13 rotate 0 opacity 1 {
+        z 220
+        group second
+        attach second-drive anchor 0.84 0.5 origin 932 454 pin 0.5 0.5
+        paint fill frame #2f528f
+        fill #2f528f
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name second-drive-hub at 917.5 439.5 size 29 29 rotate 0 opacity 1 {
+        z 230
+        group second
+        attach second-drive anchor 0.5 0.5 origin 932 454 pin 0.5 0.5
+        paint fill paper #ffffff
+        paint stroke frame #2f528f
+        fill #ffffff
+        stroke #2f528f 2.6 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name second-drive-axis at 928.5 450.5 size 7 7 rotate 0 opacity 1 {
+        z 240
+        group second
+        attach second-drive anchor 0.5 0.5 origin 932 454 pin 0.5 0.5
+        paint fill frame #2f528f
+        fill #2f528f
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      draw name second-wheel at 1022 244 size 420 420 rotate 0 opacity 1 {
+        z 250
+        group second
+        paint fill paper #ffffff
+        paint stroke orange #c55a11
+        fill #ffffff
+        stroke #c55a11 2.4 solid
+        stroke-join round
+        part gear teeth 40 clearance 0
+      }
+      ellipse name second-wheel-pitch at 1032 254 size 400 400 rotate 0 opacity 1 {
+        z 260
+        group second
+        attach second-wheel anchor 0.5 0.5 origin 1232 454 pin 0.5 0.5
+        paint stroke guide #a6a6a6
+        fill transparent
+        stroke #a6a6a6 1.4 solid
+        stroke-dash 7 6
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      rect name second-wheel-hand at 1232 452 size 142.8 4 rotate 0 opacity 1 {
+        z 270
+        group second
+        attach second-wheel anchor 0.5 0.5 origin 1232 454 pin 0 0.5
+        paint fill orange #c55a11
+        fill #c55a11
+        radius 2
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name second-wheel-tip at 1225.5 447.5 size 13 13 rotate 0 opacity 1 {
+        z 280
+        group second
+        attach second-wheel anchor 0.84 0.5 origin 1232 454 pin 0.5 0.5
+        paint fill orange #c55a11
+        fill #c55a11
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name second-wheel-hub at 1217.5 439.5 size 29 29 rotate 0 opacity 1 {
+        z 290
+        group second
+        attach second-wheel anchor 0.5 0.5 origin 1232 454 pin 0.5 0.5
+        paint fill paper #ffffff
+        paint stroke orange #c55a11
+        fill #ffffff
+        stroke #c55a11 2.6 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name second-wheel-axis at 1228.5 450.5 size 7 7 rotate 0 opacity 1 {
+        z 300
+        group second
+        attach second-wheel anchor 0.5 0.5 origin 1232 454 pin 0.5 0.5
+        paint fill orange #c55a11
+        fill #c55a11
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      draw name second-contact-line at 1032 228 size 0.01 466 rotate 0 opacity 1 {
+        z 310
+        group second
+        paint stroke guide #a6a6a6
+        fill transparent
+        stroke #a6a6a6 1.4 solid
+        stroke-dash 7 8
+        points 0 0, 0 1
+      }
+      text name second-label at 952 793 size 195 50 rotate 0 opacity 0.8 {
+        z 320
+        group second
+        paint textColor outline #3b3838
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 26 #3b3838 left
+        valign middle
+        line-height 1.15
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "출력 회전수"
+      }
+      text name second-out-speed at 1147 793 size 164 50 rotate 0 opacity 1 {
+        z 330
+        group second
+        paint textColor orange #c55a11
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 29 #c55a11 right
+        valign middle
+        line-height 1.15
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name comparison at 385 881 size 750 48 rotate 0 opacity 0.8 {
+        z 340
+        group footer
+        paint textColor outline #3b3838
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 26 #3b3838 center
+        valign middle
+        line-height 1.15
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "출력 기어의 톱니 수가 두 배가 되면 회전수는 절반이 된다."
+      }
+      rect name scale at 415 959 size 690 2 rotate 0 opacity 1 {
+        z 350
+        group footer
+        paint fill light #dbdbdb
+        fill #dbdbdb
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      rect name elapsed at 415 959 size 0.01 2 rotate 0 opacity 1 {
+        z 360
+        group footer
+        paint fill frame #2f528f
+        fill #2f528f
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+    }
+
+    animate {
+      @fps 30
+      @range 0f 240f
+      motion first from 0f to 240f {
+        gear-ratio driver 20 driven 20 rpm 15
+        follow first-drive.rotation driverAngle scale 1 offset 0
+        follow first-wheel.rotation meshAngle scale 1 offset 0
+        follow first-wheel.width outer scale 10 offset 0
+        follow first-wheel.height outer scale 10 offset 0
+        follow first-wheel.y outer scale -5 offset 454
+        follow first-wheel-pitch.width teeth scale 10 offset 0
+        follow first-wheel-pitch.height teeth scale 10 offset 0
+        follow first-wheel-pitch.x teeth scale -5 offset 592
+        follow first-wheel-pitch.y teeth scale -5 offset 454
+        follow first-wheel-hand.width teeth scale 3.4 offset 6.8
+        gear-teeth first-wheel teeth
+        readout first-out-speed drivenRpm scale -1 digits 1 suffix " rpm"
+        follow elapsed.width time scale 86.25 offset 0.01
+      }
+      motion second from 0f to 240f {
+        gear-ratio driver 20 driven 40 rpm 15
+        follow second-drive.rotation driverAngle scale 1 offset 0
+        follow second-wheel.rotation meshAngle scale 1 offset 0
+        follow second-wheel.width outer scale 10 offset 0
+        follow second-wheel.height outer scale 10 offset 0
+        follow second-wheel.y outer scale -5 offset 454
+        follow second-wheel-pitch.width teeth scale 10 offset 0
+        follow second-wheel-pitch.height teeth scale 10 offset 0
+        follow second-wheel-pitch.x teeth scale -5 offset 1232
+        follow second-wheel-pitch.y teeth scale -5 offset 454
+        follow second-wheel-hand.width teeth scale 3.4 offset 6.8
+        gear-teeth second-wheel teeth
+        readout second-out-speed drivenRpm scale -1 digits 1 suffix " rpm"
+      }
+    }
+  }
+
+  slide crank "회전 운동을 직선 운동으로 바꾸려면?" {
+    scene {
+      palette "alida-style" "alida-style" {
+        paper-source #ffffff
+        arrow #bfbfbf
+        axb #0070c0
+        axg #00b050
+        axr #ff0000
+        face #d2d2d2
+        factor #a9c09a
+        frame #2f528f
+        guide #a6a6a6
+        initial #d0dcf0
+        ink #0c0c0c
+        light #dbdbdb
+        navy #0b2a5b
+        orange #c55a11
+        outline #3b3838
+        paper #ffffff
+        plane #b4c7e7
+        plane_s #3b4a66
+        ray #5b7fce
+        red #c00000
+        result #fadecb
+        sample #d4e0cc
+        shade #c2c2c2
+        yellow #fff2a8
+      }
+      canvas #ffffff size 1520 1000
+      compact below 800 size 780 1840 {
+        move heading by -370 -10
+        move second by -740 780
+        move footer by -370 780
+      }
+      text name subject at 385 16 size 750 76 rotate 0 opacity 1 {
+        z 0
+        group heading
+        paint textColor outline #3b3838
+        fill transparent
+        stroke transparent 0 solid
+        font "Georgia, Times New Roman, Pretendard, serif" 40 #3b3838 center
+        valign middle
+        line-height 1.15
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "Slider-crank mechanism"
+      }
+      text name context at 385 89 size 750 48 rotate 0 opacity 0.8 {
+        z 10
+        group heading
+        paint textColor outline #3b3838
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 26 #3b3838 center
+        valign middle
+        line-height 1.15
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "두 크랭크 모두 4초에 한 바퀴씩 돈다."
+      }
+      text name first-condition at 60 159 size 660 48 rotate 0 opacity 0.8 {
+        z 20
+        group first
+        paint textColor outline #3b3838
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 26 #3b3838 center
+        valign middle
+        line-height 1.15
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "반지름  20 mm"
+      }
+      draw name first-axis at 64 383 size 650 0.01 rotate 0 opacity 1 {
+        z 30
+        group first
+        paint stroke guide #a6a6a6
+        fill transparent
+        stroke #a6a6a6 1.4 solid
+        stroke-dash 8 8
+        points 0 0, 1 0
+      }
+      ellipse name first-orbit at 114.25 286.25 size 193.5 193.5 rotate 0 opacity 1 {
+        z 40
+        group first
+        paint stroke guide #a6a6a6
+        fill transparent
+        stroke #a6a6a6 1.4 solid
+        stroke-dash 7 6
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      rect name first-top at 343 332.7 size 378 2.6 rotate 0 opacity 1 {
+        z 50
+        group first
+        paint fill guide #a6a6a6
+        fill #a6a6a6
+        radius 1
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      rect name first-bottom at 343 430.7 size 378 2.6 rotate 0 opacity 1 {
+        z 60
+        group first
+        paint fill guide #a6a6a6
+        fill #a6a6a6
+        radius 1
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      rect name first-piston at 569.75 340 size 78 86 rotate 0 opacity 1 {
+        z 70
+        group first
+        paint fill paper #ffffff
+        paint stroke orange #c55a11
+        fill #ffffff
+        radius 3
+        stroke #c55a11 2.6 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      rect name first-arm at 211 379 size 96.75 8 rotate 0 opacity 1 {
+        z 80
+        group first
+        attach first-axle anchor 0.5 0.5 origin 211 383 pin 0 0.5 world
+        paint fill frame #2f528f
+        fill #2f528f
+        radius 4
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      rect name first-rod at 307.75 380.5 size 301 5 rotate 0 opacity 1 {
+        z 90
+        group first
+        attach first-arm anchor 1 0.5 origin 307.75 383 pin 0 0.5 world
+        paint fill outline #3b3838
+        fill #3b3838
+        radius 2
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name first-axle at 201 373 size 20 20 rotate 0 opacity 1 {
+        z 100
+        group first
+        paint fill paper #ffffff
+        paint stroke frame #2f528f
+        fill #ffffff
+        stroke #2f528f 3 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name first-pin at 297.75 373 size 20 20 rotate 0 opacity 1 {
+        z 110
+        group first
+        attach first-arm anchor 1 0.5 origin 307.75 383 pin 0.5 0.5 world
+        paint fill paper #ffffff
+        paint stroke frame #2f528f
+        fill #ffffff
+        stroke #2f528f 3 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name first-end at 598.75 373 size 20 20 rotate 0 opacity 1 {
+        z 120
+        group first
+        attach first-piston anchor 0.5 0.5 origin 608.75 383 pin 0.5 0.5
+        paint fill paper #ffffff
+        paint stroke orange #c55a11
+        fill #ffffff
+        stroke #c55a11 3 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      draw name first-zero at 114 734 size 586 0.01 rotate 0 opacity 1 {
+        z 130
+        group first
+        paint stroke guide #a6a6a6
+        fill transparent
+        stroke #a6a6a6 1.4 solid
+        points 0 0, 1 0
+      }
+      draw name first-tick at 114 581 size 0.01 153 rotate 0 opacity 1 {
+        z 140
+        group first
+        paint stroke guide #a6a6a6
+        fill transparent
+        stroke #a6a6a6 1.4 solid
+        points 0 0, 0 1
+      }
+      text name first-plot-label at 141 526 size 478 46 rotate 0 opacity 1 {
+        z 150
+        group first
+        paint textColor outline #3b3838
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 26 #3b3838 center
+        valign middle
+        line-height 1.15
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "피스톤 변위 (mm)"
+      }
+      text name first-zero-text at 64 711 size 42 43 rotate 0 opacity 0.8 {
+        z 160
+        group first
+        paint textColor outline #3b3838
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 26 #3b3838 center
+        valign middle
+        line-height 1.15
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "0"
+      }
+      text name first-max-text at 30 562 size 76 43 rotate 0 opacity 0.8 {
+        z 170
+        group first
+        paint textColor outline #3b3838
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 26 #3b3838 center
+        valign middle
+        line-height 1.15
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "120"
+      }
+      text name first-sec-text at 589 741 size 112 43 rotate 0 opacity 0.8 {
+        z 180
+        group first
+        paint textColor outline #3b3838
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 26 #3b3838 right
+        valign middle
+        line-height 1.15
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "8 s"
+      }
+      draw name first-graph at 114 584 size 586 150 rotate 0 opacity 1 {
+        z 190
+        group first
+        paint stroke orange #c55a11
+        fill transparent
+        stroke #c55a11 2.6 solid
+        points 0 0, 1 1
+      }
+      ellipse name first-cursor at 108 616 size 12 12 rotate 0 opacity 1 {
+        z 200
+        group first
+        paint fill orange #c55a11
+        fill #c55a11
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name first-label at 212 793 size 195 50 rotate 0 opacity 0.8 {
+        z 210
+        group first
+        paint textColor outline #3b3838
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 26 #3b3838 left
+        valign middle
+        line-height 1.15
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "피스톤 변위"
+      }
+      text name first-s at 407 793 size 164 50 rotate 0 opacity 1 {
+        z 220
+        group first
+        paint textColor orange #c55a11
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 29 #c55a11 right
+        valign middle
+        line-height 1.15
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name second-condition at 800 159 size 660 48 rotate 0 opacity 0.8 {
+        z 230
+        group second
+        paint textColor outline #3b3838
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 26 #3b3838 center
+        valign middle
+        line-height 1.15
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "반지름  60 mm"
+      }
+      draw name second-axis at 804 383 size 650 0.01 rotate 0 opacity 1 {
+        z 240
+        group second
+        paint stroke guide #a6a6a6
+        fill transparent
+        stroke #a6a6a6 1.4 solid
+        stroke-dash 8 8
+        points 0 0, 1 0
+      }
+      ellipse name second-orbit at 854.25 286.25 size 193.5 193.5 rotate 0 opacity 1 {
+        z 250
+        group second
+        paint stroke guide #a6a6a6
+        fill transparent
+        stroke #a6a6a6 1.4 solid
+        stroke-dash 7 6
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      rect name second-top at 1083 332.7 size 378 2.6 rotate 0 opacity 1 {
+        z 260
+        group second
+        paint fill guide #a6a6a6
+        fill #a6a6a6
+        radius 1
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      rect name second-bottom at 1083 430.7 size 378 2.6 rotate 0 opacity 1 {
+        z 270
+        group second
+        paint fill guide #a6a6a6
+        fill #a6a6a6
+        radius 1
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      rect name second-piston at 1309.75 340 size 78 86 rotate 0 opacity 1 {
+        z 280
+        group second
+        paint fill paper #ffffff
+        paint stroke orange #c55a11
+        fill #ffffff
+        radius 3
+        stroke #c55a11 2.6 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      rect name second-arm at 951 379 size 96.75 8 rotate 0 opacity 1 {
+        z 290
+        group second
+        attach second-axle anchor 0.5 0.5 origin 951 383 pin 0 0.5 world
+        paint fill frame #2f528f
+        fill #2f528f
+        radius 4
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      rect name second-rod at 1047.75 380.5 size 301 5 rotate 0 opacity 1 {
+        z 300
+        group second
+        attach second-arm anchor 1 0.5 origin 1047.75 383 pin 0 0.5 world
+        paint fill outline #3b3838
+        fill #3b3838
+        radius 2
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name second-axle at 941 373 size 20 20 rotate 0 opacity 1 {
+        z 310
+        group second
+        paint fill paper #ffffff
+        paint stroke frame #2f528f
+        fill #ffffff
+        stroke #2f528f 3 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name second-pin at 1037.75 373 size 20 20 rotate 0 opacity 1 {
+        z 320
+        group second
+        attach second-arm anchor 1 0.5 origin 1047.75 383 pin 0.5 0.5 world
+        paint fill paper #ffffff
+        paint stroke frame #2f528f
+        fill #ffffff
+        stroke #2f528f 3 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name second-end at 1338.75 373 size 20 20 rotate 0 opacity 1 {
+        z 330
+        group second
+        attach second-piston anchor 0.5 0.5 origin 1348.75 383 pin 0.5 0.5
+        paint fill paper #ffffff
+        paint stroke orange #c55a11
+        fill #ffffff
+        stroke #c55a11 3 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      draw name second-zero at 854 734 size 586 0.01 rotate 0 opacity 1 {
+        z 340
+        group second
+        paint stroke guide #a6a6a6
+        fill transparent
+        stroke #a6a6a6 1.4 solid
+        points 0 0, 1 0
+      }
+      draw name second-tick at 854 581 size 0.01 153 rotate 0 opacity 1 {
+        z 350
+        group second
+        paint stroke guide #a6a6a6
+        fill transparent
+        stroke #a6a6a6 1.4 solid
+        points 0 0, 0 1
+      }
+      text name second-plot-label at 881 526 size 478 46 rotate 0 opacity 1 {
+        z 360
+        group second
+        paint textColor outline #3b3838
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 26 #3b3838 center
+        valign middle
+        line-height 1.15
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "피스톤 변위 (mm)"
+      }
+      text name second-zero-text at 804 711 size 42 43 rotate 0 opacity 0.8 {
+        z 370
+        group second
+        paint textColor outline #3b3838
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 26 #3b3838 center
+        valign middle
+        line-height 1.15
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "0"
+      }
+      text name second-max-text at 770 562 size 76 43 rotate 0 opacity 0.8 {
+        z 380
+        group second
+        paint textColor outline #3b3838
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 26 #3b3838 center
+        valign middle
+        line-height 1.15
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "120"
+      }
+      text name second-sec-text at 1329 741 size 112 43 rotate 0 opacity 0.8 {
+        z 390
+        group second
+        paint textColor outline #3b3838
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 26 #3b3838 right
+        valign middle
+        line-height 1.15
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "8 s"
+      }
+      draw name second-graph at 854 584 size 586 150 rotate 0 opacity 1 {
+        z 400
+        group second
+        paint stroke orange #c55a11
+        fill transparent
+        stroke #c55a11 2.6 solid
+        points 0 0, 1 1
+      }
+      ellipse name second-cursor at 848 616 size 12 12 rotate 0 opacity 1 {
+        z 410
+        group second
+        paint fill orange #c55a11
+        fill #c55a11
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name second-label at 952 793 size 195 50 rotate 0 opacity 0.8 {
+        z 420
+        group second
+        paint textColor outline #3b3838
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 26 #3b3838 left
+        valign middle
+        line-height 1.15
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "피스톤 변위"
+      }
+      text name second-s at 1147 793 size 164 50 rotate 0 opacity 1 {
+        z 430
+        group second
+        paint textColor orange #c55a11
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 29 #c55a11 right
+        valign middle
+        line-height 1.15
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name comparison at 385 881 size 750 48 rotate 0 opacity 0.8 {
+        z 440
+        group footer
+        paint textColor outline #3b3838
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 26 #3b3838 center
+        valign middle
+        line-height 1.15
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "반지름이 세 배가 되면 피스톤의 이동 범위도 세 배가 된다."
+      }
+      rect name scale at 415 959 size 690 2 rotate 0 opacity 1 {
+        z 450
+        group footer
+        paint fill light #dbdbdb
+        fill #dbdbdb
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      rect name elapsed at 415 959 size 0.01 2 rotate 0 opacity 1 {
+        z 460
+        group footer
+        paint fill frame #2f528f
+        fill #2f528f
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+    }
+
+    animate {
+      @fps 30
+      @range 0f 240f
+      motion first from 0f to 240f {
+        slider-crank radius-mm 20 rod-mm 140 rpm 15
+        follow first-orbit.width stroke scale 2.15 offset 0
+        follow first-orbit.height stroke scale 2.15 offset 0
+        follow first-orbit.x radius scale -2.15 offset 211
+        follow first-orbit.y radius scale -2.15 offset 383
+        follow first-piston.x position scale 2.15 offset 172
+        follow first-arm.width radius scale 2.15 offset 0
+        follow first-arm.rotation angle scale 1 offset 0
+        follow first-rod.width rod scale 2.15 offset 0
+        follow first-rod.rotation rodAngle scale 1 offset 0
+        trace first-graph time travel scale 73.25 -1.25 offset 114 734
+        follow first-cursor.x time scale 73.25 offset 108
+        follow first-cursor.y travel scale -1.25 offset 728
+        readout first-s travel scale 1 digits 1 suffix " mm"
+        follow elapsed.width time scale 86.25 offset 0.01
+      }
+      motion second from 0f to 240f {
+        slider-crank radius-mm 60 rod-mm 140 rpm 15
+        follow second-orbit.width stroke scale 2.15 offset 0
+        follow second-orbit.height stroke scale 2.15 offset 0
+        follow second-orbit.x radius scale -2.15 offset 951
+        follow second-orbit.y radius scale -2.15 offset 383
+        follow second-piston.x position scale 2.15 offset 912
+        follow second-arm.width radius scale 2.15 offset 0
+        follow second-arm.rotation angle scale 1 offset 0
+        follow second-rod.width rod scale 2.15 offset 0
+        follow second-rod.rotation rodAngle scale 1 offset 0
+        trace second-graph time travel scale 73.25 -1.25 offset 854 734
+        follow second-cursor.x time scale 73.25 offset 848
+        follow second-cursor.y travel scale -1.25 offset 728
+        readout second-s travel scale 1 digits 1 suffix " mm"
+      }
+    }
+  }
+
+  slide flow "왜 가운데가 더 빨리 흐를까?" {
+    scene {
+      palette "alida-style" "alida-style" {
+        paper-source #ffffff
+        arrow #bfbfbf
+        axb #0070c0
+        axg #00b050
+        axr #ff0000
+        face #d2d2d2
+        factor #a9c09a
+        frame #2f528f
+        guide #a6a6a6
+        initial #d0dcf0
+        ink #0c0c0c
+        light #dbdbdb
+        navy #0b2a5b
+        orange #c55a11
+        outline #3b3838
+        paper #ffffff
+        plane #b4c7e7
+        plane_s #3b4a66
+        ray #5b7fce
+        red #c00000
+        result #fadecb
+        sample #d4e0cc
+        shade #c2c2c2
+        yellow #fff2a8
+      }
+      canvas #ffffff size 1520 1000
+      compact below 800 size 780 1840 {
+        move heading by -370 -10
+        move second by -740 780
+        move footer by -370 780
+      }
+      text name subject at 385 16 size 750 76 rotate 0 opacity 1 {
+        z 0
+        group heading
+        paint textColor outline #3b3838
+        fill transparent
+        stroke transparent 0 solid
+        font "Georgia, Times New Roman, Pretendard, serif" 40 #3b3838 center
+        valign middle
+        line-height 1.15
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "Plane Poiseuille flow"
+      }
+      text name context at 385 89 size 750 48 rotate 0 opacity 0.8 {
+        z 10
+        group heading
+        paint textColor outline #3b3838
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 26 #3b3838 center
+        valign middle
+        line-height 1.15
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "간격이 20 mm인 두 평판 사이에서 주황색 점들이 동시에 출발했다."
+      }
+      text name first-condition at 60 159 size 660 48 rotate 0 opacity 0.8 {
+        z 20
+        group first
+        paint textColor outline #3b3838
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 26 #3b3838 center
+        valign middle
+        line-height 1.15
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "압력 강하  4 Pa/m"
+      }
+      rect name first-top at 71 283 size 646 3 rotate 0 opacity 1 {
+        z 30
+        group first
+        paint fill outline #3b3838
+        fill #3b3838
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      rect name first-bottom at 71 542 size 646 3 rotate 0 opacity 1 {
+        z 40
+        group first
+        paint fill outline #3b3838
+        fill #3b3838
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      draw name first-center at 74 414 size 640 0.01 rotate 0 opacity 1 {
+        z 50
+        group first
+        paint stroke guide #a6a6a6
+        fill transparent
+        stroke #a6a6a6 1.4 solid
+        stroke-dash 7 8
+        points 0 0, 1 0
+      }
+      draw name first-initial at 134 286 size 0.01 256 rotate 0 opacity 1 {
+        z 60
+        group first
+        paint stroke frame #2f528f
+        fill transparent
+        stroke #2f528f 2.2 solid
+        stroke-dash 8 6
+        points 0 0, 0 1
+      }
+      draw name first-particles at 74 286 size 640 256 rotate 0 opacity 0.29 {
+        z 70
+        group first
+        paint fill frame #2f528f
+        fill #2f528f
+        stroke transparent 0 solid
+        points 0 0, 1 1
+      }
+      draw name first-profile at 134 286 size 0.01 256 rotate 0 opacity 1 {
+        z 80
+        group first
+        paint stroke orange #c55a11
+        fill transparent
+        stroke #c55a11 2.6 solid
+        points 0 0, 0.062 0.016, 0.121 0.031, 0.179 0.047, 0.234 0.063, 0.288 0.078, 0.34 0.094, 0.39 0.109, 0.438 0.125, 0.483 0.141, 0.527 0.156, 0.569 0.172, 0.609 0.188, 0.647 0.203, 0.684 0.219, 0.718 0.234, 0.75 0.25, 0.78 0.266, 0.809 0.281, 0.835 0.297, 0.859 0.313, 0.882 0.328, 0.902 0.344, 0.921 0.359, 0.938 0.375, 0.952 0.391, 0.965 0.406, 0.976 0.422, 0.984 0.438, 0.991 0.453, 0.996 0.469, 0.999 0.484, 1 0.5, 0.999 0.516, 0.996 0.531, 0.991 0.547, 0.984 0.563, 0.976 0.578, 0.965 0.594, 0.952 0.609, 0.938 0.625, 0.921 0.641, 0.902 0.656, 0.882 0.672, 0.859 0.688, 0.835 0.703, 0.809 0.719, 0.78 0.734, 0.75 0.75, 0.718 0.766, 0.684 0.781, 0.647 0.797, 0.609 0.813, 0.569 0.828, 0.527 0.844, 0.483 0.859, 0.438 0.875, 0.39 0.891, 0.34 0.906, 0.288 0.922, 0.234 0.938, 0.179 0.953, 0.121 0.969, 0.062 0.984, 0 1
+      }
+      ellipse name first-dye-0 at 130 282 size 8 8 rotate 0 opacity 1 {
+        z 90
+        group first
+        paint fill orange #c55a11
+        fill #c55a11
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name first-dye-1 at 130 314 size 8 8 rotate 0 opacity 1 {
+        z 100
+        group first
+        paint fill orange #c55a11
+        fill #c55a11
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name first-dye-2 at 130 346 size 8 8 rotate 0 opacity 1 {
+        z 110
+        group first
+        paint fill orange #c55a11
+        fill #c55a11
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name first-dye-3 at 130 378 size 8 8 rotate 0 opacity 1 {
+        z 120
+        group first
+        paint fill orange #c55a11
+        fill #c55a11
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name first-dye-4 at 128 408 size 12 12 rotate 0 opacity 1 {
+        z 130
+        group first
+        paint fill orange #c55a11
+        fill #c55a11
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name first-dye-5 at 130 442 size 8 8 rotate 0 opacity 1 {
+        z 140
+        group first
+        paint fill orange #c55a11
+        fill #c55a11
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name first-dye-6 at 130 474 size 8 8 rotate 0 opacity 1 {
+        z 150
+        group first
+        paint fill orange #c55a11
+        fill #c55a11
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name first-dye-7 at 130 506 size 8 8 rotate 0 opacity 1 {
+        z 160
+        group first
+        paint fill orange #c55a11
+        fill #c55a11
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name first-dye-8 at 130 538 size 8 8 rotate 0 opacity 1 {
+        z 170
+        group first
+        paint fill orange #c55a11
+        fill #c55a11
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      draw name first-ruler at 134 580 size 512 0.01 rotate 0 opacity 1 {
+        z 180
+        group first
+        paint stroke guide #a6a6a6
+        fill transparent
+        stroke #a6a6a6 1.4 solid
+        points 0 0, 1 0
+      }
+      draw name first-mark-0 at 134 570 size 0.01 20 rotate 0 opacity 1 {
+        z 190
+        group first
+        paint stroke guide #a6a6a6
+        fill transparent
+        stroke #a6a6a6 1.4 solid
+        points 0 0, 0 1
+      }
+      text name first-tick-0 at 91 591 size 86 47 rotate 0 opacity 0.8 {
+        z 200
+        group first
+        paint textColor outline #3b3838
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 26 #3b3838 center
+        valign middle
+        line-height 1.15
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "0"
+      }
+      draw name first-mark-1 at 262 570 size 0.01 20 rotate 0 opacity 1 {
+        z 210
+        group first
+        paint stroke guide #a6a6a6
+        fill transparent
+        stroke #a6a6a6 1.4 solid
+        points 0 0, 0 1
+      }
+      text name first-tick-1 at 219 591 size 86 47 rotate 0 opacity 0.8 {
+        z 220
+        group first
+        paint textColor outline #3b3838
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 26 #3b3838 center
+        valign middle
+        line-height 1.15
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "10"
+      }
+      draw name first-mark-2 at 390 570 size 0.01 20 rotate 0 opacity 1 {
+        z 230
+        group first
+        paint stroke guide #a6a6a6
+        fill transparent
+        stroke #a6a6a6 1.4 solid
+        points 0 0, 0 1
+      }
+      text name first-tick-2 at 347 591 size 86 47 rotate 0 opacity 0.8 {
+        z 240
+        group first
+        paint textColor outline #3b3838
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 26 #3b3838 center
+        valign middle
+        line-height 1.15
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "20"
+      }
+      draw name first-mark-3 at 518 570 size 0.01 20 rotate 0 opacity 1 {
+        z 250
+        group first
+        paint stroke guide #a6a6a6
+        fill transparent
+        stroke #a6a6a6 1.4 solid
+        points 0 0, 0 1
+      }
+      text name first-tick-3 at 475 591 size 86 47 rotate 0 opacity 0.8 {
+        z 260
+        group first
+        paint textColor outline #3b3838
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 26 #3b3838 center
+        valign middle
+        line-height 1.15
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "30"
+      }
+      draw name first-mark-4 at 646 570 size 0.01 20 rotate 0 opacity 1 {
+        z 270
+        group first
+        paint stroke guide #a6a6a6
+        fill transparent
+        stroke #a6a6a6 1.4 solid
+        points 0 0, 0 1
+      }
+      text name first-tick-4 at 603 591 size 86 47 rotate 0 opacity 0.8 {
+        z 280
+        group first
+        paint textColor outline #3b3838
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 26 #3b3838 center
+        valign middle
+        line-height 1.15
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "40"
+      }
+      text name first-unit at 157 644 size 458 52 rotate 0 opacity 0.8 {
+        z 290
+        group first
+        paint textColor outline #3b3838
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 26 #3b3838 center
+        valign middle
+        line-height 1.15
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "이동 거리 (mm)"
+      }
+      text name first-label at 212 793 size 195 50 rotate 0 opacity 0.8 {
+        z 300
+        group first
+        paint textColor outline #3b3838
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 26 #3b3838 left
+        valign middle
+        line-height 1.15
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "중앙 이동 거리"
+      }
+      text name first-reach at 407 793 size 164 50 rotate 0 opacity 1 {
+        z 310
+        group first
+        paint textColor orange #c55a11
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 29 #c55a11 right
+        valign middle
+        line-height 1.15
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name second-condition at 800 159 size 660 48 rotate 0 opacity 0.8 {
+        z 320
+        group second
+        paint textColor outline #3b3838
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 26 #3b3838 center
+        valign middle
+        line-height 1.15
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "압력 강하  8 Pa/m"
+      }
+      rect name second-top at 811 283 size 646 3 rotate 0 opacity 1 {
+        z 330
+        group second
+        paint fill outline #3b3838
+        fill #3b3838
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      rect name second-bottom at 811 542 size 646 3 rotate 0 opacity 1 {
+        z 340
+        group second
+        paint fill outline #3b3838
+        fill #3b3838
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      draw name second-center at 814 414 size 640 0.01 rotate 0 opacity 1 {
+        z 350
+        group second
+        paint stroke guide #a6a6a6
+        fill transparent
+        stroke #a6a6a6 1.4 solid
+        stroke-dash 7 8
+        points 0 0, 1 0
+      }
+      draw name second-initial at 874 286 size 0.01 256 rotate 0 opacity 1 {
+        z 360
+        group second
+        paint stroke frame #2f528f
+        fill transparent
+        stroke #2f528f 2.2 solid
+        stroke-dash 8 6
+        points 0 0, 0 1
+      }
+      draw name second-particles at 814 286 size 640 256 rotate 0 opacity 0.29 {
+        z 370
+        group second
+        paint fill frame #2f528f
+        fill #2f528f
+        stroke transparent 0 solid
+        points 0 0, 1 1
+      }
+      draw name second-profile at 874 286 size 0.01 256 rotate 0 opacity 1 {
+        z 380
+        group second
+        paint stroke orange #c55a11
+        fill transparent
+        stroke #c55a11 2.6 solid
+        points 0 0, 0.062 0.016, 0.121 0.031, 0.179 0.047, 0.234 0.063, 0.288 0.078, 0.34 0.094, 0.39 0.109, 0.438 0.125, 0.483 0.141, 0.527 0.156, 0.569 0.172, 0.609 0.188, 0.647 0.203, 0.684 0.219, 0.718 0.234, 0.75 0.25, 0.78 0.266, 0.809 0.281, 0.835 0.297, 0.859 0.313, 0.882 0.328, 0.902 0.344, 0.921 0.359, 0.938 0.375, 0.952 0.391, 0.965 0.406, 0.976 0.422, 0.984 0.438, 0.991 0.453, 0.996 0.469, 0.999 0.484, 1 0.5, 0.999 0.516, 0.996 0.531, 0.991 0.547, 0.984 0.563, 0.976 0.578, 0.965 0.594, 0.952 0.609, 0.938 0.625, 0.921 0.641, 0.902 0.656, 0.882 0.672, 0.859 0.688, 0.835 0.703, 0.809 0.719, 0.78 0.734, 0.75 0.75, 0.718 0.766, 0.684 0.781, 0.647 0.797, 0.609 0.813, 0.569 0.828, 0.527 0.844, 0.483 0.859, 0.438 0.875, 0.39 0.891, 0.34 0.906, 0.288 0.922, 0.234 0.938, 0.179 0.953, 0.121 0.969, 0.062 0.984, 0 1
+      }
+      ellipse name second-dye-0 at 870 282 size 8 8 rotate 0 opacity 1 {
+        z 390
+        group second
+        paint fill orange #c55a11
+        fill #c55a11
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name second-dye-1 at 870 314 size 8 8 rotate 0 opacity 1 {
+        z 400
+        group second
+        paint fill orange #c55a11
+        fill #c55a11
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name second-dye-2 at 870 346 size 8 8 rotate 0 opacity 1 {
+        z 410
+        group second
+        paint fill orange #c55a11
+        fill #c55a11
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name second-dye-3 at 870 378 size 8 8 rotate 0 opacity 1 {
+        z 420
+        group second
+        paint fill orange #c55a11
+        fill #c55a11
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name second-dye-4 at 868 408 size 12 12 rotate 0 opacity 1 {
+        z 430
+        group second
+        paint fill orange #c55a11
+        fill #c55a11
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name second-dye-5 at 870 442 size 8 8 rotate 0 opacity 1 {
+        z 440
+        group second
+        paint fill orange #c55a11
+        fill #c55a11
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name second-dye-6 at 870 474 size 8 8 rotate 0 opacity 1 {
+        z 450
+        group second
+        paint fill orange #c55a11
+        fill #c55a11
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name second-dye-7 at 870 506 size 8 8 rotate 0 opacity 1 {
+        z 460
+        group second
+        paint fill orange #c55a11
+        fill #c55a11
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name second-dye-8 at 870 538 size 8 8 rotate 0 opacity 1 {
+        z 470
+        group second
+        paint fill orange #c55a11
+        fill #c55a11
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      draw name second-ruler at 874 580 size 512 0.01 rotate 0 opacity 1 {
+        z 480
+        group second
+        paint stroke guide #a6a6a6
+        fill transparent
+        stroke #a6a6a6 1.4 solid
+        points 0 0, 1 0
+      }
+      draw name second-mark-0 at 874 570 size 0.01 20 rotate 0 opacity 1 {
+        z 490
+        group second
+        paint stroke guide #a6a6a6
+        fill transparent
+        stroke #a6a6a6 1.4 solid
+        points 0 0, 0 1
+      }
+      text name second-tick-0 at 831 591 size 86 47 rotate 0 opacity 0.8 {
+        z 500
+        group second
+        paint textColor outline #3b3838
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 26 #3b3838 center
+        valign middle
+        line-height 1.15
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "0"
+      }
+      draw name second-mark-1 at 1002 570 size 0.01 20 rotate 0 opacity 1 {
+        z 510
+        group second
+        paint stroke guide #a6a6a6
+        fill transparent
+        stroke #a6a6a6 1.4 solid
+        points 0 0, 0 1
+      }
+      text name second-tick-1 at 959 591 size 86 47 rotate 0 opacity 0.8 {
+        z 520
+        group second
+        paint textColor outline #3b3838
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 26 #3b3838 center
+        valign middle
+        line-height 1.15
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "10"
+      }
+      draw name second-mark-2 at 1130 570 size 0.01 20 rotate 0 opacity 1 {
+        z 530
+        group second
+        paint stroke guide #a6a6a6
+        fill transparent
+        stroke #a6a6a6 1.4 solid
+        points 0 0, 0 1
+      }
+      text name second-tick-2 at 1087 591 size 86 47 rotate 0 opacity 0.8 {
+        z 540
+        group second
+        paint textColor outline #3b3838
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 26 #3b3838 center
+        valign middle
+        line-height 1.15
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "20"
+      }
+      draw name second-mark-3 at 1258 570 size 0.01 20 rotate 0 opacity 1 {
+        z 550
+        group second
+        paint stroke guide #a6a6a6
+        fill transparent
+        stroke #a6a6a6 1.4 solid
+        points 0 0, 0 1
+      }
+      text name second-tick-3 at 1215 591 size 86 47 rotate 0 opacity 0.8 {
+        z 560
+        group second
+        paint textColor outline #3b3838
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 26 #3b3838 center
+        valign middle
+        line-height 1.15
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "30"
+      }
+      draw name second-mark-4 at 1386 570 size 0.01 20 rotate 0 opacity 1 {
+        z 570
+        group second
+        paint stroke guide #a6a6a6
+        fill transparent
+        stroke #a6a6a6 1.4 solid
+        points 0 0, 0 1
+      }
+      text name second-tick-4 at 1343 591 size 86 47 rotate 0 opacity 0.8 {
+        z 580
+        group second
+        paint textColor outline #3b3838
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 26 #3b3838 center
+        valign middle
+        line-height 1.15
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "40"
+      }
+      text name second-unit at 897 644 size 458 52 rotate 0 opacity 0.8 {
+        z 590
+        group second
+        paint textColor outline #3b3838
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 26 #3b3838 center
+        valign middle
+        line-height 1.15
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "이동 거리 (mm)"
+      }
+      text name second-label at 952 793 size 195 50 rotate 0 opacity 0.8 {
+        z 600
+        group second
+        paint textColor outline #3b3838
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 26 #3b3838 left
+        valign middle
+        line-height 1.15
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "중앙 이동 거리"
+      }
+      text name second-reach at 1147 793 size 164 50 rotate 0 opacity 1 {
+        z 610
+        group second
+        paint textColor orange #c55a11
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 29 #c55a11 right
+        valign middle
+        line-height 1.15
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name comparison at 385 881 size 750 48 rotate 0 opacity 0.8 {
+        z 620
+        group footer
+        paint textColor outline #3b3838
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 26 #3b3838 center
+        valign middle
+        line-height 1.15
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "압력 강하가 두 배가 되면 중앙의 유속도 두 배가 된다."
+      }
+      rect name scale at 415 959 size 690 2 rotate 0 opacity 1 {
+        z 630
+        group footer
+        paint fill light #dbdbdb
+        fill #dbdbdb
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      rect name elapsed at 415 959 size 0.01 2 rotate 0 opacity 1 {
+        z 640
+        group footer
+        paint fill frame #2f528f
+        fill #2f528f
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+    }
+
+    animate {
+      @fps 30
+      @range 0f 240f
+      motion first from 0f to 240f {
+        channel-flow gradient-pa-m 4 half-gap-mm 10 viscosity-mpas 100
+        advect first-particles distance rows 15 columns 18 span-mm 50
+        follow first-profile.width distance scale 12.8 offset 0.01
+        follow first-dye-0.x distance scale 0 offset 130
+        follow first-dye-1.x distance scale 5.6 offset 130
+        follow first-dye-2.x distance scale 9.6 offset 130
+        follow first-dye-3.x distance scale 12 offset 130
+        follow first-dye-4.x distance scale 12.8 offset 128
+        follow first-dye-5.x distance scale 12 offset 130
+        follow first-dye-6.x distance scale 9.6 offset 130
+        follow first-dye-7.x distance scale 5.6 offset 130
+        follow first-dye-8.x distance scale 0 offset 130
+        readout first-reach distance scale 1 digits 1 suffix " mm"
+        follow elapsed.width time scale 86.25 offset 0.01
+      }
+      motion second from 0f to 240f {
+        channel-flow gradient-pa-m 8 half-gap-mm 10 viscosity-mpas 100
+        advect second-particles distance rows 15 columns 18 span-mm 50
+        follow second-profile.width distance scale 12.8 offset 0.01
+        follow second-dye-0.x distance scale 0 offset 870
+        follow second-dye-1.x distance scale 5.6 offset 870
+        follow second-dye-2.x distance scale 9.6 offset 870
+        follow second-dye-3.x distance scale 12 offset 870
+        follow second-dye-4.x distance scale 12.8 offset 868
+        follow second-dye-5.x distance scale 12 offset 870
+        follow second-dye-6.x distance scale 9.6 offset 870
+        follow second-dye-7.x distance scale 5.6 offset 870
+        follow second-dye-8.x distance scale 0 offset 870
+        readout second-reach distance scale 1 digits 1 suffix " mm"
+      }
+    }
+  }
+
+  slide fields "전하가 휘지 않고 직진하려면?" {
+    scene {
+      palette "alida-style" "alida-style" {
+        paper-source #ffffff
+        arrow #bfbfbf
+        axb #0070c0
+        axg #00b050
+        axr #ff0000
+        face #d2d2d2
+        factor #a9c09a
+        frame #2f528f
+        guide #a6a6a6
+        initial #d0dcf0
+        ink #0c0c0c
+        light #dbdbdb
+        navy #0b2a5b
+        orange #c55a11
+        outline #3b3838
+        paper #ffffff
+        plane #b4c7e7
+        plane_s #3b4a66
+        ray #5b7fce
+        red #c00000
+        result #fadecb
+        sample #d4e0cc
+        shade #c2c2c2
+        yellow #fff2a8
+      }
+      canvas #ffffff size 1520 1000
+      compact below 800 size 780 1840 {
+        move heading by -370 -10
+        move second by -740 780
+        move footer by -370 780
+      }
+      text name subject at 385 16 size 750 76 rotate 0 opacity 1 {
+        z 0
+        group heading
+        paint textColor outline #3b3838
+        fill transparent
+        stroke transparent 0 solid
+        font "Georgia, Times New Roman, Pretendard, serif" 40 #3b3838 center
+        valign middle
+        line-height 1.15
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "Crossed fields"
+      }
+      text name context at 385 89 size 750 48 rotate 0 opacity 0.8 {
+        z 10
+        group heading
+        paint textColor outline #3b3838
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 26 #3b3838 center
+        valign middle
+        line-height 1.15
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "전기장 ↑       자기장 ⊙  1 T       초기 속도 →  1 m/s"
+      }
+      text name first-condition at 60 159 size 660 48 rotate 0 opacity 0.8 {
+        z 20
+        group first
+        paint textColor outline #3b3838
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 26 #3b3838 center
+        valign middle
+        line-height 1.15
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "전기장  1 V/m"
+      }
+      ellipse name first-field-0-0 at 111 267 size 16 16 rotate 0 opacity 1 {
+        z 30
+        group first
+        paint stroke shade #c2c2c2
+        fill transparent
+        stroke #c2c2c2 1.5 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name first-dot-0-0 at 117 273 size 4 4 rotate 0 opacity 1 {
+        z 40
+        group first
+        paint fill guide #a6a6a6
+        fill #a6a6a6
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name first-field-0-1 at 111 379 size 16 16 rotate 0 opacity 1 {
+        z 50
+        group first
+        paint stroke shade #c2c2c2
+        fill transparent
+        stroke #c2c2c2 1.5 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name first-dot-0-1 at 117 385 size 4 4 rotate 0 opacity 1 {
+        z 60
+        group first
+        paint fill guide #a6a6a6
+        fill #a6a6a6
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name first-field-0-2 at 111 491 size 16 16 rotate 0 opacity 1 {
+        z 70
+        group first
+        paint stroke shade #c2c2c2
+        fill transparent
+        stroke #c2c2c2 1.5 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name first-dot-0-2 at 117 497 size 4 4 rotate 0 opacity 1 {
+        z 80
+        group first
+        paint fill guide #a6a6a6
+        fill #a6a6a6
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name first-field-0-3 at 111 603 size 16 16 rotate 0 opacity 1 {
+        z 90
+        group first
+        paint stroke shade #c2c2c2
+        fill transparent
+        stroke #c2c2c2 1.5 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name first-dot-0-3 at 117 609 size 4 4 rotate 0 opacity 1 {
+        z 100
+        group first
+        paint fill guide #a6a6a6
+        fill #a6a6a6
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name first-field-1-0 at 219 267 size 16 16 rotate 0 opacity 1 {
+        z 110
+        group first
+        paint stroke shade #c2c2c2
+        fill transparent
+        stroke #c2c2c2 1.5 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name first-dot-1-0 at 225 273 size 4 4 rotate 0 opacity 1 {
+        z 120
+        group first
+        paint fill guide #a6a6a6
+        fill #a6a6a6
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name first-field-1-1 at 219 379 size 16 16 rotate 0 opacity 1 {
+        z 130
+        group first
+        paint stroke shade #c2c2c2
+        fill transparent
+        stroke #c2c2c2 1.5 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name first-dot-1-1 at 225 385 size 4 4 rotate 0 opacity 1 {
+        z 140
+        group first
+        paint fill guide #a6a6a6
+        fill #a6a6a6
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name first-field-1-2 at 219 491 size 16 16 rotate 0 opacity 1 {
+        z 150
+        group first
+        paint stroke shade #c2c2c2
+        fill transparent
+        stroke #c2c2c2 1.5 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name first-dot-1-2 at 225 497 size 4 4 rotate 0 opacity 1 {
+        z 160
+        group first
+        paint fill guide #a6a6a6
+        fill #a6a6a6
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name first-field-1-3 at 219 603 size 16 16 rotate 0 opacity 1 {
+        z 170
+        group first
+        paint stroke shade #c2c2c2
+        fill transparent
+        stroke #c2c2c2 1.5 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name first-dot-1-3 at 225 609 size 4 4 rotate 0 opacity 1 {
+        z 180
+        group first
+        paint fill guide #a6a6a6
+        fill #a6a6a6
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name first-field-2-0 at 327 267 size 16 16 rotate 0 opacity 1 {
+        z 190
+        group first
+        paint stroke shade #c2c2c2
+        fill transparent
+        stroke #c2c2c2 1.5 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name first-dot-2-0 at 333 273 size 4 4 rotate 0 opacity 1 {
+        z 200
+        group first
+        paint fill guide #a6a6a6
+        fill #a6a6a6
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name first-field-2-1 at 327 379 size 16 16 rotate 0 opacity 1 {
+        z 210
+        group first
+        paint stroke shade #c2c2c2
+        fill transparent
+        stroke #c2c2c2 1.5 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name first-dot-2-1 at 333 385 size 4 4 rotate 0 opacity 1 {
+        z 220
+        group first
+        paint fill guide #a6a6a6
+        fill #a6a6a6
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name first-field-2-2 at 327 491 size 16 16 rotate 0 opacity 1 {
+        z 230
+        group first
+        paint stroke shade #c2c2c2
+        fill transparent
+        stroke #c2c2c2 1.5 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name first-dot-2-2 at 333 497 size 4 4 rotate 0 opacity 1 {
+        z 240
+        group first
+        paint fill guide #a6a6a6
+        fill #a6a6a6
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name first-field-2-3 at 327 603 size 16 16 rotate 0 opacity 1 {
+        z 250
+        group first
+        paint stroke shade #c2c2c2
+        fill transparent
+        stroke #c2c2c2 1.5 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name first-dot-2-3 at 333 609 size 4 4 rotate 0 opacity 1 {
+        z 260
+        group first
+        paint fill guide #a6a6a6
+        fill #a6a6a6
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name first-field-3-0 at 435 267 size 16 16 rotate 0 opacity 1 {
+        z 270
+        group first
+        paint stroke shade #c2c2c2
+        fill transparent
+        stroke #c2c2c2 1.5 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name first-dot-3-0 at 441 273 size 4 4 rotate 0 opacity 1 {
+        z 280
+        group first
+        paint fill guide #a6a6a6
+        fill #a6a6a6
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name first-field-3-1 at 435 379 size 16 16 rotate 0 opacity 1 {
+        z 290
+        group first
+        paint stroke shade #c2c2c2
+        fill transparent
+        stroke #c2c2c2 1.5 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name first-dot-3-1 at 441 385 size 4 4 rotate 0 opacity 1 {
+        z 300
+        group first
+        paint fill guide #a6a6a6
+        fill #a6a6a6
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name first-field-3-2 at 435 491 size 16 16 rotate 0 opacity 1 {
+        z 310
+        group first
+        paint stroke shade #c2c2c2
+        fill transparent
+        stroke #c2c2c2 1.5 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name first-dot-3-2 at 441 497 size 4 4 rotate 0 opacity 1 {
+        z 320
+        group first
+        paint fill guide #a6a6a6
+        fill #a6a6a6
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name first-field-3-3 at 435 603 size 16 16 rotate 0 opacity 1 {
+        z 330
+        group first
+        paint stroke shade #c2c2c2
+        fill transparent
+        stroke #c2c2c2 1.5 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name first-dot-3-3 at 441 609 size 4 4 rotate 0 opacity 1 {
+        z 340
+        group first
+        paint fill guide #a6a6a6
+        fill #a6a6a6
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name first-field-4-0 at 543 267 size 16 16 rotate 0 opacity 1 {
+        z 350
+        group first
+        paint stroke shade #c2c2c2
+        fill transparent
+        stroke #c2c2c2 1.5 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name first-dot-4-0 at 549 273 size 4 4 rotate 0 opacity 1 {
+        z 360
+        group first
+        paint fill guide #a6a6a6
+        fill #a6a6a6
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name first-field-4-1 at 543 379 size 16 16 rotate 0 opacity 1 {
+        z 370
+        group first
+        paint stroke shade #c2c2c2
+        fill transparent
+        stroke #c2c2c2 1.5 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name first-dot-4-1 at 549 385 size 4 4 rotate 0 opacity 1 {
+        z 380
+        group first
+        paint fill guide #a6a6a6
+        fill #a6a6a6
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name first-field-4-2 at 543 491 size 16 16 rotate 0 opacity 1 {
+        z 390
+        group first
+        paint stroke shade #c2c2c2
+        fill transparent
+        stroke #c2c2c2 1.5 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name first-dot-4-2 at 549 497 size 4 4 rotate 0 opacity 1 {
+        z 400
+        group first
+        paint fill guide #a6a6a6
+        fill #a6a6a6
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name first-field-4-3 at 543 603 size 16 16 rotate 0 opacity 1 {
+        z 410
+        group first
+        paint stroke shade #c2c2c2
+        fill transparent
+        stroke #c2c2c2 1.5 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name first-dot-4-3 at 549 609 size 4 4 rotate 0 opacity 1 {
+        z 420
+        group first
+        paint fill guide #a6a6a6
+        fill #a6a6a6
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name first-field-5-0 at 651 267 size 16 16 rotate 0 opacity 1 {
+        z 430
+        group first
+        paint stroke shade #c2c2c2
+        fill transparent
+        stroke #c2c2c2 1.5 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name first-dot-5-0 at 657 273 size 4 4 rotate 0 opacity 1 {
+        z 440
+        group first
+        paint fill guide #a6a6a6
+        fill #a6a6a6
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name first-field-5-1 at 651 379 size 16 16 rotate 0 opacity 1 {
+        z 450
+        group first
+        paint stroke shade #c2c2c2
+        fill transparent
+        stroke #c2c2c2 1.5 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name first-dot-5-1 at 657 385 size 4 4 rotate 0 opacity 1 {
+        z 460
+        group first
+        paint fill guide #a6a6a6
+        fill #a6a6a6
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name first-field-5-2 at 651 491 size 16 16 rotate 0 opacity 1 {
+        z 470
+        group first
+        paint stroke shade #c2c2c2
+        fill transparent
+        stroke #c2c2c2 1.5 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name first-dot-5-2 at 657 497 size 4 4 rotate 0 opacity 1 {
+        z 480
+        group first
+        paint fill guide #a6a6a6
+        fill #a6a6a6
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name first-field-5-3 at 651 603 size 16 16 rotate 0 opacity 1 {
+        z 490
+        group first
+        paint stroke shade #c2c2c2
+        fill transparent
+        stroke #c2c2c2 1.5 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name first-dot-5-3 at 657 609 size 4 4 rotate 0 opacity 1 {
+        z 500
+        group first
+        paint fill guide #a6a6a6
+        fill #a6a6a6
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      draw name first-guide at 86 445 size 612 0.01 rotate 0 opacity 1 {
+        z 510
+        group first
+        paint stroke guide #a6a6a6
+        fill transparent
+        stroke #a6a6a6 1.4 solid
+        stroke-dash 8 7
+        points 0 0, 1 0
+      }
+      draw name first-normal at 161 237 size 0.01 423 rotate 0 opacity 1 {
+        z 520
+        group first
+        paint stroke guide #a6a6a6
+        fill transparent
+        stroke #a6a6a6 1.4 solid
+        stroke-dash 6 6
+        points 0 0, 0 1
+      }
+      draw name first-orbit at 161 445 size 480 164 rotate 0 opacity 1 {
+        z 530
+        group first
+        paint stroke orange #c55a11
+        fill transparent
+        stroke #c55a11 2.8 solid
+        points 0 0, 1 1
+      }
+      draw name first-arrow at 161 444.5 size 29 1 rotate 0 opacity 1 {
+        z 540
+        group first
+        attach first-particle anchor 0.5 0.5 origin 161 445 pin 0 0.5 world
+        paint stroke frame #2f528f
+        fill transparent
+        stroke #2f528f 3.4 solid
+        head arrow
+        points 0 0.5, 1 0.5
+      }
+      ellipse name first-particle at 153 437 size 16 16 rotate 0 opacity 1 {
+        z 550
+        group first
+        paint fill orange #c55a11
+        fill #c55a11
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name first-start at 157.5 441.5 size 7 7 rotate 0 opacity 1 {
+        z 560
+        group first
+        paint fill outline #3b3838
+        fill #3b3838
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name first-label at 212 793 size 195 50 rotate 0 opacity 0.8 {
+        z 570
+        group first
+        paint textColor outline #3b3838
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 26 #3b3838 left
+        valign middle
+        line-height 1.15
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "수직 변위"
+      }
+      text name first-rise at 407 793 size 164 50 rotate 0 opacity 1 {
+        z 580
+        group first
+        paint textColor orange #c55a11
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 29 #c55a11 right
+        valign middle
+        line-height 1.15
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name second-condition at 800 159 size 660 48 rotate 0 opacity 0.8 {
+        z 590
+        group second
+        paint textColor outline #3b3838
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 26 #3b3838 center
+        valign middle
+        line-height 1.15
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "전기장  1.5 V/m"
+      }
+      ellipse name second-field-0-0 at 851 267 size 16 16 rotate 0 opacity 1 {
+        z 600
+        group second
+        paint stroke shade #c2c2c2
+        fill transparent
+        stroke #c2c2c2 1.5 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name second-dot-0-0 at 857 273 size 4 4 rotate 0 opacity 1 {
+        z 610
+        group second
+        paint fill guide #a6a6a6
+        fill #a6a6a6
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name second-field-0-1 at 851 379 size 16 16 rotate 0 opacity 1 {
+        z 620
+        group second
+        paint stroke shade #c2c2c2
+        fill transparent
+        stroke #c2c2c2 1.5 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name second-dot-0-1 at 857 385 size 4 4 rotate 0 opacity 1 {
+        z 630
+        group second
+        paint fill guide #a6a6a6
+        fill #a6a6a6
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name second-field-0-2 at 851 491 size 16 16 rotate 0 opacity 1 {
+        z 640
+        group second
+        paint stroke shade #c2c2c2
+        fill transparent
+        stroke #c2c2c2 1.5 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name second-dot-0-2 at 857 497 size 4 4 rotate 0 opacity 1 {
+        z 650
+        group second
+        paint fill guide #a6a6a6
+        fill #a6a6a6
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name second-field-0-3 at 851 603 size 16 16 rotate 0 opacity 1 {
+        z 660
+        group second
+        paint stroke shade #c2c2c2
+        fill transparent
+        stroke #c2c2c2 1.5 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name second-dot-0-3 at 857 609 size 4 4 rotate 0 opacity 1 {
+        z 670
+        group second
+        paint fill guide #a6a6a6
+        fill #a6a6a6
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name second-field-1-0 at 959 267 size 16 16 rotate 0 opacity 1 {
+        z 680
+        group second
+        paint stroke shade #c2c2c2
+        fill transparent
+        stroke #c2c2c2 1.5 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name second-dot-1-0 at 965 273 size 4 4 rotate 0 opacity 1 {
+        z 690
+        group second
+        paint fill guide #a6a6a6
+        fill #a6a6a6
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name second-field-1-1 at 959 379 size 16 16 rotate 0 opacity 1 {
+        z 700
+        group second
+        paint stroke shade #c2c2c2
+        fill transparent
+        stroke #c2c2c2 1.5 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name second-dot-1-1 at 965 385 size 4 4 rotate 0 opacity 1 {
+        z 710
+        group second
+        paint fill guide #a6a6a6
+        fill #a6a6a6
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name second-field-1-2 at 959 491 size 16 16 rotate 0 opacity 1 {
+        z 720
+        group second
+        paint stroke shade #c2c2c2
+        fill transparent
+        stroke #c2c2c2 1.5 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name second-dot-1-2 at 965 497 size 4 4 rotate 0 opacity 1 {
+        z 730
+        group second
+        paint fill guide #a6a6a6
+        fill #a6a6a6
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name second-field-1-3 at 959 603 size 16 16 rotate 0 opacity 1 {
+        z 740
+        group second
+        paint stroke shade #c2c2c2
+        fill transparent
+        stroke #c2c2c2 1.5 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name second-dot-1-3 at 965 609 size 4 4 rotate 0 opacity 1 {
+        z 750
+        group second
+        paint fill guide #a6a6a6
+        fill #a6a6a6
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name second-field-2-0 at 1067 267 size 16 16 rotate 0 opacity 1 {
+        z 760
+        group second
+        paint stroke shade #c2c2c2
+        fill transparent
+        stroke #c2c2c2 1.5 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name second-dot-2-0 at 1073 273 size 4 4 rotate 0 opacity 1 {
+        z 770
+        group second
+        paint fill guide #a6a6a6
+        fill #a6a6a6
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name second-field-2-1 at 1067 379 size 16 16 rotate 0 opacity 1 {
+        z 780
+        group second
+        paint stroke shade #c2c2c2
+        fill transparent
+        stroke #c2c2c2 1.5 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name second-dot-2-1 at 1073 385 size 4 4 rotate 0 opacity 1 {
+        z 790
+        group second
+        paint fill guide #a6a6a6
+        fill #a6a6a6
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name second-field-2-2 at 1067 491 size 16 16 rotate 0 opacity 1 {
+        z 800
+        group second
+        paint stroke shade #c2c2c2
+        fill transparent
+        stroke #c2c2c2 1.5 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name second-dot-2-2 at 1073 497 size 4 4 rotate 0 opacity 1 {
+        z 810
+        group second
+        paint fill guide #a6a6a6
+        fill #a6a6a6
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name second-field-2-3 at 1067 603 size 16 16 rotate 0 opacity 1 {
+        z 820
+        group second
+        paint stroke shade #c2c2c2
+        fill transparent
+        stroke #c2c2c2 1.5 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name second-dot-2-3 at 1073 609 size 4 4 rotate 0 opacity 1 {
+        z 830
+        group second
+        paint fill guide #a6a6a6
+        fill #a6a6a6
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name second-field-3-0 at 1175 267 size 16 16 rotate 0 opacity 1 {
+        z 840
+        group second
+        paint stroke shade #c2c2c2
+        fill transparent
+        stroke #c2c2c2 1.5 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name second-dot-3-0 at 1181 273 size 4 4 rotate 0 opacity 1 {
+        z 850
+        group second
+        paint fill guide #a6a6a6
+        fill #a6a6a6
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name second-field-3-1 at 1175 379 size 16 16 rotate 0 opacity 1 {
+        z 860
+        group second
+        paint stroke shade #c2c2c2
+        fill transparent
+        stroke #c2c2c2 1.5 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name second-dot-3-1 at 1181 385 size 4 4 rotate 0 opacity 1 {
+        z 870
+        group second
+        paint fill guide #a6a6a6
+        fill #a6a6a6
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name second-field-3-2 at 1175 491 size 16 16 rotate 0 opacity 1 {
+        z 880
+        group second
+        paint stroke shade #c2c2c2
+        fill transparent
+        stroke #c2c2c2 1.5 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name second-dot-3-2 at 1181 497 size 4 4 rotate 0 opacity 1 {
+        z 890
+        group second
+        paint fill guide #a6a6a6
+        fill #a6a6a6
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name second-field-3-3 at 1175 603 size 16 16 rotate 0 opacity 1 {
+        z 900
+        group second
+        paint stroke shade #c2c2c2
+        fill transparent
+        stroke #c2c2c2 1.5 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name second-dot-3-3 at 1181 609 size 4 4 rotate 0 opacity 1 {
+        z 910
+        group second
+        paint fill guide #a6a6a6
+        fill #a6a6a6
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name second-field-4-0 at 1283 267 size 16 16 rotate 0 opacity 1 {
+        z 920
+        group second
+        paint stroke shade #c2c2c2
+        fill transparent
+        stroke #c2c2c2 1.5 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name second-dot-4-0 at 1289 273 size 4 4 rotate 0 opacity 1 {
+        z 930
+        group second
+        paint fill guide #a6a6a6
+        fill #a6a6a6
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name second-field-4-1 at 1283 379 size 16 16 rotate 0 opacity 1 {
+        z 940
+        group second
+        paint stroke shade #c2c2c2
+        fill transparent
+        stroke #c2c2c2 1.5 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name second-dot-4-1 at 1289 385 size 4 4 rotate 0 opacity 1 {
+        z 950
+        group second
+        paint fill guide #a6a6a6
+        fill #a6a6a6
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name second-field-4-2 at 1283 491 size 16 16 rotate 0 opacity 1 {
+        z 960
+        group second
+        paint stroke shade #c2c2c2
+        fill transparent
+        stroke #c2c2c2 1.5 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name second-dot-4-2 at 1289 497 size 4 4 rotate 0 opacity 1 {
+        z 970
+        group second
+        paint fill guide #a6a6a6
+        fill #a6a6a6
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name second-field-4-3 at 1283 603 size 16 16 rotate 0 opacity 1 {
+        z 980
+        group second
+        paint stroke shade #c2c2c2
+        fill transparent
+        stroke #c2c2c2 1.5 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name second-dot-4-3 at 1289 609 size 4 4 rotate 0 opacity 1 {
+        z 990
+        group second
+        paint fill guide #a6a6a6
+        fill #a6a6a6
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name second-field-5-0 at 1391 267 size 16 16 rotate 0 opacity 1 {
+        z 1000
+        group second
+        paint stroke shade #c2c2c2
+        fill transparent
+        stroke #c2c2c2 1.5 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name second-dot-5-0 at 1397 273 size 4 4 rotate 0 opacity 1 {
+        z 1010
+        group second
+        paint fill guide #a6a6a6
+        fill #a6a6a6
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name second-field-5-1 at 1391 379 size 16 16 rotate 0 opacity 1 {
+        z 1020
+        group second
+        paint stroke shade #c2c2c2
+        fill transparent
+        stroke #c2c2c2 1.5 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name second-dot-5-1 at 1397 385 size 4 4 rotate 0 opacity 1 {
+        z 1030
+        group second
+        paint fill guide #a6a6a6
+        fill #a6a6a6
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name second-field-5-2 at 1391 491 size 16 16 rotate 0 opacity 1 {
+        z 1040
+        group second
+        paint stroke shade #c2c2c2
+        fill transparent
+        stroke #c2c2c2 1.5 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name second-dot-5-2 at 1397 497 size 4 4 rotate 0 opacity 1 {
+        z 1050
+        group second
+        paint fill guide #a6a6a6
+        fill #a6a6a6
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name second-field-5-3 at 1391 603 size 16 16 rotate 0 opacity 1 {
+        z 1060
+        group second
+        paint stroke shade #c2c2c2
+        fill transparent
+        stroke #c2c2c2 1.5 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name second-dot-5-3 at 1397 609 size 4 4 rotate 0 opacity 1 {
+        z 1070
+        group second
+        paint fill guide #a6a6a6
+        fill #a6a6a6
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      draw name second-guide at 826 445 size 612 0.01 rotate 0 opacity 1 {
+        z 1080
+        group second
+        paint stroke guide #a6a6a6
+        fill transparent
+        stroke #a6a6a6 1.4 solid
+        stroke-dash 8 7
+        points 0 0, 1 0
+      }
+      draw name second-normal at 901 237 size 0.01 423 rotate 0 opacity 1 {
+        z 1090
+        group second
+        paint stroke guide #a6a6a6
+        fill transparent
+        stroke #a6a6a6 1.4 solid
+        stroke-dash 6 6
+        points 0 0, 0 1
+      }
+      draw name second-orbit at 901 445 size 480 164 rotate 0 opacity 1 {
+        z 1100
+        group second
+        paint stroke orange #c55a11
+        fill transparent
+        stroke #c55a11 2.8 solid
+        points 0 0, 1 1
+      }
+      draw name second-arrow at 901 444.5 size 29 1 rotate 0 opacity 1 {
+        z 1110
+        group second
+        attach second-particle anchor 0.5 0.5 origin 901 445 pin 0 0.5 world
+        paint stroke frame #2f528f
+        fill transparent
+        stroke #2f528f 3.4 solid
+        head arrow
+        points 0 0.5, 1 0.5
+      }
+      ellipse name second-particle at 893 437 size 16 16 rotate 0 opacity 1 {
+        z 1120
+        group second
+        paint fill orange #c55a11
+        fill #c55a11
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      ellipse name second-start at 897.5 441.5 size 7 7 rotate 0 opacity 1 {
+        z 1130
+        group second
+        paint fill outline #3b3838
+        fill #3b3838
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name second-label at 952 793 size 195 50 rotate 0 opacity 0.8 {
+        z 1140
+        group second
+        paint textColor outline #3b3838
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 26 #3b3838 left
+        valign middle
+        line-height 1.15
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "수직 변위"
+      }
+      text name second-rise at 1147 793 size 164 50 rotate 0 opacity 1 {
+        z 1150
+        group second
+        paint textColor orange #c55a11
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 29 #c55a11 right
+        valign middle
+        line-height 1.15
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      text name comparison at 385 881 size 750 48 rotate 0 opacity 0.8 {
+        z 1160
+        group footer
+        paint textColor outline #3b3838
+        fill transparent
+        stroke transparent 0 solid
+        font "Pretendard" 26 #3b3838 center
+        valign middle
+        line-height 1.15
+        text-padding 0
+        font-weight 400
+        font-style normal
+        underline false
+        content "전기장이 1 V/m일 때 전기력과 자기력이 상쇄된다."
+      }
+      rect name scale at 415 959 size 690 2 rotate 0 opacity 1 {
+        z 1170
+        group footer
+        paint fill light #dbdbdb
+        fill #dbdbdb
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+      rect name elapsed at 415 959 size 0.01 2 rotate 0 opacity 1 {
+        z 1180
+        group footer
+        paint fill frame #2f528f
+        fill #2f528f
+        stroke transparent 0 solid
+        font "\"Segoe UI\", sans-serif" 24 #f8fafc left
+        valign top
+        line-height 1.4
+        text-padding 8
+        font-weight 400
+        font-style normal
+        underline false
+      }
+    }
+
+    animate {
+      @fps 30
+      @range 0f 180f
+      motion first from 0f to 180f {
+        crossed-fields electric-v-m 1 magnetic-t 1 charge-mass-c-kg 0.5 speed-m-s 1
+        trace first-orbit x y scale 40 -40 offset 161 445
+        follow first-arrow.width speed scale 29 offset 0.01
+        follow first-arrow.rotation heading scale 1 offset 0
+        follow first-particle.x x scale 40 offset 153
+        follow first-particle.y y scale -40 offset 437
+        readout first-rise y scale 1 digits 2 suffix " m"
+        follow elapsed.width time scale 115.00000000000001 offset 0.01
+      }
+      motion second from 0f to 180f {
+        crossed-fields electric-v-m 1.5 magnetic-t 1 charge-mass-c-kg 0.5 speed-m-s 1
+        trace second-orbit x y scale 40 -40 offset 901 445
+        follow second-arrow.width speed scale 29 offset 0.01
+        follow second-arrow.rotation heading scale 1 offset 0
+        follow second-particle.x x scale 40 offset 893
+        follow second-particle.y y scale -40 offset 437
+        readout second-rise y scale 1 digits 2 suffix " m"
+      }
+    }
+  }
+}
