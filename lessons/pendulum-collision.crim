@@ -1,0 +1,119 @@
+crim 0.1
+deck "가운데 추는 왜 움직이지 않을까?" {
+  interaction {
+    experience single
+    state number e 0.8 range 0 1 end
+    bind coefficient motionInput state e
+    bind coefficient text format "반발 계수  {0:.1f}" { state e }
+    bind thumb x add 371 multiply 519 state e
+    control slider adjust object hit label "반발 계수" state e range 0 1 step 0.1 end
+    bind adjust value state e
+    on set-e control adjust change { set e event-value experiment enter 0 }
+    control button replay object again label "다시 보기" end
+    on play control replay click { experiment enter 0 }
+    control button restore object home label "설명으로 복귀" end
+    on return control restore click { set e 0.8 experiment resume }
+  }
+  slide pendulums "가운데 추는 왜 움직이지 않을까?" {
+    scene {
+      canvas #ffffff size 1000 1390
+      palette "alida-style" "alida-style" {
+        paper-source #ffffff
+        paper #ffffff
+        ink #0c0c0c
+        guide #a6a6a6
+        outline #3b3838
+        frame #2f528f
+        axr #ff0000
+        axg #00b050
+        axb #0070c0
+        face #d2d2d2
+        light #dbdbdb
+        shade #c2c2c2
+        initial #d0dcf0
+        sample #d4e0cc
+        result #fadecb
+        factor #a9c09a
+        plane #b4c7e7
+        plane_s #3b4a66
+        ray #5b7fce
+        navy #0b2a5b
+        orange #c55a11
+        red #c00000
+        yellow #fff2a8
+        arrow #bfbfbf
+      }
+      text name title at 10 24 size 980 62 { z 0 content "가운데 추는 왜 움직이지 않을까?" font "Pretendard" 46 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c fill transparent stroke transparent 0 solid }
+      text name before at 20 96 size 960 62 { z 1 content "양쪽 추를 같은 높이에서 놓아 보자." font "Pretendard" 36 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c fill transparent stroke transparent 0 solid }
+      text name after at 20 96 size 960 62 { z 2 content "두 충격량의 크기는 같고 방향은 서로 반대다." font "Pretendard" 36 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c fill transparent stroke transparent 0 solid }
+      rect name support at 294 226 size 412 6 { z 3 fill #0c0c0c paint fill ink #0c0c0c stroke transparent 0 solid  }
+      rect name leftrod at 380 226.5 size 400 5 { z 4 fill #2f528f paint fill frame #2f528f stroke transparent 0 solid attach leftpin anchor 0.5 0.5 origin 380 229 pin 0 0.5 world }
+      ellipse name leftpin at 370 219 size 20 20 { z 5 fill #ffffff paint fill paper #ffffff stroke #0c0c0c 4 solid paint stroke ink #0c0c0c }
+      ellipse name left at 80 489 size 120 120 { z 6 fill #ffffff paint fill paper #ffffff stroke #2f528f 5 solid paint stroke frame #2f528f }
+      ellipse name leftdot at 133 542 size 14 14 { z 7 fill #2f528f paint fill frame #2f528f stroke transparent 0 solid attach left anchor 0.5 0.5 origin 140 549 pin 0.5 0.5 world }
+      rect name middlerod at 500 226.5 size 400 5 { z 8 fill #c55a11 paint fill orange #c55a11 stroke transparent 0 solid attach middlepin anchor 0.5 0.5 origin 500 229 pin 0 0.5 world }
+      ellipse name middlepin at 490 219 size 20 20 { z 9 fill #ffffff paint fill paper #ffffff stroke #0c0c0c 4 solid paint stroke ink #0c0c0c }
+      ellipse name middle at 440 569 size 120 120 { z 10 fill #ffffff paint fill paper #ffffff stroke #c55a11 5 solid paint stroke orange #c55a11 }
+      ellipse name middledot at 493 622 size 14 14 { z 11 fill #c55a11 paint fill orange #c55a11 stroke transparent 0 solid attach middle anchor 0.5 0.5 origin 500 629 pin 0.5 0.5 world }
+      rect name rightrod at 620 226.5 size 400 5 { z 12 fill #2f528f paint fill frame #2f528f stroke transparent 0 solid attach rightpin anchor 0.5 0.5 origin 620 229 pin 0 0.5 world }
+      ellipse name rightpin at 610 219 size 20 20 { z 13 fill #ffffff paint fill paper #ffffff stroke #0c0c0c 4 solid paint stroke ink #0c0c0c }
+      ellipse name right at 800 489 size 120 120 { z 14 fill #ffffff paint fill paper #ffffff stroke #2f528f 5 solid paint stroke frame #2f528f }
+      ellipse name rightdot at 853 542 size 14 14 { z 15 fill #2f528f paint fill frame #2f528f stroke transparent 0 solid attach right anchor 0.5 0.5 origin 860 549 pin 0.5 0.5 world }
+      text name heading at 22 752 size 956 62 { z 16 content "가운데 추가 받은 충격량" font "Pretendard" 39 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c fill transparent stroke transparent 0 solid }
+      rect name axis at 499 827 size 2 166 { z 17 fill #a6a6a6 paint fill guide #a6a6a6 stroke transparent 0 solid  }
+      text name leftlabel at 40 831 size 186 62 { z 18 content "왼쪽 추" font "Pretendard" 36 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c fill transparent stroke transparent 0 solid }
+      text name leftreading at 740 831 size 205 62 { z 19 content "0.00 N·s" font "Pretendard" 36 #2f528f right font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor frame #2f528f fill transparent stroke transparent 0 solid }
+      draw name leftarrow at 500 862 size 1 1 { z 20 fill transparent stroke #2f528f 5 solid paint stroke frame #2f528f head arrow points 0 0, 1 0 }
+      text name rightlabel at 40 923 size 186 62 { z 21 content "오른쪽 추" font "Pretendard" 36 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c fill transparent stroke transparent 0 solid }
+      text name rightreading at 740 923 size 205 62 { z 22 content "0.00 N·s" font "Pretendard" 36 #2f528f right font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor frame #2f528f fill transparent stroke transparent 0 solid }
+      draw name rightarrow at 500 954 size 1 1 { z 23 fill transparent stroke #2f528f 5 solid paint stroke frame #2f528f head arrow points 1 0, 0 0 }
+      rect name rule at 61 1010 size 878 2 { z 24 fill #a6a6a6 paint fill guide #a6a6a6 stroke transparent 0 solid  }
+      text name sum at 40 1027 size 186 62 { z 25 content "합" font "Pretendard" 36 #c55a11 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor orange #c55a11 fill transparent stroke transparent 0 solid }
+      text name sumreading at 740 1027 size 205 62 { z 26 content "0.00 N·s" font "Pretendard" 36 #c55a11 right font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor orange #c55a11 fill transparent stroke transparent 0 solid }
+      text name coefficient at 40 1155 size 290 62 { z 27 content "반발 계수  0.8" font "Pretendard" 36 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c fill transparent stroke transparent 0 solid }
+      rect name rail at 386 1184 size 519 4 { z 28 fill #a6a6a6 paint fill guide #a6a6a6 stroke transparent 0 solid  }
+      ellipse name thumb at 786.2 1171 size 30 30 { z 29 fill #2f528f paint fill frame #2f528f stroke transparent 0 solid }
+      rect name hit at 371 1146 size 549 80 { z 30 fill transparent stroke transparent 0 solid }
+      rect name again at 148 1270 size 338 82 { z 31 radius 10 fill transparent stroke #a6a6a6 1.6 solid paint stroke guide #a6a6a6 }
+      text name againlabel at 148 1280 size 338 62 { z 32 content "다시 보기" font "Pretendard" 36 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c fill transparent stroke transparent 0 solid }
+      rect name home at 514 1270 size 338 82 { z 33 radius 10 fill transparent stroke #a6a6a6 1.6 solid paint stroke guide #a6a6a6 }
+      text name homelabel at 514 1280 size 338 62 { z 34 content "설명으로 복귀" font "Pretendard" 36 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c fill transparent stroke transparent 0 solid }
+    }
+    animate {
+      @fps 30 @range 0f 240f
+      motion pendulums from 0f to 240f {
+        linkage gravity 9.8 drag 0 speed 0.125 restitution 0.8 vary restitution input coefficient {
+          point leftpin fixed -0.3 0 1
+          point left free -0.9 0.8 1 radius 0.15
+          point middlepin fixed 0 0 1
+          point middle free 0 1 1 radius 0.15
+          point rightpin fixed 0.3 0 1
+          point right free 0.9 0.8 1 radius 0.15
+          bar leftrod leftpin left
+          bar middlerod middlepin middle
+          bar rightrod rightpin right
+        }
+        follow before.opacity contacted scale -1 offset 1
+        follow after.opacity contacted scale 1 offset 0
+        follow leftrod.rotation leftrodAngle scale 1 offset 0
+        follow left.x leftX scale 400 offset 440
+        follow left.y leftY scale 400 offset 169
+        follow middlerod.rotation middlerodAngle scale 1 offset 0
+        follow middle.x middleX scale 400 offset 440
+        follow middle.y middleY scale 400 offset 169
+        follow rightrod.rotation rightrodAngle scale 1 offset 0
+        follow right.x rightX scale 400 offset 440
+        follow right.y rightY scale 400 offset 169
+        readout leftreading leftImpulseX scale -1 digits 2 suffix " N·s"
+        follow leftarrow.x leftImpulseX scale 0 offset 500
+        follow leftarrow.width leftImpulseX scale -54 offset 0.01
+        follow leftarrow.opacity contacted scale 1 offset 0
+        readout rightreading rightImpulseX scale -1 digits 2 suffix " N·s"
+        follow rightarrow.x rightImpulseX scale -54 offset 500
+        follow rightarrow.width rightImpulseX scale 54 offset 0.01
+        follow rightarrow.opacity contacted scale 1 offset 0
+        readout sumreading middleImpulseX digits 2 suffix " N·s"
+      }
+    }
+  }
+}
