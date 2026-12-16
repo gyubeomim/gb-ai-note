@@ -1,0 +1,105 @@
+crim 0.1
+deck "줄의 한가운데는 왜 움직이지 않을까?" {
+  interaction {
+    experience single
+    state number k 1 range 0.5 2 end
+    bind coefficient motionInput state k
+    bind coefficient text format "진동수   {0:.1f} Hz" { state k }
+    bind thumb x add 288 multiply 300 state k
+    control slider adjust object hit label "진동수" state k range 0.5 2 step 0.1 end
+    bind adjust value state k
+    on set-gain control adjust change { set k event-value experiment enter 0 }
+    control button replay object again label "다시 보기" end
+    on restart control replay click { experiment enter 0 }
+    control button restore object home label "설명으로 복귀" end
+    on return control restore click { set k 1 experiment resume }
+  }
+  slide main "줄의 한가운데는 왜 움직이지 않을까?" {
+    scene {
+      canvas #ffffff size 1000 1350
+      palette "alida-style" "alida-style" {
+        paper-source #ffffff
+        paper #ffffff
+        ink #0c0c0c
+        guide #a6a6a6
+        outline #3b3838
+        frame #2f528f
+        axr #ff0000
+        axg #00b050
+        axb #0070c0
+        face #d2d2d2
+        light #dbdbdb
+        shade #c2c2c2
+        initial #d0dcf0
+        sample #d4e0cc
+        result #fadecb
+        factor #a9c09a
+        plane #b4c7e7
+        plane_s #3b4a66
+        ray #5b7fce
+        navy #0b2a5b
+        orange #c55a11
+        red #c00000
+        yellow #fff2a8
+        arrow #bfbfbf
+      }
+      text name title at 30 26 size 940 62 { z 0 content "줄의 한가운데는 왜 움직이지 않을까?" font "Pretendard" 46 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c fill transparent stroke transparent 0 solid }
+      text name prompt at 30 102 size 940 62 { z 1 content "위쪽을 양의 방향으로 두고 A와 B를 비교해 보자." font "Pretendard" 36 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c fill transparent stroke transparent 0 solid }
+      draw name rest at 100 430 size 800 0.01 { z 2 fill transparent stroke #a6a6a6 2 solid paint stroke guide #a6a6a6 stroke-dash 10 10 points 0 0, 1 0 }
+      rect name support-left at 95 383 size 10 94 { z 3 fill #3b3838 paint fill outline #3b3838 stroke transparent 0 solid }
+      rect name support-right at 895 383 size 10 94 { z 4 fill #3b3838 paint fill outline #3b3838 stroke transparent 0 solid }
+      rect name leader at 499 456 size 2 139 { z 5 fill #a6a6a6 paint fill guide #a6a6a6 stroke transparent 0 solid }
+      text name node at 402 591 size 196 62 { z 6 content "마디" font "Pretendard" 34 #3b3838 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor outline #3b3838 fill transparent stroke transparent 0 solid }
+      draw name cord at 100 304 size 800 252 { z 7 fill transparent stroke #2f528f 10 solid paint stroke frame #2f528f solid tube depth 0 roughness 0.42 metallic 0.12 points 0 0.5, 0.015625 0.450991, 0.03125 0.402455, 0.046875 0.354858, 0.0625 0.308658, 0.078125 0.264302, 0.09375 0.222215, 0.109375 0.182803, 0.125 0.146447, 0.140625 0.113495, 0.15625 0.084265, 0.171875 0.059039, 0.1875 0.03806, 0.203125 0.02153, 0.21875 0.009607, 0.234375 0.002408, 0.25 0, 0.265625 0.002408, 0.28125 0.009607, 0.296875 0.02153, 0.3125 0.03806, 0.328125 0.059039, 0.34375 0.084265, 0.359375 0.113495, 0.375 0.146447, 0.390625 0.182803, 0.40625 0.222215, 0.421875 0.264302, 0.4375 0.308658, 0.453125 0.354858, 0.46875 0.402455, 0.484375 0.450991, 0.5 0.5, 0.515625 0.549009, 0.53125 0.597545, 0.546875 0.645142, 0.5625 0.691342, 0.578125 0.735698, 0.59375 0.777785, 0.609375 0.817197, 0.625 0.853553, 0.640625 0.886505, 0.65625 0.915735, 0.671875 0.940961, 0.6875 0.96194, 0.703125 0.97847, 0.71875 0.990393, 0.734375 0.997592, 0.75 1, 0.765625 0.997592, 0.78125 0.990393, 0.796875 0.97847, 0.8125 0.96194, 0.828125 0.940961, 0.84375 0.915735, 0.859375 0.886505, 0.875 0.853553, 0.890625 0.817197, 0.90625 0.777785, 0.921875 0.735698, 0.9375 0.691342, 0.953125 0.645142, 0.96875 0.597545, 0.984375 0.549009, 1 0.5 morph-to 0 0.5, 0.015625 0.549009, 0.03125 0.597545, 0.046875 0.645142, 0.0625 0.691342, 0.078125 0.735698, 0.09375 0.777785, 0.109375 0.817197, 0.125 0.853553, 0.140625 0.886505, 0.15625 0.915735, 0.171875 0.940961, 0.1875 0.96194, 0.203125 0.97847, 0.21875 0.990393, 0.234375 0.997592, 0.25 1, 0.265625 0.997592, 0.28125 0.990393, 0.296875 0.97847, 0.3125 0.96194, 0.328125 0.940961, 0.34375 0.915735, 0.359375 0.886505, 0.375 0.853553, 0.390625 0.817197, 0.40625 0.777785, 0.421875 0.735698, 0.4375 0.691342, 0.453125 0.645142, 0.46875 0.597545, 0.484375 0.549009, 0.5 0.5, 0.515625 0.450991, 0.53125 0.402455, 0.546875 0.354858, 0.5625 0.308658, 0.578125 0.264302, 0.59375 0.222215, 0.609375 0.182803, 0.625 0.146447, 0.640625 0.113495, 0.65625 0.084265, 0.671875 0.059039, 0.6875 0.03806, 0.703125 0.02153, 0.71875 0.009607, 0.734375 0.002408, 0.75 0, 0.765625 0.002408, 0.78125 0.009607, 0.796875 0.02153, 0.8125 0.03806, 0.828125 0.059039, 0.84375 0.084265, 0.859375 0.113495, 0.875 0.146447, 0.890625 0.182803, 0.90625 0.222215, 0.921875 0.264302, 0.9375 0.308658, 0.953125 0.354858, 0.96875 0.402455, 0.984375 0.450991, 1 0.5 }
+      ellipse name start at 86 416 size 28 28 { z 8 fill #3b3838 paint fill outline #3b3838 stroke transparent 0 solid solid sphere depth 4 }
+      ellipse name nodepin at 486 416 size 28 28 { z 9 fill #3b3838 paint fill outline #3b3838 stroke transparent 0 solid solid sphere depth 4 }
+      ellipse name end at 886 416 size 28 28 { z 10 fill #3b3838 paint fill outline #3b3838 stroke transparent 0 solid solid sphere depth 4 }
+      rect name axis-y at 100 818 size 2 222 { z 11 fill #a6a6a6 paint fill guide #a6a6a6 stroke transparent 0 solid }
+      rect name axis-x at 100 929 size 800 2 { z 12 fill #a6a6a6 paint fill guide #a6a6a6 stroke transparent 0 solid }
+      text name origin at 12 899 size 75 62 { z 13 content "0" font "Pretendard" 34 #3b3838 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor outline #3b3838 fill transparent stroke transparent 0 solid }
+      text name duration at 834 1040 size 125 62 { z 14 content "8 s" font "Pretendard" 34 #3b3838 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor outline #3b3838 fill transparent stroke transparent 0 solid }
+      text name labelA at 250 195 size 100 62 { z 15 content "A" font "Pretendard" 36 #2f528f center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor frame #2f528f fill transparent stroke transparent 0 solid }
+      ellipse name markA at 276 280 size 48 48 { z 16 fill #2f528f paint fill frame #2f528f stroke transparent 0 solid solid sphere depth 8 roughness 0.3 metallic 0.05 }
+      text name valueLabelA at 98 712 size 170 62 { z 17 content "A의 변위" font "Pretendard" 36 #2f528f center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor frame #2f528f fill transparent stroke transparent 0 solid }
+      text name valueA at 262 712 size 205 62 { z 18 content "0.00 cm" font "Pretendard" 36 #2f528f right font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor frame #2f528f fill transparent stroke transparent 0 solid }
+      draw name plotA at 100 930 size 1 1 { z 19 fill transparent stroke #2f528f 4 solid paint stroke frame #2f528f points 0 0, 1 1 }
+      ellipse name sampleA at 92 922 size 16 16 { z 20 fill #2f528f paint fill frame #2f528f stroke transparent 0 solid  }
+      text name labelB at 650 195 size 100 62 { z 21 content "B" font "Pretendard" 36 #c55a11 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor orange #c55a11 fill transparent stroke transparent 0 solid }
+      ellipse name markB at 676 532 size 48 48 { z 22 fill #c55a11 paint fill orange #c55a11 stroke transparent 0 solid solid sphere depth 8 roughness 0.3 metallic 0.05 }
+      text name valueLabelB at 498 712 size 170 62 { z 23 content "B의 변위" font "Pretendard" 36 #c55a11 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor orange #c55a11 fill transparent stroke transparent 0 solid }
+      text name valueB at 662 712 size 205 62 { z 24 content "0.00 cm" font "Pretendard" 36 #c55a11 right font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor orange #c55a11 fill transparent stroke transparent 0 solid }
+      draw name plotB at 100 930 size 1 1 { z 25 fill transparent stroke #c55a11 4 solid paint stroke orange #c55a11 points 0 0, 1 1 }
+      ellipse name sampleB at 92 922 size 16 16 { z 26 fill #c55a11 paint fill orange #c55a11 stroke transparent 0 solid  }
+      text name coefficient at 42 1122 size 376 62 { z 27 content "진동수   1.0 Hz" font "Pretendard" 34 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c fill transparent stroke transparent 0 solid }
+      rect name rail at 454 1151 size 450 4 { z 28 fill #a6a6a6 paint fill guide #a6a6a6 stroke transparent 0 solid }
+      ellipse name thumb at 588 1137 size 32 32 { z 29 fill #2f528f paint fill frame #2f528f stroke transparent 0 solid  }
+      rect name hit at 438 1113 size 482 80 { z 30 fill transparent stroke transparent 0 solid }
+      rect name again at 147 1230 size 339 82 { z 31 fill transparent stroke #a6a6a6 1.6 solid paint stroke guide #a6a6a6 radius 10 }
+      text name againlabel at 147 1240 size 339 62 { z 32 content "다시 보기" font "Pretendard" 35 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c fill transparent stroke transparent 0 solid }
+      rect name home at 514 1230 size 339 82 { z 33 fill transparent stroke #a6a6a6 1.6 solid paint stroke guide #a6a6a6 radius 10 }
+      text name homelabel at 514 1240 size 339 62 { z 34 content "설명으로 복귀" font "Pretendard" 35 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c fill transparent stroke transparent 0 solid }
+    }
+    animate {
+      @fps 30 @range 0f 240f
+      motion standing from 0f to 240f {
+        harmonic frequency-hz 1 input coefficient
+        follow cord.morph cosine scale -0.5 offset 0.5
+        follow cord.roughness sine scale 0.28 offset 0.45
+        follow markA.y cosine scale -126 offset 406
+        follow markA.metallic cosine scale 0.18 offset 0.23
+        tint markA.fill cosine scale 0.5 offset 0.5 from #2f528f to #537cc0
+        readout valueA cosine scale 5 digits 2 suffix " cm"
+        trace plotA time cosine scale 100 -93 offset 100 930
+        follow sampleA.x time scale 100 offset 92
+        follow sampleA.y cosine scale -93 offset 922
+        follow markB.y cosine scale 126 offset 406
+        follow markB.metallic cosine scale -0.18 offset 0.23
+        tint markB.fill cosine scale -0.5 offset 0.5 from #c55a11 to #e8813a
+        readout valueB cosine scale -5 digits 2 suffix " cm"
+        trace plotB time cosine scale 100 93 offset 100 930
+        follow sampleB.x time scale 100 offset 92
+        follow sampleB.y cosine scale 93 offset 922
+      }
+    }
+  }
+}
