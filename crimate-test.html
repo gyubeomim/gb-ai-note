@@ -8,6 +8,19 @@ body{margin:0;color:#273137;font:17px/1.8 Pretendard,system-ui,sans-serif}
 main{max-width:816px;margin:auto;padding:0 22px 5rem}h1{font-size:clamp(32px,5vw,42px);line-height:1.3;margin:0 0 .3em}h2{margin:2em 0 .5em;line-height:1.4}
 button,select{font:inherit;color:inherit;cursor:pointer}
 @media(max-width:520px){main{padding-inline:14px}body{font-size:16px}}
+
+#touchscreen{scroll-margin-top:26px}
+.ts-view{display:grid;grid-template-columns:minmax(240px,min(41%,36vh)) 1fr;align-items:center;gap:clamp(20px,4vw,44px)}
+.ts-view video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#101010;border-radius:8px}
+.ts-copy p{margin:0 0 1em;word-break:keep-all;line-height:1.75}
+.ts-cues{display:grid;margin:1.3em 0}
+.ts-cues button{display:flex;gap:1em;align-items:center;padding:.65em .1em;border:none;border-bottom:1px solid var(--gbn-edge,#e3e6e7);text-align:left;background:none;font-size:16px}
+.ts-cues button:first-child{border-top:1px solid var(--gbn-edge,#e3e6e7)}
+.ts-cues button:hover,.ts-cues button[aria-current]{color:var(--gbn-accent,#17675f)}
+.ts-cues time{font-variant-numeric:tabular-nums;color:var(--gbn-accent,#17675f);font-size:.87em;font-weight:550}
+.ts-links{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px}
+.ts-links a{color:var(--gbn-accent,#17675f);text-underline-offset:4px}
+@media(max-width:635px){.ts-view{display:block}.ts-view video{max-width:min(100%,35svh);margin:0 auto 20px}.ts-copy p{margin-bottom:.65em}.ts-cues{margin:.85em 0}}
 </style>
 <meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="assets/note.css"><script defer src="assets/note.js?v=e20f920e4fce"></script>
@@ -75,4 +88,44 @@ button,select{font:inherit;color:inherit;cursor:pointer}
 </div>
 </div>
 </section>
+<section data-film="touchscreen" aria-labelledby="touchscreen">
+<h2 id="touchscreen">Capacitive touchscreen</h2>
+<div class="ts-view">
+<video controls playsinline preload="none" width="720" height="1280" aria-label="정전식 터치스크린이 손끝의 위치를 찾는 과정, 한국어 음성과 자막, 10초"
+  poster="assets/crimate-tests/touchscreen/poster.jpg?v=1ab915567430" src="assets/crimate-tests/touchscreen/touchscreen.mp4?v=1bffdba5c183">
+  <a href="assets/crimate-tests/touchscreen/touchscreen.mp4">터치스크린 영상 보기</a>
+</video>
+<div class="ts-copy">
+<p>손끝이 유리에 닿으면 어느 위치를 눌렀는지 어떻게 알 수 있을까?</p>
+<p>유리 아래에 있는 다섯 개의 센서 값을 모두 100이라고 가정하자. 손끝이 닿으면 가운데 세 곳의 값이 각각 81, 62, 84로 줄어든다.</p>
+<p>가운데 센서의 값은 100에서 62로 38만큼 줄어든다. 격자에서 62가 표시된 곳을 따라가 보면 전화 수신 버튼과 겹치는 것을 알 수 있다.</p>
+<div class="ts-cues" role="group" aria-label="구간별 재생">
+<button type="button" data-second="0"><time datetime="PT0S">00:00</time>손끝 아래의 전기장</button>
+<button type="button" data-second="2.6"><time datetime="PT2.6S">00:03</time>센서 값의 변화</button>
+<button type="button" data-second="5.3"><time datetime="PT5.3S">00:05</time>터치 위치와 수신 버튼</button>
+</div>
+<div class="ts-links"><a href="lessons/touchscreen.crim?v=fa0f0147396d" download="touchscreen.crim">.crim 다운로드</a><a href="https://www.instagram.com/reel/DeW3kuNM2v5/" target="_blank" rel="noopener noreferrer">참고 영상 · @speedy_devv</a></div>
+</div>
+</div>
+</section>
+<script>
+(() => {
+  const section = document.querySelector('[data-film="touchscreen"]');
+  const film = section.querySelector('video');
+  const cues = [...section.querySelectorAll('[data-second]')];
+  for (const cue of cues) cue.addEventListener('click', () => {
+    if (film.getBoundingClientRect().top < 0) film.scrollIntoView({block:'center'});
+    film.currentTime = Number(cue.dataset.second);
+    film.play().catch(() => film.focus());
+  });
+  film.addEventListener('timeupdate', () => {
+    for (const [i, cue] of cues.entries()) {
+      const active = film.currentTime >= Number(cue.dataset.second) &&
+        (!cues[i+1] || film.currentTime < Number(cues[i+1].dataset.second));
+      if (active) cue.setAttribute('aria-current','time');
+      else cue.removeAttribute('aria-current');
+    }
+  });
+})();
+</script>
 </main></body></html>
