@@ -1,0 +1,133 @@
+crim 0.1
+deck "감쇠비와 중심 통과" {
+  interaction {
+    experience single
+    state number gain 0.3 range 0 1 end
+    bind ball motionInput state gain
+    bind selection x choose state gain { case "0" 303 case "1" 759 fallback 531 }
+    bind intro text choose state gain { case "0" "감쇠가 없으면 공은 중심을 계속 오간다." case "1" "공이 중심에 가까워져도 반대편으로 넘어가지 않는다." fallback "중심에서 왼쪽으로 12 cm 떨어진 곳에 공을 놓는다." }
+    control button free object free-target label "감쇠비 0" end
+    on no-damping control free click { set gain 0 experiment enter 0 }
+    control button mild object mild-target label "감쇠비 0.3" end
+    on low-damping control mild click { set gain 0.3 experiment enter 0 }
+    control button critical object critical-target label "감쇠비 1" end
+    on critical-damping control critical click { set gain 1 experiment enter 0 }
+    control button replay object again label "다시 보기" end
+    on restart control replay click { experiment enter 0 }
+    control button restore object home label "설명으로 복귀" end
+    on return control restore click { set gain 0.3 experiment resume }
+  }
+  slide main "공은 막대의 중심을 지나칠까?" {
+    direction size 1000 1350 {
+      event halfway "중심까지 절반" motion run rising-crossing position -0.06
+      event crossing "중심 통과" motion run rising-crossing position 0
+      event peak "첫 방향 전환" motion run first-maximum position
+      cue reach highlight half on halfway offset 0 duration 11 ease smooth
+      cue pass highlight zero on crossing offset 0 duration 13 ease smooth
+      cue flip highlight turn on peak offset 0 duration 18 ease smooth
+      cue half-mark compare point on halfway offset 0 duration 155 ease smooth before 0
+      cue zero-mark compare point on crossing offset 0 duration 151 ease smooth before 0
+      cue peak-mark compare point on peak offset 0 duration 131 ease smooth before 0
+    }
+    scene {
+      canvas #ffffff size 1000 1350
+      palette "alida-style" "alida-style" {
+        paper-source #ffffff
+        paper #ffffff
+        ink #0c0c0c
+        guide #a6a6a6
+        outline #3b3838
+        frame #2f528f
+        axr #ff0000
+        axg #00b050
+        axb #0070c0
+        face #d2d2d2
+        light #dbdbdb
+        shade #c2c2c2
+        initial #d0dcf0
+        sample #d4e0cc
+        result #fadecb
+        factor #a9c09a
+        plane #b4c7e7
+        plane_s #3b4a66
+        ray #5b7fce
+        navy #0b2a5b
+        orange #c55a11
+        red #c00000
+        yellow #fff2a8
+        arrow #bfbfbf
+      }
+      text name title at 20 20 size 960 72 { z 0 fill transparent stroke transparent 0 solid content "공은 막대의 중심을 지나칠까?" font "Pretendard" 48 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c }
+      text name intro at 18 99 size 964 56 { z 1 fill transparent stroke transparent 0 solid content "중심에서 왼쪽으로 12 cm 떨어진 곳에 공을 놓는다." font "Pretendard" 35 #3b3838 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor outline #3b3838 }
+      text name axis at 395 164 size 210 56 { z 2 fill transparent stroke transparent 0 solid content "중심" font "Pretendard" 34 #3b3838 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor outline #3b3838 }
+      draw name center at 499.5 218 size 1 148 { z 3 fill transparent stroke #a6a6a6 2.5 solid paint stroke guide #a6a6a6 stroke-dash 10 7 points 0.5 0, 0.5 1 }
+      draw name stand at 456 321 size 88 59 { z 4 fill transparent stroke #3b3838 3.5 solid paint stroke outline #3b3838 points 0 1, 0.5 0, 1 1, 0 1 }
+      draw name beam at 99 320.5 size 802 1 { z 5 fill transparent stroke #3b3838 6.5 solid paint stroke outline #3b3838 points 0 0.5, 1 0.5 }
+      ellipse name pivot at 492 313 size 16 16 { z 6 fill #3b3838 stroke transparent 0 solid paint fill outline #3b3838 }
+      ellipse name ball at 172.75703277107368 240.53596891900673 size 60 60 { z 7 fill #c55a11 stroke transparent 0 solid paint fill orange #c55a11 }
+      text name half at 77 410 size 242 56 { z 8 fill transparent stroke transparent 0 solid content "−6 cm 도달" font "Pretendard" 34 #3b3838 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor outline #3b3838 }
+      text name zero at 379 410 size 242 56 { z 9 fill transparent stroke transparent 0 solid content "중심 통과" font "Pretendard" 34 #3b3838 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor outline #3b3838 }
+      text name turn at 681 410 size 242 56 { z 10 fill transparent stroke transparent 0 solid content "첫 방향 전환" font "Pretendard" 34 #3b3838 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor outline #3b3838 }
+      rect name sep-a at 348 420 size 2 36 { z 11 fill #dbdbdb stroke transparent 0 solid }
+      rect name sep-b at 650 420 size 2 36 { z 12 fill #dbdbdb stroke transparent 0 solid }
+      text name axis-y at 33 497 size 218 56 { z 13 fill transparent stroke transparent 0 solid content "위치 (cm)" font "Pretendard" 34 #3b3838 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor outline #3b3838 }
+      text name value at 594 490 size 310 65 { z 14 fill transparent stroke transparent 0 solid content "-12.0 cm" font "Pretendard" 40 #c55a11 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor orange #c55a11 }
+      draw name y-axis at 143.5 568 size 1 343 { z 15 fill transparent stroke #3b3838 2.8 solid paint stroke outline #3b3838 points 0.5 0, 0.5 1 }
+      draw name zero-line at 144 742.5 size 762 1 { z 16 fill transparent stroke #a6a6a6 2.5 solid paint stroke guide #a6a6a6 stroke-dash 10 7 points 0 0.5, 1 0.5 }
+      text name y0 at 36 871 size 89 56 { z 17 fill transparent stroke transparent 0 solid content "−12" font "Pretendard" 34 #3b3838 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor outline #3b3838 }
+      rect name tick-y0 at 131 897.6 size 13 2.8 { z 18 fill #3b3838 stroke transparent 0 solid }
+      text name y1 at 36 793 size 89 56 { z 19 fill transparent stroke transparent 0 solid content "−6" font "Pretendard" 34 #3b3838 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor outline #3b3838 }
+      rect name tick-y1 at 131 819.6 size 13 2.8 { z 20 fill #3b3838 stroke transparent 0 solid }
+      text name y2 at 36 715 size 89 56 { z 21 fill transparent stroke transparent 0 solid content "0" font "Pretendard" 34 #3b3838 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor outline #3b3838 }
+      rect name tick-y2 at 131 741.6 size 13 2.8 { z 22 fill #3b3838 stroke transparent 0 solid }
+      text name y3 at 36 637 size 89 56 { z 23 fill transparent stroke transparent 0 solid content "6" font "Pretendard" 34 #3b3838 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor outline #3b3838 }
+      rect name tick-y3 at 131 663.6 size 13 2.8 { z 24 fill #3b3838 stroke transparent 0 solid }
+      text name y4 at 36 559 size 89 56 { z 25 fill transparent stroke transparent 0 solid content "12" font "Pretendard" 34 #3b3838 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor outline #3b3838 }
+      rect name tick-y4 at 131 585.6 size 13 2.8 { z 26 fill #3b3838 stroke transparent 0 solid }
+      draw name x-axis at 144 927.5 size 762 1 { z 27 fill transparent stroke #3b3838 2.8 solid paint stroke outline #3b3838 points 0 0.5, 1 0.5 }
+      rect name tick-t0 at 142.7 928 size 2.6 11 { z 28 fill #3b3838 stroke transparent 0 solid }
+      text name t0 at 103 940 size 82 56 { z 29 fill transparent stroke transparent 0 solid content "0" font "Pretendard" 34 #3b3838 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor outline #3b3838 }
+      rect name tick-t1 at 268.7 928 size 2.6 11 { z 30 fill #3b3838 stroke transparent 0 solid }
+      text name t1 at 229 940 size 82 56 { z 31 fill transparent stroke transparent 0 solid content "1" font "Pretendard" 34 #3b3838 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor outline #3b3838 }
+      rect name tick-t2 at 394.7 928 size 2.6 11 { z 32 fill #3b3838 stroke transparent 0 solid }
+      text name t2 at 355 940 size 82 56 { z 33 fill transparent stroke transparent 0 solid content "2" font "Pretendard" 34 #3b3838 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor outline #3b3838 }
+      rect name tick-t3 at 520.7 928 size 2.6 11 { z 34 fill #3b3838 stroke transparent 0 solid }
+      text name t3 at 481 940 size 82 56 { z 35 fill transparent stroke transparent 0 solid content "3" font "Pretendard" 34 #3b3838 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor outline #3b3838 }
+      rect name tick-t4 at 646.7 928 size 2.6 11 { z 36 fill #3b3838 stroke transparent 0 solid }
+      text name t4 at 607 940 size 82 56 { z 37 fill transparent stroke transparent 0 solid content "4" font "Pretendard" 34 #3b3838 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor outline #3b3838 }
+      rect name tick-t5 at 772.7 928 size 2.6 11 { z 38 fill #3b3838 stroke transparent 0 solid }
+      text name t5 at 733 940 size 82 56 { z 39 fill transparent stroke transparent 0 solid content "5" font "Pretendard" 34 #3b3838 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor outline #3b3838 }
+      rect name tick-t6 at 898.7 928 size 2.6 11 { z 40 fill #3b3838 stroke transparent 0 solid }
+      text name t6 at 859 940 size 82 56 { z 41 fill transparent stroke transparent 0 solid content "6" font "Pretendard" 34 #3b3838 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor outline #3b3838 }
+      text name axis-t at 742 991 size 216 56 { z 42 fill transparent stroke transparent 0 solid content "시간 (s)" font "Pretendard" 34 #3b3838 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor outline #3b3838 }
+      draw name trail at 144 899 size 1 1 { z 43 fill transparent stroke #2f528f 5 solid paint stroke frame #2f528f points 0 0, 1 1 }
+      ellipse name point at 131 886 size 26 26 { z 44 fill #c55a11 stroke transparent 0 solid paint fill orange #c55a11 }
+      rect name rule at 64 1063 size 872 1.7 { z 45 fill #dbdbdb stroke transparent 0 solid }
+      text name damping at 48 1111 size 188 56 { z 46 fill transparent stroke transparent 0 solid content "감쇠비" font "Pretendard" 36 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c }
+      rect name free-target at 260 1096 size 202 86 { z 47 fill transparent stroke #a6a6a6 1.6 solid paint stroke guide #a6a6a6 radius 10 }
+      text name free-label at 260 1111 size 202 56 { z 48 fill transparent stroke transparent 0 solid content "0" font "Pretendard" 36 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c }
+      rect name mild-target at 488 1096 size 202 86 { z 49 fill transparent stroke #a6a6a6 1.6 solid paint stroke guide #a6a6a6 radius 10 }
+      text name mild-label at 488 1111 size 202 56 { z 50 fill transparent stroke transparent 0 solid content "0.3" font "Pretendard" 36 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c }
+      rect name critical-target at 716 1096 size 202 86 { z 51 fill transparent stroke #a6a6a6 1.6 solid paint stroke guide #a6a6a6 radius 10 }
+      text name critical-label at 716 1111 size 202 56 { z 52 fill transparent stroke transparent 0 solid content "1" font "Pretendard" 36 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c }
+      rect name selection at 531 1174 size 116 6 { z 53 fill #2f528f stroke transparent 0 solid paint fill frame #2f528f }
+      rect name again at 147 1222 size 339 84 { z 54 fill transparent stroke #a6a6a6 1.6 solid paint stroke guide #a6a6a6 radius 10 }
+      text name again-label at 147 1233 size 339 62 { z 55 fill transparent stroke transparent 0 solid content "다시 보기" font "Pretendard" 35 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c }
+      rect name home at 514 1222 size 339 84 { z 56 fill transparent stroke #a6a6a6 1.6 solid paint stroke guide #a6a6a6 radius 10 }
+      text name home-label at 514 1233 size 339 62 { z 57 fill transparent stroke transparent 0 solid content "설명으로 복귀" font "Pretendard" 35 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c }
+    }
+    animate {
+      @fps 30 @range 0f 180f
+      motion run from 0f to 180f {
+        ball-balancer damping 0.3 frequency 2 position -0.12 input ball
+        follow beam.rotation tilt
+        follow ball.x ballX scale 2500 offset 470
+        follow ball.y ballY scale 2500 offset 291
+        trace trail time position scale 126 -1300 offset 144 743
+        follow point.x time scale 126 offset 131
+        follow point.y position scale -1300 offset 730
+        readout value position scale 100 digits 1 suffix " cm"
+      }
+    }
+  }
+}
