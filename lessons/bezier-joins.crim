@@ -1,0 +1,95 @@
+crim 0.1
+deck "베지어 곡선의 이음새" {
+  interaction {
+    experience single
+    state number weight 34 range 10 58 end
+    state enum corner "miter" choices "round" "miter" "bevel" end
+    bind curve strokeWidth state weight
+    bind curve strokeLineJoin state corner
+    bind round-sample strokeWidth state weight
+    bind miter-sample strokeWidth state weight
+    bind bevel-sample strokeWidth state weight
+    bind width-label text format "선 굵기   {0:.0f} px" { state weight }
+    bind thumb x add 384 multiply 500 divide subtract state weight 10 48
+    bind selection x choose state corner { case "round" 125 case "miter" 425 case "bevel" 725 fallback 425 }
+    control slider adjust object slider label "선 굵기" state weight range 10 58 step 1 end
+    bind adjust value state weight
+    on resize control adjust change { set weight event-value experiment hold experiment seek 135 }
+    control button round object round-target label "둥글게" end
+    on select-round control round click { set corner "round" experiment hold experiment seek 135 }
+    control button miter object miter-target label "뾰족하게" end
+    on select-miter control miter click { set corner "miter" experiment hold experiment seek 135 }
+    control button bevel object bevel-target label "평평하게" end
+    on select-bevel control bevel click { set corner "bevel" experiment hold experiment seek 135 }
+    control button replay object again label "다시 보기" end
+    on restart control replay click { experiment enter 0 }
+    control button restore object home label "설명으로 복귀" end
+    on return control restore click { set weight 34 set corner "miter" experiment resume }
+  }
+  slide main "두 곡선은 어떻게 이어질까?" {
+    scene {
+      canvas #ffffff size 1000 1330
+      palette "alida-style" "alida-style" {
+        paper-source #ffffff
+        paper #ffffff
+        ink #0c0c0c
+        guide #a6a6a6
+        outline #3b3838
+        frame #2f528f
+        axr #ff0000
+        axg #00b050
+        axb #0070c0
+        face #d2d2d2
+        light #dbdbdb
+        shade #c2c2c2
+        initial #d0dcf0
+        sample #d4e0cc
+        result #fadecb
+        factor #a9c09a
+        plane #b4c7e7
+        plane_s #3b4a66
+        ray #5b7fce
+        navy #0b2a5b
+        orange #c55a11
+        red #c00000
+        yellow #fff2a8
+        arrow #bfbfbf
+      }
+      text name title at 20 22 size 960 68 { z 0 fill transparent stroke transparent 0 solid content "두 곡선은 어떻게 이어질까?" font "Pretendard" 47 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c }
+      text name question at 12 90 size 976 56 { z 1 fill transparent stroke transparent 0 solid content "선의 굵기를 키우면 모서리의 차이가 잘 보인다." font "Pretendard" 34 #3b3838 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor outline #3b3838 }
+      draw name control-left at 100 258 size 400 248 { z 2 fill transparent stroke #a6a6a6 2.6 solid paint stroke guide #a6a6a6 stroke-dash 10 9 points 0 1, 0.76 1, 1 0 }
+      draw name control-right at 500 258 size 400 248 { z 3 fill transparent stroke #a6a6a6 2.6 solid paint stroke guide #a6a6a6 stroke-dash 10 9 points 0 0, 0.24 1, 0.75 0.44, 1 1 }
+      ellipse name control0 at 396 498 size 16 16 { z 4 fill #ffffff stroke #a6a6a6 3 solid paint stroke guide #a6a6a6 }
+      ellipse name control1 at 588 498 size 16 16 { z 5 fill #ffffff stroke #a6a6a6 3 solid paint stroke guide #a6a6a6 }
+      ellipse name control2 at 792 359.12 size 16 16 { z 6 fill #ffffff stroke #a6a6a6 3 solid paint stroke guide #a6a6a6 }
+      draw name curve at 100 258 size 800 248 { z 7 fill transparent stroke #2f528f 34 solid paint stroke frame #2f528f stroke-cap round stroke-join miter svg-path "M 0 1 Q 0.38 1 0.5 0 C 0.62 1 0.875 0.44 1 1" }
+      ellipse name joint at 491 249 size 18 18 { z 8 fill #c55a11 stroke #ffffff 3 solid paint fill orange #c55a11 }
+      text name left at 45 540 size 391 56 { z 9 fill transparent stroke transparent 0 solid content "2차 베지어 곡선" font "Pretendard" 34 #3b3838 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor outline #3b3838 }
+      text name right at 564 540 size 391 56 { z 10 fill transparent stroke transparent 0 solid content "3차 베지어 곡선" font "Pretendard" 34 #3b3838 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor outline #3b3838 }
+      rect name rule at 62 631 size 876 1.6 { z 11 fill #dbdbdb stroke transparent 0 solid }
+      text name hint at 20 669 size 960 56 { z 12 fill transparent stroke transparent 0 solid content "아래 세 모서리 중 하나를 선택해 보자." font "Pretendard" 34 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c }
+      draw name round-sample at 115 807 size 170 115 { z 13 fill transparent stroke #2f528f 34 solid paint stroke frame #2f528f stroke-cap round stroke-join round points 0 1, 0.5 0, 1 1 }
+      text name round-label at 75 960 size 250 56 { z 14 fill transparent stroke transparent 0 solid content "둥글게" font "Pretendard" 35 #3b3838 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor outline #3b3838 }
+      rect name round-target at 68 750 size 264 285 { z 15 fill transparent stroke transparent 0 solid }
+      draw name miter-sample at 415 807 size 170 115 { z 16 fill transparent stroke #2f528f 34 solid paint stroke frame #2f528f stroke-cap round stroke-join miter points 0 1, 0.5 0, 1 1 }
+      text name miter-label at 375 960 size 250 56 { z 17 fill transparent stroke transparent 0 solid content "뾰족하게" font "Pretendard" 35 #3b3838 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor outline #3b3838 }
+      rect name miter-target at 368 750 size 264 285 { z 18 fill transparent stroke transparent 0 solid }
+      draw name bevel-sample at 715 807 size 170 115 { z 19 fill transparent stroke #2f528f 34 solid paint stroke frame #2f528f stroke-cap round stroke-join bevel points 0 1, 0.5 0, 1 1 }
+      text name bevel-label at 675 960 size 250 56 { z 20 fill transparent stroke transparent 0 solid content "평평하게" font "Pretendard" 35 #3b3838 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor outline #3b3838 }
+      rect name bevel-target at 668 750 size 264 285 { z 21 fill transparent stroke transparent 0 solid }
+      rect name selection at 425 1024 size 150 5 { z 22 fill #c55a11 stroke transparent 0 solid }
+      text name width-label at 38 1086 size 326 70 { z 23 fill transparent stroke transparent 0 solid content "선 굵기   34 px" font "Pretendard" 36 #2f528f center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor frame #2f528f }
+      rect name track at 400 1119 size 500 4 { z 24 fill #c2c2c2 stroke transparent 0 solid }
+      ellipse name thumb at 634 1105 size 32 32 { z 25 fill #2f528f stroke transparent 0 solid paint fill frame #2f528f }
+      rect name slider at 384 1079 size 532 84 { z 26 fill transparent stroke transparent 0 solid }
+      rect name again at 147 1209 size 339 82 { z 27 fill transparent stroke #a6a6a6 1.6 solid paint stroke guide #a6a6a6 radius 10 }
+      text name again-label at 147 1219 size 339 62 { z 28 fill transparent stroke transparent 0 solid content "다시 보기" font "Pretendard" 35 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c }
+      rect name home at 514 1209 size 339 82 { z 29 fill transparent stroke #a6a6a6 1.6 solid paint stroke guide #a6a6a6 radius 10 }
+      text name home-label at 514 1219 size 339 62 { z 30 fill transparent stroke transparent 0 solid content "설명으로 복귀" font "Pretendard" 35 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c }
+    }
+    animate {
+      @fps 30 @range 0f 150f
+      animate curve.strokeProgress 0 -> 1 from 0f to 120f ease linear
+    }
+  }
+}
