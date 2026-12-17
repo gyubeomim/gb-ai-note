@@ -1,0 +1,128 @@
+crim 0.1
+deck "진자의 길이와 주기" {
+  interaction {
+    experience single
+    state number probe 0 range 0 60 end
+    bind selection opacity choose state probe { case "0" 0 fallback 1 }
+    bind intro text choose state probe { case "15" "짧은 진자는 왼쪽 끝에, 긴 진자는 가운데에 가깝다." case "30" "짧은 진자가 한 번 왕복할 때 긴 진자는 어디에 있을까?" case "60" "긴 진자가 한 번 왕복할 때 짧은 진자는 두 번 왕복한다." fallback "두 추를 오른쪽으로 20° 기울였다가 동시에 놓아 보자." }
+    bind selection x choose state probe { case "15" 105 case "30" 407 case "60" 709 fallback 105 }
+    control button before object before-target label "0.5초" end
+    on look-before control before click { set probe 15 experiment hold experiment seek 15 }
+    control button exact object exact-target label "1초" end
+    on look-exact control exact click { set probe 30 experiment hold experiment seek 30 }
+    control button after object after-target label "2초" end
+    on look-after control after click { set probe 60 experiment hold experiment seek 60 }
+    control button replay object again label "다시 보기" end
+    on restart control replay click { set probe 0 experiment enter 0 }
+    control button restore object home label "설명으로 복귀" end
+    on return control restore click { set probe 0 experiment resume }
+  }
+  slide main "줄 길이가 4배면 주기도 4배일까?" {
+    scene {
+      canvas #ffffff size 1000 1290
+      palette "alida-style" "alida-style" {
+        paper-source #ffffff
+        paper #ffffff
+        ink #0c0c0c
+        guide #a6a6a6
+        outline #3b3838
+        frame #2f528f
+        axr #ff0000
+        axg #00b050
+        axb #0070c0
+        face #d2d2d2
+        light #dbdbdb
+        shade #c2c2c2
+        initial #d0dcf0
+        sample #d4e0cc
+        result #fadecb
+        factor #a9c09a
+        plane #b4c7e7
+        plane_s #3b4a66
+        ray #5b7fce
+        navy #0b2a5b
+        orange #c55a11
+        red #c00000
+        yellow #fff2a8
+        arrow #bfbfbf
+      }
+      text name title at 20 16 size 960 72 { z 0 fill transparent stroke transparent 0 solid content "줄 길이가 4배면 주기도 4배일까?" font "Pretendard" 49 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c }
+      text name intro at 18 95 size 964 56 { z 1 fill transparent stroke transparent 0 solid content "두 추를 오른쪽으로 20° 기울였다가 동시에 놓아 보자." font "Pretendard" 35 #3b3838 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor outline #3b3838 }
+      text name label-short at 130 168 size 270 56 { z 2 fill transparent stroke transparent 0 solid content "25 cm" font "Pretendard" 40 #2f528f center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor frame #2f528f }
+      rect name ceiling-short at 174 241 size 182 5 { z 3 fill #3b3838 stroke transparent 0 solid }
+      draw name guide-short at 264.5 245 size 1 107.0 { z 4 fill transparent stroke #a6a6a6 2.5 solid paint stroke guide #a6a6a6 stroke-dash 9 8 points 0.5 0, 0.5 1 }
+      draw name arc-short at 237.63839 320.17541 size 54.72322 4.82459 { z 5 fill transparent stroke #a6a6a6 2.5 solid paint stroke guide #a6a6a6 stroke-dash 8 6 points 0.0000000 0.0000000, 0.0401663 0.1583558, 0.0807217 0.3033939, 0.1216319 0.4349916, 0.1628622 0.5530376, 0.2043777 0.6574320, 0.2461433 0.7480864, 0.2881238 0.8249242, 0.3302835 0.8878803, 0.3725868 0.9369016, 0.4149979 0.9719464, 0.4574810 0.9929851, 0.5000000 1.0000000, 0.5425190 0.9929851, 0.5850021 0.9719464, 0.6274132 0.9369016, 0.6697165 0.8878803, 0.7118762 0.8249242, 0.7538567 0.7480864, 0.7956223 0.6574320, 0.8371378 0.5530376, 0.8783681 0.4349916, 0.9192783 0.3033939, 0.9598337 0.1583558, 1.0000000 0.0000000 }
+      rect name rod-short at 265 242 size 80.0 6 { z 6 fill #2f528f stroke transparent 0 solid paint fill frame #2f528f attach pivot-short anchor 0.5 0.5 origin 265 245 pin 0 0.5 world radius 3 }
+      ellipse name pivot-short at 257 237 size 16 16 { z 7 fill #3b3838 stroke transparent 0 solid paint fill outline #3b3838 }
+      ellipse name bob-short at 325.0 225 size 40 40 { z 8 fill #2f528f paint fill frame #2f528f stroke transparent 0 solid attach rod-short anchor 1 0.5 origin 345.0 245 pin 0.5 0.5 world }
+      text name label-long at 595 168 size 270 56 { z 9 fill transparent stroke transparent 0 solid content "1 m" font "Pretendard" 40 #c55a11 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor orange #c55a11 }
+      rect name ceiling-long at 639 241 size 182 5 { z 10 fill #3b3838 stroke transparent 0 solid }
+      draw name guide-long at 729.5 245 size 1 347 { z 11 fill transparent stroke #a6a6a6 2.5 solid paint stroke guide #a6a6a6 stroke-dash 9 8 points 0.5 0, 0.5 1 }
+      draw name arc-long at 620.55355 545.70164 size 218.89289 19.29836 { z 12 fill transparent stroke #a6a6a6 2.5 solid paint stroke guide #a6a6a6 stroke-dash 8 6 points 0.0000000 0.0000000, 0.0401663 0.1583558, 0.0807217 0.3033939, 0.1216319 0.4349916, 0.1628622 0.5530376, 0.2043777 0.6574320, 0.2461433 0.7480864, 0.2881238 0.8249242, 0.3302835 0.8878803, 0.3725868 0.9369016, 0.4149979 0.9719464, 0.4574810 0.9929851, 0.5000000 1.0000000, 0.5425190 0.9929851, 0.5850021 0.9719464, 0.6274132 0.9369016, 0.6697165 0.8878803, 0.7118762 0.8249242, 0.7538567 0.7480864, 0.7956223 0.6574320, 0.8371378 0.5530376, 0.8783681 0.4349916, 0.9192783 0.3033939, 0.9598337 0.1583558, 1.0000000 0.0000000 }
+      rect name rod-long at 730 242 size 320 6 { z 13 fill #c55a11 stroke transparent 0 solid paint fill orange #c55a11 attach pivot-long anchor 0.5 0.5 origin 730 245 pin 0 0.5 world radius 3 }
+      ellipse name pivot-long at 722 237 size 16 16 { z 14 fill #3b3838 stroke transparent 0 solid paint fill outline #3b3838 }
+      ellipse name bob-long at 1030 225 size 40 40 { z 15 fill #c55a11 paint fill orange #c55a11 stroke transparent 0 solid attach rod-long anchor 1 0.5 origin 1050 245 pin 0.5 0.5 world }
+      text name axis-y at 47 585 size 183 56 { z 16 fill transparent stroke transparent 0 solid content "각도 (°)" font "Pretendard" 35 #3b3838 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor outline #3b3838 }
+      text name axis-x at 720 585 size 244 56 { z 17 fill transparent stroke transparent 0 solid content "시간 (s)" font "Pretendard" 35 #3b3838 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor outline #3b3838 }
+      rect name vertical at 149.5 660 size 3 307 { z 18 fill #3b3838 stroke transparent 0 solid }
+      draw name zero at 151 813.5 size 770 1 { z 19 fill transparent stroke #a6a6a6 2.5 solid paint stroke guide #a6a6a6 stroke-dash 9 7 points 0 0.5, 1 0.5 }
+      rect name horizontal at 151 955 size 771 3 { z 20 fill #3b3838 stroke transparent 0 solid }
+      rect name tick-y0 at 140 697.7 size 11 2.6 { z 21 fill #3b3838 stroke transparent 0 solid }
+      text name y0 at 47 671.0 size 83 56 { z 22 fill transparent stroke transparent 0 solid content "20" font "Pretendard" 35 #3b3838 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor outline #3b3838 }
+      rect name tick-y1 at 140 812.7 size 11 2.6 { z 23 fill #3b3838 stroke transparent 0 solid }
+      text name y1 at 47 786.0 size 83 56 { z 24 fill transparent stroke transparent 0 solid content "0" font "Pretendard" 35 #3b3838 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor outline #3b3838 }
+      rect name tick-y2 at 140 927.7 size 11 2.6 { z 25 fill #3b3838 stroke transparent 0 solid }
+      text name y2 at 47 901.0 size 83 56 { z 26 fill transparent stroke transparent 0 solid content "−20" font "Pretendard" 35 #3b3838 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor outline #3b3838 }
+      rect name tick-x0 at 149.7 956 size 2.6 11 { z 27 fill #3b3838 stroke transparent 0 solid }
+      text name x0 at 110 968 size 82 56 { z 28 fill transparent stroke transparent 0 solid content "0" font "Pretendard" 35 #3b3838 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor outline #3b3838 }
+      rect name tick-x1 at 339.7 956 size 2.6 11 { z 29 fill #3b3838 stroke transparent 0 solid }
+      text name x1 at 300 968 size 82 56 { z 30 fill transparent stroke transparent 0 solid content "1" font "Pretendard" 35 #3b3838 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor outline #3b3838 }
+      rect name tick-x2 at 529.7 956 size 2.6 11 { z 31 fill #3b3838 stroke transparent 0 solid }
+      text name x2 at 490 968 size 82 56 { z 32 fill transparent stroke transparent 0 solid content "2" font "Pretendard" 35 #3b3838 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor outline #3b3838 }
+      rect name tick-x3 at 719.7 956 size 2.6 11 { z 33 fill #3b3838 stroke transparent 0 solid }
+      text name x3 at 680 968 size 82 56 { z 34 fill transparent stroke transparent 0 solid content "3" font "Pretendard" 35 #3b3838 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor outline #3b3838 }
+      rect name tick-x4 at 909.7 956 size 2.6 11 { z 35 fill #3b3838 stroke transparent 0 solid }
+      text name x4 at 870 968 size 82 56 { z 36 fill transparent stroke transparent 0 solid content "4" font "Pretendard" 35 #3b3838 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor outline #3b3838 }
+      draw name wave-short at 151 699 size 1 1 { z 37 fill transparent stroke #2f528f 5 solid paint stroke frame #2f528f points 0 0, 1 1 }
+      ellipse name tip-short at 140 688 size 22 22 { z 38 fill #2f528f stroke transparent 0 solid paint fill frame #2f528f }
+      draw name wave-long at 151 699 size 1 1 { z 39 fill transparent stroke #c55a11 5 solid paint stroke orange #c55a11 points 0 0, 1 1 }
+      ellipse name tip-long at 140 688 size 22 22 { z 40 fill #c55a11 stroke transparent 0 solid paint fill orange #c55a11 }
+      rect name before-target at 56 1040 size 284 88 { z 63 fill transparent stroke #a6a6a6 1.6 solid paint stroke guide #a6a6a6 radius 10 }
+      text name before-label at 56 1053 size 284 62 { z 64 fill transparent stroke transparent 0 solid content "0.5초" font "Pretendard" 35 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c }
+      rect name exact-target at 358 1040 size 284 88 { z 65 fill transparent stroke #a6a6a6 1.6 solid paint stroke guide #a6a6a6 radius 10 }
+      text name exact-label at 358 1053 size 284 62 { z 66 fill transparent stroke transparent 0 solid content "1초" font "Pretendard" 35 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c }
+      rect name after-target at 660 1040 size 284 88 { z 67 fill transparent stroke #a6a6a6 1.6 solid paint stroke guide #a6a6a6 radius 10 }
+      text name after-label at 660 1053 size 284 62 { z 68 fill transparent stroke transparent 0 solid content "2초" font "Pretendard" 35 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c }
+      rect name selection at 105 1119 size 186 6 { z 69 opacity 0 fill #2f528f stroke transparent 0 solid paint fill frame #2f528f }
+      rect name again at 147 1170 size 339 84 { z 70 fill transparent stroke #a6a6a6 1.6 solid paint stroke guide #a6a6a6 radius 10 }
+      text name again-label at 147 1181 size 339 62 { z 71 fill transparent stroke transparent 0 solid content "다시 보기" font "Pretendard" 35 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c }
+      rect name home at 514 1170 size 339 84 { z 72 fill transparent stroke #a6a6a6 1.6 solid paint stroke guide #a6a6a6 radius 10 }
+      text name home-label at 514 1181 size 339 62 { z 73 fill transparent stroke transparent 0 solid content "설명으로 복귀" font "Pretendard" 35 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c }
+    }
+    animate {
+      @fps 30 @range 0f 120f
+      motion short from 0f to 120f {
+        linkage gravity 9.8 drag 0 {
+          point A fixed 0 0 1
+          point B free 0.08550503583142 0.23492315519648 1
+          bar link A B
+        }
+        follow rod-short.rotation linkAngle
+        trace wave-short time linkAngle scale 190 5.75 offset 151 296.5
+        follow tip-short.x time scale 190 offset 140
+        follow tip-short.y linkAngle scale 5.75 offset 285.5
+      }
+      motion long from 0f to 120f {
+        linkage gravity 9.8 drag 0 {
+          point A fixed 0 0 1
+          point B free 0.34202014332567 0.93969262078591 1
+          bar link A B
+        }
+        follow rod-long.rotation linkAngle
+        trace wave-long time linkAngle scale 190 5.75 offset 151 296.5
+        follow tip-long.x time scale 190 offset 140
+        follow tip-long.y linkAngle scale 5.75 offset 285.5
+      }
+    }
+  }
+}
