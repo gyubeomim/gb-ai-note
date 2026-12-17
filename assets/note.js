@@ -4,6 +4,62 @@
 // 3) 사이트 파비콘 링크를 넣는다.
 (function () {
   var me = document.currentScript || document.querySelector('script[src$="assets/note.js"]');
+  // All pages use the same preference. The resolved data-theme also lets
+  // existing diagrams repaint when the system appearance changes.
+  function installTheme(header) {
+    var key = 'gb-ai-note.theme';
+    var dark = matchMedia('(prefers-color-scheme: dark)');
+    var control = document.createElement('div');
+    control.className = 'gbn-theme';
+    control.setAttribute('role', 'radiogroup');
+    control.setAttribute('aria-label', '화면 테마');
+    var choices = [
+      ['system', '시스템', '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v3m-4 0h8"/>'],
+      ['light', '라이트', '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>'],
+      ['dark', '다크', '<path d="M20.7 14.2A9 9 0 0 1 9.8 3.3a9 9 0 1 0 10.9 10.9Z"/>']
+    ];
+    control.innerHTML = choices.map(function (c) {
+      return '<label title="'+c[1]+'"><input type="radio" name="gbn-theme" value="'+c[0]+'" aria-label="'+c[1]+'">' +
+        '<span><svg viewBox="0 0 24 24" aria-hidden="true">'+c[2]+'</svg></span></label>';
+    }).join('');
+    var inputs = control.querySelectorAll('input');
+    var mode = 'system';
+    function apply() {
+      var resolved = mode === 'system' ? (dark.matches ? 'dark' : 'light') : mode;
+      var html = document.documentElement;
+      if (html.dataset.theme !== resolved) html.dataset.theme = resolved;
+      inputs.forEach(function (input) { input.checked = input.value === mode; });
+    }
+    function readPreference() {
+      try {
+        var value = localStorage.getItem(key);
+        mode = value === 'dark' || value === 'light' ? value : 'system';
+      } catch (_) { /* Storage can be disabled by the browser. */ }
+      apply();
+    }
+    control.addEventListener('change', function (event) {
+      mode = event.target.value;
+      apply();
+      try {
+        if (mode === 'system') localStorage.removeItem(key);
+        else localStorage.setItem(key, mode);
+      } catch (_) { /* The current page still works. */ }
+    });
+    dark.addEventListener('change', apply);
+    window.addEventListener('storage', function (event) {
+      if (event.key === key || event.key === null) readPreference();
+    });
+    window.addEventListener('pageshow', function (event) {
+      if (event.persisted) readPreference();
+    });
+    readPreference();
+    header.appendChild(control);
+  }
+
+  if (me.hasAttribute('data-gbn-index')) {
+    installTheme(document.querySelector('header.site .in'));
+    return;
+  }
   var root = new URL('../', me.src);            // assets/의 한 단계 위 = 사이트 루트
   var here = decodeURIComponent(location.pathname);
   var rootPath = decodeURIComponent(root.pathname);
@@ -25,6 +81,7 @@
   site.className = 'gbn-site';
   site.innerHTML = '<div class="gbn-in"><a class="gbn-logo" href="' + root.href + '">gb-ai-note</a>' +
                    '<a class="gbn-home" href="' + root.href + '">전체 글</a></div>';
+  installTheme(site.querySelector('.gbn-in'));
   document.body.insertBefore(site, document.body.firstChild);
 
   function ago(iso) {

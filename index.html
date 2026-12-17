@@ -11,14 +11,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="assets/theme.css">
+<script defer src="assets/note.js" data-gbn-index></script>
 <style>
   /* alida.tistory.com 스킨을 참고: 흰 바탕, Noto Sans KR, 상자 없이 가는 선으로 나눈 목록, 검은 제목·회색 요약 */
-  :root { color-scheme: light; --fg:#000; --text:#333; --mute:#666; --soft:#999; --line:#e6e6e6;
-          --chip:#fff; --chip-line:#d6d6d6; --chip-u:#eef6ff; --chip-u-line:#b6d4f2; --accent:#1d6fc4; }
+  :root { --fg:var(--gbn-fg); --text:var(--gbn-text); --mute:var(--gbn-secondary); --soft:var(--gbn-mute); --line:var(--gbn-line);
+          --chip:var(--gbn-bg); --chip-line:var(--gbn-edge); --chip-u:var(--gbn-accent-soft); --chip-u-line:var(--gbn-accent-edge); --accent:var(--gbn-accent); }
   * { box-sizing: border-box; }
-  body { margin:0; background:#fff; color:var(--text); font-family: 'Noto Sans KR', -apple-system, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; line-height:1.6; }
+  body { margin:0; background:var(--gbn-bg); color:var(--text); font-family: 'Noto Sans KR', -apple-system, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; line-height:1.6; }
   header.site { border-bottom: 1px solid var(--line); }
-  header.site .in { max-width: 1200px; margin: 0 auto; padding: 34px 40px; }
+  header.site .in { display:flex; align-items:center; justify-content:space-between; gap:8px; max-width: 1200px; margin: 0 auto; padding: 34px 40px; }
   .logo { font-weight: 300; font-size: 1.9rem; letter-spacing: .32em; color: var(--fg); text-decoration: none; text-transform: uppercase; }
   main { max-width: 860px; margin: 0 auto; padding: 72px 20px 80px; }
   .head { display:flex; align-items:baseline; gap: 8px; padding-bottom: 14px; border-bottom: 2px solid var(--fg); }
@@ -26,9 +28,9 @@
   .head .n { font-size: .85rem; color: var(--soft); }
   .tools { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin:18px 0 2px; }
   .authors { display:flex; gap:4px; }
-  .authors button,.tools input { font:inherit; font-size:.9rem; border:1px solid var(--chip-line); border-radius:5px; background:#fff; color:var(--text); }
+  .authors button,.tools input { font:inherit; font-size:.9rem; border:1px solid var(--chip-line); border-radius:5px; background:var(--gbn-bg); color:var(--text); }
   .authors button { padding:6px 13px; cursor:pointer; }
-  .authors button[aria-pressed=true] { background:#20272a; border-color:#20272a; color:#fff; }
+  .authors button[aria-pressed=true] { background:var(--gbn-selected); border-color:var(--gbn-selected); color:var(--gbn-bg); }
   .tools input { padding:7px 11px; width:min(100%,17rem); }
   .tools :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
   @media(max-width:480px){ .tools input { width:100%; } }
@@ -56,6 +58,13 @@
     .thumb { width: 92px; height: 92px; }
     .t { font-size: 1.02rem; white-space: normal; }
   }
+  @media (max-width:410px) {
+    a.card:has(.thumb) { display:grid; grid-template-columns:minmax(0,1fr) 80px; gap:0 12px; }
+    .card:has(.thumb) .body { display:contents; }
+    .card .thumb { width:80px; height:80px; grid-area:1 / 2 / 3 / 3; }
+    .card .m { grid-column:1 / -1; }
+  }
+  @media (max-width:370px) { .logo { font-size:1.15rem; letter-spacing:.2em; } header.site .in { padding-inline:14px; } }
 </style>
 </head>
 <body>

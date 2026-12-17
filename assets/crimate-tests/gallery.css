@@ -66,3 +66,13 @@
   .ct-order{padding-inline:1px}
   .ct-step output{font-size:11px}
 }
+
+:root[data-theme=dark] .ct-lab{--accent:#80d5b8;--line:var(--gbn-edge);--mute:var(--gbn-mute)}
+:root[data-theme=dark] :is(.ct-order,.ct-step button,.ct-mobile){background:var(--gbn-soft);color:var(--gbn-text)}
+:root[data-theme=dark] :is(.ct-log-toggle,.ct-note){color:var(--gbn-secondary)}
+:root[data-theme=dark] :is(.ct-picker input,.ct-list a){color:var(--gbn-text)}
+:root[data-theme=dark] .ct-new{color:#ffb284}
+:root[data-theme=dark] .ct-list{scrollbar-color:var(--gbn-edge) transparent}
+:root[data-theme=dark] .ct-log-toggle:is(:hover,[aria-expanded=true]){color:var(--accent)}
+:root[data-theme=dark] :is(.ct-list a:hover,.ct-list [aria-current],.ct-step button:hover){color:var(--accent);background:#1b352e}
+.ct-picture{color-scheme:light}
