@@ -1,0 +1,92 @@
+crim 0.1
+deck "두 원판과 경계 상자" {
+  interaction {
+    experience single
+    state number dy 224 range 0 336 end
+    derive dsq add multiply 224 224 multiply state dy state dy
+    derive limit multiply 280 280
+    derive relation choose less-than derived dsq derived limit { case "true" "<" fallback choose equal derived dsq derived limit { case "true" "=" fallback ">" } }
+    bind condition text format "224²  +  {0:.0f}²   {1}   280²" { state dy derived relation }
+    bind disk-b y add 188 state dy
+    bind box-b y add 188 state dy
+    bind dot-b y add 320 state dy
+    bind name-b y add 250 state dy
+    bind segment height state dy
+    bind box-status text choose less-than state dy 280 { case "true" "겹친다" fallback choose equal state dy 280 { case "true" "맞닿아 있다" fallback "떨어져 있다" } }
+    bind disk-status text choose less-than derived dsq derived limit { case "true" "겹친다" fallback choose equal derived dsq derived limit { case "true" "한 점에서 닿는다" fallback "떨어져 있다" } }
+    bind height-label text format "세로 간격   {0:.0f}" { state dy }
+    bind thumb x add 372 multiply 520 divide state dy 336
+    control slider adjust object slider label "두 중심의 세로 간격" state dy range 0 336 step 4 end
+    bind adjust value state dy
+    on resize control adjust change { set dy event-value experiment hold experiment seek 130 }
+    control button replay object again label "다시 보기" end
+    on restart control replay click { experiment enter 0 }
+    control button restore object home label "설명으로 복귀" end
+    on return control restore click { set dy 224 experiment resume }
+  }
+  slide main "두 원판이 닿았을까?" {
+    scene {
+      canvas #ffffff size 1000 1320
+      palette "alida-style" "alida-style" {
+        paper-source #ffffff
+        paper #ffffff
+        ink #0c0c0c
+        guide #a6a6a6
+        outline #3b3838
+        frame #2f528f
+        axr #ff0000
+        axg #00b050
+        axb #0070c0
+        face #d2d2d2
+        light #dbdbdb
+        shade #c2c2c2
+        initial #d0dcf0
+        sample #d4e0cc
+        result #fadecb
+        factor #a9c09a
+        plane #b4c7e7
+        plane_s #3b4a66
+        ray #5b7fce
+        navy #0b2a5b
+        orange #c55a11
+        red #c00000
+        yellow #fff2a8
+        arrow #bfbfbf
+      }
+      text name title at 12 23 size 976 69 { z 0 fill transparent stroke transparent 0 solid content "두 원판이 닿았을까?" font "Pretendard" 48 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c }
+      text name question at 10 98 size 980 56 { z 1 fill transparent stroke transparent 0 solid content "가로 간격은 224, 두 반지름의 합은 280이다." font "Pretendard" 35 #3b3838 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor outline #3b3838 }
+      draw name box-a at 248 188 size 280 280 { z 2 fill transparent stroke #a6a6a6 3 solid paint stroke guide #a6a6a6 stroke-dash 11 8 points 0 0, 1 0, 1 1, 0 1, 0 0 }
+      draw name box-b at 472 412 size 280 280 { z 3 fill transparent stroke #a6a6a6 3 solid paint stroke guide #a6a6a6 stroke-dash 11 8 points 1 1, 0 1, 0 0, 1 0, 1 1 }
+      ellipse name disk-a at 248 188 size 280 280 { z 4 fill transparent stroke #2f528f 7 solid paint stroke frame #2f528f }
+      ellipse name dot-a at 380 320 size 16 16 { z 5 fill #2f528f stroke transparent 0 solid paint fill frame #2f528f }
+      text name name-a at 346 250 size 84 56 { z 6 fill transparent stroke transparent 0 solid content "A" font "Pretendard" 41 #2f528f center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor frame #2f528f }
+      ellipse name disk-b at 472 412 size 280 280 { z 7 fill transparent stroke #c55a11 7 solid paint stroke orange #c55a11 }
+      ellipse name dot-b at 604 544 size 16 16 { z 8 fill #c55a11 stroke transparent 0 solid paint fill orange #c55a11 }
+      text name name-b at 570 474 size 84 56 { z 9 fill transparent stroke transparent 0 solid content "B" font "Pretendard" 41 #c55a11 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor orange #c55a11 }
+      draw name segment at 388 328 size 224 224 { z 10 fill transparent stroke #3b3838 3.5 solid paint stroke outline #3b3838 points 0 0, 1 1 }
+      text name condition at 30 824 size 940 56 { z 11 fill transparent stroke transparent 0 solid content "224²  +  224²   >   280²" font "Pretendard" 41 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c }
+      rect name rule at 63 904 size 874 1.6 { z 12 fill #dbdbdb stroke transparent 0 solid }
+      text name box-label at 48 929 size 450 56 { z 13 fill transparent stroke transparent 0 solid content "경계 상자" font "Pretendard" 35 #3b3838 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor outline #3b3838 }
+      text name disk-label at 502 929 size 450 56 { z 14 fill transparent stroke transparent 0 solid content "두 원판" font "Pretendard" 35 #3b3838 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor outline #3b3838 }
+      text name box-status at 48 987 size 450 56 { z 15 fill transparent stroke transparent 0 solid content "겹친다" font "Pretendard" 41 #2f528f center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor frame #2f528f }
+      text name disk-status at 502 987 size 450 56 { z 16 fill transparent stroke transparent 0 solid content "떨어져 있다" font "Pretendard" 41 #c55a11 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor orange #c55a11 }
+      rect name split at 499 941 size 2 90 { z 17 fill #dbdbdb stroke transparent 0 solid }
+      text name height-label at 20 1080 size 349 72 { z 18 fill transparent stroke transparent 0 solid content "세로 간격   224" font "Pretendard" 35 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c }
+      rect name track at 388 1114 size 520 4 { z 19 fill #c2c2c2 stroke transparent 0 solid }
+      ellipse name thumb at 718.6666666666666 1100 size 32 32 { z 20 fill #2f528f stroke transparent 0 solid paint fill frame #2f528f }
+      rect name slider at 372 1074 size 552 84 { z 21 fill transparent stroke transparent 0 solid }
+      rect name again at 147 1202 size 339 82 { z 22 fill transparent stroke #a6a6a6 1.6 solid paint stroke guide #a6a6a6 radius 10 }
+      text name again-label at 147 1212 size 339 62 { z 23 fill transparent stroke transparent 0 solid content "다시 보기" font "Pretendard" 35 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c }
+      rect name home at 514 1202 size 339 82 { z 24 fill transparent stroke #a6a6a6 1.6 solid paint stroke guide #a6a6a6 radius 10 }
+      text name home-label at 514 1212 size 339 62 { z 25 fill transparent stroke transparent 0 solid content "설명으로 복귀" font "Pretendard" 35 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c }
+    }
+    animate {
+      @fps 30 @range 0f 165f
+      animate box-a.strokeProgress 0 -> 1 from 0f to 48f ease linear
+      animate box-b.strokeProgress 0 -> 1 from 0f to 48f ease linear
+      animate box-status.opacity 0 -> 1 from 45f to 58f ease linear
+      animate segment.strokeProgress 0 -> 1 from 60f to 96f ease linear
+      animate disk-status.opacity 0 -> 1 from 96f to 110f ease linear
+    }
+  }
+}
