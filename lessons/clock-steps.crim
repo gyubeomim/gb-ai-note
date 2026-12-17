@@ -1,0 +1,96 @@
+crim 0.1
+deck "연속 회전과 계단식 회전" {
+  interaction {
+    experience single
+    state number probe 0 range 0 31 end
+    bind selection opacity choose state probe { case "0" 0 fallback 1 }
+    bind selection x choose state probe { case "29" 105 case "30" 407 case "31" 709 fallback 105 }
+    control button before object before-target label "29프레임" end
+    on look-before control before click { set probe 29 experiment hold experiment seek 29 }
+    control button exact object exact-target label "30프레임" end
+    on look-exact control exact click { set probe 30 experiment hold experiment seek 30 }
+    control button after object after-target label "31프레임" end
+    on look-after control after click { set probe 31 experiment hold experiment seek 31 }
+    control button replay object again label "다시 보기" end
+    on restart control replay click { set probe 0 experiment enter 0 }
+    control button restore object home label "설명으로 복귀" end
+    on return control restore click { set probe 0 experiment resume }
+  }
+  slide main "두 바늘은 언제 같은 방향을 가리킬까?" {
+    scene {
+      canvas #ffffff size 1000 1170
+      palette "alida-style" "alida-style" {
+        paper-source #ffffff
+        paper #ffffff
+        ink #0c0c0c
+        guide #a6a6a6
+        outline #3b3838
+        frame #2f528f
+        axr #ff0000
+        axg #00b050
+        axb #0070c0
+        face #d2d2d2
+        light #dbdbdb
+        shade #c2c2c2
+        initial #d0dcf0
+        sample #d4e0cc
+        result #fadecb
+        factor #a9c09a
+        plane #b4c7e7
+        plane_s #3b4a66
+        ray #5b7fce
+        navy #0b2a5b
+        orange #c55a11
+        red #c00000
+        yellow #fff2a8
+        arrow #bfbfbf
+      }
+      text name title at 12 21 size 976 69 { z 0 fill transparent stroke transparent 0 solid content "두 바늘은 언제 같은 방향을 가리킬까?" font "Pretendard" 46 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c }
+      text name question at 10 99 size 980 56 { z 1 fill transparent stroke transparent 0 solid content "두 바늘 모두 4초에 한 바퀴씩 돈다." font "Pretendard" 35 #3b3838 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor outline #3b3838 }
+      ellipse name rim-smooth at 80 212 size 370 370 { z 2 fill transparent stroke #a6a6a6 2.4 solid paint stroke guide #a6a6a6 }
+      draw name tick-smooth0 at 80 212 size 370 370 { z 3 fill transparent stroke #3b3838 4 solid paint stroke outline #3b3838 points 0.5 0.054, 0.5 0.005 }
+      draw name tick-smooth1 at 80 212 size 370 370 { z 4 fill transparent stroke #3b3838 4 solid paint stroke outline #3b3838 points 0.81537 0.18463, 0.850018 0.149982 }
+      draw name tick-smooth2 at 80 212 size 370 370 { z 5 fill transparent stroke #3b3838 4 solid paint stroke outline #3b3838 points 0.946 0.5, 0.995 0.5 }
+      draw name tick-smooth3 at 80 212 size 370 370 { z 6 fill transparent stroke #3b3838 4 solid paint stroke outline #3b3838 points 0.81537 0.81537, 0.850018 0.850018 }
+      draw name tick-smooth4 at 80 212 size 370 370 { z 7 fill transparent stroke #3b3838 4 solid paint stroke outline #3b3838 points 0.5 0.946, 0.5 0.995 }
+      draw name tick-smooth5 at 80 212 size 370 370 { z 8 fill transparent stroke #3b3838 4 solid paint stroke outline #3b3838 points 0.18463 0.81537, 0.149982 0.850018 }
+      draw name tick-smooth6 at 80 212 size 370 370 { z 9 fill transparent stroke #3b3838 4 solid paint stroke outline #3b3838 points 0.054 0.5, 0.005 0.5 }
+      draw name tick-smooth7 at 80 212 size 370 370 { z 10 fill transparent stroke #3b3838 4 solid paint stroke outline #3b3838 points 0.18463 0.18463, 0.149982 0.149982 }
+      draw name smooth at 111 243 size 308 308 { z 11 fill transparent stroke #2f528f 10 solid paint stroke frame #2f528f points 0.5 0.5, 0.5 0 }
+      ellipse name axis-smooth at 251 383 size 28 28 { z 12 fill #2f528f stroke transparent 0 solid paint fill frame #2f528f }
+      text name caption-smooth at 45 622 size 440 58 { z 13 fill transparent stroke transparent 0 solid content "연속 회전" font "Pretendard" 41 #2f528f center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor frame #2f528f }
+      text name speed-smooth at 45 686 size 440 56 { z 14 fill transparent stroke transparent 0 solid content "한 프레임에 3°씩" font "Pretendard" 35 #3b3838 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor outline #3b3838 }
+      ellipse name rim-jump at 550 212 size 370 370 { z 15 fill transparent stroke #a6a6a6 2.4 solid paint stroke guide #a6a6a6 }
+      draw name tick-jump0 at 550 212 size 370 370 { z 16 fill transparent stroke #3b3838 4 solid paint stroke outline #3b3838 points 0.5 0.054, 0.5 0.005 }
+      draw name tick-jump1 at 550 212 size 370 370 { z 17 fill transparent stroke #3b3838 4 solid paint stroke outline #3b3838 points 0.81537 0.18463, 0.850018 0.149982 }
+      draw name tick-jump2 at 550 212 size 370 370 { z 18 fill transparent stroke #3b3838 4 solid paint stroke outline #3b3838 points 0.946 0.5, 0.995 0.5 }
+      draw name tick-jump3 at 550 212 size 370 370 { z 19 fill transparent stroke #3b3838 4 solid paint stroke outline #3b3838 points 0.81537 0.81537, 0.850018 0.850018 }
+      draw name tick-jump4 at 550 212 size 370 370 { z 20 fill transparent stroke #3b3838 4 solid paint stroke outline #3b3838 points 0.5 0.946, 0.5 0.995 }
+      draw name tick-jump5 at 550 212 size 370 370 { z 21 fill transparent stroke #3b3838 4 solid paint stroke outline #3b3838 points 0.18463 0.81537, 0.149982 0.850018 }
+      draw name tick-jump6 at 550 212 size 370 370 { z 22 fill transparent stroke #3b3838 4 solid paint stroke outline #3b3838 points 0.054 0.5, 0.005 0.5 }
+      draw name tick-jump7 at 550 212 size 370 370 { z 23 fill transparent stroke #3b3838 4 solid paint stroke outline #3b3838 points 0.18463 0.18463, 0.149982 0.149982 }
+      draw name jump at 581 243 size 308 308 { z 24 fill transparent stroke #c55a11 10 solid paint stroke orange #c55a11 points 0.5 0.5, 0.5 0 }
+      ellipse name axis-jump at 721 383 size 28 28 { z 25 fill #c55a11 stroke transparent 0 solid paint fill orange #c55a11 }
+      text name caption-jump at 515 622 size 440 58 { z 26 fill transparent stroke transparent 0 solid content "계단식 회전" font "Pretendard" 41 #c55a11 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor orange #c55a11 }
+      text name speed-jump at 515 686 size 440 56 { z 27 fill transparent stroke transparent 0 solid content "15프레임마다 45°씩" font "Pretendard" 35 #3b3838 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor outline #3b3838 }
+      rect name rule at 56 786 size 888 1.6 { z 28 fill #dbdbdb stroke transparent 0 solid }
+      text name prompt at 20 814 size 960 63 { z 29 fill transparent stroke transparent 0 solid content "1초 전후의 세 프레임을 비교해 보자.  (30 fps)" font "Pretendard" 35 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c }
+      rect name before-target at 56 910 size 284 88 { z 30 fill transparent stroke #a6a6a6 1.6 solid paint stroke guide #a6a6a6 radius 10 }
+      text name before-label at 56 923 size 284 62 { z 31 fill transparent stroke transparent 0 solid content "29프레임" font "Pretendard" 35 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c }
+      rect name exact-target at 358 910 size 284 88 { z 32 fill transparent stroke #a6a6a6 1.6 solid paint stroke guide #a6a6a6 radius 10 }
+      text name exact-label at 358 923 size 284 62 { z 33 fill transparent stroke transparent 0 solid content "30프레임" font "Pretendard" 35 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c }
+      rect name after-target at 660 910 size 284 88 { z 34 fill transparent stroke #a6a6a6 1.6 solid paint stroke guide #a6a6a6 radius 10 }
+      text name after-label at 660 923 size 284 62 { z 35 fill transparent stroke transparent 0 solid content "31프레임" font "Pretendard" 35 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c }
+      rect name selection at 105 989 size 186 6 { z 36 opacity 0 fill #2f528f stroke transparent 0 solid paint fill frame #2f528f }
+      rect name again at 147 1050 size 339 84 { z 37 fill transparent stroke #a6a6a6 1.6 solid paint stroke guide #a6a6a6 radius 10 }
+      text name again-label at 147 1061 size 339 62 { z 38 fill transparent stroke transparent 0 solid content "다시 보기" font "Pretendard" 35 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c }
+      rect name home at 514 1050 size 339 84 { z 39 fill transparent stroke #a6a6a6 1.6 solid paint stroke guide #a6a6a6 radius 10 }
+      text name home-label at 514 1061 size 339 62 { z 40 fill transparent stroke transparent 0 solid content "설명으로 복귀" font "Pretendard" 35 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c }
+    }
+    animate {
+      @fps 30 @range 0f 135f
+      animate smooth.rotation 0 -> 360 from 0f to 120f ease linear
+      animate jump.rotation 0 -> 360 from 0f to 120f ease steps-8
+    }
+  }
+}
