@@ -1,0 +1,106 @@
+crim 0.1
+deck "회전각과 이동 거리" {
+  interaction {
+    experience single
+    state number probe 0 range 0 90 end
+    bind selection opacity choose state probe { case "0" 0 fallback 1 }
+    bind intro text choose state probe {
+      case "30" "A가 약 52 cm 이동하는 동안 B는 얼마나 이동했을까?"
+      case "60" "A가 60° 돌면 B가 30° 돌 때와 같은 거리를 이동한다."
+      case "90" "B의 회전 반지름이 A의 두 배라서 이동 거리도 두 배다."
+      fallback "회전축에서 A까지는 1 m, B까지는 2 m다."
+    }
+    bind selection x choose state probe { case "30" 105 case "60" 407 case "90" 709 fallback 105 }
+    control button before object before-target label "30°" end
+    on look-before control before click { set probe 30 experiment hold experiment seek 30 }
+    control button exact object exact-target label "60°" end
+    on look-exact control exact click { set probe 60 experiment hold experiment seek 60 }
+    control button after object after-target label "90°" end
+    on look-after control after click { set probe 90 experiment hold experiment seek 90 }
+    control button replay object again label "다시 보기" end
+    on restart control replay click { set probe 0 experiment enter 0 }
+    control button restore object home label "설명으로 복귀" end
+    on return control restore click { set probe 0 experiment resume }
+  }
+  slide main "같은 각도만큼 돌면 이동 거리도 같을까?" {
+    scene {
+      canvas #ffffff size 1000 1290
+      palette "alida-style" "alida-style" {
+        paper-source #ffffff
+        paper #ffffff
+        ink #0c0c0c
+        guide #a6a6a6
+        outline #3b3838
+        frame #2f528f
+        axr #ff0000
+        axg #00b050
+        axb #0070c0
+        face #d2d2d2
+        light #dbdbdb
+        shade #c2c2c2
+        initial #d0dcf0
+        sample #d4e0cc
+        result #fadecb
+        factor #a9c09a
+        plane #b4c7e7
+        plane_s #3b4a66
+        ray #5b7fce
+        navy #0b2a5b
+        orange #c55a11
+        red #c00000
+        yellow #fff2a8
+        arrow #bfbfbf
+      }
+      text name title at 20 16 size 960 72 { z 0 fill transparent stroke transparent 0 solid content "같은 각도만큼 돌면 이동 거리도 같을까?" font "Pretendard" 49 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c }
+      text name intro at 18 90 size 964 56 { z 1 fill transparent stroke transparent 0 solid content "회전축에서 A까지는 1 m, B까지는 2 m다." font "Pretendard" 35 #3b3838 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor outline #3b3838 }
+      draw name start at 310 649 size 420 2 { z 2 fill transparent stroke #a6a6a6 2.5 solid paint stroke guide #a6a6a6 stroke-dash 9 8 points 0 0.5, 1 0.5 }
+      text name axis-label at 109 622 size 164 56 { z 3 fill transparent stroke transparent 0 solid content "회전축" font "Pretendard" 35 #3b3838 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor outline #3b3838 }
+      text name angle-title at 55 332 size 197 56 { z 4 fill transparent stroke transparent 0 solid content "회전각" font "Pretendard" 35 #3b3838 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor outline #3b3838 }
+      text name angle at 54 387 size 200 72 { z 5 fill transparent stroke transparent 0 solid content "{value}°" token arm rotation scale -1 digits 0 font "Pretendard" 49 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c }
+      text name mark-0 at 742.0 622.0 size 106 56 { z 6 fill transparent stroke transparent 0 solid content "0°" font "Pretendard" 35 #3b3838 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor outline #3b3838 }
+      text name mark-30 at 677.0223 379.5 size 106 56 { z 7 fill transparent stroke transparent 0 solid content "30°" font "Pretendard" 35 #3b3838 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor outline #3b3838 }
+      text name mark-60 at 499.5 201.9777 size 106 56 { z 8 fill transparent stroke transparent 0 solid content "60°" font "Pretendard" 35 #3b3838 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor outline #3b3838 }
+      text name mark-90 at 257.0 155.0 size 106 56 { z 9 fill transparent stroke transparent 0 solid content "90°" font "Pretendard" 35 #3b3838 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor outline #3b3838 }
+      draw name guide-a at 310 450 size 200 200 { z 10 fill transparent stroke #a6a6a6 2.6 solid paint stroke guide #a6a6a6 stroke-dash 9 9 points 1.000000 1.000000, 0.999391 0.965101, 0.997564 0.930244, 0.994522 0.895472, 0.990268 0.860827, 0.984808 0.826352, 0.978148 0.792088, 0.970296 0.758078, 0.961262 0.724363, 0.951057 0.690983, 0.939693 0.657980, 0.927184 0.625393, 0.913545 0.593263, 0.898794 0.561629, 0.882948 0.530528, 0.866025 0.500000, 0.848048 0.470081, 0.829038 0.440807, 0.809017 0.412215, 0.788011 0.384339, 0.766044 0.357212, 0.743145 0.330869, 0.719340 0.305342, 0.694658 0.280660, 0.669131 0.256855, 0.642788 0.233956, 0.615661 0.211989, 0.587785 0.190983, 0.559193 0.170962, 0.529919 0.151952, 0.500000 0.133975, 0.469472 0.117052, 0.438371 0.101206, 0.406737 0.086455, 0.374607 0.072816, 0.342020 0.060307, 0.309017 0.048943, 0.275637 0.038738, 0.241922 0.029704, 0.207912 0.021852, 0.173648 0.015192, 0.139173 0.009732, 0.104528 0.005478, 0.069756 0.002436, 0.034899 0.000609, 0.000000 0.000000 }
+      draw name trace-a at 310 450 size 200 200 { z 11 fill transparent stroke #2f528f 6 solid paint stroke frame #2f528f points 1.000000 1.000000, 0.999391 0.965101, 0.997564 0.930244, 0.994522 0.895472, 0.990268 0.860827, 0.984808 0.826352, 0.978148 0.792088, 0.970296 0.758078, 0.961262 0.724363, 0.951057 0.690983, 0.939693 0.657980, 0.927184 0.625393, 0.913545 0.593263, 0.898794 0.561629, 0.882948 0.530528, 0.866025 0.500000, 0.848048 0.470081, 0.829038 0.440807, 0.809017 0.412215, 0.788011 0.384339, 0.766044 0.357212, 0.743145 0.330869, 0.719340 0.305342, 0.694658 0.280660, 0.669131 0.256855, 0.642788 0.233956, 0.615661 0.211989, 0.587785 0.190983, 0.559193 0.170962, 0.529919 0.151952, 0.500000 0.133975, 0.469472 0.117052, 0.438371 0.101206, 0.406737 0.086455, 0.374607 0.072816, 0.342020 0.060307, 0.309017 0.048943, 0.275637 0.038738, 0.241922 0.029704, 0.207912 0.021852, 0.173648 0.015192, 0.139173 0.009732, 0.104528 0.005478, 0.069756 0.002436, 0.034899 0.000609, 0.000000 0.000000 }
+      draw name guide-b at 310 250 size 400 400 { z 12 fill transparent stroke #a6a6a6 2.6 solid paint stroke guide #a6a6a6 stroke-dash 9 9 points 1.000000 1.000000, 0.999391 0.965101, 0.997564 0.930244, 0.994522 0.895472, 0.990268 0.860827, 0.984808 0.826352, 0.978148 0.792088, 0.970296 0.758078, 0.961262 0.724363, 0.951057 0.690983, 0.939693 0.657980, 0.927184 0.625393, 0.913545 0.593263, 0.898794 0.561629, 0.882948 0.530528, 0.866025 0.500000, 0.848048 0.470081, 0.829038 0.440807, 0.809017 0.412215, 0.788011 0.384339, 0.766044 0.357212, 0.743145 0.330869, 0.719340 0.305342, 0.694658 0.280660, 0.669131 0.256855, 0.642788 0.233956, 0.615661 0.211989, 0.587785 0.190983, 0.559193 0.170962, 0.529919 0.151952, 0.500000 0.133975, 0.469472 0.117052, 0.438371 0.101206, 0.406737 0.086455, 0.374607 0.072816, 0.342020 0.060307, 0.309017 0.048943, 0.275637 0.038738, 0.241922 0.029704, 0.207912 0.021852, 0.173648 0.015192, 0.139173 0.009732, 0.104528 0.005478, 0.069756 0.002436, 0.034899 0.000609, 0.000000 0.000000 }
+      draw name trace-b at 310 250 size 400 400 { z 13 fill transparent stroke #c55a11 6 solid paint stroke orange #c55a11 points 1.000000 1.000000, 0.999391 0.965101, 0.997564 0.930244, 0.994522 0.895472, 0.990268 0.860827, 0.984808 0.826352, 0.978148 0.792088, 0.970296 0.758078, 0.961262 0.724363, 0.951057 0.690983, 0.939693 0.657980, 0.927184 0.625393, 0.913545 0.593263, 0.898794 0.561629, 0.882948 0.530528, 0.866025 0.500000, 0.848048 0.470081, 0.829038 0.440807, 0.809017 0.412215, 0.788011 0.384339, 0.766044 0.357212, 0.743145 0.330869, 0.719340 0.305342, 0.694658 0.280660, 0.669131 0.256855, 0.642788 0.233956, 0.615661 0.211989, 0.587785 0.190983, 0.559193 0.170962, 0.529919 0.151952, 0.500000 0.133975, 0.469472 0.117052, 0.438371 0.101206, 0.406737 0.086455, 0.374607 0.072816, 0.342020 0.060307, 0.309017 0.048943, 0.275637 0.038738, 0.241922 0.029704, 0.207912 0.021852, 0.173648 0.015192, 0.139173 0.009732, 0.104528 0.005478, 0.069756 0.002436, 0.034899 0.000609, 0.000000 0.000000 }
+      rect name arm at 310 646 size 400 8 { z 14 fill #3b3838 stroke transparent 0 solid paint fill outline #3b3838 attach pivot anchor 0.5 0.5 origin 310 650 pin 0 0.5 world }
+      ellipse name pivot at 298 638 size 24 24 { z 15 fill #ffffff stroke #3b3838 6 solid paint stroke outline #3b3838 }
+      ellipse name dot-a at 478 618 size 64 64 { z 16 fill #ffffff stroke #2f528f 6 solid paint fill paper #ffffff paint stroke frame #2f528f attach arm anchor 0.5 0.5 origin 510 650 pin 0.5 0.5 world }
+      text name letter-a at 478 618 size 64 64 { z 17 fill transparent stroke transparent 0 solid content "A" font "Pretendard" 35 #2f528f center font-weight 500 valign middle line-height 1.12 text-padding 0 paint textColor frame #2f528f attach dot-a anchor 0.5 0.5 origin 510 650 pin 0.5 0.5 world }
+      ellipse name dot-b at 678 618 size 64 64 { z 18 fill #ffffff stroke #c55a11 6 solid paint fill paper #ffffff paint stroke orange #c55a11 attach arm anchor 1.0 0.5 origin 710 650 pin 0.5 0.5 world }
+      text name letter-b at 678 618 size 64 64 { z 19 fill transparent stroke transparent 0 solid content "B" font "Pretendard" 35 #c55a11 center font-weight 500 valign middle line-height 1.12 text-padding 0 paint textColor orange #c55a11 attach dot-b anchor 0.5 0.5 origin 710 650 pin 0.5 0.5 world }
+      text name compare at 20 721 size 960 66 { z 20 fill transparent stroke transparent 0 solid content "두 점이 지나온 호를 곧게 펴 보자." font "Pretendard" 38 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c }
+      text name radius-a at 25 819 size 173 56 { z 21 fill transparent stroke transparent 0 solid content "A  (1 m)" font "Pretendard" 35 #2f528f center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor frame #2f528f }
+      rect name length-a at 208 841 size 314.159265 12 { z 22 fill #2f528f stroke transparent 0 solid paint fill frame #2f528f mask reveal-a }
+      rect name reveal-a at 207 836 size 1 22 { z 23 fill transparent stroke transparent 0 solid }
+      rect name origin-a at 205 833 size 3 28 { z 24 fill #3b3838 stroke transparent 0 solid }
+      text name distance-a at 838 819 size 153 56 { z 25 fill transparent stroke transparent 0 solid content "{value} m" token arm rotation scale -0.017453292519943295 digits 2 font "Pretendard" 35 #2f528f center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor frame #2f528f }
+      text name radius-b at 25 916 size 173 56 { z 26 fill transparent stroke transparent 0 solid content "B  (2 m)" font "Pretendard" 35 #c55a11 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor orange #c55a11 }
+      rect name length-b at 208 938 size 628.318531 12 { z 27 fill #c55a11 stroke transparent 0 solid paint fill orange #c55a11 mask reveal-b }
+      rect name reveal-b at 207 933 size 1 22 { z 28 fill transparent stroke transparent 0 solid }
+      rect name origin-b at 205 930 size 3 28 { z 29 fill #3b3838 stroke transparent 0 solid }
+      text name distance-b at 838 916 size 153 56 { z 30 fill transparent stroke transparent 0 solid content "{value} m" token arm rotation scale -0.03490658503988659 digits 2 font "Pretendard" 35 #c55a11 center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor orange #c55a11 }
+      rect name before-target at 56 1040 size 284 88 { z 63 fill transparent stroke #a6a6a6 1.6 solid paint stroke guide #a6a6a6 radius 10 }
+      text name before-label at 56 1053 size 284 62 { z 64 fill transparent stroke transparent 0 solid content "30°" font "Pretendard" 35 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c }
+      rect name exact-target at 358 1040 size 284 88 { z 65 fill transparent stroke #a6a6a6 1.6 solid paint stroke guide #a6a6a6 radius 10 }
+      text name exact-label at 358 1053 size 284 62 { z 66 fill transparent stroke transparent 0 solid content "60°" font "Pretendard" 35 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c }
+      rect name after-target at 660 1040 size 284 88 { z 67 fill transparent stroke #a6a6a6 1.6 solid paint stroke guide #a6a6a6 radius 10 }
+      text name after-label at 660 1053 size 284 62 { z 68 fill transparent stroke transparent 0 solid content "90°" font "Pretendard" 35 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c }
+      rect name selection at 105 1119 size 186 6 { z 69 opacity 0 fill #2f528f stroke transparent 0 solid paint fill frame #2f528f }
+      rect name again at 147 1170 size 339 84 { z 70 fill transparent stroke #a6a6a6 1.6 solid paint stroke guide #a6a6a6 radius 10 }
+      text name again-label at 147 1181 size 339 62 { z 71 fill transparent stroke transparent 0 solid content "다시 보기" font "Pretendard" 35 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c }
+      rect name home at 514 1170 size 339 84 { z 72 fill transparent stroke #a6a6a6 1.6 solid paint stroke guide #a6a6a6 radius 10 }
+      text name home-label at 514 1181 size 339 62 { z 73 fill transparent stroke transparent 0 solid content "설명으로 복귀" font "Pretendard" 35 #0c0c0c center font-weight 400 valign middle line-height 1.12 text-padding 0 paint textColor ink #0c0c0c }
+    }
+    animate {
+      @fps 30 @range 0f 120f
+      animate arm.rotation 0 -> -90 from 0f to 90f ease linear
+      animate reveal-a.width 1 -> 315.159265 from 0f to 90f ease linear
+      animate trace-a.strokeProgress 0 -> 1 from 0f to 90f ease linear
+      animate reveal-b.width 1 -> 629.318531 from 0f to 90f ease linear
+      animate trace-b.strokeProgress 0 -> 1 from 0f to 90f ease linear
+    }
+  }
+}
