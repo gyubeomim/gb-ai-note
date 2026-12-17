@@ -11,19 +11,74 @@ const counter=root.querySelector('output');
 const search=root.querySelector('input');
 const title=root.querySelector('#experiments');
 const cases=new Map(lessons.map(a=>[a.dataset.case,a]));
-let current,group;
-for (const item of list.children) {
-  if (item.matches('.ct-category')) {
-    group=document.createElement('optgroup');
-    group.label=item.textContent;
-    select.append(group);
-  } else group.append(new Option(item.textContent,item.dataset.case));
+const order=root.querySelector('.ct-order');
+const log=root.querySelector('#ct-log'),toggle=root.querySelector('.ct-log-toggle');
+const nameOf=item=>item.querySelector('.ct-name').textContent;
+const dayOf=item=>item.dataset.added.slice(0,10).replaceAll('-','.');
+const isNew=item=>!!item.querySelector('.ct-new');
+let current;
+
+function arrange(){
+  const recent=order.value==='recent';
+  lessons.sort((a,b)=>(recent ? b.dataset.added.localeCompare(a.dataset.added) : 0) ||
+    Number(a.dataset.rank)-Number(b.dataset.rank));
+  list.replaceChildren();
+  select.replaceChildren();
+  let group;
+  for(const item of lessons){
+    const label=recent?dayOf(item):item.dataset.topic;
+    if(group?.label!==label){
+      const heading=document.createElement('div');
+      heading.className='ct-category';
+      heading.textContent=label;
+      list.append(heading);
+      group=document.createElement('optgroup');
+      group.label=label;
+      select.append(group);
+    }
+    list.append(item);
+    group.append(new Option((isNew(item)?'NEW · ':'')+nameOf(item),item.dataset.case));
+  }
+  list.scrollTop=0;
+  filter();
+  if(current)markSelection();
 }
+function markSelection(){
+  select.value=current.dataset.case;
+  counter.textContent=(lessons.indexOf(current)+1)+' / '+lessons.length;
+  const delta=current.getBoundingClientRect().top-list.getBoundingClientRect().top;
+  if(delta<0 || delta+current.offsetHeight>list.clientHeight)list.scrollTop+=delta-list.clientHeight/3;
+}
+order.addEventListener('change',arrange);
+const additions=log.querySelector('.ct-additions');
+for(const item of lessons.filter(isNew)){
+  const time=log.querySelector('.ct-added');
+  time.dateTime=item.dataset.added.slice(0,10);
+  time.textContent=dayOf(item);
+  const link=document.createElement('a');
+  link.href=item.hash;
+  link.textContent=nameOf(item);
+  if(additions.childNodes.length)additions.append(' · ');
+  additions.append(link);
+}
+toggle.addEventListener('click',()=>{
+  log.hidden=!log.hidden;
+  toggle.setAttribute('aria-expanded',String(!log.hidden));
+});
+log.addEventListener('click',e=>{
+  const link=e.target.closest('a');
+  if(!link||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  const item=cases.get(link.hash.slice(1));
+  if(!item)return;
+  e.preventDefault();
+  toggle.click();
+  choose(item);
+});
 function filter() {
   const query=search.value.trim().toLowerCase().replace(/\s/g,'');
   let any=false;
   for(const item of lessons){
-    item.hidden=!(item.textContent+item.dataset.case).toLowerCase().replace(/\s/g,'').includes(query);
+    item.hidden=!(nameOf(item)+item.dataset.topic+item.dataset.case).toLowerCase().replace(/\s/g,'').includes(query);
     if(!item.hidden)any=true;
   }
   for(const category of list.querySelectorAll('.ct-category')){
@@ -48,7 +103,7 @@ function show(item) {
   source.href=new URL(file+'.crim?v='+rev,url).href;
   url.searchParams.set('view','figure');
   tools.open=false;tools.hidden=true;
-  frame.title=item.textContent;
+  frame.title=nameOf(item);
   frame.dataset.slides=slides;
   frame.style.aspectRatio=w+'/'+h;
   // A new browsing context leaves one entry per experiment in the outer history.
@@ -57,12 +112,9 @@ function show(item) {
   frame.remove();
   frame.src=url.href;
   parent.prepend(frame);
-  select.value=item.dataset.case;
-  counter.textContent=(lessons.indexOf(item)+1)+' / '+lessons.length;
+  markSelection();
   caption.textContent=note;
   resize();
-  const delta=item.getBoundingClientRect().top-list.getBoundingClientRect().top;
-  if(delta<0 || delta+item.offsetHeight>list.clientHeight)list.scrollTop+=delta-list.clientHeight/3;
 }
 function resize(){
   const [w,h]=current.dataset.size.split(' ').map(Number);
@@ -143,5 +195,6 @@ for(const button of root.querySelectorAll('[data-offset]')){
 }
 select.addEventListener('change',()=>choose(cases.get(select.value)));
 window.addEventListener('hashchange',restore);
+arrange();
 restore();
 new ResizeObserver(resize).observe(root);
