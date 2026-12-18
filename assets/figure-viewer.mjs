@@ -20,6 +20,8 @@ function playbackFor(source) {
 function mountPlayback(dialog, source) {
   const bar = playbackFor(source);
   if (!bar) return;
+  const play = (bar.shadowRoot || bar).querySelector('#play');
+  if (!play) return;
   // Borrow the live controls, including the player's event handlers and timebase.
   // Reserve their inline height so the canvas doesn't resize or scroll out of view.
   const slot = bar.ownerDocument.createElement('div');
@@ -38,6 +40,14 @@ function mountPlayback(dialog, source) {
       dialog.close();
     }
   }, true);
+  // At a zoom limit the focused button becomes disabled and focus falls back to body.
+  function onSpace(e) {
+    if (e.key !== ' ' || e.defaultPrevented || e.isComposing || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (!dialog.open || (e.target !== document.body && !dialog.contains(e.target))) return;
+    e.preventDefault();
+    if (!e.repeat) play.click();
+  }
+  document.addEventListener('keydown', onSpace);
   return {
     place(view, w, h) {
       const left = Math.max(0, (view.clientWidth - w) / 2);
@@ -47,6 +57,7 @@ function mountPlayback(dialog, source) {
       dock.style.maxWidth = Math.min(view.clientWidth - left, clamp(w, 270, 540)) + 'px';
     },
     restore() {
+      document.removeEventListener('keydown', onSpace);
       bar.remove();
       if (toggle && toggle.getAttribute('aria-expanded') !== expanded) toggle.click();
       slot.replaceWith(bar);
