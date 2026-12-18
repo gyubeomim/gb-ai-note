@@ -81,8 +81,8 @@ deck "Covariance parameterization" {
         hb = k * sqrt(abs(l2))
         def ch(x) = (exp(x) + exp(-x)) / 2
         def sh(x) = (exp(x) - exp(-x)) / 2
-        polyline name hyp1 points [CR + ha * ch(-1.15 + 2.3 * i / 40) * e1 + hb * sh(-1.15 + 2.3 * i / 40) * e2 for i in range(41)] { fill transparent stroke #c00000 2 solid }
-        polyline name hyp2 points [CR - ha * ch(-1.15 + 2.3 * i / 40) * e1 + hb * sh(-1.15 + 2.3 * i / 40) * e2 for i in range(41)] { fill transparent stroke #c00000 2 solid }
+        polyline name hyp1 points [CR + ha * ch(-0.95 + 1.9 * i / 40) * e1 + hb * sh(-0.95 + 1.9 * i / 40) * e2 for i in range(41)] { fill transparent stroke #c00000 2 solid }
+        polyline name hyp2 points [CR - ha * ch(-0.95 + 1.9 * i / 40) * e1 + hb * sh(-0.95 + 1.9 * i / 40) * e2 for i in range(41)] { fill transparent stroke #c00000 2 solid }
         rect name okbox at (402, 366) size (150, 26) { fill #e2f0d9 stroke #2e9a4a 1 solid radius 4 }
         rect name badbox at (402, 366) size (150, 26) { fill #fbe9e7 stroke #c00000 1 solid radius 4 }
 
