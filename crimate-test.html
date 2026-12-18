@@ -24,10 +24,10 @@ button,select{font:inherit;color:inherit;cursor:pointer}
 .flight-links{display:none;margin:12px 0 0;gap:6px 16px;align-items:baseline;font-size:14px}
 .ct-picture:has(iframe[src*="drone-"])~.flight-links{display:flex}
 .ct-picture:has(iframe[src*="drone-cartoon-flight."])~.flight-links [href="#drone-cartoon-flight"],.ct-picture:has(iframe[src*="drone-gyroscope-3d."])~.flight-links [href="#drone-gyroscope-3d"],.ct-picture:has(iframe[src*="drone-roll-feedback."])~.flight-links [href="#drone-roll-feedback"]{color:inherit;font-weight:700;text-decoration:none}
-/* Disc horn. Keep the gallery player mounted when comparing two phases. */
+/* Compare the same three phases across both Crimate lessons and the archived video. */
 #horn-menu,#horn-old,.horn-note{display:none}
-.ct-figure:has(#ct-lesson[src*="/horn-cutaway.html"]) #horn-menu{display:flex;flex-wrap:wrap;align-items:center;gap:7px 12px;margin:0 0 10px;justify-content:space-between}
-.ct-figure:has(#ct-lesson[src*="/horn-cutaway.html"]) .horn-note{display:block;font-size:14px;margin:12px 0;line-height:1.65;word-break:keep-all}
+.ct-figure:has(#ct-lesson[src*="/horn-"]) #horn-menu{display:flex;flex-wrap:wrap;align-items:center;gap:7px 12px;margin:0 0 10px;justify-content:space-between}
+.ct-figure:has(#ct-lesson[src*="/horn-"]) .horn-note{display:block;font-size:14px;margin:12px 0;line-height:1.65;word-break:keep-all}
 .horn-note a{color:var(--gbn-accent,#17675f);text-underline-offset:3px}
 #horn-menu button{font:500 14px/1.4 var(--gbn-sans);padding:7px 11px;background:none;color:inherit;border:1px solid var(--gbn-edge,#dae1e3);border-radius:6px;cursor:pointer}
 #horn-menu button:hover,#horn-compare[aria-expanded="true"]{color:var(--gbn-accent,#17675f);border-color:currentColor}
@@ -47,17 +47,54 @@ button,select{font:inherit;color:inherit;cursor:pointer}
 #horn-old .listen{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 #horn-old .listen audio{display:none}
 #horn-old .listen button{color:var(--gbn-accent,#17675f)}
-.ct-figure.horn-side #horn-old{display:block;margin-top:18px}
-@media(min-width:701px){
- .ct-grid:has(.horn-side){display:block}
- .ct-grid:has(.horn-side) .ct-picker{display:none}
- .ct-figure.horn-side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 24px;align-items:start}
- .horn-side #horn-menu,.horn-side .horn-note{grid-column:1/-1}
- .ct-figure.horn-side #horn-old{grid-row:2;grid-column:2;margin:0}
- .horn-side .ct-picture{grid-row:2;grid-column:1}
+#horn-companion,#horn-controls,.horn-primary,#horn-views{display:none}
+#horn-menu{font-size:15px}
+body:has(.ct-figure.horn-side) .gbo,.horn-side #horn-menu .to-other,#horn-fast{display:none}
+.ct-figure:has(#ct-lesson[src*="/horn-depth.html"]) #horn-fast,.ct-figure.horn-side #horn-fast{display:inline-block}
+.horn-side #horn-menu strong{margin-right:auto}
+#horn-menu button:disabled{opacity:.5;cursor:wait}
+@media(max-width:520px){
+ .ct-figure:has(#ct-lesson[src*="/horn-depth.html"]):not(.horn-side) #horn-menu strong{display:none}
+ #horn-menu #horn-fast,#horn-menu #horn-compare{padding:6px 7px}
 }
-@media(max-width:700px){.ct-figure.horn-side .ct-picture{max-width:350px;margin:auto}.ct-figure.horn-side #horn-old{border-top:1px solid var(--gbn-edge,#dae1e3);padding-top:14px}}
-
+#horn-menu a,.horn-note a{color:var(--gbn-accent,#17675f);text-underline-offset:3px}
+#horn-menu .to-other{margin-right:auto;font-size:14px}
+#horn-other{width:100%;border:0;display:block;aspect-ratio:900/1400;background:#fff;border-radius:5px;outline:1px solid var(--line)}
+.horn-side #horn-companion,.horn-side #horn-old{display:block;min-width:0}
+#horn-old video{margin:0}
+#horn-companion strong,#horn-old strong,.horn-primary{font:600 15px/1.5 var(--gbn-sans);margin-bottom:9px}
+#horn-old strong,#horn-companion strong,.horn-side .horn-primary{display:block}
+#horn-menu button,#horn-controls button{background:none;color:inherit;font:500 14px/1.4 var(--gbn-sans);cursor:pointer;padding:7px 11px;border:1px solid var(--gbn-edge,#dae1e3);border-radius:6px}
+#horn-controls button:hover,#horn-menu button:hover,#horn-compare[aria-expanded=true],#horn-controls button[aria-pressed=true]{color:var(--gbn-accent,#17675f);border-color:currentColor}
+#horn-select button:disabled{opacity:.5;cursor:wait}
+.horn-side #horn-controls{display:flex;align-items:center;flex-wrap:wrap;gap:9px 18px;font-size:14px}
+.horn-side #horn-select{margin:0}
+#horn-old .listen{font-size:14px}
+.ct-grid:has(.horn-side){display:block}
+.ct-grid:has(.horn-side) .ct-picker{display:none}
+.horn-side .horn-note{padding-top:12px;border-top:1px solid var(--line)}
+@media(min-width:940px){
+ .ct-figure.horn-side{position:relative;left:50%;transform:translateX(-50%);width:min(1170px,100vw - 64px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:22px;align-items:start}
+ .horn-side #horn-menu,.horn-side #horn-controls,.horn-side .horn-note{grid-column:1/-1}
+ .horn-side #horn-controls{grid-row:2;margin:0 0 16px}
+ .horn-side .horn-primary{grid-area:3/1}
+ .horn-side .ct-picture{grid-area:4/1}
+ .horn-side #horn-companion{grid-area:3/2/5/3}
+ .horn-side #horn-old{grid-area:3/3/5/4}
+}
+@media(max-width:939px){
+ .ct-figure.horn-side{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;margin:auto;max-width:480px}
+ .horn-side #horn-menu{grid-row:1}
+ .horn-side #horn-controls{grid-row:2;display:grid;gap:8px;margin-bottom:12px}
+ #horn-controls .phase-hint,.horn-side #horn-menu .to-other,.horn-side #horn-companion strong,.horn-side #horn-old strong,.horn-side .horn-primary{display:none}
+ .horn-side #horn-views,.horn-side #horn-select{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+ #horn-controls button{padding:8px 1px;font-size:14px}
+ #horn-views button{font-weight:600}
+ .horn-side .ct-picture,.horn-side #horn-companion,.horn-side #horn-old{grid-area:3/1}
+ .horn-side:not([data-view="main"]) .ct-picture,.horn-side:not([data-view="other"]) #horn-companion,.horn-side:not([data-view="old"]) #horn-old{visibility:hidden;pointer-events:none;height:0;overflow:hidden}
+ .horn-side .horn-note{grid-row:4}
+}
+@media(max-width:490px){#horn-menu{font-size:14px}#horn-menu button{padding:7px 8px}#horn-menu .to-other{font-size:13px}#horn-menu strong{font-size:14px}}
 </style>
 <meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="assets/note.css"><script defer src="assets/note.js?v=edee0d18b939"></script>
@@ -78,7 +115,7 @@ button,select{font:inherit;color:inherit;cursor:pointer}
 </div>
 <div class="ct-log" id="ct-log" hidden>
 <div><time class="ct-added"></time><b>추가</b><span class="ct-additions"></span></div>
-<div><time datetime="2026-12-18">2026.12.18</time><b>비교</b><span><a href="#horn-cutaway">자동차 경적</a>에서 ‘기존 3D와 비교’를 누르면 두 그림의 접점이 열리는 순간과 다시 닫히는 순간을 비교할 수 있다.</span></div>
+<div><time datetime="2026-12-18">2026.12.18</time><b>비교</b><span><a href="#horn-depth">2.5D 자동차 경적</a>에서 ‘1×’를 누르면 버튼을 누르는 시간에 따라 진동 횟수가 어떻게 달라지는지 볼 수 있다. ‘세 버전 비교’에서는 <a href="#horn-cutaway">2D 단면</a>과 기존 3D 영상도 같은 진동 단계에서 멈춘다.</span></div>
 <div><time datetime="2026-12-18">2026.12.18</time><b>비교</b><span><a href="#drone-cartoon-flight">마당을 나는 드론</a>에서 ‘센서’를 누르면 주황색 칩의 덮개가 열리고 두 질량체의 진동이 보인다. <a href="https://people.eecs.berkeley.edu/~pister/147fa14/Papers/Nasiri.pdf#page=3" target="_blank" rel="noopener">진동식 MEMS 자이로의 구조</a>를 참고해 변위를 확대한 모식도다. ‘돌풍’에서는 기체가 기울고 수평을 되찾는 순간을 천천히 볼 수 있다. ‘1×’에서는 같은 동작이 0.60초 동안 이어진다. 각속도와 시간은 예제의 운동 모델에서 계산한 값이다. <a href="#drone-gyroscope-3d">기존 3D 드론</a>에서는 센서 위치를, <a href="#drone-roll-feedback">자세 제어</a>에서는 각속도 그래프를 볼 수 있다. <a href="https://www.instagram.com/reel/Dg5AtVxAak9/" target="_blank" rel="noopener">참고 영상</a></span></div>
 <div><time datetime="2026-12-18">2026.12.18</time><b>비교</b><span><a href="#drone-roll-feedback">드론 자세 제어</a>와 <a href="#drone-gyroscope-3d">기존 3D 드론</a>을 비교해 보자. 새 예제에서 A와 B를 번갈아 누르면 기울기가 같은 두 순간에 회전 방향이 어떻게 다른지 볼 수 있다. 센서 진동과 추력은 설명용 모식도다.</span></div>
 <div><time datetime="2026-12-17">2026.12.17</time><b>개선</b><span><a href="#arm-path">로봇팔의 경로 계획</a>에서 팔 끝의 궤적을 그릴 때 이전 경로를 그대로 쓰고 새 구간만 이어 붙인다.</span></div>
@@ -86,28 +123,38 @@ button,select{font:inherit;color:inherit;cursor:pointer}
 <select aria-label="실험 선택" class="ct-mobile"></select>
 <div class="ct-grid">
 <div class="ct-figure">
-<div id="horn-menu"><strong>단면 확대 · 48초</strong><button type="button" id="horn-compare" aria-expanded="false" aria-controls="horn-old">기존 3D와 비교</button></div>
-<div class="ct-picture">
-<iframe id="ct-lesson" allow="autoplay; fullscreen" title="Crimate 실험"></iframe>
-<details class="ct-tools" hidden><summary aria-label="그림 설정" title="그림 설정"><svg viewBox="0 0 20 20"><path d="M2 6h5m4 0h7M2 14h8m4 0h4"/><circle cx="9" cy="6" r="2"/><circle cx="12" cy="14" r="2"/></svg></summary><div><a target="_blank" rel="noopener">그림 크게 열기</a><a download>Crimate 원본 다운로드</a></div></details>
+<div id="horn-menu"><strong>자동차 경적</strong><a class="to-other" href="#horn-cutaway">2D 보기</a><button type="button" id="horn-fast" disabled>1× 바로 보기</button><button type="button" id="horn-compare" aria-expanded="false" aria-controls="horn-controls horn-companion horn-old">세 버전 비교</button></div>
+<div id="horn-controls">
+<div id="horn-views" role="group" aria-label="비교할 경적 선택">
+<button type="button" data-view="main" aria-pressed="true">2.5D</button>
+<button type="button" data-view="other" aria-pressed="false">2D</button>
+<button type="button" data-view="old" aria-pressed="false">기존 3D</button>
 </div>
-<section id="horn-old" aria-label="기존 자동차 경적 영상">
-<strong>기존 3D 단면과 회로 · 7초</strong>
-<div id="horn-select" role="group" aria-label="두 버전의 접점 비교">
+<div id="horn-select" role="group" aria-label="세 버전의 접점 비교">
 <button type="button" data-pair="495,24">닫힘</button>
 <button type="button" data-pair="645,44">열림</button>
 <button type="button" data-pair="855,72">다시 닫힘</button>
 </div>
+<span class="phase-hint">단계를 고르면 세 그림이 같은 순간에 멈춘다.</span>
+</div>
+<strong class="horn-primary"></strong>
+<div class="ct-picture">
+<iframe id="ct-lesson" allow="autoplay; fullscreen" title="Crimate 실험"></iframe>
+<details class="ct-tools" hidden><summary aria-label="그림 설정" title="그림 설정"><svg viewBox="0 0 20 20"><path d="M2 6h5m4 0h7M2 14h8m4 0h4"/><circle cx="9" cy="6" r="2"/><circle cx="12" cy="14" r="2"/></svg></summary><div><a target="_blank" rel="noopener">그림 크게 열기</a><a download>Crimate 원본 다운로드</a></div></details>
+</div>
+<div id="horn-companion"><strong></strong><iframe id="horn-other" title="비교용 경적 단면" allow="fullscreen; autoplay"></iframe></div>
+<section id="horn-old" aria-label="기존 자동차 경적 영상">
+<strong>기존 3D · 7초</strong>
 <video width="864" height="860" playsinline muted preload="none" aria-label="기존 경적의 진동판과 접점, 회로" data-dir="assets/crimate-tests/car-horn/"></video>
 <div id="horn-transport">
 <button type="button" id="horn-play">재생</button>
 <input type="range" min="0" max="164" value="0" step="1" aria-label="기존 3D 영상 재생 위치">
 <output>0.00초</output>
 </div>
-<p>‘열림’을 누르면 두 그림이 같은 단계에서 멈춘다. 버튼이 눌린 채로 오른쪽 금속판과 회로 가운데의 스위치가 떨어지는 것을 볼 수 있다.</p>
+<p>‘열림’을 고르면 오른쪽 금속판이 내려가 두 접점 사이에 틈이 생긴다. 회로에서 버튼과 내부 접점 중 어느 쪽이 열렸는지 비교해 보자.</p>
 <div class="listen"><button type="button" id="horn-hear">합성음 듣기</button><span>기본 주파수 400 Hz</span><audio preload="none" aria-label="기존 400 Hz 경적 합성음"></audio></div>
 </section>
-<div class="horn-note">‘접점’을 누르면 철심의 돌기가 금속판을 누르는 지점이 확대된다. <a href="https://patents.google.com/patent/GB2199685A/en" target="_blank" rel="noopener">디스크 경적의 작동 원리</a>를 따라 진동판의 변위와 접점의 간격을 키워 그렸다. 버튼은 릴레이를 포함한 전원 스위치다. 400 Hz는 이 예에서 가정한 값이다.</div>
+<div class="horn-note">자동차 경적(클락션)의 ‘1×’ 장면에서는 1초와 0.3초 동안 버튼을 누른다. 400 Hz로 진동한다고 가정하면 각각 400번과 120번 왕복한다. <a href="https://patents.google.com/patent/GB2199685A/en" target="_blank" rel="noopener">디스크 경적의 작동 원리</a>를 따라 진동 폭을 키운 모식도다. 정상 속도에서는 <a href="https://people.csail.mit.edu/fredo/comp-photo-book/12-video-01-motion-blur-and-temporal-sampling.html" target="_blank" rel="noopener">노출 시간</a> 1/120초 동안의 움직임을 잔상으로 나타냈다. 소리는 합성음이다.</div>
 <p class="ct-note"></p>
 <nav class="flight-links ts-links" aria-label="드론 예제 비교"><span>드론 비교</span><a href="#drone-cartoon-flight">마당 비행</a><a href="#drone-gyroscope-3d">기존 3D</a><a href="#drone-roll-feedback">자세 제어</a></nav>
 </div>
@@ -116,6 +163,7 @@ button,select{font:inherit;color:inherit;cursor:pointer}
 <nav aria-label="실험 목록" class="ct-list">
 <!-- crimate-catalog -->
 <div class="ct-category">2026.12.18</div>
+<a data-case="horn-depth" data-owned="1" href="#horn-depth" data-file="horn-depth" data-rev="96fedafabeda" data-size="900 1400" data-slides="1" data-added="2026-12-18T16:12:23+09:00" data-topic="기타 실험" data-rank="31" data-note=""><span class="ct-name">자동차 경적 · 2.5D와 실제 속도</span><span class="ct-new">NEW</span></a>
 <a data-case="horn-cutaway" data-owned="1" href="#horn-cutaway" data-file="horn-cutaway" data-rev="73ed4a0f6a79" data-size="900 1400" data-slides="1" data-added="2026-12-18T15:47:57+09:00" data-topic="기타 실험" data-rank="30" data-note=""><span class="ct-name">자동차 경적은 왜 계속 울릴까?</span><span class="ct-new">NEW</span></a>
 <a data-case="drone-cartoon-flight" data-owned="1" href="#drone-cartoon-flight" data-file="drone-cartoon-flight" data-rev="d8057a63cd3d" data-size="900 1530" data-slides="1" data-added="2026-12-18T14:50:05+09:00" data-topic="기타 실험" data-rank="28" data-note=""><span class="ct-name">마당을 나는 드론 · 이륙과 균형</span><span class="ct-new">NEW</span></a>
 <a data-case="drone-roll-feedback" data-owned="1" href="#drone-roll-feedback" data-file="drone-roll-feedback" data-rev="2f5e1b4aba29" data-size="1000 1480" data-slides="1" data-added="2026-12-18T14:04:53+09:00" data-topic="기타 실험" data-rank="29" data-note=""><span class="ct-name">드론 자이로 · 같은 12°, 반대 방향</span><span class="ct-new">NEW</span></a>
@@ -228,51 +276,116 @@ button,select{font:inherit;color:inherit;cursor:pointer}
     time.textContent=video.currentTime.toFixed(2)+'초';
     position.setAttribute('aria-valuetext',time.textContent);
   };
-  const pairs = Array.from(old.querySelectorAll('[data-pair]'));
-  const selected = () => frame.getAttribute('src')?.includes('/horn-cutaway.html');
-  function seekControl() {
-    if (!selected()) return;
-    const bar = frame.contentDocument?.querySelector('.animation-bar')?.firstElementChild;
-    return bar?.shadowRoot?.querySelector('input[type=range]');
+  const second = document.querySelector('#horn-other');
+  const menu = document.querySelector('#horn-menu');
+  const otherLink = menu.querySelector('.to-other');
+  const views = [...document.querySelectorAll('#horn-views button')];
+  const pairs = [...document.querySelectorAll('#horn-select button')];
+  const opened = () => pane.classList.contains('horn-side');
+  const current = () => /\/(horn-(?:depth|cutaway))\.html/.exec(frame.getAttribute('src') || '')?.[1];
+  const short = id => id === 'horn-depth' ? '2.5D' : '2D';
+  const label = id => id === 'horn-depth' ? '2.5D · 56초' : '2D · 48초';
+  const counterpart = () => current() === 'horn-depth' ? 'horn-cutaway' : 'horn-depth';
+  const bar = f => f.contentDocument?.querySelector('.animation-bar')?.firstElementChild?.shadowRoot?.querySelector('input[type=range]');
+  function seek(f,n) {
+    const slider = bar(f);
+    if(!slider || Number(slider.max)<n) return;
+    slider.value=n;
+    slider.dispatchEvent(new f.contentWindow.Event('input',{bubbles:true}));
   }
-  function pair(btn) {
-    const control = seekControl();
-    if (!control || video.readyState < 1) return;
-    const [tick, before] = btn.dataset.pair.split(',').map(Number);
-    video.pause();
-    audio.pause();
-    video.currentTime = before / 24;
-    control.value = tick;
-    control.dispatchEvent(new frame.contentWindow.Event('input', { bubbles: true }));
+  function pause(f) {
+    const control = bar(f);
+    if(control) seek(f, Number(control.value));
   }
-  pairs.forEach(btn => btn.addEventListener('click', () => pair(btn)));
-  function availability() {
-    const ready = video.readyState > 0 && Number(seekControl()?.max) === 1440;
-    for (const btn of pairs) btn.disabled = !ready;
+  function resize() {
+    if(!opened())return;
+    const viewport=second.contentDocument?.querySelector('.viewport');
+    if(!viewport)return;
+    const h=Math.ceil(second.clientWidth*1400/900+second.clientHeight-viewport.clientHeight)+3;
+    if(second.clientHeight!==h)second.style.height=h+'px';
   }
-  video.addEventListener('loadedmetadata', availability);
-  frame.addEventListener('load', availability);
-  let retries;
-  function waitForPlayer() {
-    if (!pane.classList.contains('horn-side')) return;
-    availability();
-    if (!Number(seekControl()?.max) && --retries > 0) window.setTimeout(waitForPlayer, 160);
+  new ResizeObserver(resize).observe(second);
+  function view(name){
+    pane.dataset.view=name;
+    views.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===name)));
+    if(!opened())return;
+    if(name!=='main')pause(frame);
+    if(name!=='other')pause(second);
+    if(name!=='old'){video.pause();audio.pause();}
   }
-  function compare(open) {
-    pane.classList.toggle('horn-side', open);
-    button.setAttribute('aria-expanded', String(open));
-    button.textContent = open ? '비교 닫기' : '기존 3D와 비교';
-    if (!open) { video.pause(); audio.pause(); return; }
-    if (!video.hasAttribute('src')) {
-      video.poster = video.dataset.dir + 'disc-horn.webp';
-      video.preload = 'metadata';
-      video.src = video.dataset.dir + 'disc-horn.mp4';
-      audio.src = video.dataset.dir + 'horn-400hz.wav';
+  views.forEach(b=>b.onclick=()=>view(b.dataset.view));
+  function freeze(b) {
+    video.pause();audio.pause();
+    const [at,oldFrame]=b.dataset.pair.split(',').map(Number);
+    seek(frame,at);seek(second,at);
+    video.currentTime=oldFrame/24;
+  }
+  pairs.forEach(b=>b.onclick=()=>freeze(b));
+  let task;
+  function compare(open){
+    clearTimeout(task);
+    pane.classList.toggle('horn-side',open);
+    menu.querySelector('strong').textContent=open || !current() ? '자동차 경적' : label(current());
+    button.setAttribute('aria-expanded',String(open));
+    fast.disabled=open || !bar(frame);
+    button.textContent=open?'비교 닫기':'세 버전 비교';
+    video.pause();audio.pause();
+    if(!open){
+      second.removeAttribute('src');
+      return;
     }
-    retries=80;waitForPlayer();
+    view('main');
+    pause(frame);
+    const id=counterpart();
+    const row=document.querySelector('.ct-list [data-case="'+id+'"]');
+    const link=new URL('lessons/'+id+'.html',document.baseURI);
+    link.search=new URLSearchParams({source:id+'.crim',v:row.dataset.rev,view:'figure',autoplay:'0'});
+    second.title=label(id);
+    second.src=link;
+    if(!video.hasAttribute('src')){
+      video.poster=video.dataset.dir+'disc-horn.webp';
+      video.preload='metadata';
+      video.src=video.dataset.dir+'disc-horn.mp4';
+      audio.src=video.dataset.dir+'horn-400hz.wav';
+    }
+    pairs.forEach(b=>b.disabled=true);
+    const ready=()=>{
+      if(!opened())return;
+      if(!video.readyState || !bar(frame) || !bar(second) || !Number(bar(second).max)){
+        task=setTimeout(ready,100);
+        return;
+      }
+      resize();
+      pairs.forEach(b=>b.disabled=false);
+      fast.disabled=false;
+      freeze(pairs[1]);
+    };
+    ready();
   }
-  button.addEventListener('click', () => compare(!pane.classList.contains('horn-side')));
-  new MutationObserver(() => { if (!selected()) compare(false); }).observe(frame, {attributes:true, attributeFilter:['src']});
+  function identify(){
+    compare(false);
+    const id=current();
+    if(!id)return;
+    const alt=counterpart();
+    menu.querySelector('strong').textContent=label(id);
+    pane.querySelector('.horn-primary').textContent=label(id);
+    pane.querySelector('#horn-companion strong').textContent=label(alt);
+    otherLink.href='#'+alt;
+    otherLink.textContent=short(alt)+' 보기';
+    views[0].textContent=short(id);
+    views[1].textContent=short(alt);
+  }
+  const fast=menu.querySelector('#horn-fast');
+  fast.onclick=()=>{
+    const first=current()==='horn-depth';
+    if(opened())view(first?'main':'other');
+    const target=first?frame:second;
+    target.contentDocument?.querySelector('[data-interaction-control="tone"]')?.click();
+  };
+  frame.addEventListener('load',()=>{ if(!opened())fast.disabled=false; });
+  button.onclick=()=>compare(!opened());
+  new MutationObserver(identify).observe(frame,{attributes:true,attributeFilter:['src']});
+  identify();
 })();
 </script>
 </main></body></html>
