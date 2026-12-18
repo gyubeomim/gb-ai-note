@@ -1,0 +1,450 @@
+crim 0.1
+deck "드론 자이로 · 같은 12°, 반대 방향" {
+  interaction {
+    experience single
+    state number stop 0 range 0 4 end
+    state bool manual false end
+    state number azimuth 0 range -180 180 end
+    state number elevation 20 range -15 80 end
+    bind flight-view motionX choose state manual { case "true" state azimuth fallback false }
+    bind flight-view motionY choose state manual { case "true" state elevation fallback false }
+    control pad orbit object flight-view label "기체를 드래그해 다른 방향에서 보기" end
+    on rotate-view control orbit change { set manual true set azimuth subtract multiply 360 event-x 180 set elevation subtract multiply 95 event-y 15 experiment hold }
+    bind rotation0r opacity choose state manual { case "true" 0 fallback 1 }
+    bind rotation0rhead-stem opacity choose state manual { case "true" 0 fallback 1 }
+    bind rotation0rhead-tip opacity choose state manual { case "true" 0 fallback 1 }
+    bind rotation0l opacity choose state manual { case "true" 0 fallback 1 }
+    bind rotation0lhead-stem opacity choose state manual { case "true" 0 fallback 1 }
+    bind rotation0lhead-tip opacity choose state manual { case "true" 0 fallback 1 }
+    bind rotation1r opacity choose state manual { case "true" 0 fallback 1 }
+    bind rotation1rhead-stem opacity choose state manual { case "true" 0 fallback 1 }
+    bind rotation1rhead-tip opacity choose state manual { case "true" 0 fallback 1 }
+    bind rotation1l opacity choose state manual { case "true" 0 fallback 1 }
+    bind rotation1lhead-stem opacity choose state manual { case "true" 0 fallback 1 }
+    bind rotation1lhead-tip opacity choose state manual { case "true" 0 fallback 1 }
+    bind port-bg-stem opacity choose state manual { case "true" 0 fallback 1 }
+    bind port-bg-tip opacity choose state manual { case "true" 0 fallback 1 }
+    bind port-stem opacity choose state manual { case "true" 0 fallback 1 }
+    bind port-tip opacity choose state manual { case "true" 0 fallback 1 }
+    bind port-hub opacity choose state manual { case "true" 0 fallback 1 }
+    bind port-word opacity choose state manual { case "true" 0 fallback 1 }
+    bind starboard-bg-stem opacity choose state manual { case "true" 0 fallback 1 }
+    bind starboard-bg-tip opacity choose state manual { case "true" 0 fallback 1 }
+    bind starboard-stem opacity choose state manual { case "true" 0 fallback 1 }
+    bind starboard-tip opacity choose state manual { case "true" 0 fallback 1 }
+    bind starboard-hub opacity choose state manual { case "true" 0 fallback 1 }
+    bind starboard-word opacity choose state manual { case "true" 0 fallback 1 }
+    bind key-a fill choose state stop { case "1" "#dce9f7" fallback "#f1f5f9" }
+    control button a object key-a label "A  기울 때" end
+    on inspect-a control a click { set stop 1 set manual false experiment hold experiment seek 222 }
+    bind key-peak fill choose state stop { case "2" "#dce9f7" fallback "#f1f5f9" }
+    control button peak object key-peak label "정점" end
+    on inspect-peak control peak click { set stop 2 set manual false experiment hold experiment seek 718 }
+    bind key-b fill choose state stop { case "3" "#dce9f7" fallback "#f1f5f9" }
+    control button b object key-b label "B  돌아올 때" end
+    on inspect-b control b click { set stop 3 set manual false experiment hold experiment seek 951 }
+    bind key-compare fill choose state stop { case "4" "#dce9f7" fallback "#f1f5f9" }
+    control button compare object key-compare label "비교" end
+    on inspect-compare control compare click { set stop 4 set manual false experiment hold experiment seek 1254 }
+    control button again object key-again label "다시" end
+    on inspect-again control again click { set stop 0 set manual false experiment enter 0 }
+    control button back object key-back label "설명 복귀" end
+    on inspect-back control back click { set stop 0 set manual false experiment resume }
+  }
+  slide main "드론의 기울기와 각속도" {
+    direction size 1000 1480 {
+      event start "돌풍과 자세 회복" pivot 0 contact 0 release 1 speed 1
+      step chapter0 question chapter on start offset 0 text "01    Roll motion"
+      step title0 question title on start offset 0 text "드론은 어떻게 수평을 되찾을까?"
+      step insight0 question insight on start offset 0 text "돌풍에 오른쪽 날개가 내려간다고 하자."
+      step chapter1 measurement chapter on start offset 88 text "01    Roll motion"
+      step title1 measurement title on start offset 88 text "오른쪽 날개가 내려간다"
+      step insight1 measurement insight on start offset 88 text "앞에서 볼 때 시계 방향을 양(+)으로 정한다."
+      step chapter2 measurement chapter on start offset 180 text "01    Roll motion"
+      step title2 measurement title on start offset 180 text "A에서 기울기는 12°다"
+      step insight2 measurement insight on start offset 180 text "기울기가 커지는 중이라 각속도는 양수다."
+      step chapter3 measurement chapter on start offset 270 text "02    MEMS gyroscope"
+      step title3 measurement title on start offset 270 text "회전은 어디에서 감지할까?"
+      step insight3 measurement insight on start offset 270 text "기판 위의 주황색 칩에 자이로가 들어 있다."
+      step chapter4 measurement chapter on start offset 355 text "02    MEMS gyroscope"
+      step title4 measurement title on start offset 355 text "칩 안의 작은 질량이 진동한다"
+      step insight4 measurement insight on start offset 355 text "파란 화살표는 진동 방향을 나타낸다."
+      step chapter5 measurement chapter on start offset 438 text "02    MEMS gyroscope"
+      step title5 measurement title on start offset 438 text "회전하면 위아래로도 흔들린다"
+      step insight5 measurement insight on start offset 438 text "이 작은 변위로 각속도를 구한다."
+      step chapter6 measurement chapter on start offset 540 text "03    Roll control"
+      step title6 measurement title on start offset 540 text "오른쪽 모터의 추력을 높인다"
+      step insight6 measurement insight on start offset 540 text "제어기는 자이로 값을 이용해 회전을 늦춘다."
+      step chapter7 measurement chapter on start offset 660 text "03    Roll control"
+      step title7 measurement title on start offset 660 text "24°에서 회전이 잠시 멎는다"
+      step insight7 measurement insight on start offset 660 text "접선이 수평인 이 순간, 각속도는 0이다."
+      step chapter8 measurement chapter on start offset 780 text "03    Roll control"
+      step title8 measurement title on start offset 780 text "이제 오른쪽 날개가 올라온다"
+      step insight8 measurement insight on start offset 780 text "주황색 접선이 오른쪽 아래로 기운다."
+      step chapter9 measurement chapter on start offset 900 text "04    Angular velocity"
+      step title9 measurement title on start offset 900 text "B에서도 기울기는 12°다"
+      step insight9 measurement insight on start offset 900 text "수평으로 돌아오고 있어 각속도는 음수다."
+      step chapter10 measurement chapter on start offset 1020 text "04    Angular velocity"
+      step title10 measurement title on start offset 1020 text "수평에 가까워지면 제동을 건다"
+      step insight10 measurement insight on start offset 1020 text "오른쪽 날개가 내려간다가 함께 0에 가까워진다."
+      step chapter11 conclusion chapter on start offset 1140 text "04    Angular velocity"
+      step title11 conclusion title on start offset 1140 text "다시 수평을 되찾았다"
+      step insight11 conclusion insight on start offset 1140 text "이제 A와 B 두 순간의 기울기를 비교해 보자."
+      step chapter12 conclusion chapter on start offset 1200 text "05    Comparison"
+      step title12 conclusion title on start offset 1200 text "같은 12°, 반대 방향의 회전"
+      step insight12 conclusion insight on start offset 1200 text "자이로는 회전의 빠르기와 방향을 잰다."
+      cue inspect view flight-view on start offset 270 duration 271 ease smooth in-place ramp 48 return 48
+      cue a-underline highlight gyro-value on start offset 184 duration 74 ease smooth mark underline ramp 12
+      cue a-ring highlight angle-tip on start offset 184 duration 74 ease smooth mark ring ramp 12
+      cue turn-underline highlight gyro-value on start offset 668 duration 100 ease smooth mark underline ramp 12
+      cue turn-ring highlight angle-tip on start offset 668 duration 100 ease smooth mark ring ramp 12
+      cue b-underline highlight gyro-value on start offset 904 duration 100 ease smooth mark underline ramp 12
+      cue b-ring highlight angle-tip on start offset 904 duration 100 ease smooth mark ring ramp 12
+    }
+    scene {
+      canvas #ffffff size 1000 1480
+      palette "alida-style" "alida-style" {
+        paper-source #ffffff
+        paper #ffffff
+        ink #152437
+        guide #c6d0dc
+        outline #506176
+        frame #214f92
+        result #b84314
+      }
+      text name chapter at 48 20 size 567 51 { fill transparent stroke transparent 0 solid content "01    Roll motion" font "Pretendard" 36 #214f92 left font-weight 600 valign middle text-padding 0 }
+      text name time-label at 570 20 size 215 51 { group clockface fill transparent stroke transparent 0 solid content "운동 시간" font "Pretendard" 36 #506176 right font-weight 400 valign middle text-padding 0 }
+      text name clock at 790 20 size 162 51 { group clockface fill transparent stroke transparent 0 solid content "0.00 s" font "Pretendard" 36 #152437 right font-weight 500 valign middle text-padding 0 }
+      text name title at 45 83 size 922 76 { fill transparent stroke transparent 0 solid content "드론은 어떻게 수평을 되찾을까?" font "Pretendard" 56 #152437 left font-weight 700 valign middle text-padding 0 }
+      text name insight at 48 168 size 917 59 { fill transparent stroke transparent 0 solid content "돌풍에 오른쪽 날개가 내려간다고 하자." font "Pretendard" 40 #152437 left font-weight 400 valign middle text-padding 0 }
+      draw name rule at 48 244 size 904 1 { fill transparent stroke #dde4eb 2.4 solid points 0 0, 1 0 }
+      instance name flight of world-view at 0 253 { width 1000 height 549 model "quadrotor" label "자이로 센서" yaw 0 pitch 13 sweep 20 distance 10.2 heightAboveGround 2.15 closeYaw -16 closePitch 58 closeDistance 4.15 turns 40 }
+      draw name gust0-breeze at 548 299 size 236 57 { group gust0 fill transparent stroke #7d98b2 3.2 solid points 0 0, 0.04545 0.07791, 0.09091 0.15516, 0.13636 0.23111, 0.18182 0.30512, 0.22727 0.37663, 0.27273 0.44509, 0.31818 0.51005, 0.36364 0.5711, 0.40909 0.62792, 0.45455 0.68029, 0.5 0.72807, 0.54545 0.7712, 0.59091 0.80974, 0.63636 0.84382, 0.68182 0.87368, 0.72727 0.89964, 0.77273 0.92208, 0.81818 0.94149, 0.86364 0.95838, 0.90909 0.97335, 0.95455 0.987, 1 1 }
+      draw name gust0-tail at 478 274 size 44 15 { group gust0 fill transparent stroke #a9b9c8 3.5 solid points 0 0, 1 1 }
+      draw name gust1-breeze at 612 331 size 236 57 { group gust1 fill transparent stroke #7d98b2 4.5 solid points 0 0, 0.04545 0.07791, 0.09091 0.15516, 0.13636 0.23111, 0.18182 0.30512, 0.22727 0.37663, 0.27273 0.44509, 0.31818 0.51005, 0.36364 0.5711, 0.40909 0.62792, 0.45455 0.68029, 0.5 0.72807, 0.54545 0.7712, 0.59091 0.80974, 0.63636 0.84382, 0.68182 0.87368, 0.72727 0.89964, 0.77273 0.92208, 0.81818 0.94149, 0.86364 0.95838, 0.90909 0.97335, 0.95455 0.987, 1 1 }
+      draw name gust1-tail at 542 306 size 44 15 { group gust1 fill transparent stroke #a9b9c8 3.5 solid points 0 0, 1 1 }
+      draw name gust2-breeze at 569 363 size 236 57 { group gust2 fill transparent stroke #7d98b2 3.2 solid points 0 0, 0.04545 0.07791, 0.09091 0.15516, 0.13636 0.23111, 0.18182 0.30512, 0.22727 0.37663, 0.27273 0.44509, 0.31818 0.51005, 0.36364 0.5711, 0.40909 0.62792, 0.45455 0.68029, 0.5 0.72807, 0.54545 0.7712, 0.59091 0.80974, 0.63636 0.84382, 0.68182 0.87368, 0.72727 0.89964, 0.77273 0.92208, 0.81818 0.94149, 0.86364 0.95838, 0.90909 0.97335, 0.95455 0.987, 1 1 }
+      draw name gust2-tail at 499 338 size 44 15 { group gust2 fill transparent stroke #a9b9c8 3.5 solid points 0 0, 1 1 }
+      draw name gust3-breeze at 500 395 size 236 57 { group gust3 fill transparent stroke #7d98b2 4.5 solid points 0 0, 0.04545 0.07791, 0.09091 0.15516, 0.13636 0.23111, 0.18182 0.30512, 0.22727 0.37663, 0.27273 0.44509, 0.31818 0.51005, 0.36364 0.5711, 0.40909 0.62792, 0.45455 0.68029, 0.5 0.72807, 0.54545 0.7712, 0.59091 0.80974, 0.63636 0.84382, 0.68182 0.87368, 0.72727 0.89964, 0.77273 0.92208, 0.81818 0.94149, 0.86364 0.95838, 0.90909 0.97335, 0.95455 0.987, 1 1 }
+      draw name gust3-tail at 430 370 size 44 15 { group gust3 fill transparent stroke #a9b9c8 3.5 solid points 0 0, 1 1 }
+      text name angle-label at 46 795 size 426 54 { group readings fill transparent stroke transparent 0 solid content "기울기  θ" font "Pretendard" 40 #214f92 center font-weight 500 valign middle text-padding 0 }
+      text name angle at 46 853 size 426 85 { group readings fill transparent stroke transparent 0 solid content "0.0°" font "Pretendard" 66 #214f92 center font-weight 600 valign middle text-padding 0 }
+      text name gyro-value-label at 528 795 size 426 54 { group readings fill transparent stroke transparent 0 solid content "자이로 각속도  ω" font "Pretendard" 40 #b84314 center font-weight 500 valign middle text-padding 0 }
+      text name gyro-value at 528 853 size 426 85 { group readings fill transparent stroke transparent 0 solid content "0.0 °/s" font "Pretendard" 66 #b84314 center font-weight 600 valign middle text-padding 0 }
+      draw name divider at 500 816 size 1 108 { group readings fill transparent stroke #dde4eb 2.4 solid points 0 0, 0 1 }
+      draw name rotation0r at 907.04107 458.28939 size 28.95856 231.95903 { group rotation0 fill transparent stroke #b84314 7.7 solid points 0.77128 0, 0.80528 0.02507, 0.83657 0.05019, 0.86513 0.07536, 0.89097 0.10058, 0.91407 0.12584, 0.93442 0.15114, 0.95204 0.17647, 0.96691 0.20183, 0.97903 0.2272, 0.98841 0.2526, 0.99502 0.27801, 0.99889 0.30343, 1 0.32886, 0.99836 0.35428, 0.99396 0.3797, 0.98681 0.40511, 0.9769 0.4305, 0.96425 0.45588, 0.94885 0.48123, 0.9307 0.50655, 0.90981 0.53184, 0.88618 0.5571, 0.85982 0.58231, 0.83073 0.60747, 0.79891 0.63258, 0.76438 0.65764, 0.72714 0.68263, 0.68719 0.70756, 0.64455 0.73242, 0.59921 0.75721, 0.55119 0.78192, 0.50051 0.80654, 0.44715 0.83108, 0.39115 0.85552, 0.3325 0.87987, 0.27122 0.90412, 0.20732 0.92826, 0.1408 0.95229, 0.07169 0.9762, 0 1 }
+      draw name rotation0rhead-stem at 911.11854 678.04998 size 1 1.1311 { group rotation0 fill transparent stroke #b84314 5.6 solid points 0 1, 0.41672 0 }
+      draw name rotation0rhead-tip at 903.48531 662.29567 size 24.3969 27.95276 { group rotation0 fill #b84314 stroke #b84314 1.6 solid points 0.14575 1, 0 0, 1 0.32156, 0.14575 1 }
+      draw name rotation0l at 64.00037 377.75157 size 28.95856 231.95903 { group rotation0 fill transparent stroke #b84314 7.7 solid points 0.22872 1, 0.19472 0.97493, 0.16343 0.94981, 0.13487 0.92464, 0.10903 0.89942, 0.08593 0.87416, 0.06558 0.84886, 0.04796 0.82353, 0.03309 0.79817, 0.02097 0.7728, 0.01159 0.7474, 0.00498 0.72199, 0.00111 0.69657, 0 0.67114, 0.00164 0.64572, 0.00604 0.6203, 0.01319 0.59489, 0.0231 0.5695, 0.03575 0.54412, 0.05115 0.51877, 0.0693 0.49345, 0.09019 0.46816, 0.11382 0.4429, 0.14018 0.41769, 0.16927 0.39253, 0.20109 0.36742, 0.23562 0.34236, 0.27286 0.31737, 0.31281 0.29244, 0.35545 0.26758, 0.40079 0.24279, 0.44881 0.21808, 0.49949 0.19346, 0.55285 0.16892, 0.60885 0.14448, 0.6675 0.12013, 0.72878 0.09588, 0.79268 0.07174, 0.8592 0.04771, 0.92831 0.0238, 1 0 }
+      draw name rotation0lhead-stem at 88.46473 388.81892 size 1 1.1311 { group rotation0 fill transparent stroke #b84314 5.6 solid points 0.41672 0, 0 1 }
+      draw name rotation0lhead-tip at 72.11779 377.75157 size 24.3969 27.95276 { group rotation0 fill #b84314 stroke #b84314 1.6 solid points 0.85425 0, 1 1, 0 0.67844, 0.85425 0 }
+      draw name rotation1r at 907.04107 458.28939 size 28.95856 231.95903 { group rotation1 fill transparent stroke #b84314 7.7 solid points 0 1, 0.07169 0.9762, 0.1408 0.95229, 0.20732 0.92826, 0.27122 0.90412, 0.3325 0.87987, 0.39115 0.85552, 0.44715 0.83108, 0.50051 0.80654, 0.55119 0.78192, 0.59921 0.75721, 0.64455 0.73242, 0.68719 0.70756, 0.72714 0.68263, 0.76438 0.65764, 0.79891 0.63258, 0.83073 0.60747, 0.85982 0.58231, 0.88618 0.5571, 0.90981 0.53184, 0.9307 0.50655, 0.94885 0.48123, 0.96425 0.45588, 0.9769 0.4305, 0.98681 0.40511, 0.99396 0.3797, 0.99836 0.35428, 1 0.32886, 0.99889 0.30343, 0.99502 0.27801, 0.98841 0.2526, 0.97903 0.2272, 0.96691 0.20183, 0.95204 0.17647, 0.93442 0.15114, 0.91407 0.12584, 0.89097 0.10058, 0.86513 0.07536, 0.83657 0.05019, 0.80528 0.02507, 0.77128 0 }
+      draw name rotation1rhead-stem at 931.26699 469.93142 size 1 1.18983 { group rotation1 fill transparent stroke #b84314 5.6 solid points 0 0, 0.19324 1 }
+      draw name rotation1rhead-tip at 920.55211 458.28939 size 25.66373 26.76071 { group rotation1 fill #b84314 stroke #b84314 1.6 solid points 0.34383 0, 1 0.84425, 0 1, 0.34383 0 }
+      draw name rotation1l at 64.00037 377.75157 size 28.95856 231.95903 { group rotation1 fill transparent stroke #b84314 7.7 solid points 1 0, 0.92831 0.0238, 0.8592 0.04771, 0.79268 0.07174, 0.72878 0.09588, 0.6675 0.12013, 0.60885 0.14448, 0.55285 0.16892, 0.49949 0.19346, 0.44881 0.21808, 0.40079 0.24279, 0.35545 0.26758, 0.31281 0.29244, 0.27286 0.31737, 0.23562 0.34236, 0.20109 0.36742, 0.16927 0.39253, 0.14018 0.41769, 0.11382 0.4429, 0.09019 0.46816, 0.0693 0.49345, 0.05115 0.51877, 0.03575 0.54412, 0.0231 0.5695, 0.01319 0.59489, 0.00604 0.6203, 0.00164 0.64572, 0 0.67114, 0.00111 0.69657, 0.00498 0.72199, 0.01159 0.7474, 0.02097 0.7728, 0.03309 0.79817, 0.04796 0.82353, 0.06558 0.84886, 0.08593 0.87416, 0.10903 0.89942, 0.13487 0.92464, 0.16343 0.94981, 0.19472 0.97493, 0.22872 1 }
+      draw name rotation1lhead-stem at 68.53977 596.87874 size 1 1.18983 { group rotation1 fill transparent stroke #b84314 5.6 solid points 0.19324 1, 0 0 }
+      draw name rotation1lhead-tip at 53.78416 582.94989 size 25.66373 26.76071 { group rotation1 fill #b84314 stroke #b84314 1.6 solid points 0.65617 1, 0 0.15575, 1 0, 0.65617 1 }
+      draw name port-bg-stem at 349.13498 356.46384 size 20.59339 51.40873 { group thrust fill transparent stroke #ffffff 17 solid points 0 1, 1 0 }
+      draw name port-bg-tip at 348.56991 341.01708 size 30.89351 35.89298 { group thrust fill #ffffff stroke #ffffff 1.6 solid points 0.88517 0, 1 1, 0 0.65521, 0.88517 0 }
+      draw name port-stem at 349.13498 352.60215 size 22.14031 55.27042 { group thrust fill transparent stroke #506176 9 solid points 0 1, 1 0 }
+      draw name port-tip at 355.40644 341.01708 size 23.17013 26.91973 { group thrust fill #506176 stroke #506176 1.6 solid points 0.88517 0, 1 1, 0 0.65521, 0.88517 0 }
+      ellipse name port-hub at 340.13498 398.87257 size 18 18 { group thrust fill #506176 stroke #ffffff 3 solid }
+      text name port-word at 289.91605 278.01708 size 172 53 { group thrust fill #ffffff stroke transparent 0 solid content "작은 추력" font "Pretendard" 36 #506176 center font-weight 600 valign middle text-padding 0 }
+      draw name starboard-bg-stem at 777.55586 456.71797 size 54.43397 124.75178 { group thrust fill transparent stroke #ffffff 17 solid points 0 1, 1 0 }
+      draw name starboard-bg-tip at 810.59563 441.46662 size 30.50271 35.98428 { group thrust fill #ffffff stroke #ffffff 1.6 solid points 0.91956 0, 1 1, 0 0.63013, 0.91956 0 }
+      draw name starboard-stem at 777.55586 452.90513 size 56.09766 128.56461 { group thrust fill transparent stroke #214f92 9 solid points 0 1, 1 0 }
+      draw name starboard-tip at 817.60787 441.46662 size 22.87704 26.98821 { group thrust fill #214f92 stroke #214f92 1.6 solid points 0.91956 0, 1 1, 0 0.63013, 0.91956 0 }
+      ellipse name starboard-hub at 768.55586 572.46975 size 18 18 { group thrust fill #214f92 stroke #ffffff 3 solid }
+      text name starboard-word at 752.64458 378.46662 size 172 53 { group thrust fill #ffffff stroke transparent 0 solid content "큰 추력" font "Pretendard" 36 #214f92 center font-weight 600 valign middle text-padding 0 }
+      text name axis0 at 19 1209 size 101 52 { group chart fill transparent stroke transparent 0 solid content "0°" font "Pretendard" 36 #506176 right font-weight 400 valign middle text-padding 0 }
+      draw name rule0 at 151 1235 size 784 1 { group chart fill transparent stroke #c6d0dc 2.6 solid points 0 0, 1 0 }
+      text name axis12 at 19 1101 size 101 52 { group chart fill transparent stroke transparent 0 solid content "12°" font "Pretendard" 36 #506176 right font-weight 400 valign middle text-padding 0 }
+      draw name rule12 at 151 1127 size 784 1 { group chart fill transparent stroke #dde4eb 1.9 solid stroke-dash 8 8 points 0 0, 1 0 }
+      text name axis24 at 19 993 size 101 52 { group chart fill transparent stroke transparent 0 solid content "24°" font "Pretendard" 36 #506176 right font-weight 400 valign middle text-padding 0 }
+      draw name rule24 at 151 1019 size 784 1 { group chart fill transparent stroke #dde4eb 1.9 solid stroke-dash 8 8 points 0 0, 1 0 }
+      draw name bar0 at 151 1019 size 1 216 { group chart fill transparent stroke #dde4eb 1.9 solid stroke-dash 6 9 points 0 0, 0 1 }
+      text name t0 at 97 1252 size 108 55 { group chart fill transparent stroke transparent 0 solid content "0" font "Pretendard" 36 #506176 center font-weight 400 valign middle text-padding 0 }
+      draw name bar1 at 347 1019 size 1 216 { group chart fill transparent stroke #dde4eb 1.9 solid stroke-dash 6 9 points 0 0, 0 1 }
+      text name t1 at 293 1252 size 108 55 { group chart fill transparent stroke transparent 0 solid content "1" font "Pretendard" 36 #506176 center font-weight 400 valign middle text-padding 0 }
+      draw name bar2 at 543 1019 size 1 216 { group chart fill transparent stroke #dde4eb 1.9 solid stroke-dash 6 9 points 0 0, 0 1 }
+      text name t2 at 489 1252 size 108 55 { group chart fill transparent stroke transparent 0 solid content "2" font "Pretendard" 36 #506176 center font-weight 400 valign middle text-padding 0 }
+      draw name bar3 at 739 1019 size 1 216 { group chart fill transparent stroke #dde4eb 1.9 solid stroke-dash 6 9 points 0 0, 0 1 }
+      text name t3 at 685 1252 size 108 55 { group chart fill transparent stroke transparent 0 solid content "3" font "Pretendard" 36 #506176 center font-weight 400 valign middle text-padding 0 }
+      draw name bar4 at 935 1019 size 1 216 { group chart fill transparent stroke #dde4eb 1.9 solid stroke-dash 6 9 points 0 0, 0 1 }
+      text name t4 at 881 1252 size 108 55 { group chart fill transparent stroke transparent 0 solid content "4 s" font "Pretendard" 36 #506176 center font-weight 400 valign middle text-padding 0 }
+      draw name profile at 151 1019 size 784 216 { group chart fill transparent stroke #bac8d7 3.3 solid stroke-dash 8 10 points 0 1, 0.00625 0.99961, 0.0125 0.99846, 0.01875 0.99653, 0.025 0.99384, 0.03125 0.99039, 0.0375 0.98618, 0.04375 0.98123, 0.05 0.97553, 0.05625 0.9691, 0.0625 0.96194, 0.06875 0.95407, 0.075 0.9455, 0.08125 0.93625, 0.0875 0.92632, 0.09375 0.91573, 0.1 0.90451, 0.10625 0.89266, 0.1125 0.8802, 0.11875 0.86716, 0.125 0.85355, 0.13125 0.8394, 0.1375 0.82472, 0.14375 0.80955, 0.15 0.79389, 0.15625 0.77779, 0.1625 0.76125, 0.16875 0.74431, 0.175 0.727, 0.18125 0.70933, 0.1875 0.69134, 0.19375 0.67306, 0.2 0.65451, 0.20625 0.63572, 0.2125 0.61672, 0.21875 0.59755, 0.225 0.57822, 0.23125 0.55877, 0.2375 0.53923, 0.24375 0.51963, 0.25 0.5, 0.25625 0.48037, 0.2625 0.46077, 0.26875 0.44123, 0.275 0.42178, 0.28125 0.40245, 0.2875 0.38328, 0.29375 0.36428, 0.3 0.34549, 0.30625 0.32694, 0.3125 0.30866, 0.31875 0.29067, 0.325 0.273, 0.33125 0.25569, 0.3375 0.23875, 0.34375 0.22221, 0.35 0.20611, 0.35625 0.19045, 0.3625 0.17528, 0.36875 0.1606, 0.375 0.14645, 0.38125 0.13284, 0.3875 0.1198, 0.39375 0.10734, 0.4 0.09549, 0.40625 0.08427, 0.4125 0.07368, 0.41875 0.06375, 0.425 0.0545, 0.43125 0.04593, 0.4375 0.03806, 0.44375 0.0309, 0.45 0.02447, 0.45625 0.01877, 0.4625 0.01382, 0.46875 0.00961, 0.475 0.00616, 0.48125 0.00347, 0.4875 0.00154, 0.49375 0.00039, 0.5 0, 0.50625 0.00039, 0.5125 0.00154, 0.51875 0.00347, 0.525 0.00616, 0.53125 0.00961, 0.5375 0.01382, 0.54375 0.01877, 0.55 0.02447, 0.55625 0.0309, 0.5625 0.03806, 0.56875 0.04593, 0.575 0.0545, 0.58125 0.06375, 0.5875 0.07368, 0.59375 0.08427, 0.6 0.09549, 0.60625 0.10734, 0.6125 0.1198, 0.61875 0.13284, 0.625 0.14645, 0.63125 0.1606, 0.6375 0.17528, 0.64375 0.19045, 0.65 0.20611, 0.65625 0.22221, 0.6625 0.23875, 0.66875 0.25569, 0.675 0.273, 0.68125 0.29067, 0.6875 0.30866, 0.69375 0.32694, 0.7 0.34549, 0.70625 0.36428, 0.7125 0.38328, 0.71875 0.40245, 0.725 0.42178, 0.73125 0.44123, 0.7375 0.46077, 0.74375 0.48037, 0.75 0.5, 0.75625 0.51963, 0.7625 0.53923, 0.76875 0.55877, 0.775 0.57822, 0.78125 0.59755, 0.7875 0.61672, 0.79375 0.63572, 0.8 0.65451, 0.80625 0.67306, 0.8125 0.69134, 0.81875 0.70933, 0.825 0.727, 0.83125 0.74431, 0.8375 0.76125, 0.84375 0.77779, 0.85 0.79389, 0.85625 0.80955, 0.8625 0.82472, 0.86875 0.8394, 0.875 0.85355, 0.88125 0.86716, 0.8875 0.8802, 0.89375 0.89266, 0.9 0.90451, 0.90625 0.91573, 0.9125 0.92632, 0.91875 0.93625, 0.925 0.9455, 0.93125 0.95407, 0.9375 0.96194, 0.94375 0.9691, 0.95 0.97553, 0.95625 0.98123, 0.9625 0.98618, 0.96875 0.99039, 0.975 0.99384, 0.98125 0.99653, 0.9875 0.99846, 0.99375 0.99961, 1 1 }
+      draw name position-trace at 151 1235 size 1 1 { group chart fill transparent stroke #214f92 6.4 solid points 0 0, 1 1 }
+      draw name slope at 70 1234.5 size 162 1 { group live fill transparent stroke #b84314 7.2 solid points 0 0, 1 0 }
+      ellipse name angle-tip at 139 1223 size 24 24 { group live fill #214f92 stroke #ffffff 3.8 solid }
+      draw name point0-drop at 347 1127 size 1 108 { group point0 fill transparent stroke #214f92 2.3 solid stroke-dash 6 8 points 0 0, 0 1 }
+      ellipse name point0-anchor at 335.3 1115.3 size 23.4 23.4 { group point0 fill #214f92 stroke #ffffff 3.8 solid }
+      text name point0-name at 235 1030 size 92 60 { group point0 fill transparent stroke transparent 0 solid content "A" font "Pretendard" 40 #214f92 center font-weight 600 valign middle text-padding 0 }
+      draw name point0-tangent at 285.8 1074.0289 size 122.4 105.9422 { group compare-tangent0 fill transparent stroke #b84314 6.3 solid points 0 1, 1 0 }
+      ellipse name point0-pin at 335 1115 size 24 24 { group compare-tangent0 fill #214f92 stroke #ffffff 3.8 solid }
+      draw name point1-drop at 739 1127 size 1 108 { group point1 fill transparent stroke #214f92 2.3 solid stroke-dash 6 8 points 0 0, 0 1 }
+      ellipse name point1-anchor at 727.3 1115.3 size 23.4 23.4 { group point1 fill #214f92 stroke #ffffff 3.8 solid }
+      text name point1-name at 755 1030 size 92 60 { group point1 fill transparent stroke transparent 0 solid content "B" font "Pretendard" 40 #214f92 center font-weight 600 valign middle text-padding 0 }
+      draw name point1-tangent at 677.8 1074.0289 size 122.4 105.9422 { group compare-tangent1 fill transparent stroke #b84314 6.3 solid points 0 0, 1 1 }
+      ellipse name point1-pin at 727 1115 size 24 24 { group compare-tangent1 fill #214f92 stroke #ffffff 3.8 solid }
+      draw name divider-mems at 48 968 size 904 1 { group mems fill transparent stroke #dde4eb 2.2 solid points 0 0, 1 0 }
+      text name mems-title at 48 997 size 374 60 { group mems fill transparent stroke transparent 0 solid content "진동식 자이로" font "Pretendard" 40 #152437 left font-weight 600 valign middle text-padding 0 }
+      text name mems-kind at 48 1058 size 372 52 { group mems fill transparent stroke transparent 0 solid content "모식도 · 변위 확대" font "Pretendard" 36 #506176 left font-weight 400 valign middle text-padding 0 }
+      draw name key0-stem at 52 1161 size 48.68 1 { group mems fill transparent stroke #214f92 5 solid points 0 0, 1 0 }
+      draw name key0-tip at 93 1152.68 size 16 16.64 { group mems fill #214f92 stroke #214f92 1.6 solid points 1 0.5, 0 1, 0 0, 1 0.5 }
+      text name legend0 at 135 1133 size 255 56 { group mems fill transparent stroke transparent 0 solid content "좌우 진동" font "Pretendard" 36 #214f92 left font-weight 500 valign middle text-padding 0 }
+      draw name key1-stem at 52 1230 size 48.68 1 { group mems fill transparent stroke #b84314 5 solid points 0 0, 1 0 }
+      draw name key1-tip at 93 1221.68 size 16 16.64 { group mems fill #b84314 stroke #b84314 1.6 solid points 1 0.5, 0 1, 0 0, 1 0.5 }
+      text name legend1 at 135 1202 size 255 56 { group mems fill transparent stroke transparent 0 solid content "감지 변위" font "Pretendard" 36 #b84314 left font-weight 500 valign middle text-padding 0 }
+      rect name mems-base at 398 996 size 542 302 { group mems fill #f5f8fb stroke #c3cfdc 2 solid radius 20 }
+      rect name rail1 at 418 1077 size 24 132 { group mems fill #50647a stroke transparent 0 solid radius 4 }
+      rect name cap1 at 542 1031 size 248 12 { group mems fill #718398 stroke transparent 0 solid radius 3 }
+      rect name finger1f0 at 554 1034 size 8 28 { group mems fill #91a2b4 stroke transparent 0 solid radius 1 }
+      rect name finger1f1 at 572 1034 size 8 28 { group mems fill #91a2b4 stroke transparent 0 solid radius 1 }
+      rect name finger1f2 at 590 1034 size 8 28 { group mems fill #91a2b4 stroke transparent 0 solid radius 1 }
+      rect name finger1f3 at 608 1034 size 8 28 { group mems fill #91a2b4 stroke transparent 0 solid radius 1 }
+      rect name finger1f4 at 626 1034 size 8 28 { group mems fill #91a2b4 stroke transparent 0 solid radius 1 }
+      rect name finger1f5 at 644 1034 size 8 28 { group mems fill #91a2b4 stroke transparent 0 solid radius 1 }
+      rect name finger1f6 at 662 1034 size 8 28 { group mems fill #91a2b4 stroke transparent 0 solid radius 1 }
+      rect name finger1f7 at 680 1034 size 8 28 { group mems fill #91a2b4 stroke transparent 0 solid radius 1 }
+      rect name finger1f8 at 698 1034 size 8 28 { group mems fill #91a2b4 stroke transparent 0 solid radius 1 }
+      rect name finger1f9 at 716 1034 size 8 28 { group mems fill #91a2b4 stroke transparent 0 solid radius 1 }
+      rect name finger1f10 at 734 1034 size 8 28 { group mems fill #91a2b4 stroke transparent 0 solid radius 1 }
+      rect name finger1f11 at 752 1034 size 8 28 { group mems fill #91a2b4 stroke transparent 0 solid radius 1 }
+      rect name finger1f12 at 770 1034 size 8 28 { group mems fill #91a2b4 stroke transparent 0 solid radius 1 }
+      rect name rail3 at 890 1077 size 24 132 { group mems fill #50647a stroke transparent 0 solid radius 4 }
+      rect name cap3 at 542 1243 size 248 12 { group mems fill #718398 stroke transparent 0 solid radius 3 }
+      rect name finger3f0 at 554 1224 size 8 28 { group mems fill #91a2b4 stroke transparent 0 solid radius 1 }
+      rect name finger3f1 at 572 1224 size 8 28 { group mems fill #91a2b4 stroke transparent 0 solid radius 1 }
+      rect name finger3f2 at 590 1224 size 8 28 { group mems fill #91a2b4 stroke transparent 0 solid radius 1 }
+      rect name finger3f3 at 608 1224 size 8 28 { group mems fill #91a2b4 stroke transparent 0 solid radius 1 }
+      rect name finger3f4 at 626 1224 size 8 28 { group mems fill #91a2b4 stroke transparent 0 solid radius 1 }
+      rect name finger3f5 at 644 1224 size 8 28 { group mems fill #91a2b4 stroke transparent 0 solid radius 1 }
+      rect name finger3f6 at 662 1224 size 8 28 { group mems fill #91a2b4 stroke transparent 0 solid radius 1 }
+      rect name finger3f7 at 680 1224 size 8 28 { group mems fill #91a2b4 stroke transparent 0 solid radius 1 }
+      rect name finger3f8 at 698 1224 size 8 28 { group mems fill #91a2b4 stroke transparent 0 solid radius 1 }
+      rect name finger3f9 at 716 1224 size 8 28 { group mems fill #91a2b4 stroke transparent 0 solid radius 1 }
+      rect name finger3f10 at 734 1224 size 8 28 { group mems fill #91a2b4 stroke transparent 0 solid radius 1 }
+      rect name finger3f11 at 752 1224 size 8 28 { group mems fill #91a2b4 stroke transparent 0 solid radius 1 }
+      rect name finger3f12 at 770 1224 size 8 28 { group mems fill #91a2b4 stroke transparent 0 solid radius 1 }
+      rect name mass at 573 1094 size 186 98 { group proof fill #d9e6f4 stroke #214f92 3.5 solid radius 6 }
+      rect name window0w0 at 594 1114 size 16 24 { group proof fill #ffffff stroke #84a1c2 1.5 solid radius 2 }
+      rect name window0w1 at 594 1148 size 16 24 { group proof fill #ffffff stroke #84a1c2 1.5 solid radius 2 }
+      rect name window1w0 at 626 1114 size 16 24 { group proof fill #ffffff stroke #84a1c2 1.5 solid radius 2 }
+      rect name window1w1 at 626 1148 size 16 24 { group proof fill #ffffff stroke #84a1c2 1.5 solid radius 2 }
+      rect name window2w0 at 658 1114 size 16 24 { group proof fill #ffffff stroke #84a1c2 1.5 solid radius 2 }
+      rect name window2w1 at 658 1148 size 16 24 { group proof fill #ffffff stroke #84a1c2 1.5 solid radius 2 }
+      rect name window3w0 at 690 1114 size 16 24 { group proof fill #ffffff stroke #84a1c2 1.5 solid radius 2 }
+      rect name window3w1 at 690 1148 size 16 24 { group proof fill #ffffff stroke #84a1c2 1.5 solid radius 2 }
+      rect name window4w0 at 722 1114 size 16 24 { group proof fill #ffffff stroke #84a1c2 1.5 solid radius 2 }
+      rect name window4w1 at 722 1148 size 16 24 { group proof fill #ffffff stroke #84a1c2 1.5 solid radius 2 }
+      rect name tooth1j0 at 583 1081 size 6 14 { group proof fill #214f92 stroke transparent 0 solid radius 1 }
+      rect name tooth1j1 at 603 1081 size 6 14 { group proof fill #214f92 stroke transparent 0 solid radius 1 }
+      rect name tooth1j2 at 623 1081 size 6 14 { group proof fill #214f92 stroke transparent 0 solid radius 1 }
+      rect name tooth1j3 at 643 1081 size 6 14 { group proof fill #214f92 stroke transparent 0 solid radius 1 }
+      rect name tooth1j4 at 663 1081 size 6 14 { group proof fill #214f92 stroke transparent 0 solid radius 1 }
+      rect name tooth1j5 at 683 1081 size 6 14 { group proof fill #214f92 stroke transparent 0 solid radius 1 }
+      rect name tooth1j6 at 703 1081 size 6 14 { group proof fill #214f92 stroke transparent 0 solid radius 1 }
+      rect name tooth1j7 at 723 1081 size 6 14 { group proof fill #214f92 stroke transparent 0 solid radius 1 }
+      rect name tooth1j8 at 743 1081 size 6 14 { group proof fill #214f92 stroke transparent 0 solid radius 1 }
+      rect name tooth3j0 at 583 1191 size 6 14 { group proof fill #214f92 stroke transparent 0 solid radius 1 }
+      rect name tooth3j1 at 603 1191 size 6 14 { group proof fill #214f92 stroke transparent 0 solid radius 1 }
+      rect name tooth3j2 at 623 1191 size 6 14 { group proof fill #214f92 stroke transparent 0 solid radius 1 }
+      rect name tooth3j3 at 643 1191 size 6 14 { group proof fill #214f92 stroke transparent 0 solid radius 1 }
+      rect name tooth3j4 at 663 1191 size 6 14 { group proof fill #214f92 stroke transparent 0 solid radius 1 }
+      rect name tooth3j5 at 683 1191 size 6 14 { group proof fill #214f92 stroke transparent 0 solid radius 1 }
+      rect name tooth3j6 at 703 1191 size 6 14 { group proof fill #214f92 stroke transparent 0 solid radius 1 }
+      rect name tooth3j7 at 723 1191 size 6 14 { group proof fill #214f92 stroke transparent 0 solid radius 1 }
+      rect name tooth3j8 at 743 1191 size 6 14 { group proof fill #214f92 stroke transparent 0 solid radius 1 }
+      draw name spring1h0 at 444 1110 size 129 22 { group mems fill transparent stroke #506176 3.2 solid points 0 0.5, 0.1 0.5, 0.13 1, 0.211 0, 0.292 1, 0.373 0, 0.454 1, 0.535 0, 0.616 1, 0.697 0, 0.778 1, 0.859 0, 0.9 0.5, 1 0.5 }
+      draw name spring1h1 at 444 1154 size 129 22 { group mems fill transparent stroke #506176 3.2 solid points 0 0.5, 0.1 0.5, 0.13 1, 0.211 0, 0.292 1, 0.373 0, 0.454 1, 0.535 0, 0.616 1, 0.697 0, 0.778 1, 0.859 0, 0.9 0.5, 1 0.5 }
+      draw name spring3h0 at 759 1110 size 129 22 { group mems fill transparent stroke #506176 3.2 solid points 1 0.5, 0.9 0.5, 0.87 1, 0.789 0, 0.708 1, 0.627 0, 0.546 1, 0.465 0, 0.384 1, 0.303 0, 0.222 1, 0.141 0, 0.1 0.5, 0 0.5 }
+      draw name spring3h1 at 759 1154 size 129 22 { group mems fill transparent stroke #506176 3.2 solid points 1 0.5, 0.9 0.5, 0.87 1, 0.789 0, 0.708 1, 0.627 0, 0.546 1, 0.465 0, 0.384 1, 0.303 0, 0.222 1, 0.141 0, 0.1 0.5, 0 0.5 }
+      draw name drive-left-stem at 475.84 1143 size 92.16 1 { group push fill transparent stroke #214f92 5.6 solid points 1 0, 0 0 }
+      draw name drive-left-tip at 467 1134.16 size 17 17.68 { group push fill #214f92 stroke #214f92 1.6 solid points 0 0.5, 1 0, 1 1, 0 0.5 }
+      draw name drive-right-stem at 764 1143 size 92.16 1 { group push fill transparent stroke #214f92 5.6 solid points 0 0, 1 0 }
+      draw name drive-right-tip at 848 1134.16 size 17 17.68 { group push fill #214f92 stroke #214f92 1.6 solid points 1 0.5, 0 1, 0 0, 1 0.5 }
+      draw name sense-up-stem at 666 1056.4 size 1 86.6 { group sense fill transparent stroke #b84314 6.5 solid points 0 1, 0 0 }
+      draw name sense-up-tip at 655.6 1046 size 20.8 20 { group sense fill #b84314 stroke #b84314 1.6 solid points 0.5 0, 1 1, 0 1, 0.5 0 }
+      draw name sense-down-stem at 666 1143 size 1 86.6 { group sense fill transparent stroke #b84314 6.5 solid points 0 0, 0 1 }
+      draw name sense-down-tip at 655.6 1220 size 20.8 20 { group sense fill #b84314 stroke #b84314 1.6 solid points 0.5 1, 0 0, 1 0, 0.5 1 }
+      ellipse name axis-centre at 656 1133 size 20 20 { group sense fill #b84314 stroke #ffffff 2 solid }
+      instance name snap0 of world-view at 16 360 { width 480 height 308 model "quadrotor" yaw 0 pitch 13 sweep 0 distance 11.3 heightAboveGround 2.15 turns 0 }
+      text name snap0-head at 25 273 size 462 63 { group summary fill transparent stroke transparent 0 solid content "A     기울 때" font "Pretendard" 40 #152437 center font-weight 600 valign middle text-padding 0 }
+      text name snap0-angle at 25 657 size 462 68 { group summary fill transparent stroke transparent 0 solid content "12.0°" font "Pretendard" 56 #214f92 center font-weight 500 valign middle text-padding 0 }
+      text name snap0-rate at 25 739 size 462 88 { group summary fill transparent stroke transparent 0 solid content "+18.8 °/s" font "Pretendard" 66 #b84314 center font-weight 600 valign middle text-padding 0 }
+      text name snap0-time at 25 855 size 462 57 { group summary fill transparent stroke transparent 0 solid content "1.00 s" font "Pretendard" 40 #506176 center font-weight 400 valign middle text-padding 0 }
+      draw name snap0-sense-stem at 466 446 size 1 109.52 { group summary fill transparent stroke #b84314 8 solid points 0 0, 0 1 }
+      draw name snap0-sense-tip at 453.52 544 size 24.96 24 { group summary fill #b84314 stroke #b84314 1.6 solid points 0.5 1, 0 0, 1 0, 0.5 1 }
+      instance name snap1 of world-view at 504 360 { width 480 height 308 model "quadrotor" yaw 0 pitch 13 sweep 0 distance 11.3 heightAboveGround 2.15 turns 0 }
+      text name snap1-head at 513 273 size 462 63 { group summary fill transparent stroke transparent 0 solid content "B     돌아올 때" font "Pretendard" 40 #152437 center font-weight 600 valign middle text-padding 0 }
+      text name snap1-angle at 513 657 size 462 68 { group summary fill transparent stroke transparent 0 solid content "12.0°" font "Pretendard" 56 #214f92 center font-weight 500 valign middle text-padding 0 }
+      text name snap1-rate at 513 739 size 462 88 { group summary fill transparent stroke transparent 0 solid content "−18.8 °/s" font "Pretendard" 66 #b84314 center font-weight 600 valign middle text-padding 0 }
+      text name snap1-time at 513 855 size 462 57 { group summary fill transparent stroke transparent 0 solid content "3.00 s" font "Pretendard" 40 #506176 center font-weight 400 valign middle text-padding 0 }
+      draw name snap1-sense-stem at 954 458.48 size 1 109.52 { group summary fill transparent stroke #b84314 8 solid points 0 1, 0 0 }
+      draw name snap1-sense-tip at 941.52 446 size 24.96 24 { group summary fill #b84314 stroke #b84314 1.6 solid points 0.5 0, 1 1, 0 1, 0.5 0 }
+      draw name summary-div at 500 283 size 1 632 { group summary fill transparent stroke #dde4eb 2 solid points 0 0, 0 1 }
+      draw name bottom at 48 1321 size 904 1 { fill transparent stroke #dde4eb 2.2 solid points 0 0, 1 0 }
+      rect name key-a at 34 1353 size 179 93 { fill #f1f5f9 stroke transparent 0 solid radius 13 }
+      text name label-a at 34 1353 size 179 93 { fill transparent stroke transparent 0 solid content "A  기울 때" font "Pretendard" 36 #152437 center font-weight 600 valign middle text-padding 0 }
+      rect name key-peak at 222 1353 size 110 93 { fill #f1f5f9 stroke transparent 0 solid radius 13 }
+      text name label-peak at 222 1353 size 110 93 { fill transparent stroke transparent 0 solid content "정점" font "Pretendard" 36 #152437 center font-weight 600 valign middle text-padding 0 }
+      rect name key-b at 341 1353 size 222 93 { fill #f1f5f9 stroke transparent 0 solid radius 13 }
+      text name label-b at 341 1353 size 222 93 { fill transparent stroke transparent 0 solid content "B  돌아올 때" font "Pretendard" 36 #152437 center font-weight 600 valign middle text-padding 0 }
+      rect name key-compare at 572 1353 size 110 93 { fill #f1f5f9 stroke transparent 0 solid radius 13 }
+      text name label-compare at 572 1353 size 110 93 { fill transparent stroke transparent 0 solid content "비교" font "Pretendard" 36 #152437 center font-weight 600 valign middle text-padding 0 }
+      rect name key-again at 690 1353 size 96 93 { fill #ffffff stroke transparent 0 solid radius 13 }
+      text name label-again at 690 1353 size 96 93 { fill transparent stroke transparent 0 solid content "다시" font "Pretendard" 36 #214f92 center font-weight 500 valign middle text-padding 0 }
+      rect name key-back at 791 1353 size 179 93 { fill #ffffff stroke transparent 0 solid radius 13 }
+      text name label-back at 791 1353 size 179 93 { fill transparent stroke transparent 0 solid content "설명 복귀" font "Pretendard" 36 #214f92 center font-weight 500 valign middle text-padding 0 }
+    }
+    animate {
+      @fps 30 @range 0f 1350f
+      animate gust0.shiftX -180 -> 120 from 0f to 70f ease sine-in-out
+      animate gust0.shiftY -14 -> 48 from 0f to 70f ease sine-in-out
+      animate gust0.alpha 1 -> 0 from 50f to 70f ease linear
+      animate gust1.shiftX -180 -> 120 from 9f to 79f ease sine-in-out
+      animate gust1.shiftY -14 -> 48 from 9f to 79f ease sine-in-out
+      animate gust1.alpha 1 -> 0 from 59f to 79f ease linear
+      animate gust2.shiftX -180 -> 120 from 18f to 88f ease sine-in-out
+      animate gust2.shiftY -14 -> 48 from 18f to 88f ease sine-in-out
+      animate gust2.alpha 0 -> 1 from 18f to 36f ease linear
+      animate gust2.alpha 1 -> 0 from 70f to 88f ease linear
+      animate gust3.shiftX -180 -> 120 from 27f to 97f ease sine-in-out
+      animate gust3.shiftY -14 -> 48 from 27f to 97f ease sine-in-out
+      animate gust3.alpha 0 -> 1 from 27f to 45f ease linear
+      animate gust3.alpha 1 -> 0 from 79f to 97f ease linear
+      animate rotation0r.strokeProgress 0 -> 1 from 180f to 197f ease cubic-out
+      animate rotation0rhead-tip.opacity 0 -> 1 from 190f to 198f ease linear
+      animate rotation0rhead-stem.opacity 0 -> 1 from 190f to 198f ease linear
+      animate rotation0l.strokeProgress 0 -> 1 from 180f to 197f ease cubic-out
+      animate rotation0lhead-tip.opacity 0 -> 1 from 190f to 198f ease linear
+      animate rotation0lhead-stem.opacity 0 -> 1 from 190f to 198f ease linear
+      animate rotation0.alpha 0 -> 1 from 180f to 189f ease linear
+      animate rotation0.alpha 1 -> 0 from 259f to 268f ease linear
+      animate rotation1r.strokeProgress 0 -> 1 from 900f to 917f ease cubic-out
+      animate rotation1rhead-tip.opacity 0 -> 1 from 910f to 918f ease linear
+      animate rotation1rhead-stem.opacity 0 -> 1 from 910f to 918f ease linear
+      animate rotation1l.strokeProgress 0 -> 1 from 900f to 917f ease cubic-out
+      animate rotation1lhead-tip.opacity 0 -> 1 from 910f to 918f ease linear
+      animate rotation1lhead-stem.opacity 0 -> 1 from 910f to 918f ease linear
+      animate rotation1.alpha 0 -> 1 from 900f to 909f ease linear
+      animate rotation1.alpha 1 -> 0 from 1009f to 1018f ease linear
+      animate thrust.alpha 0 -> 1 from 660f to 673f ease linear
+      animate thrust.alpha 1 -> 0 from 764f to 777f ease linear
+      animate point0.alpha 0 -> 1 from 180f to 190f ease linear
+      animate compare-tangent0.alpha 0 -> 1 from 893f to 909f ease linear
+      animate point1.alpha 0 -> 1 from 900f to 910f ease linear
+      animate compare-tangent1.alpha 0 -> 1 from 1190f to 1206f ease linear
+      animate point0.alpha 1 -> 0 from 276f to 294f ease linear
+      animate point0.alpha 0 -> 1 from 515f to 534f ease linear
+      animate chart.alpha 1 -> 0 from 276f to 294f ease linear
+      animate chart.alpha 0 -> 1 from 515f to 534f ease linear
+      animate live.alpha 1 -> 0 from 276f to 294f ease linear
+      animate live.alpha 0 -> 1 from 515f to 534f ease linear
+      animate live.alpha 1 -> 0 from 1195f to 1210f ease linear
+      animate slope.opacity 0 -> 1 from 80f to 100f ease linear
+      animate slope.opacity 1 -> 0 from 1090f to 1110f ease linear
+      animate mems.alpha 0 -> 1 from 300f to 312f ease linear
+      animate mems.alpha 1 -> 0 from 496f to 508f ease linear
+      animate proof.alpha 0 -> 1 from 300f to 312f ease linear
+      animate proof.alpha 1 -> 0 from 496f to 508f ease linear
+      animate push.alpha 0 -> 1 from 313f to 327f ease linear
+      animate push.alpha 1 -> 0 from 428f to 442f ease linear
+      animate sense.alpha 0 -> 1 from 441f to 453f ease linear
+      animate sense.alpha 1 -> 0 from 495f to 507f ease linear
+      motion vibration from 0f to 1350f {
+        samples csv "frame,mx,my\n0,0,0\n300,0,0\n302,0,0\n304,0,0\n306,0,0\n308,0,0\n310,0,0\n312,0.69697,0\n314,2.68452,0\n316,5.66398,0\n318,9.17481,0\n320,12.6465,0\n322,15.46387,0\n324,17.03922,0\n326,16.88404,0\n328,14.67279,0\n330,10.29203,0\n332,3.8694,0\n334,-4.22117,0\n336,-12.35043,0\n338,-19.56373,0\n340,-25.32607,0\n342,-29.21009,0\n344,-30.92773,0\n346,-30.35161,0\n348,-27.52444,0\n350,-22.65591,0\n352,-16.1071,0\n354,-8.3637,0\n356,0,0\n358,8.3637,0\n360,16.1071,0\n362,22.65591,0\n364,27.52444,0\n366,30.35161,0\n368,30.92773,0\n370,29.21009,0\n372,25.32607,0\n374,19.56373,0\n376,12.35043,0\n378,4.22117,0\n380,-4.22117,0\n382,-12.35043,0\n384,-19.56373,0\n386,-25.32607,0\n388,-29.21009,0\n390,-30.92773,0\n392,-30.35161,0\n394,-27.52444,0\n396,-22.65591,0\n398,-16.1071,0\n400,-8.3637,0\n402,0,0\n404,8.3637,0\n406,16.1071,0\n408,22.65591,0\n410,27.52444,0\n412,30.35161,0\n414,30.92773,0\n416,29.21009,-0.22325\n418,25.32607,-0.76891\n420,19.56373,-1.55142\n422,12.35043,-2.4459\n424,4.22117,-3.30229\n426,-4.22117,-3.96274\n428,-12.35043,-4.28032\n430,-19.56373,-4.13713\n432,-25.32607,-3.46008\n434,-29.21009,-2.23253\n436,-30.92773,-0.50044\n438,-30.35161,1.62765\n440,-27.52444,3.98723\n442,-22.65591,6.3705\n444,-16.1071,8.54419\n446,-8.3637,9.62917\n448,0,10\n450,8.3637,9.62917\n452,16.1071,8.54419\n454,22.65591,6.82553\n456,27.52444,4.60065\n458,30.35161,2.03456\n460,30.92773,-0.68242\n462,29.21009,-3.3488\n464,25.32607,-5.7668\n466,19.56373,-7.75711\n468,12.35043,-9.17211\n470,4.22117,-9.90686\n472,-4.22117,-9.90686\n474,-12.35043,-9.17211\n476,-19.56373,-7.75711\n478,-25.32607,-5.7668\n480,-29.21009,-3.3488\n482,-30.92773,-0.68242\n484,-30.35161,2.03456\n486,-25.99531,4.34506\n488,-18.87993,5.68794\n490,-11.63291,6.17081\n492,-5.11115,5.88449\n494,0,5\n496,3.25255,3.74468\n498,4.4742,2.37339\n500,3.77599,1.13759\n502,1.52914,0.25559\n504,0,0\n506,0,0\n508,0,0\n510,0,0\n1350,0,0" condition "Magnified one-axis MEMS schematic. Drive and transverse displacement are shown slowly for visibility, not to scale."
+        follow mass.x mx offset 573
+        follow mass.y my offset 1094
+        follow window0w0.x mx offset 594
+        follow window0w0.y my offset 1114
+        follow window0w1.x mx offset 594
+        follow window0w1.y my offset 1148
+        follow window1w0.x mx offset 626
+        follow window1w0.y my offset 1114
+        follow window1w1.x mx offset 626
+        follow window1w1.y my offset 1148
+        follow window2w0.x mx offset 658
+        follow window2w0.y my offset 1114
+        follow window2w1.x mx offset 658
+        follow window2w1.y my offset 1148
+        follow window3w0.x mx offset 690
+        follow window3w0.y my offset 1114
+        follow window3w1.x mx offset 690
+        follow window3w1.y my offset 1148
+        follow window4w0.x mx offset 722
+        follow window4w0.y my offset 1114
+        follow window4w1.x mx offset 722
+        follow window4w1.y my offset 1148
+        follow tooth1j0.x mx offset 583
+        follow tooth1j0.y my offset 1081
+        follow tooth1j1.x mx offset 603
+        follow tooth1j1.y my offset 1081
+        follow tooth1j2.x mx offset 623
+        follow tooth1j2.y my offset 1081
+        follow tooth1j3.x mx offset 643
+        follow tooth1j3.y my offset 1081
+        follow tooth1j4.x mx offset 663
+        follow tooth1j4.y my offset 1081
+        follow tooth1j5.x mx offset 683
+        follow tooth1j5.y my offset 1081
+        follow tooth1j6.x mx offset 703
+        follow tooth1j6.y my offset 1081
+        follow tooth1j7.x mx offset 723
+        follow tooth1j7.y my offset 1081
+        follow tooth1j8.x mx offset 743
+        follow tooth1j8.y my offset 1081
+        follow spring1h0.width mx scale 1 offset 129
+        follow spring1h0.y my offset 1110
+        follow spring1h1.width mx scale 1 offset 129
+        follow spring1h1.y my offset 1154
+        follow tooth3j0.x mx offset 583
+        follow tooth3j0.y my offset 1191
+        follow tooth3j1.x mx offset 603
+        follow tooth3j1.y my offset 1191
+        follow tooth3j2.x mx offset 623
+        follow tooth3j2.y my offset 1191
+        follow tooth3j3.x mx offset 643
+        follow tooth3j3.y my offset 1191
+        follow tooth3j4.x mx offset 663
+        follow tooth3j4.y my offset 1191
+        follow tooth3j5.x mx offset 683
+        follow tooth3j5.y my offset 1191
+        follow tooth3j6.x mx offset 703
+        follow tooth3j6.y my offset 1191
+        follow tooth3j7.x mx offset 723
+        follow tooth3j7.y my offset 1191
+        follow tooth3j8.x mx offset 743
+        follow tooth3j8.y my offset 1191
+        follow spring3h0.width mx scale -1 offset 129
+        follow spring3h0.y my offset 1110
+        follow spring3h0.x mx offset 759
+        follow spring3h1.width mx scale -1 offset 129
+        follow spring3h1.y my offset 1154
+        follow spring3h1.x mx offset 759
+      }
+      animate snap0.alpha 0 -> 1 from 1197f to 1212f ease linear
+      animate snap1.alpha 0 -> 1 from 1197f to 1212f ease linear
+      animate summary.alpha 0 -> 1 from 1197f to 1212f ease linear
+      animate readings.alpha 1 -> 0 from 1190f to 1207f ease linear
+      animate flight.alpha 1 -> 0 from 1190f to 1207f ease linear
+      animate clockface.alpha 1 -> 0 from 1190f to 1207f ease linear
+      motion roll from 0f to 1350f {
+        samples csv "frame,t[s],theta[deg],omega[deg/s],slopeAngle[deg],phase,pose[deg]\n0,0,0,0,0,0,12\n60,0,0,0,0,0,12\n63,0.025,0.00925,0.74003,-1.94622,0.00625,12\n66,0.05,0.03699,1.47892,-3.88497,0.0125,12\n69,0.075,0.08318,2.21553,-5.80891,0.01875,12\n72,0.1,0.14774,2.94872,-7.71098,0.025,12\n75,0.125,0.23058,3.67737,-9.58448,0.03125,12\n78,0.15,0.33156,4.40034,-11.42318,0.0375,12\n81,0.175,0.45054,5.11653,-13.22144,0.04375,12\n84,0.2,0.58732,5.82483,-14.97421,0.05,12\n87,0.225,0.7417,6.52415,-16.67708,0.05625,12\n90,0.25,0.91345,7.21341,-18.32632,0.0625,12\n93,0.275,1.10228,7.89155,-19.91885,0.06875,12\n96,0.3,1.30792,8.55752,-21.45221,0.075,12\n99,0.325,1.53005,9.21029,-22.92455,0.08125,12\n102,0.35,1.76832,9.84887,-24.33457,0.0875,12\n105,0.375,2.02236,10.47225,-25.68145,0.09375,12\n108,0.4,2.2918,11.07949,-26.96481,0.1,12\n111,0.425,2.5762,11.66965,-28.18468,0.10625,12\n114,0.45,2.87513,12.24181,-29.34138,0.1125,12\n117,0.475,3.18813,12.79509,-30.4355,0.11875,12\n120,0.5,3.51472,13.32865,-31.46787,0.125,12\n123,0.525,3.85439,13.84165,-32.43947,0.13125,12\n126,0.55,4.20662,14.33331,-33.35141,0.1375,12\n129,0.575,4.57087,14.80288,-34.20488,0.14375,12\n132,0.6,4.94658,15.24961,-35.00114,0.15,12\n135,0.625,5.33316,15.67283,-35.74147,0.15625,12\n138,0.65,5.73002,16.07189,-36.42714,0.1625,12\n141,0.675,6.13655,16.44616,-37.05941,0.16875,12\n144,0.7,6.55211,16.79508,-37.6395,0.175,12\n147,0.725,6.97608,17.1181,-38.16859,0.18125,12\n150,0.75,7.4078,17.41472,-38.64777,0.1875,12\n153,0.775,7.8466,17.68449,-39.07808,0.19375,12\n156,0.8,8.2918,17.92699,-39.46047,0.2,12\n159,0.825,8.74271,18.14185,-39.7958,0.20625,12\n162,0.85,9.19866,18.32874,-40.08483,0.2125,12\n165,0.875,9.65892,18.48737,-40.32825,0.21875,12\n168,0.9,10.12279,18.61749,-40.52662,0.225,12\n171,0.925,10.58955,18.7189,-40.68042,0.23125,12\n174,0.95,11.05849,18.79145,-40.79001,0.2375,12\n177,0.975,11.52888,18.83502,-40.85566,0.24375,12\n180,1,12,18.84956,-40.87753,0.25,12\n540,1,12,18.84956,-40.87753,0.25,12\n543,1.025,12.47112,18.83502,-40.85566,0.25625,12\n546,1.05,12.94151,18.79145,-40.79001,0.2625,12\n549,1.075,13.41045,18.7189,-40.68042,0.26875,12\n552,1.1,13.87721,18.61749,-40.52662,0.275,12\n555,1.125,14.34108,18.48737,-40.32825,0.28125,12\n558,1.15,14.80134,18.32874,-40.08483,0.2875,12\n561,1.175,15.25729,18.14185,-39.7958,0.29375,12\n564,1.2,15.7082,17.92699,-39.46047,0.3,12\n567,1.225,16.1534,17.68449,-39.07808,0.30625,12\n570,1.25,16.5922,17.41472,-38.64777,0.3125,12\n573,1.275,17.02392,17.1181,-38.16859,0.31875,12\n576,1.3,17.44789,16.79508,-37.6395,0.325,12\n579,1.325,17.86345,16.44616,-37.05941,0.33125,12\n582,1.35,18.26998,16.07189,-36.42714,0.3375,12\n585,1.375,18.66684,15.67283,-35.74147,0.34375,12\n588,1.4,19.05342,15.24961,-35.00114,0.35,12\n591,1.425,19.42913,14.80288,-34.20488,0.35625,12\n594,1.45,19.79338,14.33331,-33.35141,0.3625,12\n597,1.475,20.14561,13.84165,-32.43947,0.36875,12\n600,1.5,20.48528,13.32865,-31.46787,0.375,12\n603,1.525,20.81187,12.79509,-30.4355,0.38125,12\n606,1.55,21.12487,12.24181,-29.34138,0.3875,12\n609,1.575,21.4238,11.66965,-28.18468,0.39375,12\n612,1.6,21.7082,11.07949,-26.96481,0.4,12\n615,1.625,21.97764,10.47225,-25.68145,0.40625,12\n618,1.65,22.23168,9.84887,-24.33457,0.4125,12\n621,1.675,22.46995,9.21029,-22.92455,0.41875,12\n624,1.7,22.69208,8.55752,-21.45221,0.425,12\n627,1.725,22.89772,7.89155,-19.91885,0.43125,12\n630,1.75,23.08655,7.21341,-18.32632,0.4375,12\n633,1.775,23.2583,6.52415,-16.67708,0.44375,12\n636,1.8,23.41268,5.82483,-14.97421,0.45,12\n639,1.825,23.54946,5.11653,-13.22144,0.45625,12\n642,1.85,23.66844,4.40034,-11.42318,0.4625,12\n645,1.875,23.76942,3.67737,-9.58448,0.46875,12\n648,1.9,23.85226,2.94872,-7.71098,0.475,12\n651,1.925,23.91682,2.21553,-5.80891,0.48125,12\n654,1.95,23.96301,1.47892,-3.88497,0.4875,12\n657,1.975,23.99075,0.74003,-1.94622,0.49375,12\n660,2,24,0,0,0.5,12\n780,2,24,0,0,0.5,12\n783,2.025,23.99075,-0.74003,1.94622,0.50625,12\n786,2.05,23.96301,-1.47892,3.88497,0.5125,12\n789,2.075,23.91682,-2.21553,5.80891,0.51875,12\n792,2.1,23.85226,-2.94872,7.71098,0.525,12\n795,2.125,23.76942,-3.67737,9.58448,0.53125,12\n798,2.15,23.66844,-4.40034,11.42318,0.5375,12\n801,2.175,23.54946,-5.11653,13.22144,0.54375,12\n804,2.2,23.41268,-5.82483,14.97421,0.55,12\n807,2.225,23.2583,-6.52415,16.67708,0.55625,12\n810,2.25,23.08655,-7.21341,18.32632,0.5625,12\n813,2.275,22.89772,-7.89155,19.91885,0.56875,12\n816,2.3,22.69208,-8.55752,21.45221,0.575,12\n819,2.325,22.46995,-9.21029,22.92455,0.58125,12\n822,2.35,22.23168,-9.84887,24.33457,0.5875,12\n825,2.375,21.97764,-10.47225,25.68145,0.59375,12\n828,2.4,21.7082,-11.07949,26.96481,0.6,12\n831,2.425,21.4238,-11.66965,28.18468,0.60625,12\n834,2.45,21.12487,-12.24181,29.34138,0.6125,12\n837,2.475,20.81187,-12.79509,30.4355,0.61875,12\n840,2.5,20.48528,-13.32865,31.46787,0.625,12\n843,2.525,20.14561,-13.84165,32.43947,0.63125,12\n846,2.55,19.79338,-14.33331,33.35141,0.6375,12\n849,2.575,19.42913,-14.80288,34.20488,0.64375,12\n852,2.6,19.05342,-15.24961,35.00114,0.65,12\n855,2.625,18.66684,-15.67283,35.74147,0.65625,12\n858,2.65,18.26998,-16.07189,36.42714,0.6625,12\n861,2.675,17.86345,-16.44616,37.05941,0.66875,12\n864,2.7,17.44789,-16.79508,37.6395,0.675,12\n867,2.725,17.02392,-17.1181,38.16859,0.68125,12\n870,2.75,16.5922,-17.41472,38.64777,0.6875,12\n873,2.775,16.1534,-17.68449,39.07808,0.69375,12\n876,2.8,15.7082,-17.92699,39.46047,0.7,12\n879,2.825,15.25729,-18.14185,39.7958,0.70625,12\n882,2.85,14.80134,-18.32874,40.08483,0.7125,12\n885,2.875,14.34108,-18.48737,40.32825,0.71875,12\n888,2.9,13.87721,-18.61749,40.52662,0.725,12\n891,2.925,13.41045,-18.7189,40.68042,0.73125,12\n894,2.95,12.94151,-18.79145,40.79001,0.7375,12\n897,2.975,12.47112,-18.83502,40.85566,0.74375,12\n900,3,12,-18.84956,40.87753,0.75,12\n1020,3,12,-18.84956,40.87753,0.75,12\n1023,3.025,11.52888,-18.83502,40.85566,0.75625,12\n1026,3.05,11.05849,-18.79145,40.79001,0.7625,12\n1029,3.075,10.58955,-18.7189,40.68042,0.76875,12\n1032,3.1,10.12279,-18.61749,40.52662,0.775,12\n1035,3.125,9.65892,-18.48737,40.32825,0.78125,12\n1038,3.15,9.19866,-18.32874,40.08483,0.7875,12\n1041,3.175,8.74271,-18.14185,39.7958,0.79375,12\n1044,3.2,8.2918,-17.92699,39.46047,0.8,12\n1047,3.225,7.8466,-17.68449,39.07808,0.80625,12\n1050,3.25,7.4078,-17.41472,38.64777,0.8125,12\n1053,3.275,6.97608,-17.1181,38.16859,0.81875,12\n1056,3.3,6.55211,-16.79508,37.6395,0.825,12\n1059,3.325,6.13655,-16.44616,37.05941,0.83125,12\n1062,3.35,5.73002,-16.07189,36.42714,0.8375,12\n1065,3.375,5.33316,-15.67283,35.74147,0.84375,12\n1068,3.4,4.94658,-15.24961,35.00114,0.85,12\n1071,3.425,4.57087,-14.80288,34.20488,0.85625,12\n1074,3.45,4.20662,-14.33331,33.35141,0.8625,12\n1077,3.475,3.85439,-13.84165,32.43947,0.86875,12\n1080,3.5,3.51472,-13.32865,31.46787,0.875,12\n1083,3.525,3.18813,-12.79509,30.4355,0.88125,12\n1086,3.55,2.87513,-12.24181,29.34138,0.8875,12\n1089,3.575,2.5762,-11.66965,28.18468,0.89375,12\n1092,3.6,2.2918,-11.07949,26.96481,0.9,12\n1095,3.625,2.02236,-10.47225,25.68145,0.90625,12\n1098,3.65,1.76832,-9.84887,24.33457,0.9125,12\n1101,3.675,1.53005,-9.21029,22.92455,0.91875,12\n1104,3.7,1.30792,-8.55752,21.45221,0.925,12\n1107,3.725,1.10228,-7.89155,19.91885,0.93125,12\n1110,3.75,0.91345,-7.21341,18.32632,0.9375,12\n1113,3.775,0.7417,-6.52415,16.67708,0.94375,12\n1116,3.8,0.58732,-5.82483,14.97421,0.95,12\n1119,3.825,0.45054,-5.11653,13.22144,0.95625,12\n1122,3.85,0.33156,-4.40034,11.42318,0.9625,12\n1125,3.875,0.23058,-3.67737,9.58448,0.96875,12\n1128,3.9,0.14774,-2.94872,7.71098,0.975,12\n1131,3.925,0.08318,-2.21553,5.80891,0.98125,12\n1134,3.95,0.03699,-1.47892,3.88497,0.9875,12\n1137,3.975,0.00925,-0.74003,1.94622,0.99375,12\n1140,4,0,0,0,1,12\n1350,4,0,0,0,1,12" condition "Illustrative roll. theta=24 sin^2(pi t/4) deg, omega=6 pi sin(pi t/2) deg/s. Clockwise positive. Thrust schematic."
+        drive flight theta
+        drive snap0 pose
+        drive snap1 pose
+        follow flight-pose.strokeProgress phase
+        readout angle theta digits 1 suffix "°"
+        readout gyro-value omega digits 1 suffix " °/s"
+        readout clock t digits 2 suffix " s"
+        trace position-trace t theta scale 196 -9 offset 151 1235
+        follow slope.x t scale 196 offset 70
+        follow slope.y theta scale -9 offset 1234.5
+        follow slope.rotation slopeAngle
+        follow angle-tip.x t scale 196 offset 139
+        follow angle-tip.y theta scale -9 offset 1223
+      }
+    }
+  }
+}

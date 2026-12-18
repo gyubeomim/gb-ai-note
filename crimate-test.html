@@ -41,6 +41,7 @@ button,select{font:inherit;color:inherit;cursor:pointer}
 </div>
 <div class="ct-log" id="ct-log" hidden>
 <div><time class="ct-added"></time><b>추가</b><span class="ct-additions"></span></div>
+<div><time datetime="2026-12-18">2026.12.18</time><b>비교</b><span><a href="#drone-roll-feedback">드론 자세 제어</a>와 <a href="#drone-gyroscope-3d">기존 3D 드론</a>을 비교해 보자. 새 예제에서 A와 B를 번갈아 누르면 기울기가 같은 두 순간에 회전 방향이 어떻게 다른지 볼 수 있다. 센서 진동과 추력은 설명용 모식도다.</span></div>
 <div><time datetime="2026-12-17">2026.12.17</time><b>개선</b><span><a href="#arm-path">로봇팔의 경로 계획</a>에서 팔 끝의 궤적을 그릴 때 이전 경로를 그대로 쓰고 새 구간만 이어 붙인다.</span></div>
 </div>
 <select aria-label="실험 선택" class="ct-mobile"></select>
@@ -57,6 +58,7 @@ button,select{font:inherit;color:inherit;cursor:pointer}
 <nav aria-label="실험 목록" class="ct-list">
 <!-- crimate-catalog -->
 <div class="ct-category">2026.12.18</div>
+<a data-case="drone-roll-feedback" data-owned="1" href="#drone-roll-feedback" data-file="drone-roll-feedback" data-rev="2f5e1b4aba29" data-size="1000 1480" data-slides="1" data-added="2026-12-18T14:04:53+09:00" data-topic="기타 실험" data-rank="28" data-note=""><span class="ct-name">드론 자이로 · 같은 12°, 반대 방향</span><span class="ct-new">NEW</span></a>
 <a data-case="drone-gyroscope-3d" data-owned="1" href="#drone-gyroscope-3d" data-file="drone-gyroscope-3d" data-rev="73c7a6c54884" data-size="1000 1470" data-slides="1" data-added="2026-12-18T13:40:51+09:00" data-topic="역학과 운동" data-rank="10" data-note="기체가 방향을 바꾸면 덮개가 열리고 주황색 센서가 보인다. 기체를 드래그해 시점을 바꿔 보자. 같은 순간에 2.5D와 3D를 번갈아 눌러도 아래의 각속도는 그대로다. 센서를 누르면 내부를 계속 볼 수 있다."><span class="ct-name">드론 속 자이로를 3D로 살펴보기</span><span class="ct-new">NEW</span></a>
 <a data-case="drone-gyroscope-25d" data-owned="1" href="#drone-gyroscope-25d" data-file="drone-gyroscope-25d" data-rev="f912af7ca8cc" data-size="1000 1470" data-slides="1" data-added="2026-12-18T12:42:06+09:00" data-topic="역학과 운동" data-rank="11" data-note="드론의 기울기를 시간에 따라 그리면 파란 곡선이 된다. 자이로는 이 각도의 순간 변화율, 즉 각속도를 잰다. 드론이 수평일 때와 회전 방향을 바꿀 때 주황색 접선의 기울기를 비교해 보자. 실제 6초의 운동을 36초로 늘려 보였다."><span class="ct-name">드론이 24° 기울었는데 왜 자이로는 0°/s일까?</span><span class="ct-new">NEW</span></a>
 <a data-case="drone-gyroscope" data-owned="1" href="#drone-gyroscope" data-file="drone-gyroscope" data-rev="a226cf83b754" data-size="1000 1240" data-slides="1" data-added="2026-12-18T12:11:39+09:00" data-topic="역학과 운동" data-rank="12" data-note="드론이 가장 많이 기울었을 때 자이로는 어떤 값을 가리킬까? 왕복 주기를 4초에서 2초로 줄이고 두 그래프의 점선에서 값을 비교해 보자."><span class="ct-name">드론의 기울기와 자이로스코프</span><span class="ct-new">NEW</span></a>
