@@ -46,23 +46,20 @@ function controlVideo(video, controls) {
 // Only substitute an export of the exact same animation. A revised GIF keeps
 // its own frames until a matching vector version is available.
 const gifSources = new WeakMap();
-const inlineVectors = new Map([
+const vectorFiles = new Map([
   ['268d47bd1d066b8548820d7cc9ea703f98a0aeaf95a28edd08b2d4ab61c279b4', 'cov-17c056b844281a81.svg'],
   ['fa8a30201f53069aa188011c989f2dc52fe478fa7cc1ffb2a006b33009ffe91f', 'densify-dfa771d8fa0587e4.svg'],
-  ['8e9cdfdcbedd5ac5b13dc084e8e85bf4c679fab8590fd787f9bff5fc30e34c16', 'tiles-a5d897531165aeb4.svg']
-]);
-const vectorFiles = new Map([
-  ...inlineVectors,
+  ['8e9cdfdcbedd5ac5b13dc084e8e85bf4c679fab8590fd787f9bff5fc30e34c16', 'tiles-a5d897531165aeb4.svg'],
   ['f608cd78f185b8d839d523febe8567c31e312fef29eb8df2f2bac53928a38a94', 'submap-9b278ebd807ba27e.svg'],
   ['f19695e85aa2e8274ddca51b1119b2d627a316f0cd21a36821a6284375bd00f9', 'loopopt-573753e56a89b3f4.svg']
 ]);
 
-export async function mountGifVector(canvas, picture, files = vectorFiles) {
+export async function mountGifVector(canvas, picture) {
   const source = gifSources.get(canvas);
   if (!source || !crypto.subtle) return;
   source.key ??= crypto.subtle.digest('SHA-256', source.bytes).then(digest =>
     Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join(''));
-  const file = files.get(await source.key);
+  const file = vectorFiles.get(await source.key);
   if (!file || !picture.isConnected) return;
   const object = document.createElement('object');
   object.type = 'image/svg+xml';
@@ -80,10 +77,15 @@ export async function mountGifVector(canvas, picture, files = vectorFiles) {
   };
   picture.append(object);
   function draw() {
-    const frame = source.frame();
-    if (!svg || frame < 0) return false;
+    const {frame} = source;
+    if (frame < 0) return false;
+    if (!svg) {
+      // The article and dialog may finish loading their SVGs at different times.
+      source.drawRaster();
+      return false;
+    }
     if (last !== frame) {
-      // The 30 fps exports use discrete frames. Follow the GIF decoder
+      // The 30 fps exports use discrete frames. Follow the GIF clock
       // through its rounded delays, seeks, pauses, speed changes and loops.
       svg.setCurrentTime((frame + 0.5) / 30);
       object.style.visibility = 'visible';
@@ -110,10 +112,19 @@ async function controlGif(img, controls) {
   const ctx = canvas.getContext('2d');
   let image;
   let drawn = -1, previous, drawInline;
-  gifSources.set(canvas, {bytes, frame: () => drawn});
+  const source = {bytes, frame: -1, drawRaster};
+  gifSources.set(canvas, source);
   function paint(ms) {
     let target = ends.findIndex(end => ms < end);
     if (target < 0) target = ends.length - 1;
+    if (target === source.frame) return;
+    source.frame = target;
+    if (drawInline) drawInline();
+    else drawRaster();
+  }
+  // Decode pixels only while a view needs the GIF fallback.
+  function drawRaster() {
+    const target = source.frame;
     if (target === drawn) return;
     image ??= ctx.createImageData(reader.width, reader.height);
     if (target < drawn) { drawn = -1; previous = undefined; image.data.fill(0); }
@@ -130,7 +141,6 @@ async function controlGif(img, controls) {
       reader.decodeAndBlitFrameRGBA(drawn, image.data);
     }
     ctx.putImageData(image, 0, 0);
-    drawInline?.();
   }
   // Preserve the original image's accessible name, dimensions and responsive layout.
   const surface = document.createElement('div');
@@ -196,7 +206,7 @@ async function controlGif(img, controls) {
       sync();
       if (!requested) {
         requested = true;
-        mountGifVector(canvas, surface, inlineVectors)
+        mountGifVector(canvas, surface)
           .then(draw => { drawInline = draw; }).catch(() => { /* Keep the GIF canvas. */ });
       }
     }
