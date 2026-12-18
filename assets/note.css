@@ -67,9 +67,9 @@ h2 { font-weight: 700 !important; }
   .gbn-site .gbn-in { gap:10px; padding-inline:14px; }
   .gbn-home { font-size:13px; white-space:nowrap; }
 }
-@media (max-width:359px) {
+@media (max-width:400px) {
   .gbn-site .gbn-in { gap:7px; padding-inline:10px; }
-  .gbn-site .gbn-logo { font-size:1rem; letter-spacing:.15em; }
+  .gbn-site .gbn-logo { font-size:4.4vw; letter-spacing:.13em; }
 }
 
 /* Article figure viewer. Leave space around the zoomed area for dismissing it. */

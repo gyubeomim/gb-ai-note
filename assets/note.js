@@ -1,9 +1,23 @@
 // gb-ai-note 공용 노트 스크립트. 노트 HTML에 <script src="assets/note.js" defer></script>로 붙인다.
-// 1) 맨 위에 사이트 머리글(로고, 전체 글 링크)을 넣는다.
+// 1) 사이트 머리글에 GitHub 저장소 링크와 테마 선택을 넣는다.
 // 2) notes.json에서 이 노트를 찾아, 첫 h1 아래에 작성자 뱃지와 UPDATED/CREATED 칩을 넣는다.
 // 3) 사이트 파비콘 링크를 넣는다.
 (function () {
   var me = document.currentScript || document.querySelector('script[src$="assets/note.js"]');
+  function installHeaderActions(header) {
+    var repo = document.createElement('a');
+    repo.className = 'gbn-repo';
+    repo.href = 'https://github.com/gyubeomim/gb-ai-note';
+    repo.target = '_blank';
+    repo.rel = 'noopener noreferrer';
+    repo.title = 'GitHub 저장소 (새 탭)';
+    repo.setAttribute('aria-label', repo.title);
+    repo.innerHTML = '<img width="18" height="18" alt=""><span>GitHub</span>';
+    repo.firstElementChild.src = new URL('vendor/mark-github-16.svg', me.src).href;
+    header.appendChild(repo);
+    installTheme(header);
+  }
+
   // All pages use the same preference. The resolved data-theme also lets
   // existing diagrams repaint when the system appearance changes.
   function installTheme(header) {
@@ -57,7 +71,7 @@
   }
 
   if (me.hasAttribute('data-gbn-index')) {
-    installTheme(document.querySelector('header.site .in'));
+    installHeaderActions(document.querySelector('header.site .in'));
     return;
   }
   import(new URL('figure-viewer.mjs', me.src).href);
@@ -82,7 +96,7 @@
   site.className = 'gbn-site';
   site.innerHTML = '<div class="gbn-in"><a class="gbn-logo" href="' + root.href + '">gb-ai-note</a>' +
                    '<a class="gbn-home" href="' + root.href + '">전체 글</a></div>';
-  installTheme(site.querySelector('.gbn-in'));
+  installHeaderActions(site.querySelector('.gbn-in'));
   document.body.insertBefore(site, document.body.firstChild);
 
   function ago(iso) {
