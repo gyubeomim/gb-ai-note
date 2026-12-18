@@ -1,0 +1,101 @@
+crim 0.1
+deck "초점 거리와 영상점" {
+  interaction {
+    experience single
+    state number focus 240 range 120 360 end
+    control slider lens object hit label "초점 거리" state focus range 120 360 step 10 end
+    bind lens value state focus
+    bind reading text format "초점 거리   f = {0} px" { state focus }
+    on adjust control lens change { set focus event-value }
+    control button reset object home label "초기화" end
+    on restore control reset click { set focus 240 }
+  }
+  slide camera "초점 거리와 영상점" {
+    scene {
+      canvas #ffffff size 1000 760
+      palette "alida-style" "alida-style" {
+        paper-source #ffffff
+        paper #ffffff
+        ink #0c0c0c
+        guide #a6a6a6
+        outline #3b3838
+        frame #2f528f
+        axr #ff0000
+        axg #00b050
+        axb #0070c0
+        face #d2d2d2
+        light #dbdbdb
+        shade #c2c2c2
+        initial #d0dcf0
+        sample #d4e0cc
+        result #fadecb
+        factor #a9c09a
+        plane #b4c7e7
+        plane_s #3b4a66
+        ray #5b7fce
+        navy #0b2a5b
+        orange #c55a11
+        red #c00000
+        yellow #fff2a8
+        arrow #bfbfbf
+      }
+      text name title at 32 24 size 936 64 { content "초점 거리가 길어지면 영상점은 얼마나 움직일까?" font "Pretendard" 41 #0c0c0c center font-weight 500 valign middle line-height 1.16 text-padding 0 fill transparent stroke transparent 0 solid }
+
+      @calc {
+        precision 3
+        # Side view. Z points to the right, Y points down.
+        C = (118, 309)
+        f = slider(lens, 240)
+        Z = 4
+        Y = -cos(tau*t/4)
+        X = (0, Y, Z)
+        K = mat3((f, 0, 0), (0, f, C.y), (0, 0, 1))
+        uv = project(K, X)
+        P = C + 178 * (Z, Y)
+        axis = C + (f, 0)
+        p = (axis.x, uv.y)
+
+        def tick(atPoint) {
+          line name mark from atPoint - (9, 0) to atPoint + (9, 0) { stroke #a6a6a6 1.8 solid }
+        }
+        def bracket(pos) {
+          line name end from pos - (0, 10) to pos + (0, 10) { stroke #3b3838 2 solid }
+        }
+        line name optical from (52, C.y) to (928, C.y) { stroke #a6a6a6 2 solid stroke-dash 9 8 }
+        line name trajectory from (P.x, C.y-178) to (P.x, C.y+178) { stroke #b4c7e7 3 solid }
+        for i in range(5) {
+          use tick((P.x, C.y + 89*(i-2))) as world[i]
+        }
+        line name sensor from axis-(0,134) to axis+(0,134) { stroke #2f528f 4 solid }
+        text name plane center axis-(0,163) size (180,46) { content "영상면" font "Pretendard" 34 #2f528f center font-weight 400 valign middle line-height 1.16 text-padding 0 fill transparent stroke transparent 0 solid }
+        polyline name ray points [C, P] { fill transparent stroke #5b7fce 3 solid stroke-dash 9 6 }
+        circle name camera center C radius 9 { fill #0c0c0c stroke transparent 0 solid }
+        circle name origin center axis radius 5 { fill #2f528f stroke transparent 0 solid }
+        circle name point center P radius 12 { fill #0b2a5b stroke transparent 0 solid }
+        circle name pixel center p radius 11 { fill #c55a11 stroke transparent 0 solid }
+        text name centerLabel center C+(-4,42) size (80,56) { content "\\(C\\)" font "Pretendard" 34 #0c0c0c center font-weight 400 valign middle line-height 1.16 text-padding 0 math auto fill transparent stroke transparent 0 solid }
+        text name worldLabel center P+(46,0) size (74,56) { content "\\(P\\)" font "Pretendard" 35 #0b2a5b center font-weight 400 valign middle line-height 1.16 text-padding 0 math auto fill transparent stroke transparent 0 solid }
+        text name imageLabel center p+(38,20) size (54,54) { content "\\(p\\)" font "Pretendard" 35 #c55a11 center font-weight 400 valign middle line-height 1.16 text-padding 0 math auto fill transparent stroke transparent 0 solid }
+
+        a = (C.x, 476)
+        b = (axis.x, 476)
+        use bracket(a) as left
+        use bracket(b) as right
+        line name lengthBar from a to b { stroke #3b3838 2 solid }
+        text name focal center (a+b)/2+(0,36) size (96,54) { content "\\(f\\)" font "Pretendard" 34 #0c0c0c center font-weight 400 valign middle line-height 1.16 text-padding 0 math auto fill transparent stroke transparent 0 solid }
+        # The slider and plane share one parameter.
+        line name rail from (410, 679) to (746, 679) { stroke #c2c2c2 5 solid stroke-cap round }
+        circle name handle center (410 + 336*(f-120)/240, 679) radius 15 { fill #2f528f stroke transparent 0 solid }
+      }
+      text name equation at 128 529 size 744 88 { content "\\(\\bbox[#fadecb,3px]{v-c_y}=f\\,\\dfrac{Y}{Z}\\)" font "Pretendard" 36 #0c0c0c center font-weight 400 valign middle line-height 1.16 text-padding 0 math auto fill transparent stroke transparent 0 solid }
+      text name reading at 24 645 size 370 68 { content "초점 거리   f = 240 px" font "Pretendard" 34 #0c0c0c center font-weight 400 valign middle line-height 1.16 text-padding 0 fill transparent stroke transparent 0 solid }
+      rect name hit at 395 635 size 366 88 { fill transparent stroke transparent 0 solid }
+      rect name home at 797 642 size 158 74 { radius 8 fill transparent stroke #c2c2c2 2 solid }
+      text name restoreLabel at 797 642 size 158 74 { content "초기화" font "Pretendard" 34 #0c0c0c center font-weight 400 valign middle line-height 1.16 text-padding 0 fill transparent stroke transparent 0 solid }
+    }
+    animate {
+      @fps 60
+      @range 0f 240f
+    }
+  }
+}
