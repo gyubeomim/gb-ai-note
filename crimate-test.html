@@ -104,7 +104,7 @@ body:has(.ct-figure.horn-side) .gbo,.horn-side #horn-menu .to-other,#horn-fast{d
 <link rel="stylesheet" href="assets/crimate/fonts/pretendard-ab267b6e6d4e6bbb.css">
 <link rel="stylesheet" href="assets/outline.css"><script defer src="assets/outline.js"></script>
 <link rel="stylesheet" href="assets/crimate-tests/gallery.css?v=f7ee03a6102f">
-<script type="module" src="assets/crimate-tests/gallery.js?v=3f3821fb4bbe"></script>
+<script type="module" src="assets/crimate-tests/gallery.js?v=233fb7584f22"></script>
 </head><body><main>
 <h1>Crimate 테스트</h1>
 <section class="ct-lab" aria-label="Crimate 실험 모음">
@@ -300,14 +300,6 @@ body:has(.ct-figure.horn-side) .gbo,.horn-side #horn-menu .to-other,#horn-fast{d
     const control = bar(f);
     if(control) seek(f, Number(control.value));
   }
-  function resize() {
-    if(!opened())return;
-    const viewport=second.contentDocument?.querySelector('.viewport');
-    if(!viewport)return;
-    const h=Math.ceil(second.clientWidth+second.clientHeight-viewport.clientHeight);
-    if(second.clientHeight!==h)second.style.height=h+'px';
-  }
-  new ResizeObserver(resize).observe(second);
   function view(name){
     pane.dataset.view=name;
     views.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===name)));
@@ -358,7 +350,6 @@ body:has(.ct-figure.horn-side) .gbo,.horn-side #horn-menu .to-other,#horn-fast{d
         task=setTimeout(ready,100);
         return;
       }
-      resize();
       pairs.forEach(b=>b.disabled=false);
       fast.disabled=false;
       freeze(pairs[1]);

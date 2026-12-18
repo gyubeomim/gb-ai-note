@@ -116,18 +116,54 @@ function show(item) {
   caption.textContent=note;
   resize();
 }
+// Read the toolbar and readouts directly. At fractional zoom, subtracting
+// rounded iframe and viewport heights can make the next frame choose the
+// opposite height even when playback is paused (566 -> 567 -> 566).
+function fitPlayer(player,defaultRatio){
+  const doc=player.contentDocument;
+  const viewport=doc?.querySelector('.viewport');
+  const stage=viewport?.querySelector('.stage');
+  const ratio=Number.parseFloat(stage?.style.aspectRatio)||defaultRatio;
+  const width=player.getBoundingClientRect().width;
+  if(!width)return;
+  let controls=Number(player.dataset.slides)>1?48:0;
+  if(viewport){
+    controls=0;
+    for(const child of viewport.parentElement.children){
+      if(child!==viewport)controls+=child.getBoundingClientRect().height;
+    }
+  }
+  // Keep the baseline allowance for narrow, scrollable slide layouts.
+  const extra=viewport?.style.overflowY==='auto'?5:0;
+  const height=Math.ceil(width/ratio+controls)+extra+'px';
+  if(player.style.height!==height)player.style.height=height;
+}
 function resize(){
   const [w,h]=current.dataset.size.split(' ').map(Number);
-  const doc=frame.contentDocument;
-  const stage=doc?.querySelector('.stage');
-  const viewport=doc?.querySelector('.viewport');
-  const ratio=Number.parseFloat(stage?.style.aspectRatio)||w/h;
-  const controls=viewport?frame.clientHeight-viewport.clientHeight:(Number(frame.dataset.slides)>1?48:0);
-  // The player can switch to a portrait layout at a per-slide breakpoint.
-  // Fit that actual layout plus its toolbar, leaving the page as the sole scroller.
-  // Leave room for the inline canvas baseline in narrow, scrollable layouts.
-  const height=Math.ceil(frame.clientWidth/ratio+controls)+(viewport?.style.overflowY==='auto'?5:0);
-  if(height!==frame.clientHeight)frame.style.height=height+'px';
+  fitPlayer(frame,w/h);
+}
+const companion=root.querySelector('#horn-other');
+if(companion){
+  const fitCompanion=()=>fitPlayer(companion,1);
+  const sizes=new ResizeObserver(fitCompanion);
+  const mounted=new MutationObserver(watchCompanion);
+  function watchCompanion(){
+    const viewport=companion.contentDocument?.querySelector('.viewport');
+    if(!viewport)return;
+    mounted.disconnect();
+    sizes.observe(companion);
+    sizes.observe(viewport);
+    fitCompanion();
+  }
+  companion.addEventListener('load',()=>{
+    sizes.disconnect();
+    mounted.disconnect();
+    const doc=companion.contentDocument;
+    if(!doc || doc.URL==='about:blank')return;
+    // The lesson can mount after load when the fonts are still downloading.
+    mounted.observe(doc.body,{childList:true,subtree:true});
+    watchCompanion();
+  });
 }
 function choose(item){
   if(current===item)return;
