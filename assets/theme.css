@@ -31,19 +31,19 @@
   --gbn-selected: #e4e8ed;
   --gbn-toggle: #41464d;
 }
-header.site .gbn-repo { margin-left:auto; }
+.gbn-actions { display:flex; flex:none; align-items:center; gap:8px; }
+header.site .in > .gbn-repo { margin-left:auto; }
 a.gbn-repo {
-  display:inline-flex; flex:none; align-items:center; justify-content:center; gap:7px;
-  height:36px; padding:0 11px; border:1px solid var(--gbn-edge); border-radius:9px;
-  color:var(--gbn-fg); font-size:14px; font-weight:500; line-height:1; text-decoration:none;
+  display:grid; place-items:center; flex:none; width:36px; height:36px;
+  border:1px solid var(--gbn-line); border-radius:9px; background:var(--gbn-soft);
+  color:var(--gbn-fg); text-decoration:none;
 }
-a.gbn-repo:hover { background:var(--gbn-soft); border-color:var(--gbn-mute); }
+.gbn-repo span { display:none; }
+.gbn-repo img { display:block; width:20px; height:20px; }
+a.gbn-repo:hover { background:var(--gbn-toggle); border-color:var(--gbn-edge); box-shadow:0 1px 3px #0001; }
+a.gbn-repo:active { background:var(--gbn-line); box-shadow:none; }
 a.gbn-repo:focus-visible { outline:2px solid var(--gbn-accent); outline-offset:2px; }
 :root[data-theme=dark] .gbn-repo img { filter:invert(1); }
-@media (max-width:500px) {
-  a.gbn-repo { width:36px; padding:0; }
-  .gbn-repo span { display:none; }
-}
 .gbn-theme {
   display:inline-flex; flex:none; align-items:center; padding:2px; gap:1px;
   border-radius:9px; border:1px solid var(--gbn-line); background:var(--gbn-soft);
