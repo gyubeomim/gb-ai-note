@@ -32,7 +32,7 @@ button,select{font:inherit;color:inherit;cursor:pointer}
 #horn-menu button{font:500 14px/1.4 var(--gbn-sans);padding:7px 11px;background:none;color:inherit;border:1px solid var(--gbn-edge,#dae1e3);border-radius:6px;cursor:pointer}
 #horn-menu button:hover,#horn-compare[aria-expanded="true"]{color:var(--gbn-accent,#17675f);border-color:currentColor}
 #horn-menu strong,#horn-old strong{font-weight:600;font-size:15px}
-#horn-old video{display:block;width:100%;height:auto;aspect-ratio:864/860;margin:.65em 0;border-radius:5px;background:#132736}
+#horn-old video{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;margin:.65em 0;border-radius:5px;background:#132736}
 #horn-old p{font-size:14px;line-height:1.65;word-break:keep-all;margin:.85em 0}
 #horn-select{display:flex;gap:6px;flex-wrap:wrap}
 #horn-old button{border:1px solid var(--gbn-edge,#d9e0e3);border-radius:6px;background:none;color:inherit;cursor:pointer;padding:8px 10px;font:500 14px/1.4 var(--gbn-sans)}
@@ -59,9 +59,12 @@ body:has(.ct-figure.horn-side) .gbo,.horn-side #horn-menu .to-other,#horn-fast{d
 }
 #horn-menu a,.horn-note a{color:var(--gbn-accent,#17675f);text-underline-offset:3px}
 #horn-menu .to-other{margin-right:auto;font-size:14px}
-#horn-other{width:100%;border:0;display:block;aspect-ratio:900/1400;background:#fff;border-radius:5px;outline:1px solid var(--line)}
+#horn-other{width:100%;border:0;display:block;aspect-ratio:1;background:#fff;border-radius:5px;outline:1px solid var(--line)}
 .horn-side #horn-companion,.horn-side #horn-old{display:block;min-width:0}
 #horn-old video{margin:0}
+#horn-old #horn-transport{height:30px;margin:0;gap:7px}
+#horn-old #horn-play{font-size:13px;padding:1px 9px}
+#horn-transport output{font-size:13px}
 #horn-companion strong,#horn-old strong,.horn-primary{font:600 15px/1.5 var(--gbn-sans);margin-bottom:9px}
 #horn-old strong,#horn-companion strong,.horn-side .horn-primary{display:block}
 #horn-menu button,#horn-controls button{background:none;color:inherit;font:500 14px/1.4 var(--gbn-sans);cursor:pointer;padding:7px 11px;border:1px solid var(--gbn-edge,#dae1e3);border-radius:6px}
@@ -74,7 +77,7 @@ body:has(.ct-figure.horn-side) .gbo,.horn-side #horn-menu .to-other,#horn-fast{d
 .ct-grid:has(.horn-side) .ct-picker{display:none}
 .horn-side .horn-note{padding-top:12px;border-top:1px solid var(--line)}
 @media(min-width:940px){
- .ct-figure.horn-side{position:relative;left:50%;transform:translateX(-50%);width:min(1170px,100vw - 64px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:22px;align-items:start}
+ .ct-figure.horn-side{position:relative;left:50%;transform:translateX(-50%);width:min(1170px,100vw - 64px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto 31.5px auto;column-gap:22px;align-items:start}
  .horn-side #horn-menu,.horn-side #horn-controls,.horn-side .horn-note{grid-column:1/-1}
  .horn-side #horn-controls{grid-row:2;margin:0 0 16px}
  .horn-side .horn-primary{grid-area:3/1}
@@ -115,7 +118,7 @@ body:has(.ct-figure.horn-side) .gbo,.horn-side #horn-menu .to-other,#horn-fast{d
 </div>
 <div class="ct-log" id="ct-log" hidden>
 <div><time class="ct-added"></time><b>추가</b><span class="ct-additions"></span></div>
-<div><time datetime="2026-12-18">2026.12.18</time><b>비교</b><span><a href="#horn-depth">2.5D 자동차 경적</a>에서 ‘1×’를 누르면 버튼을 누르는 시간에 따라 진동 횟수가 어떻게 달라지는지 볼 수 있다. ‘세 버전 비교’에서는 <a href="#horn-cutaway">2D 단면</a>과 기존 3D 영상도 같은 진동 단계에서 멈춘다.</span></div>
+<div><time datetime="2026-12-18">2026.12.18</time><b>비교</b><span><a href="#horn-depth">2.5D 자동차 경적</a>에서 ‘1× 바로 보기’를 누르면 버튼을 누르는 시간에 따라 진동 횟수가 어떻게 달라지는지 볼 수 있다. ‘세 버전 비교’에서는 <a href="#horn-cutaway">2D 단면</a>과 기존 3D 영상도 같은 진동 단계에서 멈춘다. 드론과 경적 실험 세 편은 정사각형 화면에 자막을 한 줄씩 표시한다.</span></div>
 <div><time datetime="2026-12-18">2026.12.18</time><b>비교</b><span><a href="#drone-cartoon-flight">마당을 나는 드론</a>에서 ‘센서’를 누르면 주황색 칩의 덮개가 열리고 두 질량체의 진동이 보인다. <a href="https://people.eecs.berkeley.edu/~pister/147fa14/Papers/Nasiri.pdf#page=3" target="_blank" rel="noopener">진동식 MEMS 자이로의 구조</a>를 참고해 변위를 확대한 모식도다. ‘돌풍’에서는 기체가 기울고 수평을 되찾는 순간을 천천히 볼 수 있다. ‘1×’에서는 같은 동작이 0.60초 동안 이어진다. 각속도와 시간은 예제의 운동 모델에서 계산한 값이다. <a href="#drone-gyroscope-3d">기존 3D 드론</a>에서는 센서 위치를, <a href="#drone-roll-feedback">자세 제어</a>에서는 각속도 그래프를 볼 수 있다. <a href="https://www.instagram.com/reel/Dg5AtVxAak9/" target="_blank" rel="noopener">참고 영상</a></span></div>
 <div><time datetime="2026-12-18">2026.12.18</time><b>비교</b><span><a href="#drone-roll-feedback">드론 자세 제어</a>와 <a href="#drone-gyroscope-3d">기존 3D 드론</a>을 비교해 보자. 새 예제에서 A와 B를 번갈아 누르면 기울기가 같은 두 순간에 회전 방향이 어떻게 다른지 볼 수 있다. 센서 진동과 추력은 설명용 모식도다.</span></div>
 <div><time datetime="2026-12-17">2026.12.17</time><b>개선</b><span><a href="#arm-path">로봇팔의 경로 계획</a>에서 팔 끝의 궤적을 그릴 때 이전 경로를 그대로 쓰고 새 구간만 이어 붙인다.</span></div>
@@ -145,12 +148,12 @@ body:has(.ct-figure.horn-side) .gbo,.horn-side #horn-menu .to-other,#horn-fast{d
 <div id="horn-companion"><strong></strong><iframe id="horn-other" title="비교용 경적 단면" allow="fullscreen; autoplay"></iframe></div>
 <section id="horn-old" aria-label="기존 자동차 경적 영상">
 <strong>기존 3D · 7초</strong>
-<video width="864" height="860" playsinline muted preload="none" aria-label="기존 경적의 진동판과 접점, 회로" data-dir="assets/crimate-tests/car-horn/"></video>
 <div id="horn-transport">
 <button type="button" id="horn-play">재생</button>
 <input type="range" min="0" max="164" value="0" step="1" aria-label="기존 3D 영상 재생 위치">
 <output>0.00초</output>
 </div>
+<video width="864" height="860" playsinline muted preload="none" aria-label="기존 경적의 진동판과 접점, 회로" data-dir="assets/crimate-tests/car-horn/"></video>
 <p>‘열림’을 고르면 오른쪽 금속판이 내려가 두 접점 사이에 틈이 생긴다. 회로에서 버튼과 내부 접점 중 어느 쪽이 열렸는지 비교해 보자.</p>
 <div class="listen"><button type="button" id="horn-hear">합성음 듣기</button><span>기본 주파수 400 Hz</span><audio preload="none" aria-label="기존 400 Hz 경적 합성음"></audio></div>
 </section>
@@ -163,9 +166,9 @@ body:has(.ct-figure.horn-side) .gbo,.horn-side #horn-menu .to-other,#horn-fast{d
 <nav aria-label="실험 목록" class="ct-list">
 <!-- crimate-catalog -->
 <div class="ct-category">2026.12.18</div>
-<a data-case="horn-depth" data-owned="1" href="#horn-depth" data-file="horn-depth" data-rev="96fedafabeda" data-size="900 1400" data-slides="1" data-added="2026-12-18T16:12:23+09:00" data-topic="기타 실험" data-rank="31" data-note=""><span class="ct-name">자동차 경적 · 2.5D와 실제 속도</span><span class="ct-new">NEW</span></a>
-<a data-case="horn-cutaway" data-owned="1" href="#horn-cutaway" data-file="horn-cutaway" data-rev="73ed4a0f6a79" data-size="900 1400" data-slides="1" data-added="2026-12-18T15:47:57+09:00" data-topic="기타 실험" data-rank="30" data-note=""><span class="ct-name">자동차 경적은 왜 계속 울릴까?</span><span class="ct-new">NEW</span></a>
-<a data-case="drone-cartoon-flight" data-owned="1" href="#drone-cartoon-flight" data-file="drone-cartoon-flight" data-rev="d8057a63cd3d" data-size="900 1530" data-slides="1" data-added="2026-12-18T14:50:05+09:00" data-topic="기타 실험" data-rank="28" data-note=""><span class="ct-name">마당을 나는 드론 · 이륙과 균형</span><span class="ct-new">NEW</span></a>
+<a data-case="horn-depth" data-owned="1" href="#horn-depth" data-file="horn-depth" data-rev="c938e9043eee" data-size="1200 1200" data-slides="1" data-added="2026-12-18T16:12:23+09:00" data-topic="기타 실험" data-rank="31" data-note=""><span class="ct-name">자동차 경적 · 2.5D와 실제 속도</span><span class="ct-new">NEW</span></a>
+<a data-case="horn-cutaway" data-owned="1" href="#horn-cutaway" data-file="horn-cutaway" data-rev="449bfc2528fb" data-size="1200 1200" data-slides="1" data-added="2026-12-18T15:47:57+09:00" data-topic="기타 실험" data-rank="30" data-note=""><span class="ct-name">자동차 경적은 왜 계속 울릴까?</span><span class="ct-new">NEW</span></a>
+<a data-case="drone-cartoon-flight" data-owned="1" href="#drone-cartoon-flight" data-file="drone-cartoon-flight" data-rev="7de5015acd0a" data-size="1200 1200" data-slides="1" data-added="2026-12-18T14:50:05+09:00" data-topic="기타 실험" data-rank="28" data-note=""><span class="ct-name">마당을 나는 드론 · 이륙과 균형</span><span class="ct-new">NEW</span></a>
 <a data-case="drone-roll-feedback" data-owned="1" href="#drone-roll-feedback" data-file="drone-roll-feedback" data-rev="2f5e1b4aba29" data-size="1000 1480" data-slides="1" data-added="2026-12-18T14:04:53+09:00" data-topic="기타 실험" data-rank="29" data-note=""><span class="ct-name">드론 자이로 · 같은 12°, 반대 방향</span><span class="ct-new">NEW</span></a>
 <a data-case="drone-gyroscope-3d" data-owned="1" href="#drone-gyroscope-3d" data-file="drone-gyroscope-3d" data-rev="73c7a6c54884" data-size="1000 1470" data-slides="1" data-added="2026-12-18T13:40:51+09:00" data-topic="역학과 운동" data-rank="10" data-note="기체가 방향을 바꾸면 덮개가 열리고 주황색 센서가 보인다. 기체를 드래그해 시점을 바꿔 보자. 같은 순간에 2.5D와 3D를 번갈아 눌러도 아래의 각속도는 그대로다. 센서를 누르면 내부를 계속 볼 수 있다."><span class="ct-name">드론 속 자이로를 3D로 살펴보기</span><span class="ct-new">NEW</span></a>
 <a data-case="drone-gyroscope-25d" data-owned="1" href="#drone-gyroscope-25d" data-file="drone-gyroscope-25d" data-rev="f912af7ca8cc" data-size="1000 1470" data-slides="1" data-added="2026-12-18T12:42:06+09:00" data-topic="역학과 운동" data-rank="11" data-note="드론의 기울기를 시간에 따라 그리면 파란 곡선이 된다. 자이로는 이 각도의 순간 변화율, 즉 각속도를 잰다. 드론이 수평일 때와 회전 방향을 바꿀 때 주황색 접선의 기울기를 비교해 보자. 실제 6초의 운동을 36초로 늘려 보였다."><span class="ct-name">드론이 24° 기울었는데 왜 자이로는 0°/s일까?</span><span class="ct-new">NEW</span></a>
@@ -301,7 +304,7 @@ body:has(.ct-figure.horn-side) .gbo,.horn-side #horn-menu .to-other,#horn-fast{d
     if(!opened())return;
     const viewport=second.contentDocument?.querySelector('.viewport');
     if(!viewport)return;
-    const h=Math.ceil(second.clientWidth*1400/900+second.clientHeight-viewport.clientHeight)+3;
+    const h=Math.ceil(second.clientWidth+second.clientHeight-viewport.clientHeight);
     if(second.clientHeight!==h)second.style.height=h+'px';
   }
   new ResizeObserver(resize).observe(second);
