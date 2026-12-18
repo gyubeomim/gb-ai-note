@@ -194,8 +194,8 @@ body:has(.ct-figure.horn-side) .gbo,.horn-side #horn-menu .to-other,#horn-fast{d
 <nav aria-label="실험 목록" class="ct-list">
 <!-- crimate-catalog -->
 <div class="ct-category">2026.12.18</div>
-<a data-case="car-depth" data-owned="1" href="#car-depth" data-file="car-depth" data-rev="e3cd31cb0361" data-size="1200 1200" data-slides="1" data-added="2026-12-18T20:38:13+09:00" data-topic="기타 실험" data-rank="28" data-note=""><span class="ct-name">자동차의 원리 · 엔진과 전기 모터 2.5D</span><span class="ct-new">NEW</span></a>
-<a data-case="car-traction" data-owned="1" href="#car-traction" data-file="car-traction" data-rev="2de15c25e471" data-size="1200 1200" data-slides="1" data-added="2026-12-18T18:52:45+09:00" data-topic="기타 실험" data-rank="29" data-note=""><span class="ct-name">자동차는 어떻게 앞으로 나아갈까?</span><span class="ct-new">NEW</span></a>
+<a data-case="car-depth" data-owned="1" href="#car-depth" data-file="car-depth" data-rev="88edd91306d1" data-size="1200 1200" data-slides="1" data-added="2026-12-18T20:38:13+09:00" data-topic="기타 실험" data-rank="28" data-note=""><span class="ct-name">자동차의 원리 · 변속기와 전기차 2.5D</span><span class="ct-new">NEW</span></a>
+<a data-case="car-traction" data-owned="1" href="#car-traction" data-file="car-traction" data-rev="eefb19819cea" data-size="1200 1200" data-slides="1" data-added="2026-12-18T18:52:45+09:00" data-topic="기타 실험" data-rank="29" data-note=""><span class="ct-name">자동차의 원리 · 변속기와 전기차 2D</span><span class="ct-new">NEW</span></a>
 <a data-case="elevator-depth" data-owned="1" href="#elevator-depth" data-file="elevator-depth" data-rev="6b6cee308d94" data-size="1200 1200" data-slides="1" data-added="2026-12-18T18:11:17+09:00" data-topic="기타 실험" data-rank="32" data-note=""><span class="ct-name">엘리베이터의 원리 · 2.5D</span><span class="ct-new">NEW</span></a>
 <a data-case="elevator-traction" data-owned="1" href="#elevator-traction" data-file="elevator-traction" data-rev="23b7c9ccd788" data-size="1200 1200" data-slides="1" data-added="2026-12-18T17:48:04+09:00" data-topic="기타 실험" data-rank="33" data-note=""><span class="ct-name">엘리베이터가 올라가면 무엇이 내려갈까?</span><span class="ct-new">NEW</span></a>
 <a data-case="horn-depth" data-owned="1" href="#horn-depth" data-file="horn-depth" data-rev="3b8d93e5f02b" data-size="1200 1200" data-slides="1" data-added="2026-12-18T16:12:23+09:00" data-topic="기타 실험" data-rank="35" data-note=""><span class="ct-name">자동차 경적 · 2.5D와 실제 속도</span><span class="ct-new">NEW</span></a>
@@ -394,7 +394,7 @@ body:has(.ct-figure.horn-side) .gbo,.horn-side #horn-menu .to-other,#horn-fast{d
   const versions=liftMenu.querySelector('#lift-versions');
   const phaseMenu=liftMenu.querySelector('#lift-phases');
   const liftPhases=[...phaseMenu.children];
-  const carPhases=[['모터',1850,187],['기어',2191,244],['마찰력',2737,466],['주행',2931,1110]].map(([text,depth,flat])=>{
+  const carPhases=[['1단',1645,467],['변속',1834,656],['동기화',1876,698],['2단',1960,782],['같은 입력',2256,1078],['모터',2930,1267],['감속기',3271,1314],['출발',3666,1502],['고속',4010,1846],['마찰력',4567,2296],['주행',4761,2940]].map(([text,depth,flat])=>{
     const b=document.createElement('button');
     b.type='button';
     b.textContent=text;
@@ -430,8 +430,8 @@ body:has(.ct-figure.horn-side) .gbo,.horn-side #horn-menu .to-other,#horn-fast{d
     const link=new URL('lessons/'+id+'.html',document.baseURI);
     link.search=new URLSearchParams({source:id+'.crim',v:row.dataset.rev,view:'figure',autoplay:'0'});
     const car=family()==='car';
-    const flat=car?'2D · 전기차의 원리':'2D · 전체 구조';
-    const cutaway=car?'2.5D · 엔진과 전기 모터':'2.5D · 내부 따라가기';
+    const flat=car?'2D · 변속기와 전기차':'2D · 전체 구조';
+    const cutaway=car?'2.5D · 변속기와 전기차':'2.5D · 내부 따라가기';
     pane.querySelector('.horn-primary').textContent=depth()?cutaway:flat;
     pane.querySelector('#horn-companion strong').textContent=depth()?flat:cutaway;
     second.title=(car?'자동차 ':'엘리베이터 ')+(depth()?flat:cutaway);
