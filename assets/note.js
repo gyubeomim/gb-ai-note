@@ -4,6 +4,15 @@
 // 3) 사이트 파비콘 링크를 넣는다.
 (function () {
   var me = document.currentScript || document.querySelector('script[src$="assets/note.js"]');
+
+  // 0) 애니메이션 자동 재생을 사이트 기본값으로 켠다(2026-12-18 사용자 지정).
+  //    Crimate 재생기와 재생 막대는 고른 값이 없으면 OS의 "동작 줄이기" 설정을 따라 멈춰 있는다.
+  //    고른 값이 없을 때만 'on'을 적는다. 재생 막대의 "자동" 스위치로 끈 값('off')은 그대로 둔다.
+  //    화면에 보일 때만 재생하는 일은 재생기(observePlaybackVisibility)가 맡는다.
+  try {
+    var autoplayKey = 'crimate.autoplay:' + new URL('../', me.src).pathname;
+    if (localStorage.getItem(autoplayKey) === null) localStorage.setItem(autoplayKey, 'on');
+  } catch (_) { /* 저장소를 못 쓰면 재생기 기본 동작을 따른다. */ }
   function installHeaderActions(header, file) {
     var actions = document.createElement('div');
     actions.className = 'gbn-actions';
