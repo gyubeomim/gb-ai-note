@@ -104,6 +104,7 @@ body:has(.ct-figure.horn-side) .gbo,.horn-side #horn-menu .to-other,#horn-fast{d
 #lift-menu{justify-content:space-between;margin-bottom:11px;grid-column:1/-1}
 #lift-menu :is(a,button){box-sizing:border-box;font:500 14px/1.4 var(--gbn-sans);text-decoration:none;cursor:pointer;background:none;color:inherit;border:1px solid var(--gbn-edge,#dae1e3);border-radius:6px;padding:6px 10px}
 #lift-menu :is(a[aria-current],a:hover,button:hover){border-color:currentColor;color:var(--gbn-accent,#17675f)}
+#lift-phases button[aria-pressed="true"]{color:var(--gbn-accent,#17675f);border-color:currentColor}
 #lift-menu button:disabled{opacity:.55;cursor:wait}
 .ct-grid:has(.lift-side){display:block}
 .ct-grid:has(.lift-side) .ct-picker,.lift-side .ct-note,body:has(.lift-side) .gbo{display:none}
@@ -193,13 +194,14 @@ body:has(.ct-figure.horn-side) .gbo,.horn-side #horn-menu .to-other,#horn-fast{d
 <nav aria-label="실험 목록" class="ct-list">
 <!-- crimate-catalog -->
 <div class="ct-category">2026.12.18</div>
-<a data-case="car-traction" data-owned="1" href="#car-traction" data-file="car-traction" data-rev="2de15c25e471" data-size="1200 1200" data-slides="1" data-added="2026-12-18T18:52:45+09:00" data-topic="기타 실험" data-rank="28" data-note=""><span class="ct-name">자동차는 어떻게 앞으로 나아갈까?</span><span class="ct-new">NEW</span></a>
-<a data-case="elevator-depth" data-owned="1" href="#elevator-depth" data-file="elevator-depth" data-rev="6b6cee308d94" data-size="1200 1200" data-slides="1" data-added="2026-12-18T18:11:17+09:00" data-topic="기타 실험" data-rank="31" data-note=""><span class="ct-name">엘리베이터의 원리 · 2.5D</span><span class="ct-new">NEW</span></a>
-<a data-case="elevator-traction" data-owned="1" href="#elevator-traction" data-file="elevator-traction" data-rev="23b7c9ccd788" data-size="1200 1200" data-slides="1" data-added="2026-12-18T17:48:04+09:00" data-topic="기타 실험" data-rank="32" data-note=""><span class="ct-name">엘리베이터가 올라가면 무엇이 내려갈까?</span><span class="ct-new">NEW</span></a>
-<a data-case="horn-depth" data-owned="1" href="#horn-depth" data-file="horn-depth" data-rev="3b8d93e5f02b" data-size="1200 1200" data-slides="1" data-added="2026-12-18T16:12:23+09:00" data-topic="기타 실험" data-rank="34" data-note=""><span class="ct-name">자동차 경적 · 2.5D와 실제 속도</span><span class="ct-new">NEW</span></a>
-<a data-case="horn-cutaway" data-owned="1" href="#horn-cutaway" data-file="horn-cutaway" data-rev="8870752c0c3f" data-size="1200 1200" data-slides="1" data-added="2026-12-18T15:47:57+09:00" data-topic="기타 실험" data-rank="33" data-note=""><span class="ct-name">자동차 경적은 왜 계속 울릴까?</span><span class="ct-new">NEW</span></a>
-<a data-case="drone-cartoon-flight" data-owned="1" href="#drone-cartoon-flight" data-file="drone-cartoon-flight" data-rev="e7c2b8ad2fd0" data-size="1200 1200" data-slides="1" data-added="2026-12-18T14:50:05+09:00" data-topic="기타 실험" data-rank="29" data-note=""><span class="ct-name">마당을 나는 드론 · 이륙과 균형</span><span class="ct-new">NEW</span></a>
-<a data-case="drone-roll-feedback" data-owned="1" href="#drone-roll-feedback" data-file="drone-roll-feedback" data-rev="2f5e1b4aba29" data-size="1000 1480" data-slides="1" data-added="2026-12-18T14:04:53+09:00" data-topic="기타 실험" data-rank="30" data-note=""><span class="ct-name">드론 자이로 · 같은 12°, 반대 방향</span><span class="ct-new">NEW</span></a>
+<a data-case="car-depth" data-owned="1" href="#car-depth" data-file="car-depth" data-rev="e439da8a8300" data-size="1200 1200" data-slides="1" data-added="2026-12-18T20:38:13+09:00" data-topic="기타 실험" data-rank="28" data-note=""><span class="ct-name">자동차의 원리 · 엔진과 전기 모터 2.5D</span><span class="ct-new">NEW</span></a>
+<a data-case="car-traction" data-owned="1" href="#car-traction" data-file="car-traction" data-rev="2de15c25e471" data-size="1200 1200" data-slides="1" data-added="2026-12-18T18:52:45+09:00" data-topic="기타 실험" data-rank="29" data-note=""><span class="ct-name">자동차는 어떻게 앞으로 나아갈까?</span><span class="ct-new">NEW</span></a>
+<a data-case="elevator-depth" data-owned="1" href="#elevator-depth" data-file="elevator-depth" data-rev="6b6cee308d94" data-size="1200 1200" data-slides="1" data-added="2026-12-18T18:11:17+09:00" data-topic="기타 실험" data-rank="32" data-note=""><span class="ct-name">엘리베이터의 원리 · 2.5D</span><span class="ct-new">NEW</span></a>
+<a data-case="elevator-traction" data-owned="1" href="#elevator-traction" data-file="elevator-traction" data-rev="23b7c9ccd788" data-size="1200 1200" data-slides="1" data-added="2026-12-18T17:48:04+09:00" data-topic="기타 실험" data-rank="33" data-note=""><span class="ct-name">엘리베이터가 올라가면 무엇이 내려갈까?</span><span class="ct-new">NEW</span></a>
+<a data-case="horn-depth" data-owned="1" href="#horn-depth" data-file="horn-depth" data-rev="3b8d93e5f02b" data-size="1200 1200" data-slides="1" data-added="2026-12-18T16:12:23+09:00" data-topic="기타 실험" data-rank="35" data-note=""><span class="ct-name">자동차 경적 · 2.5D와 실제 속도</span><span class="ct-new">NEW</span></a>
+<a data-case="horn-cutaway" data-owned="1" href="#horn-cutaway" data-file="horn-cutaway" data-rev="8870752c0c3f" data-size="1200 1200" data-slides="1" data-added="2026-12-18T15:47:57+09:00" data-topic="기타 실험" data-rank="34" data-note=""><span class="ct-name">자동차 경적은 왜 계속 울릴까?</span><span class="ct-new">NEW</span></a>
+<a data-case="drone-cartoon-flight" data-owned="1" href="#drone-cartoon-flight" data-file="drone-cartoon-flight" data-rev="e7c2b8ad2fd0" data-size="1200 1200" data-slides="1" data-added="2026-12-18T14:50:05+09:00" data-topic="기타 실험" data-rank="30" data-note=""><span class="ct-name">마당을 나는 드론 · 이륙과 균형</span><span class="ct-new">NEW</span></a>
+<a data-case="drone-roll-feedback" data-owned="1" href="#drone-roll-feedback" data-file="drone-roll-feedback" data-rev="2f5e1b4aba29" data-size="1000 1480" data-slides="1" data-added="2026-12-18T14:04:53+09:00" data-topic="기타 실험" data-rank="31" data-note=""><span class="ct-name">드론 자이로 · 같은 12°, 반대 방향</span><span class="ct-new">NEW</span></a>
 <a data-case="drone-gyroscope-3d" data-owned="1" href="#drone-gyroscope-3d" data-file="drone-gyroscope-3d" data-rev="73c7a6c54884" data-size="1000 1470" data-slides="1" data-added="2026-12-18T13:40:51+09:00" data-topic="역학과 운동" data-rank="10" data-note="기체가 방향을 바꾸면 덮개가 열리고 주황색 센서가 보인다. 기체를 드래그해 시점을 바꿔 보자. 같은 순간에 2.5D와 3D를 번갈아 눌러도 아래의 각속도는 그대로다. 센서를 누르면 내부를 계속 볼 수 있다."><span class="ct-name">드론 속 자이로를 3D로 살펴보기</span><span class="ct-new">NEW</span></a>
 <a data-case="drone-gyroscope-25d" data-owned="1" href="#drone-gyroscope-25d" data-file="drone-gyroscope-25d" data-rev="f912af7ca8cc" data-size="1000 1470" data-slides="1" data-added="2026-12-18T12:42:06+09:00" data-topic="역학과 운동" data-rank="11" data-note="드론의 기울기를 시간에 따라 그리면 파란 곡선이 된다. 자이로는 이 각도의 순간 변화율, 즉 각속도를 잰다. 드론이 수평일 때와 회전 방향을 바꿀 때 주황색 접선의 기울기를 비교해 보자. 실제 6초의 운동을 36초로 늘려 보였다."><span class="ct-name">드론이 24° 기울었는데 왜 자이로는 0°/s일까?</span><span class="ct-new">NEW</span></a>
 <a data-case="drone-gyroscope" data-owned="1" href="#drone-gyroscope" data-file="drone-gyroscope" data-rev="8f12430d5f48" data-size="1000 1310" data-slides="1" data-added="2026-12-18T12:11:39+09:00" data-topic="역학과 운동" data-rank="12" data-note="드론이 가장 많이 기울었을 때 자이로는 어떤 값을 가리킬까? 왕복 주기를 4초에서 2초로 줄이고 두 그래프의 점선에서 값을 비교해 보자."><span class="ct-name">드론의 기울기와 자이로스코프</span><span class="ct-new">NEW</span></a>
@@ -388,15 +390,30 @@ body:has(.ct-figure.horn-side) .gbo,.horn-side #horn-menu .to-other,#horn-fast{d
   }
   const liftMenu = pane.querySelector('#lift-menu');
   const liftToggle = liftMenu.querySelector('#lift-compare');
-  const phases = [...liftMenu.querySelectorAll('#lift-phases button')];
-  const liftId = () => /\/(elevator-(?:depth|traction))\.html/.exec(frame.getAttribute('src')||'')?.[1];
-  const depth = () => liftId()==='elevator-depth';
+  // Both pairs share the comparison viewer. Each cue identifies a concept, not a time fraction.
+  const versions=liftMenu.querySelector('#lift-versions');
+  const phaseMenu=liftMenu.querySelector('#lift-phases');
+  const liftPhases=[...phaseMenu.children];
+  const carPhases=[['모터',1850,187],['기어',2191,244],['마찰력',2737,466],['주행',2931,1110]].map(([text,depth,flat])=>{
+    const b=document.createElement('button');
+    b.type='button';
+    b.textContent=text;
+    Object.assign(b.dataset,{depth,flat});
+    return b;
+  });
+  let phases=liftPhases;
+  const pairId=()=>/\/((?:elevator|car)-(?:depth|traction))\.html/.exec(frame.getAttribute('src')||'')?.[1];
+  const family=()=>pairId()?.split('-')[0];
+  const depth=()=>pairId()===family()+'-depth';
   function matchPhase(b){
     const {flat,depth:cutaway}=b.dataset;
+    for(const item of phases)item.setAttribute('aria-pressed',String(item===b));
     seek(frame,depth()?cutaway:flat);
     seek(second,depth()?flat:cutaway);
   }
-  phases.forEach(b=>b.onclick=()=>matchPhase(b));
+  phaseMenu.addEventListener('click',e=>{
+    if(phases.includes(e.target))matchPhase(e.target);
+  });
   function liftCompare(open){
     clearTimeout(task);
     pane.classList.toggle('lift-side',open);
@@ -408,14 +425,16 @@ body:has(.ct-figure.horn-side) .gbo,.horn-side #horn-menu .to-other,#horn-fast{d
     }
     pause(frame);
     phases.forEach(b=>b.disabled=true);
-    const id=depth()?'elevator-traction':'elevator-depth';
+    const id=family()+(depth()?'-traction':'-depth');
     const row=document.querySelector('.ct-list [data-case="'+id+'"]');
     const link=new URL('lessons/'+id+'.html',document.baseURI);
     link.search=new URLSearchParams({source:id+'.crim',v:row.dataset.rev,view:'figure',autoplay:'0'});
-    const flat='2D · 전체 구조',cutaway='2.5D · 내부 따라가기';
+    const car=family()==='car';
+    const flat=car?'2D · 전기차의 원리':'2D · 전체 구조';
+    const cutaway=car?'2.5D · 엔진과 전기 모터':'2.5D · 내부 따라가기';
     pane.querySelector('.horn-primary').textContent=depth()?cutaway:flat;
     pane.querySelector('#horn-companion strong').textContent=depth()?flat:cutaway;
-    second.title='엘리베이터 '+(depth()?flat:cutaway);
+    second.title=(car?'자동차 ':'엘리베이터 ')+(depth()?flat:cutaway);
     second.src=link;
     let retries=0;
     function ready(){
@@ -432,11 +451,18 @@ body:has(.ct-figure.horn-side) .gbo,.horn-side #horn-menu .to-other,#horn-fast{d
   liftToggle.onclick=()=>liftCompare(!pane.classList.contains('lift-side'));
   function identify(){
     if(pane.classList.contains('lift-side'))liftCompare(false);
-    const lift=liftId();
-    liftMenu.hidden=!lift;
-    for(const a of liftMenu.querySelectorAll('a')){
-      if(a.hash==='#'+lift)a.setAttribute('aria-current','page');
-      else a.removeAttribute('aria-current');
+    const pair=pairId();
+    liftMenu.hidden=!pair;
+    if(pair){
+      const car=family()==='car';
+      phases=car?carPhases:liftPhases;
+      phaseMenu.replaceChildren(...phases);
+      versions.setAttribute('aria-label',car?'자동차 보기':'엘리베이터 보기');
+      versions.querySelectorAll('a').forEach((a,i)=>{
+        a.href='#'+family()+(i?'-depth':'-traction');
+        if(a.hash==='#'+pair)a.setAttribute('aria-current','page');
+        else a.removeAttribute('aria-current');
+      });
     }
     compare(false);
     const id=current();
