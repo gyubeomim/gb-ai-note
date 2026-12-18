@@ -98,6 +98,24 @@ body:has(.ct-figure.horn-side) .gbo,.horn-side #horn-menu .to-other,#horn-fast{d
  .horn-side .horn-note{grid-row:4}
 }
 @media(max-width:490px){#horn-menu{font-size:14px}#horn-menu button{padding:7px 8px}#horn-menu .to-other{font-size:13px}#horn-menu strong{font-size:14px}}
+/* Two views of the same elevator. Reuse the gallery's fitted comparison player. */
+#lift-menu,#lift-phases,.lift-side #lift-versions{display:none}
+#lift-menu:not([hidden]),#lift-versions,.lift-side #lift-phases{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#lift-menu{justify-content:space-between;margin-bottom:11px;grid-column:1/-1}
+#lift-menu :is(a,button){box-sizing:border-box;font:500 14px/1.4 var(--gbn-sans);text-decoration:none;cursor:pointer;background:none;color:inherit;border:1px solid var(--gbn-edge,#dae1e3);border-radius:6px;padding:6px 10px}
+#lift-menu :is(a[aria-current],a:hover,button:hover){border-color:currentColor;color:var(--gbn-accent,#17675f)}
+#lift-menu button:disabled{opacity:.55;cursor:wait}
+.ct-grid:has(.lift-side){display:block}
+.ct-grid:has(.lift-side) .ct-picker,.lift-side .ct-note,body:has(.lift-side) .gbo{display:none}
+.ct-figure.lift-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;column-gap:16px}
+.lift-side .horn-primary,.lift-side #horn-companion{display:block;min-width:0}
+.lift-side .ct-picture{grid-area:3/1}
+.lift-side #horn-companion{grid-area:2/2/4/3}
+@media(max-width:680px){
+ .ct-figure.lift-side{display:block}
+ .lift-side #horn-companion{margin-top:14px}
+ #lift-menu :is(a,button){padding:6px 7px}
+}
 </style>
 <meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="assets/note.css"><script defer src="assets/note.js?v=20deb7dcb495"></script>
@@ -126,6 +144,15 @@ body:has(.ct-figure.horn-side) .gbo,.horn-side #horn-menu .to-other,#horn-fast{d
 <select aria-label="실험 선택" class="ct-mobile"></select>
 <div class="ct-grid">
 <div class="ct-figure">
+<div id="lift-menu" hidden>
+<nav id="lift-versions" aria-label="엘리베이터 보기"><a href="#elevator-traction">2D</a><a href="#elevator-depth">2.5D</a></nav>
+<div id="lift-phases" role="group" aria-label="같은 장면에서 두 영상 멈추기">
+<button type="button" data-depth="316" data-flat="270">교차</button>
+<button type="button" data-depth="655" data-flat="585">마찰</button>
+<button type="button" data-depth="958" data-flat="858">균형추</button>
+</div>
+<button type="button" id="lift-compare" aria-expanded="false" aria-controls="horn-companion">나란히 보기</button>
+</div>
 <div id="horn-menu"><strong>자동차 경적</strong><a class="to-other" href="#horn-cutaway">2D 보기</a><button type="button" id="horn-fast" disabled>1× 바로 보기</button><button type="button" id="horn-compare" aria-expanded="false" aria-controls="horn-controls horn-companion horn-old">세 버전 비교</button></div>
 <div id="horn-controls">
 <div id="horn-views" role="group" aria-label="비교할 경적 선택">
@@ -166,9 +193,10 @@ body:has(.ct-figure.horn-side) .gbo,.horn-side #horn-menu .to-other,#horn-fast{d
 <nav aria-label="실험 목록" class="ct-list">
 <!-- crimate-catalog -->
 <div class="ct-category">2026.12.18</div>
-<a data-case="elevator-traction" data-owned="1" href="#elevator-traction" data-file="elevator-traction" data-rev="c79d5f33ecd5" data-size="1200 1200" data-slides="1" data-added="2026-12-18T17:48:04+09:00" data-topic="기타 실험" data-rank="30" data-note=""><span class="ct-name">엘리베이터가 올라가면 무엇이 내려갈까?</span><span class="ct-new">NEW</span></a>
-<a data-case="horn-depth" data-owned="1" href="#horn-depth" data-file="horn-depth" data-rev="07fcd2625c68" data-size="1200 1200" data-slides="1" data-added="2026-12-18T16:12:23+09:00" data-topic="기타 실험" data-rank="32" data-note=""><span class="ct-name">자동차 경적 · 2.5D와 실제 속도</span><span class="ct-new">NEW</span></a>
-<a data-case="horn-cutaway" data-owned="1" href="#horn-cutaway" data-file="horn-cutaway" data-rev="12fc2a7e6ac4" data-size="1200 1200" data-slides="1" data-added="2026-12-18T15:47:57+09:00" data-topic="기타 실험" data-rank="31" data-note=""><span class="ct-name">자동차 경적은 왜 계속 울릴까?</span><span class="ct-new">NEW</span></a>
+<a data-case="elevator-depth" data-owned="1" href="#elevator-depth" data-file="elevator-depth" data-rev="7266244b7cba" data-size="1200 1200" data-slides="1" data-added="2026-12-18T18:11:17+09:00" data-topic="기타 실험" data-rank="30" data-note=""><span class="ct-name">엘리베이터의 원리 · 2.5D</span><span class="ct-new">NEW</span></a>
+<a data-case="elevator-traction" data-owned="1" href="#elevator-traction" data-file="elevator-traction" data-rev="c79d5f33ecd5" data-size="1200 1200" data-slides="1" data-added="2026-12-18T17:48:04+09:00" data-topic="기타 실험" data-rank="31" data-note=""><span class="ct-name">엘리베이터가 올라가면 무엇이 내려갈까?</span><span class="ct-new">NEW</span></a>
+<a data-case="horn-depth" data-owned="1" href="#horn-depth" data-file="horn-depth" data-rev="07fcd2625c68" data-size="1200 1200" data-slides="1" data-added="2026-12-18T16:12:23+09:00" data-topic="기타 실험" data-rank="33" data-note=""><span class="ct-name">자동차 경적 · 2.5D와 실제 속도</span><span class="ct-new">NEW</span></a>
+<a data-case="horn-cutaway" data-owned="1" href="#horn-cutaway" data-file="horn-cutaway" data-rev="12fc2a7e6ac4" data-size="1200 1200" data-slides="1" data-added="2026-12-18T15:47:57+09:00" data-topic="기타 실험" data-rank="32" data-note=""><span class="ct-name">자동차 경적은 왜 계속 울릴까?</span><span class="ct-new">NEW</span></a>
 <a data-case="drone-cartoon-flight" data-owned="1" href="#drone-cartoon-flight" data-file="drone-cartoon-flight" data-rev="5b4b38de15db" data-size="1200 1200" data-slides="1" data-added="2026-12-18T14:50:05+09:00" data-topic="기타 실험" data-rank="28" data-note=""><span class="ct-name">마당을 나는 드론 · 이륙과 균형</span><span class="ct-new">NEW</span></a>
 <a data-case="drone-roll-feedback" data-owned="1" href="#drone-roll-feedback" data-file="drone-roll-feedback" data-rev="2f5e1b4aba29" data-size="1000 1480" data-slides="1" data-added="2026-12-18T14:04:53+09:00" data-topic="기타 실험" data-rank="29" data-note=""><span class="ct-name">드론 자이로 · 같은 12°, 반대 방향</span><span class="ct-new">NEW</span></a>
 <a data-case="drone-gyroscope-3d" data-owned="1" href="#drone-gyroscope-3d" data-file="drone-gyroscope-3d" data-rev="73c7a6c54884" data-size="1000 1470" data-slides="1" data-added="2026-12-18T13:40:51+09:00" data-topic="역학과 운동" data-rank="10" data-note="기체가 방향을 바꾸면 덮개가 열리고 주황색 센서가 보인다. 기체를 드래그해 시점을 바꿔 보자. 같은 순간에 2.5D와 3D를 번갈아 눌러도 아래의 각속도는 그대로다. 센서를 누르면 내부를 계속 볼 수 있다."><span class="ct-name">드론 속 자이로를 3D로 살펴보기</span><span class="ct-new">NEW</span></a>
@@ -357,7 +385,58 @@ body:has(.ct-figure.horn-side) .gbo,.horn-side #horn-menu .to-other,#horn-fast{d
     };
     ready();
   }
+  const liftMenu = pane.querySelector('#lift-menu');
+  const liftToggle = liftMenu.querySelector('#lift-compare');
+  const phases = [...liftMenu.querySelectorAll('#lift-phases button')];
+  const liftId = () => /\/(elevator-(?:depth|traction))\.html/.exec(frame.getAttribute('src')||'')?.[1];
+  const depth = () => liftId()==='elevator-depth';
+  function matchPhase(b){
+    const {flat,depth:cutaway}=b.dataset;
+    seek(frame,depth()?cutaway:flat);
+    seek(second,depth()?flat:cutaway);
+  }
+  phases.forEach(b=>b.onclick=()=>matchPhase(b));
+  function liftCompare(open){
+    clearTimeout(task);
+    pane.classList.toggle('lift-side',open);
+    liftToggle.setAttribute('aria-expanded',String(open));
+    liftToggle.textContent=open?'비교 닫기':'나란히 보기';
+    if(!open){
+      second.removeAttribute('src');
+      return;
+    }
+    pause(frame);
+    phases.forEach(b=>b.disabled=true);
+    const id=depth()?'elevator-traction':'elevator-depth';
+    const row=document.querySelector('.ct-list [data-case="'+id+'"]');
+    const link=new URL('lessons/'+id+'.html',document.baseURI);
+    link.search=new URLSearchParams({source:id+'.crim',v:row.dataset.rev,view:'figure',autoplay:'0'});
+    const flat='2D · 전체 구조',cutaway='2.5D · 내부 따라가기';
+    pane.querySelector('.horn-primary').textContent=depth()?cutaway:flat;
+    pane.querySelector('#horn-companion strong').textContent=depth()?flat:cutaway;
+    second.title='엘리베이터 '+(depth()?flat:cutaway);
+    second.src=link;
+    let retries=0;
+    function ready(){
+      if(!pane.classList.contains('lift-side'))return;
+      if(!Number(bar(frame)?.max) || !Number(bar(second)?.max)){
+        if(++retries<=200)task=setTimeout(ready,100);
+        return;
+      }
+      phases.forEach(b=>b.disabled=false);
+      matchPhase(phases[0]);
+    }
+    ready();
+  }
+  liftToggle.onclick=()=>liftCompare(!pane.classList.contains('lift-side'));
   function identify(){
+    if(pane.classList.contains('lift-side'))liftCompare(false);
+    const lift=liftId();
+    liftMenu.hidden=!lift;
+    for(const a of liftMenu.querySelectorAll('a')){
+      if(a.hash==='#'+lift)a.setAttribute('aria-current','page');
+      else a.removeAttribute('aria-current');
+    }
     compare(false);
     const id=current();
     if(!id)return;
