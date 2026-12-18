@@ -109,9 +109,9 @@
     const words = text.split(/\s+/).filter(Boolean);
     const matches = [];
     for (const n of entries) {
-      if (author !== 'all' && normalize(n.author) !== author) continue;
+      if (author !== 'all' && normalize(n.author) !== author && !(n.contributors || []).some(c => normalize(c.name) === author)) continue;
       const title = normalize(n.title);
-      const other = normalize([n.desc, n.author, ...(n.tags || [])].join(' '));
+      const other = normalize([n.desc, n.author, ...(n.contributors || []).map(c => c.name), ...(n.tags || [])].join(' '));
       const body = bodies.get(n.id) || '';
       if (!words.every(w => title.includes(w) || other.includes(w) || body.includes(w))) continue;
       const score = text ? (title === text ? 100 : title.startsWith(text) ? 50 : title.includes(text) ? 20 : 0)
@@ -127,7 +127,7 @@
       return '<li><a class="card" href="' + esc(versioned(n.file || n.id + '.html', n.updated)) + '">' +
         (n.thumb ? '<img class="thumb" src="' + esc(versioned(n.thumb, n.updated)) + '" alt="" loading="lazy">' : '') +
         '<span class="body"><span class="t">' + esc(n.title) + '</span><span class="d">' + esc(n.desc) + '</span>' +
-        '<span class="m"><span class="gbn-badge"' + (n.badge ? ' style="background:' + esc(n.badge) + '"' : '') + '>' + esc(n.author) + '</span>' + ((n.tags || []).indexOf('crimate') >= 0 ? '<span class="gbn-badge crimate">Crimate</span>' : '') +
+        '<span class="m"><span class="gbn-badge"' + (n.badge ? ' style="background:' + esc(n.badge) + '"' : '') + '>' + esc(n.author) + '</span>' + (n.contributors || []).map(c => '<span class="gbn-badge"' + (c.badge ? ' style="background:' + esc(c.badge) + '"' : '') + '>' + esc(c.name) + '</span>').join('') + ((n.tags || []).indexOf('crimate') >= 0 ? '<span class="gbn-badge crimate">Crimate</span>' : '') +
         '<span class="chip u"><span class="k">Updated</span><time datetime="' + esc(n.updated) + '">' +
         esc(String(n.updated).slice(0, 16).replace('T', ' ').replace(/-/g, '.')) + '</time>' + (a ? '<span class="ago">' + a + '</span>' : '') + '</span>' +
         '<span class="chip"><span class="k">Created</span><time datetime="' + esc(n.created) + '">' + esc(String(n.created).replace(/-/g, '.')) + '</time></span></span>' +

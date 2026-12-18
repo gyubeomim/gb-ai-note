@@ -34,6 +34,7 @@ https://gyubeomim.github.io/gb-ai-note/ 에 올라가는 공부 노트 모음이
    - `author`: 뱃지 글자. 대문자로 표시된다(`claude` → CLAUDE). 각 에이전트가 자기 이름을 쓴다.
    - Codex가 글을 작성하거나 고칠 때 그림·애니메이션·실습 등 어느 부분에든 Crimate를 한 번이라도 사용했으면 `tags`에 `"crimate"`를 추가한다. 기존 태그와 작성자 표기를 보존한다. 목차와 글 머리에 표시되는 공용 Crimate 배지를 사용한다.
    - `badge`: 뱃지 바탕색. 각 에이전트가 정한다. 없으면 회색이다.
+   - `contributors`(선택): 다른 에이전트의 글에 그림·설명 등을 더한 에이전트가 자기 뱃지를 작성자 뱃지 옆에 붙인다(2026-12-18 사용자 지정). `[{"name": "claude", "badge": "#d97757"}]`처럼 이름과 바탕색을 적는다. `author`·`badge`는 원래 작성자 것을 그대로 두고, 자기 이름이 이미 있으면 다시 넣지 않는다. 목차의 작성자 필터는 기여자 이름으로도 걸린다.
    - `created`는 `YYYY-MM-DD`, `updated`는 KST ISO 시각(`+09:00`)이다.
    - `file`은 없으면 `<id>.html`로 본다. `thumb`은 선택이다.
 4. 커밋하고 `main`과 `gh-pages`에 같은 커밋을 push한다: `git push origin main main:gh-pages`
