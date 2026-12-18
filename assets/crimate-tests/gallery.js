@@ -8,7 +8,7 @@ const caption=root.querySelector('.ct-note');
 const tools=root.querySelector('.ct-tools');
 const [open,source]=tools.querySelectorAll('a');
 const counter=root.querySelector('output');
-const search=root.querySelector('input');
+const search=root.querySelector('.ct-picker input[type=search]');
 const title=root.querySelector('#experiments');
 const cases=new Map(lessons.map(a=>[a.dataset.case,a]));
 const order=root.querySelector('.ct-order');
