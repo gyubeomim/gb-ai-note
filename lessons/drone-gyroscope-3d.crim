@@ -1,0 +1,158 @@
+crim 0.1
+deck "드론의 자이로를 3D로 살펴보기" {
+  interaction {
+    experience single
+    state number frequency 0.25 range 0.1 0.5 end
+    state number section 1 range 0 2 end
+    state bool inspecting false end
+    state number azimuth 0 range -180 180 end
+    state number elevation 20 range -20 80 end
+    bind flight-view motionInput choose state section { case "2" 2 fallback 0 }
+    bind flight-view motionX choose state inspecting { case "true" state azimuth fallback false }
+    bind flight-view motionY choose state inspecting { case "true" state elevation fallback false }
+    bind orbit enabled choose state section { case "0" false fallback true }
+    control pad orbit object flight-view label "기체를 좌우로 돌리고 위아래로 살펴보기" end
+    on orbiting control orbit change {
+      set inspecting true
+      set azimuth subtract multiply 360 event-x 180
+      set elevation subtract multiply 100 event-y 20
+      experiment hold
+    }
+    bind angle motionInput state frequency
+    bind section-target motionInput state section
+    bind auto-target fill choose state section { case "1" "#e8edf2" fallback "#ffffff" }
+    bind front-target fill choose state section { case "0" "#e8edf2" fallback "#ffffff" }
+    bind section-target fill choose state section { case "2" "#e8edf2" fallback "#ffffff" }
+    control button auto object auto-target label "3D" end
+    on show-auto control auto click { set section 1 set inspecting false }
+    control button frontal object front-target label "기존 2.5D 보기" end
+    on show-front control frontal click { set section 0 set inspecting false }
+    control button sectional object section-target label "3D 센서 확대" end
+    on show-section control sectional click { set section 2 set inspecting false }
+    bind selection x choose state frequency { case "0.5" 531 case "0.25" 635 fallback 739 }
+    control button fast object fast-target label "주기 2초" end
+    on fast-run control fast click { set frequency 0.5 set inspecting false experiment enter 0 }
+    control button normal object normal-target label "주기 4초" end
+    on normal-run control normal click { set frequency 0.25 set inspecting false experiment enter 0 }
+    control button slow object slow-target label "주기 6초" end
+    on slow-run control slow click { set frequency 0.16666666666666666 set inspecting false experiment enter 0 }
+    control button again object reset-target label "설명 복귀" end
+    on reset control again click { set frequency 0.25 set section 1 set inspecting false experiment resume }
+  }
+  slide main "드론의 롤 각도와 각속도" {
+    direction size 1000 1470 {
+      event start "출발" pivot 0 contact 0 release 1 speed 1
+      event peak "첫 반전" motion roll crossing velocity 0
+      event trough "둘째 반전" motion roll crossing velocity 0 occurrence 2
+      event return-right "셋째 반전" motion roll crossing velocity 0 occurrence 3
+      step ask question title on start offset 0 text "드론 안의 자이로는 무엇을 잴까?"
+      step predict prediction insight on start offset 0 text "드론의 오른쪽 날개가 내려갈 때 두 값을 보자."
+      step observe measurement insight on peak offset 0 text "24°에서 방향이 바뀐다. 센서가 읽는 각속도는 0이다."
+      step center measurement insight on peak offset 120 text "수평을 지날 때 기울기는 0°지만 회전은 가장 빠르다."
+      step left measurement insight on trough offset 0 text "−24°에서도 각속도는 0이다. 주황색 접선을 보자."
+      step slope conclusion insight on trough offset 120 text "자이로가 재는 각속도는 이 접선의 기울기다."
+      step explain conclusion insight on return-right offset 0 text "접선이 수평인 순간, 기울기의 변화율은 0이다."
+      cue inspect view flight-view on peak offset 0 duration 121 ease smooth every 1 in-place ramp 36 return 36
+      cue inside view craft-sensor on peak offset 0 duration 121 ease smooth scope craft iris flat-sensor every 1 zoom 1.28 in-place viewport 1 0.4 ramp 27 return 27 parallax 14 -23 cutaway 0.6 text "자이로 센서" portrait 0.78 0.175
+      cue rate-mark highlight gyro-value on peak offset 0 duration 121 ease smooth every 1 mark underline ramp 12
+      cue contact-mark highlight angle-tip on peak offset 0 duration 121 ease smooth every 1 mark ring ramp 12
+    }
+    scene {
+      canvas #ffffff size 1000 1470
+      palette "alida-style" "alida-style" {
+        paper-source #ffffff
+        paper #ffffff
+        ink #161e29
+        guide #c5cdd7
+        outline #526172
+        frame #245c9f
+        result #ba4919
+      }
+      text name title at 40 18 size 920 88 { stroke transparent 0 solid content "드론 안의 자이로는 무엇을 잴까?" font "Pretendard" 56 #161e29 center font-weight 700 valign middle text-padding 0 }
+      text name insight at 20 115 size 960 64 { stroke transparent 0 solid content "드론의 오른쪽 날개가 내려갈 때 두 값을 보자." font "Pretendard" 39 #161e29 center font-weight 400 valign middle text-padding 0 }
+      draw name datum at 45 470 size 910 1 { fill transparent stroke #a6b4c4 2.2 solid stroke-dash 11 10 points 0 0, 1 0 }
+      draw name bank at 411.33 669.15 size 177.34 18.85 { group scaleplate fill transparent stroke #c5cdd7 2.8 solid points 0.00000 0.00000, 0.03953 0.15809, 0.07956 0.30239, 0.12011 0.43395, 0.16116 0.55225, 0.20261 0.65623, 0.24445 0.74748, 0.28651 0.82440, 0.32892 0.88753, 0.37149 0.93687, 0.41423 0.97188, 0.45709 0.99310, 0.50000 1.00000, 0.54291 0.99310, 0.58577 0.97188, 0.62851 0.93687, 0.67108 0.88753, 0.71349 0.82440, 0.75555 0.74748, 0.79739 0.65623, 0.83884 0.55225, 0.87989 0.43395, 0.92044 0.30239, 0.96047 0.15809, 1.00000 0.00000 }
+      draw name notch0 at 406.04 670.98 size 4.48 10.05 { group scaleplate fill transparent stroke #7e8e9e 3 solid points 1.00000 0.00000, 0.00000 1.00000 }
+      draw name notch1 at 430.47 679.23 size 1.55 4.76 { group scaleplate fill transparent stroke #7e8e9e 1.6 solid points 1.00000 0.00000, 0.00000 1.00000 }
+      draw name notch2 at 453.22 685.19 size 1.04 4.89 { group scaleplate fill transparent stroke #7e8e9e 1.6 solid points 1.00000 0.00000, 0.00000 1.00000 }
+      draw name notch3 at 476.48 688.79 size 1.00 4.98 { group scaleplate fill transparent stroke #7e8e9e 1.6 solid points 0.52000 0.00000, 0.00000 1.00000 }
+      draw name notch4 at 500.0 690.0 size 1.00 11.00 { group scaleplate fill transparent stroke #7e8e9e 3 solid points 0.00000 0.00000, 0.00000 1.00000 }
+      draw name notch5 at 523.0 688.79 size 1.00 4.98 { group scaleplate fill transparent stroke #7e8e9e 1.6 solid points 0.00000 0.00000, 0.52000 1.00000 }
+      draw name notch6 at 545.74 685.19 size 1.04 4.89 { group scaleplate fill transparent stroke #7e8e9e 1.6 solid points 0.00000 0.00000, 1.00000 1.00000 }
+      draw name notch7 at 567.98 679.23 size 1.55 4.76 { group scaleplate fill transparent stroke #7e8e9e 1.6 solid points 0.00000 0.00000, 1.00000 1.00000 }
+      draw name notch8 at 589.48 670.98 size 4.48 10.05 { group scaleplate fill transparent stroke #7e8e9e 3 solid points 0.00000 0.00000, 1.00000 1.00000 }
+      instance name flat of quadrotor at 50 290 { width 900 height 360 projection "airframe" shell #d6e0e9 accent #245c9f rotorHz 0.85 seconds 36 index "on" }
+      instance name craft of quadrotor at 220 260 { width 560 height 420 projection "flight-deck" shell #c7d3de accent #245c9f chip #c5511c }
+      instance name flight of world-view at 0 177 { width 1000 height 588 model "quadrotor" label "자이로 센서" yaw -6 pitch 15 sweep 39 distance 10.8 heightAboveGround 2.18 closeYaw -16 closePitch 57 closeDistance 4.55 turns 19 }
+      text name angle-label at 47 800 size 423 58 { stroke transparent 0 solid content "기울기" font "Pretendard" 39 #245c9f center font-weight 500 valign middle text-padding 0 }
+      text name angle at 47 866 size 423 84 { stroke transparent 0 solid content "0.0°" font "Pretendard" 68 #245c9f center font-weight 600 valign middle text-padding 0 }
+      text name rate-label at 530 800 size 423 58 { stroke transparent 0 solid content "자이로 각속도" font "Pretendard" 39 #ba4919 center font-weight 500 valign middle text-padding 0 }
+      text name gyro-value at 530 866 size 423 84 { stroke transparent 0 solid content "37.7 °/s" font "Pretendard" 68 #ba4919 center font-weight 600 valign middle text-padding 0 }
+      draw name separator at 500 817 size 1 123 { fill transparent stroke #d8dfe6 2 solid points 0 0, 0 1 }
+      draw name tick0 at 156 1017 size 1 222 { fill transparent stroke #dae0e6 1.7 solid stroke-dash 6 9 points 0 0, 0 1 }
+      text name t0 at 109 1256 size 94 54 { stroke transparent 0 solid content "0" font "Pretendard" 36 #526172 center font-weight 400 valign middle text-padding 0 }
+      draw name tick1 at 282 1017 size 1 222 { fill transparent stroke #dae0e6 1.7 solid stroke-dash 6 9 points 0 0, 0 1 }
+      text name t1 at 235 1256 size 94 54 { stroke transparent 0 solid content "1" font "Pretendard" 36 #526172 center font-weight 400 valign middle text-padding 0 }
+      draw name tick2 at 408 1017 size 1 222 { fill transparent stroke #dae0e6 1.7 solid stroke-dash 6 9 points 0 0, 0 1 }
+      text name t2 at 361 1256 size 94 54 { stroke transparent 0 solid content "2" font "Pretendard" 36 #526172 center font-weight 400 valign middle text-padding 0 }
+      draw name tick3 at 534 1017 size 1 222 { fill transparent stroke #dae0e6 1.7 solid stroke-dash 6 9 points 0 0, 0 1 }
+      text name t3 at 487 1256 size 94 54 { stroke transparent 0 solid content "3" font "Pretendard" 36 #526172 center font-weight 400 valign middle text-padding 0 }
+      draw name tick4 at 660 1017 size 1 222 { fill transparent stroke #dae0e6 1.7 solid stroke-dash 6 9 points 0 0, 0 1 }
+      text name t4 at 613 1256 size 94 54 { stroke transparent 0 solid content "4" font "Pretendard" 36 #526172 center font-weight 400 valign middle text-padding 0 }
+      draw name tick5 at 786 1017 size 1 222 { fill transparent stroke #dae0e6 1.7 solid stroke-dash 6 9 points 0 0, 0 1 }
+      text name t5 at 739 1256 size 94 54 { stroke transparent 0 solid content "5" font "Pretendard" 36 #526172 center font-weight 400 valign middle text-padding 0 }
+      draw name tick6 at 912 1017 size 1 222 { fill transparent stroke #dae0e6 1.7 solid stroke-dash 6 9 points 0 0, 0 1 }
+      text name t6 at 865 1256 size 94 54 { stroke transparent 0 solid content "6초" font "Pretendard" 36 #526172 center font-weight 400 valign middle text-padding 0 }
+      text name y0 at 0 1005 size 108 54 { stroke transparent 0 solid content "24°" font "Pretendard" 36 #526172 right font-weight 400 valign middle text-padding 0 }
+      text name y1 at 0 1101 size 108 54 { stroke transparent 0 solid content "0°" font "Pretendard" 36 #526172 right font-weight 400 valign middle text-padding 0 }
+      text name y2 at 0 1197 size 108 54 { stroke transparent 0 solid content "−24°" font "Pretendard" 36 #526172 right font-weight 400 valign middle text-padding 0 }
+      draw name baseline at 156 1128 size 756 1 { fill transparent stroke #a5b1bf 2 solid points 0 0, 1 0 }
+      draw name position-trace at 156 1128 size 1 1 { fill transparent stroke #245c9f 6 solid points 0 0, 1 1 }
+      draw name slope at 84 1128 size 144 1 { fill transparent stroke #ba4919 6.5 solid points 0 0, 1 0 }
+      ellipse name angle-tip at 145 1117 size 22 22 { fill #245c9f stroke #ffffff 3 solid }
+      draw name bottom at 40 1340 size 920 1 { fill transparent stroke #dae0e6 2 solid points 0 0, 1 0 }
+      rect name auto-target at 38 1362 size 119 84 { fill #e8edf2 stroke transparent 0 solid radius 10 }
+      text name auto-text at 38 1362 size 119 84 { stroke transparent 0 solid content "3D" font "Pretendard" 36 #161e29 center font-weight 500 valign middle text-padding 0 }
+      rect name front-target at 165 1362 size 119 84 { fill #ffffff stroke transparent 0 solid radius 10 }
+      text name front-text at 165 1362 size 119 84 { stroke transparent 0 solid content "2.5D" font "Pretendard" 36 #161e29 center font-weight 500 valign middle text-padding 0 }
+      rect name section-target at 292 1362 size 119 84 { fill #ffffff stroke transparent 0 solid radius 10 }
+      text name section-text at 292 1362 size 119 84 { stroke transparent 0 solid content "센서" font "Pretendard" 36 #161e29 center font-weight 500 valign middle text-padding 0 }
+      rect name fast-target at 516 1362 size 98 84 { fill #ffffff stroke transparent 0 solid radius 10 }
+      text name fast-text at 516 1362 size 98 84 { stroke transparent 0 solid content "2초" font "Pretendard" 36 #161e29 center font-weight 500 valign middle text-padding 0 }
+      rect name normal-target at 620 1362 size 98 84 { fill #ffffff stroke transparent 0 solid radius 10 }
+      text name normal-text at 620 1362 size 98 84 { stroke transparent 0 solid content "4초" font "Pretendard" 36 #161e29 center font-weight 500 valign middle text-padding 0 }
+      rect name slow-target at 724 1362 size 98 84 { fill #ffffff stroke transparent 0 solid radius 10 }
+      text name slow-text at 724 1362 size 98 84 { stroke transparent 0 solid content "6초" font "Pretendard" 36 #161e29 center font-weight 500 valign middle text-padding 0 }
+      rect name reset-target at 842 1362 size 129 84 { fill #ffffff stroke transparent 0 solid radius 10 }
+      text name reset-text at 842 1362 size 129 84 { stroke transparent 0 solid content "초기화" font "Pretendard" 36 #245c9f center font-weight 500 valign middle text-padding 0 }
+      text name period at 431 1362 size 88 84 { stroke transparent 0 solid content "주기" font "Pretendard" 36 #526172 center font-weight 400 valign middle text-padding 0 }
+      draw name selection at 635 1441 size 68 1 { fill transparent stroke #161e29 4 solid points 0 0, 1 0 }
+    }
+    animate {
+      @fps 30 @range 0f 1080f
+      motion projection from 0f to 1080f {
+        parameter 1 input section-target
+        follow flight.alpha value
+        follow craft.alpha value scale -1 offset 1
+        follow flat.alpha value scale -1 offset 1
+        follow datum.opacity value scale -1 offset 1
+        follow scaleplate.alpha value scale -1 offset 1
+      }
+      motion roll from 0f to 1080f {
+        harmonic frequency-hz 0.25 amplitude 24 span 6 hold 4 slope-scale -0.031746031746031744 input angle
+        drive craft value
+        drive flat value
+        drive flight value
+        follow flight-pose.strokeProgress time scale 0.16666666666666666
+        readout angle value digits 1 suffix "°"
+        readout gyro-value velocity digits 1 suffix " °/s"
+        trace position-trace time value scale 126 -4 offset 156 1128
+        follow slope.x time scale 126 offset 84
+        follow slope.y value scale -4 offset 1127.5
+        follow slope.rotation tangent
+        follow angle-tip.x time scale 126 offset 145
+        follow angle-tip.y value scale -4 offset 1117
+      }
+    }
+  }
+}
