@@ -1,0 +1,49 @@
+crim 0.1
+# 3.2절 3) Gravity refinement (2026-12-18, .crim 원본).
+# 중력의 크기 ‖g‖ = 9.81 은 알고 있으므로 중력 벡터는 반지름 ‖g‖ 인 구 위에 있다(자유도 2).
+# 1차 추정값(회색)을 구 위로 정규화하고(연파랑), 접평면의 basis b1, b2 방향 섭동 w1, w2 (살구)만 최적화한다.
+deck "Gravity refinement on the tangent plane" {
+  slide figure "Gravity refinement on the tangent plane" {
+    scene {
+      canvas #ffffff size 800 360
+      @calc {
+        C = (210, 138)
+        R = 118
+        u = unit((0.16, 1))
+        S0 = C + R * u
+        G0 = C + 1.5 * R * u
+        b1 = perp(u) * -1
+        b2 = unit((-0.84, -0.40))
+        circle name sph center C radius R { fill #f6f8fb stroke #3b4a66 1.6 solid }
+        ellipse name eq center C size (2 * R, 0.52 * R) { fill transparent stroke #3b4a66 1 solid stroke-dash 4 3 }
+        polygon name tp points [S0 - 128 * b1 - 58 * b2, S0 + 128 * b1 - 58 * b2, S0 + 128 * b1 + 58 * b2, S0 - 128 * b1 + 58 * b2] { fill #d4e0cc fill-opacity 0.7 stroke #6f905c 1.2 solid }
+        arrow name ginit from S0 to G0 { stroke #8c8c8c 1.6 solid stroke-dash 5 3 head arrow }
+        arrow name gnorm from C to S0 { stroke #1f6fd1 2.4 solid head arrow }
+        S1 = S0 + 84 * b1 - 34 * b2
+        arrow name gref from C to S1 { stroke #2e9a4a 1.5 solid stroke-dash 2 3 head arrow }
+        arrow name ab1 from S0 to S0 - 78 * b1 { stroke #0c0c0c 1.3 solid head arrow }
+        arrow name ab2 from S0 to S0 + 50 * b2 { stroke #0c0c0c 1.3 solid head arrow }
+        arrow name pert from S0 to S1 { stroke #c55a11 2.6 solid head arrow }
+        circle name cdot center C radius 4 { fill #0c0c0c stroke transparent 0 solid }
+        circle name sdot center S0 radius 3.5 { fill #1f6fd1 stroke #ffffff 1 solid }
+        rect name eqbox at (432, 196) size (352, 84) { fill #ffffff stroke #2f528f 1.5 solid }
+      }
+      text name cl at 150 124 size 52 24 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\{c_0\\}\\)" font "Pretendard" 17 #0c0c0c center valign middle math auto }
+      text name rl at 6 8 size 130 24 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\|\\mathbf g\\| = 9.81\\)" font "Pretendard" 16 #3b4a66 center valign middle math auto }
+      text name gi at 238 318 size 40 26 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\hat{\\mathbf g}^{c_0}\\)" font "Pretendard" 17 #7f7f7f center valign middle math auto }
+      text name gi2 at 280 320 size 150 22 { stroke transparent 0 solid fill transparent text-padding 0 content "(initial estimate)" font "Georgia, Times New Roman, serif" 15 #7f7f7f left valign middle }
+      text name b1l at 118 262 size 34 24 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf b_1\\)" font "Pretendard" 16 #0c0c0c center valign middle math auto }
+      text name b2l at 172 214 size 34 24 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf b_2\\)" font "Pretendard" 16 #0c0c0c center valign middle math auto }
+      text name pl at 300 288 size 110 26 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\bbox[#fadecb,2px]{w_1\\mathbf b_1 + w_2\\mathbf b_2}\\)" font "Pretendard" 15 #0c0c0c center valign middle math auto }
+      text name tl at 20 300 size 130 22 { stroke transparent 0 solid fill transparent text-padding 0 content "tangent plane" font "Georgia, Times New Roman, serif" 16 #6f905c left valign middle }
+      text name e1 at 438 200 size 340 76 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf g^{c_0} = \\bbox[#d0dcf0,2px]{\\|\\mathbf g\\| \\dfrac{\\hat{\\mathbf g}^{c_0}}{\\|\\hat{\\mathbf g}^{c_0}\\|}} + \\bbox[#fadecb,2px]{\\begin{bmatrix}\\mathbf b_1 & \\mathbf b_2\\end{bmatrix}\\begin{bmatrix} w_1 \\\\ w_2 \\end{bmatrix}}\\)" font "Pretendard" 17 #0c0c0c center valign middle math auto }
+      text name n1 at 432 60 size 352 26 { stroke transparent 0 solid fill transparent text-padding 0 content "known magnitude  →  2 DoF" font "Georgia, Times New Roman, serif" 19 #0c0c0c center valign middle }
+      text name n2 at 432 96 size 352 24 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\text{optimize only } (w_1, w_2), \\text{ then re-normalize}\\)" font "Pretendard" 16 #3b3838 center valign middle math auto }
+      text name n3 at 432 296 size 352 24 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf b_1 \\perp \\mathbf b_2 \\perp \\hat{\\mathbf g}^{c_0}\\)" font "Pretendard" 16 #3b3838 center valign middle math auto }
+    }
+    animate {
+      @fps 30
+      @range 0f 30f
+    }
+  }
+}

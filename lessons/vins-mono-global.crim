@@ -1,0 +1,60 @@
+crim 0.1
+# 6절 VINS-Fusion의 global PGO (2026-12-18, .crim 원본).
+# 노드(연파랑)는 전역 좌표계 {G}에서 본 포즈 T^G_i. 이웃한 노드 사이의 엣지(연초록)는 VIO가 지역 좌표계 {L}에서 구한 상대 포즈, 살구 엣지는 GPS 위치 제약.
+# 회색 점선은 {L}에서 추정한 VIO 궤적으로 {G}와 T^G_L 만큼 어긋나 있다.
+deck "Fusing local VIO poses with GPS in the global frame" {
+  slide figure "Fusing local VIO poses with GPS in the global frame" {
+    scene {
+      canvas #ffffff size 800 384
+      @calc {
+        N = [(250, 262), (350, 214), (452, 196), (552, 214), (640, 268)]
+        GP = [(238, 300), (346, 250), (462, 160), (566, 180), (672, 250)]
+        # {L}에서 본 VIO 궤적(같은 모양이 회전·이동된 것)
+        LO = (128, 150)
+        V = [LO + (70, -4) + rotate(N[i] - N[0], radians(-24)) * 0.55 for i in range(5)]
+        polyline name vio points V { fill transparent stroke #8c8c8c 1.4 solid stroke-dash 5 4 }
+        for i, v in enumerate(V) {
+          circle name vn[i] center v radius 5 { fill #ffffff stroke #8c8c8c 1.4 solid }
+        }
+        for i in range(4) {
+          line name ed[i] from N[i] to N[i + 1] { stroke #7f7f7f 1.4 solid }
+          rect name rel[i] center lerp(N[i], N[i + 1], 0.5) size (16, 16) { fill #d4e0cc stroke #6f905c 1.4 solid }
+        }
+        for i, g in enumerate(GP) {
+          line name gl[i] from N[i] to g { stroke #7f7f7f 1.2 solid }
+          rect name gf[i] center lerp(N[i], g, 0.5) size (12, 12) { fill #fadecb stroke #c55a11 1.3 solid }
+          circle name gu[i] center g radius 15 { fill #fadecb fill-opacity 0.45 stroke #c55a11 1 solid stroke-dash 3 3 }
+          circle name gd[i] center g radius 4 { fill #c55a11 stroke #ffffff 1 solid }
+        }
+        for i, n in enumerate(N) {
+          circle name nd[i] center n radius 13 { fill #d0dcf0 stroke #2f528f 1.5 solid }
+        }
+        # 좌표계 {G} (ENU), {L}
+        GO = (70, 330)
+        arrow name gx from GO to GO + (62, 0) { stroke #ff0000 2 solid head arrow }
+        arrow name gy from GO to GO + (0, -62) { stroke #00b050 2 solid head arrow }
+        arrow name lx from LO to LO + rotate((54, 0), radians(-24)) { stroke #ff0000 2 solid head arrow }
+        arrow name ly from LO to LO + rotate((0, -54), radians(-24)) { stroke #00b050 2 solid head arrow }
+        arrow name tgl from GO + (-16, -8) to LO + (-22, 12) { stroke #a6a6a6 1.6 solid head arrow path curved control $(GO + (-70, -120)) }
+      }
+      text name gl_ at 24 338 size 44 26 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\{G\\}\\)" font "Pretendard" 18 #0c0c0c center valign middle math auto }
+      text name ge at 134 318 size 24 22 { stroke transparent 0 solid fill transparent text-padding 0 content "E" font "Georgia, Times New Roman, serif" 15 #3b3838 center valign middle }
+      text name gn at 58 246 size 24 22 { stroke transparent 0 solid fill transparent text-padding 0 content "N" font "Georgia, Times New Roman, serif" 15 #3b3838 center valign middle }
+      text name ll_ at 96 156 size 44 26 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\{L\\}\\)" font "Pretendard" 18 #0c0c0c center valign middle math auto }
+      text name tgl_ at 2 204 size 52 26 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf T^{G}_{L}\\)" font "Pretendard" 17 #0c0c0c center valign middle math auto }
+      text name viol at 414 66 size 240 22 { stroke transparent 0 solid fill transparent text-padding 0 content "VIO trajectory in {L}" font "Georgia, Times New Roman, serif" 16 #7f7f7f left valign middle }
+      text name ni at 208 226 size 44 26 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf T^{G}_{i}\\)" font "Pretendard" 16 #0c0c0c center valign middle math auto }
+      text name nj at 320 180 size 44 26 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf T^{G}_{j}\\)" font "Pretendard" 16 #0c0c0c center valign middle math auto }
+      text name rell at 262 250 size 70 26 { stroke transparent 0 solid fill transparent text-padding 0 content "\\({}_{L}\\mathbf T^{i}_{j}\\)" font "Pretendard" 16 #6f905c center valign middle math auto }
+      text name gpl at 676 216 size 60 26 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\tilde{\\mathbf P}^{G}_{n}\\)" font "Pretendard" 16 #c55a11 center valign middle math auto }
+      text name lg1 at 430 318 size 200 22 { stroke transparent 0 solid fill transparent text-padding 0 content "relative pose from VIO" font "Georgia, Times New Roman, serif" 15 #3b3838 left valign middle }
+      text name lg2 at 430 344 size 200 22 { stroke transparent 0 solid fill transparent text-padding 0 content "GPS position" font "Georgia, Times New Roman, serif" 15 #3b3838 left valign middle }
+      rect name lgr at 404 321 size 16 16 { fill #d4e0cc stroke #6f905c 1.4 solid }
+      rect name lgg at 406 349 size 12 12 { fill #fadecb stroke #c55a11 1.3 solid }
+    }
+    animate {
+      @fps 30
+      @range 0f 30f
+    }
+  }
+}

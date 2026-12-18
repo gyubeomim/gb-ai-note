@@ -1,0 +1,70 @@
+crim 0.1
+# 3.2절 Visual-inertial alignment 실험 (2026-12-18, .crim 원본, 슬라이더). 색 이름표: SfM 궤적 연파랑, IMU preintegration 연초록.
+# 속도·중력 항은 빼고 스케일만 남긴 예제다. SfM 위치 p̄_k에 s를 곱한 궤적(파랑)과 IMU가 준 metric 위치 p_k(초록)를 비교한다.
+# cost(s) = Σ_k ‖s p̄_k − p_k‖² = A s² − 2B s + C, A = 6.6797, B = 16.0450, C = 38.5473 → 최솟값은 s = B/A = 2.402 (참값 2.4에 IMU 노이즈를 더한 값).
+deck "Scale alignment" {
+  interaction {
+    experience single
+    state number ds 1 range 0.5 4 end
+    control slider ks object hits label "스케일 s" state ds range 0.5 4 step 0.01 end
+    control button reset object home label "초기화" end
+    bind ks value state ds
+    on m1 control ks change { set ds event-value }
+    on restore control reset click { set ds 1 }
+  }
+  slide figure "Scale alignment" {
+    scene {
+      canvas #ffffff size 760 380
+      @calc {
+        precision 2
+        O = (52, 212)
+        U = 58
+        publish sc = slider(ks, 1)
+        Pb = [(0, 0), (0.35, -0.22), (0.72, -0.34), (1.08, -0.3), (1.4, -0.12), (1.62, 0.14)]
+        Qm = [(0.000, 0.000), (0.870, -0.548), (1.708, -0.786), (2.622, -0.700), (3.330, -0.308), (3.908, 0.366)]
+        A = 6.679700
+        B = 16.044980
+        C = 38.547332
+        publish cost = A * sc * sc - 2 * B * sc + C
+        V = [O + U * sc * Pb[i] for i in range(6)]
+        W = [O + U * Qm[i] for i in range(6)]
+        polyline name imu points W { fill transparent stroke #2e9a4a 2 solid }
+        polyline name sfm points V { fill transparent stroke #1f6fd1 2 solid }
+        for i in range(5) {
+          line name res[i] from V[i + 1] to W[i + 1] { stroke #c00000 1.3 solid }
+        }
+        for i in range(6) {
+          circle name wd[i] center W[i] radius 5 { fill #d4e0cc stroke #2e9a4a 1.5 solid }
+          circle name vd[i] center V[i] radius 5 { fill #d0dcf0 stroke #1f6fd1 1.5 solid }
+        }
+        # cost 곡선: s ∈ [0.5, 4] → x 510..730, cost ∈ [0, YM] → y 250..70
+        GX = 510
+        GY = 250
+        GW = 220
+        GH = 180
+        YM = 26
+        line name gx from (GX, GY) to (GX + GW + 10, GY) { stroke #0c0c0c 1.2 solid head arrow }
+        line name gy from (GX, GY) to (GX, GY - GH - 12) { stroke #0c0c0c 1.2 solid head arrow }
+        polyline name curve points [(GX + GW * i / 70, GY - GH * (A * (0.5 + 3.5 * i / 70) * (0.5 + 3.5 * i / 70) - 2 * B * (0.5 + 3.5 * i / 70) + C) / YM) for i in range(71)] { fill transparent stroke #7f7f7f 1.6 solid }
+        mx = GX + GW * (sc - 0.5) / 3.5
+        line name mline from (mx, GY) to (mx, GY - GH * cost / YM) { stroke #c00000 1.2 solid stroke-dash 3 3 }
+        circle name mdot center (mx, GY - GH * cost / YM) radius 5.5 { fill #c00000 stroke #ffffff 1.5 solid }
+        line name opt from (GX + GW * (B / A - 0.5) / 3.5, GY - 5) to (GX + GW * (B / A - 0.5) / 3.5, GY + 5) { stroke #0c0c0c 1.4 solid }
+        # 슬라이더
+        line name rail from (150, 344) to (450, 344) { stroke #c2c2c2 4 solid stroke-cap round }
+        circle name knob center (150 + 300 * (sc - 0.5) / 3.5, 344) radius 8 { fill #1f6fd1 stroke #ffffff 1.5 solid }
+      }
+      rect name hits at 150 330 size 300 28 { fill transparent stroke transparent 0 solid }
+      rect name home at 668 332 size 76 26 { radius 5 fill #ffffff stroke #9a9a9a 1.2 solid }
+      text name homeLabel at 668 332 size 76 26 { stroke transparent 0 solid fill transparent text-padding 0 content "초기화" font "Pretendard" 12 #0c0c0c center valign middle }
+      text name t1 at 24 16 size 300 24 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\text{Trajectory in } \\{c_0\\}\\)" font "Pretendard" 17 #0c0c0c left valign middle math auto }
+      text name t2 at 500 16 size 240 24 { stroke transparent 0 solid fill transparent text-padding 0 content "Alignment cost" font "Georgia, Times New Roman, serif" 17 #0c0c0c left valign middle }
+      text name lg1 at 24 286 size 220 24 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\bbox[#d0dcf0,2px]{s\\,\\bar{\\mathbf p}_k}\\ \\ \\text{vision-only SfM}\\)" font "Pretendard" 15 #0c0c0c left valign middle math auto }
+      text name lg2 at 250 286 size 230 24 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\bbox[#d4e0cc,2px]{\\mathbf p_k}\\ \\ \\text{IMU preintegration}\\)" font "Pretendard" 15 #0c0c0c left valign middle math auto }
+      text name sl at 24 332 size 116 24 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(s = \\) {@sc:2}" font "Pretendard" 16 #0c0c0c left valign middle math auto }
+      text name cl at 500 286 size 250 24 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\textstyle\\sum_k \\| s\\,\\bar{\\mathbf p}_k - \\mathbf p_k \\|^2 = \\) {@cost:2}" font "Pretendard" 15 #0c0c0c left valign middle math auto }
+      text name gxl at 728 254 size 26 20 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(s\\)" font "Pretendard" 15 #3b3838 center valign middle math auto }
+      text name optl at 607 256 size 44 22 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\hat s\\)" font "Pretendard" 15 #0c0c0c center valign middle math auto }
+    }
+  }
+}

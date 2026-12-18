@@ -1,0 +1,102 @@
+crim 0.1
+# 2.4절 끝 (2026-12-18, .crim 원본, 애니메이션). 두 키프레임 사이에서 IMU 샘플이 들어올 때마다 세 가지를 같이 전파한다.
+# 색 이름표: preintegration 연초록(2절 그림과 같은 색), 공분산 P 연파랑, 자코비안 J 살구.
+# P는 0에서 시작해 샘플마다 커지고, J는 I에서 시작해 bias 블록이 채워진다. 끝 값은 IMU factor의 측정값·가중치·bias 보정에 쓰인다.
+deck "Propagating preintegration, covariance and Jacobian" {
+  slide figure "Propagating preintegration, covariance and Jacobian" {
+    scene {
+      canvas #ffffff size 800 404
+      @calc {
+        x0 = 118
+        x1 = 622
+        dx = (x1 - x0) / 8
+        u = min(max((frame - 20) / 200, 0), 1)
+        cx = x0 + (x1 - x0) * u
+        line name axis from (x0 - 20, 64) to (x1 + 20, 64) { stroke #0c0c0c 1.4 solid }
+        for i in range(9) {
+          line name tick[i] from (x0 + dx * i, 57) to (x0 + dx * i, 71) { stroke #0c0c0c 1.3 solid }
+        }
+        line name dtl from (x0 + 4, 84) to (x0 + dx - 4, 84) { stroke #7f7f7f 1 solid }
+        # preintegration: 커서까지 누적된 구간
+        rect name acc at (x0, 124) size (max(cx - x0, 1), 24) { fill #d4e0cc stroke #6f905c 1.2 solid }
+        for i in range(9) {
+          ellipse name cov[i] center (x0 + dx * i, 208) size (5 + 5.4 * i, 4 + 3.4 * i) { fill #d0dcf0 stroke #2f528f 1.3 solid opacity 0 }
+          rect name jb[i] at (x0 + dx * i - 13, 277) size (26, 26) { fill #ffffff stroke #3b3838 1.2 solid opacity 0 }
+          rect name jf[i] at (x0 + dx * i + 1, 277) size (12, 17) { fill #c55a11 fill-opacity $(0.11 * i) stroke transparent 0 solid opacity 0 }
+          line name jd[i] from (x0 + dx * i - 13, 277) to (x0 + dx * i + 13, 303) { stroke #3b3838 2.2 solid opacity 0 }
+        }
+        line name cur from (cx, 50) to (cx, 314) { stroke #c00000 1.4 solid stroke-dash 4 3 }
+        for r in range(3) {
+          arrow name out[r] from (x1 + 26, 136 + 77 * r) to (x1 + 58, 136 + 77 * r) { stroke #a6a6a6 3 solid head arrow opacity 0 }
+        }
+      }
+      text name bk at 88 22 size 60 26 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\{b_k\\}\\)" font "Pretendard" 18 #0c0c0c center valign middle math auto }
+      text name bk1 at 584 22 size 76 26 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\{b_{k+1}\\}\\)" font "Pretendard" 18 #0c0c0c center valign middle math auto }
+      text name imu at 250 22 size 240 24 { stroke transparent 0 solid fill transparent text-padding 0 content "IMU samples" font "Georgia, Times New Roman, serif" 17 #3b3838 center valign middle }
+      text name dt at 126 86 size 48 22 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\delta t\\)" font "Pretendard" 15 #3b3838 center valign middle math auto }
+      text name r1 at 4 122 size 104 28 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\bbox[#d4e0cc,2px]{\\hat\\alpha,\\ \\hat\\beta,\\ \\hat\\gamma}\\)" font "Pretendard" 16 #0c0c0c center valign middle math auto }
+      text name r2 at 4 196 size 104 26 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\bbox[#d0dcf0,2px]{\\mathbf P^{b_k}_{t}}\\)" font "Pretendard" 16 #0c0c0c center valign middle math auto }
+      text name r3 at 4 277 size 104 26 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\bbox[#fadecb,2px]{\\mathbf J_{t}}\\)" font "Pretendard" 16 #0c0c0c center valign middle math auto }
+      text name i1 at 4 152 size 104 20 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\hat\\alpha=\\hat\\beta=0\\)" font "Pretendard" 13 #3b3838 center valign middle math auto }
+      text name i2 at 4 226 size 104 20 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf P=0\\)" font "Pretendard" 13 #3b3838 center valign middle math auto }
+      text name i3 at 4 306 size 104 20 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf J=\\mathbf I\\)" font "Pretendard" 13 #3b3838 center valign middle math auto }
+      text name o1 at 684 110 size 112 30 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\hat{\\mathbf z}^{b_k}_{b_{k+1}}\\)" font "Pretendard" 16 #0c0c0c center valign middle math auto opacity 0 }
+      text name o1b at 684 140 size 112 20 { stroke transparent 0 solid fill transparent text-padding 0 content "measurement" font "Georgia, Times New Roman, serif" 14 #3b3838 center valign middle opacity 0 }
+      text name o2 at 684 188 size 112 28 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf P_{B}\\)" font "Pretendard" 16 #0c0c0c center valign middle math auto opacity 0 }
+      text name o2b at 684 216 size 112 20 { stroke transparent 0 solid fill transparent text-padding 0 content "weight" font "Georgia, Times New Roman, serif" 14 #3b3838 center valign middle opacity 0 }
+      text name o3 at 684 266 size 112 28 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf J^{\\alpha}_{b_a},\\ \\mathbf J^{\\alpha}_{b_g},\\dots\\)" font "Pretendard" 15 #0c0c0c center valign middle math auto opacity 0 }
+      text name o3b at 684 294 size 112 20 { stroke transparent 0 solid fill transparent text-padding 0 content "bias correction" font "Georgia, Times New Roman, serif" 14 #3b3838 center valign middle opacity 0 }
+      text name fP at 20 334 size 520 30 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\bbox[#d0dcf0,2px]{\\mathbf P_{t+\\delta t}} = (\\mathbf I+\\mathbf F_t\\delta t)\\,\\bbox[#d0dcf0,2px]{\\mathbf P_{t}}\\,(\\mathbf I+\\mathbf F_t\\delta t)^{\\intercal} + (\\mathbf G_t\\delta t)\\,\\mathbf Q\\,(\\mathbf G_t\\delta t)^{\\intercal}\\)" font "Pretendard" 15 #0c0c0c left valign middle math auto }
+      text name fJ at 20 368 size 520 28 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\bbox[#fadecb,2px]{\\mathbf J_{t+\\delta t}} = (\\mathbf I+\\mathbf F_t\\delta t)\\,\\bbox[#fadecb,2px]{\\mathbf J_{t}}\\)" font "Pretendard" 15 #0c0c0c left valign middle math auto }
+    }
+    animate {
+      @fps 30
+      @range 0f 280f
+      animate cov_0.opacity 0 -> 1 from 14f to 21f ease in-out
+      animate jb_0.opacity 0 -> 1 from 14f to 21f ease in-out
+      animate jf_0.opacity 0 -> 1 from 14f to 21f ease in-out
+      animate jd_0.opacity 0 -> 1 from 14f to 21f ease in-out
+      animate cov_1.opacity 0 -> 1 from 39f to 46f ease in-out
+      animate jb_1.opacity 0 -> 1 from 39f to 46f ease in-out
+      animate jf_1.opacity 0 -> 1 from 39f to 46f ease in-out
+      animate jd_1.opacity 0 -> 1 from 39f to 46f ease in-out
+      animate cov_2.opacity 0 -> 1 from 64f to 71f ease in-out
+      animate jb_2.opacity 0 -> 1 from 64f to 71f ease in-out
+      animate jf_2.opacity 0 -> 1 from 64f to 71f ease in-out
+      animate jd_2.opacity 0 -> 1 from 64f to 71f ease in-out
+      animate cov_3.opacity 0 -> 1 from 89f to 96f ease in-out
+      animate jb_3.opacity 0 -> 1 from 89f to 96f ease in-out
+      animate jf_3.opacity 0 -> 1 from 89f to 96f ease in-out
+      animate jd_3.opacity 0 -> 1 from 89f to 96f ease in-out
+      animate cov_4.opacity 0 -> 1 from 114f to 121f ease in-out
+      animate jb_4.opacity 0 -> 1 from 114f to 121f ease in-out
+      animate jf_4.opacity 0 -> 1 from 114f to 121f ease in-out
+      animate jd_4.opacity 0 -> 1 from 114f to 121f ease in-out
+      animate cov_5.opacity 0 -> 1 from 139f to 146f ease in-out
+      animate jb_5.opacity 0 -> 1 from 139f to 146f ease in-out
+      animate jf_5.opacity 0 -> 1 from 139f to 146f ease in-out
+      animate jd_5.opacity 0 -> 1 from 139f to 146f ease in-out
+      animate cov_6.opacity 0 -> 1 from 164f to 171f ease in-out
+      animate jb_6.opacity 0 -> 1 from 164f to 171f ease in-out
+      animate jf_6.opacity 0 -> 1 from 164f to 171f ease in-out
+      animate jd_6.opacity 0 -> 1 from 164f to 171f ease in-out
+      animate cov_7.opacity 0 -> 1 from 189f to 196f ease in-out
+      animate jb_7.opacity 0 -> 1 from 189f to 196f ease in-out
+      animate jf_7.opacity 0 -> 1 from 189f to 196f ease in-out
+      animate jd_7.opacity 0 -> 1 from 189f to 196f ease in-out
+      animate cov_8.opacity 0 -> 1 from 214f to 221f ease in-out
+      animate jb_8.opacity 0 -> 1 from 214f to 221f ease in-out
+      animate jf_8.opacity 0 -> 1 from 214f to 221f ease in-out
+      animate jd_8.opacity 0 -> 1 from 214f to 221f ease in-out
+      animate out_0.opacity 0 -> 1 from 228f to 238f ease in-out
+      animate o1.opacity 0 -> 1 from 232f to 242f ease in-out
+      animate o1b.opacity 0 -> 1 from 232f to 242f ease in-out
+      animate out_1.opacity 0 -> 1 from 236f to 246f ease in-out
+      animate o2.opacity 0 -> 1 from 240f to 250f ease in-out
+      animate o2b.opacity 0 -> 1 from 240f to 250f ease in-out
+      animate out_2.opacity 0 -> 1 from 244f to 254f ease in-out
+      animate o3.opacity 0 -> 1 from 248f to 258f ease in-out
+      animate o3b.opacity 0 -> 1 from 248f to 258f ease in-out
+    }
+  }
+}

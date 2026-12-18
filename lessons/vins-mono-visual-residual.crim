@@ -1,0 +1,69 @@
+crim 0.1
+# 4.4절 Vision model (2026-12-18, .crim 원본). 같은 틀 두 패널: 왼쪽은 z = 1 이미지 평면 위의 residual, 오른쪽은 단위 구의 접평면 위의 residual.
+# 색 이름표: 관측값 살구, 예측값 연파랑, residual 빨강. 옆모습이라 접평면의 b2는 지면에 수직이다.
+deck "Visual residual on the image plane and on the unit sphere" {
+  slide figure "Visual residual on the image plane and on the unit sphere" {
+    scene {
+      canvas #ffffff size 800 372
+      @calc {
+        OL = (200, 300)
+        OR = (600, 300)
+        R = 150
+        uo = unit((-0.30, -1))
+        up = unit((0.34, -1))
+        for p, O in enumerate([OL, OR]) {
+          circle name cam[p] center O radius 4.5 { fill #0c0c0c stroke transparent 0 solid }
+          arrow name zax[p] from O to O + (0, -238) { stroke #a6a6a6 1.1 solid stroke-dash 4 3 head arrow }
+        }
+        # 왼쪽: z = 1 이미지 평면
+        QO = OL + uo * (R / -uo.y)
+        QP = OL + up * (R / -up.y)
+        line name plane from OL + (-150, -R) to OL + (150, -R) { stroke #3b4a66 2.4 solid }
+        line name ro0 from OL to OL + uo * 236 { stroke #c55a11 1.5 solid stroke-dash 5 3 }
+        line name rp0 from OL to OL + up * 236 { stroke #1f6fd1 1.5 solid stroke-dash 5 3 }
+        line name res0 from QO to QP { stroke #c00000 4 solid }
+        circle name qo0 center QO radius 5 { fill #c55a11 stroke #ffffff 1 solid }
+        circle name qp0 center QP radius 5 { fill #1f6fd1 stroke #ffffff 1 solid }
+        circle name lmk0 center OL + up * 236 radius 5 { fill #0b2a5b stroke #ffffff 1 solid }
+        # 오른쪽: 단위 구와 접평면
+        SO = OR + uo * R
+        SP = OR + up * R
+        tng = perp(uo)
+        foot = SO + dot(SP - SO, tng) * tng
+        polyline name sphere points [OR + R * (cos(radians(a)), -sin(radians(a))) for a in range(18, 163, 3)] { fill transparent stroke #3b4a66 2.4 solid }
+        line name tplane from SO - 70 * tng to SO + 160 * tng { stroke #6f905c 2 solid }
+        line name ro1 from OR to SO { stroke #c55a11 1.5 solid stroke-dash 5 3 }
+        line name rp1 from OR to OR + up * 236 { stroke #1f6fd1 1.5 solid stroke-dash 5 3 }
+        line name drop from SP to foot { stroke #7f7f7f 1.1 solid stroke-dash 3 3 }
+        line name res1 from SO to foot { stroke #c00000 4 solid }
+        arrow name b1 from SO to SO - 52 * tng { stroke #2e9a4a 1.8 solid head arrow }
+        circle name qo1 center SO radius 5 { fill #c55a11 stroke #ffffff 1 solid }
+        circle name qp1 center SP radius 5 { fill #1f6fd1 stroke #ffffff 1 solid }
+        circle name lmk1 center OR + up * 236 radius 5 { fill #0b2a5b stroke #ffffff 1 solid }
+      }
+      text name t0 at 40 8 size 320 26 { stroke transparent 0 solid fill transparent text-padding 0 content "Image plane (z = 1)" font "Georgia, Times New Roman, serif" 20 #0c0c0c center valign middle }
+      text name t1 at 440 8 size 320 26 { stroke transparent 0 solid fill transparent text-padding 0 content "Unit sphere + tangent plane" font "Georgia, Times New Roman, serif" 20 #0c0c0c center valign middle }
+      text name c0 at 138 300 size 52 24 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\{c_j\\}\\)" font "Pretendard" 17 #0c0c0c center valign middle math auto }
+      text name z0 at 206 52 size 26 22 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(z\\)" font "Pretendard" 16 #7f7f7f center valign middle math auto }
+      text name c1 at 538 300 size 52 24 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\{c_j\\}\\)" font "Pretendard" 17 #0c0c0c center valign middle math auto }
+      text name z1 at 606 52 size 26 22 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(z\\)" font "Pretendard" 16 #7f7f7f center valign middle math auto }
+      text name zl at 46 156 size 66 24 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(z=1\\)" font "Pretendard" 16 #3b4a66 center valign middle math auto }
+      text name ob0 at 96 118 size 50 30 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\bbox[#fadecb,2px]{\\hat{\\bar{\\mathbf P}}^{c_j}_{l}}\\)" font "Pretendard" 16 #0c0c0c center valign middle math auto }
+      text name pr0 at 258 110 size 96 40 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\bbox[#d0dcf0,2px]{\\tilde{\\mathbf P}^{c_j}_{l} / \\tilde{\\mathbf P}^{c_j}_{l}.z}\\)" font "Pretendard" 16 #0c0c0c center valign middle math auto }
+      text name rl0 at 256 158 size 100 24 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf r_c \\in \\mathbb R^{2}\\)" font "Pretendard" 16 #c00000 center valign middle math auto }
+      text name lm0 at 290 50 size 60 24 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\tilde{\\mathbf P}^{c_j}_{l}\\)" font "Pretendard" 16 #0c0c0c center valign middle math auto }
+      text name sl at 444 236 size 96 24 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\|\\cdot\\|=1\\)" font "Pretendard" 16 #3b4a66 center valign middle math auto }
+      text name ob1 at 488 128 size 50 30 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\bbox[#fadecb,2px]{\\hat{\\bar{\\mathbf P}}^{c_j}_{l}}\\)" font "Pretendard" 16 #0c0c0c center valign middle math auto }
+      text name pr1 at 662 146 size 104 40 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\bbox[#d0dcf0,2px]{\\tilde{\\mathbf P}^{c_j}_{l} / \\|\\tilde{\\mathbf P}^{c_j}_{l}\\|}\\)" font "Pretendard" 16 #0c0c0c center valign middle math auto }
+      text name rl1 at 560 108 size 60 24 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf r_c\\)" font "Pretendard" 16 #c00000 center valign middle math auto }
+      text name b1l at 486 184 size 34 24 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf b_1\\)" font "Pretendard" 16 #2e9a4a center valign middle math auto }
+      text name lm1 at 690 50 size 60 24 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\tilde{\\mathbf P}^{c_j}_{l}\\)" font "Pretendard" 16 #0c0c0c center valign middle math auto }
+      text name f0 at 30 326 size 340 40 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf r_c = \\Big( \\bbox[#d0dcf0,2px]{\\tfrac{\\tilde{\\mathbf P}}{\\tilde{\\mathbf P}.z}} - \\bbox[#fadecb,2px]{\\hat{\\bar{\\mathbf P}}} \\Big)_{xy}\\)" font "Pretendard" 16 #0c0c0c center valign middle math auto }
+      text name f1 at 430 326 size 340 40 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf r_c = [\\mathbf b_1\\ \\mathbf b_2]^{\\intercal} \\Big( \\bbox[#d0dcf0,2px]{\\tfrac{\\tilde{\\mathbf P}}{\\|\\tilde{\\mathbf P}\\|}} - \\bbox[#fadecb,2px]{\\hat{\\bar{\\mathbf P}}} \\Big)\\)" font "Pretendard" 16 #0c0c0c center valign middle math auto }
+    }
+    animate {
+      @fps 30
+      @range 0f 30f
+    }
+  }
+}

@@ -1,0 +1,61 @@
+crim 0.1
+# 2.2절 Euler vs Midpoint (2026-12-18, .crim 원본). ALIDA 원문 그림 스타일(세리프 라벨, 살구·연초록 이름표).
+# 숫자 예제: a(t) = 1 + 3t² 를 δt = 0.25 로 네 번 적분한다. 참값 ∫ = 2.00.
+# Euler(왼쪽 샘플을 유지) = 0.25·(1 + 1.1875 + 1.75 + 2.6875) = 1.66, Midpoint(양 끝 평균) = 2.03.
+deck "Euler vs midpoint integration" {
+  slide figure "Euler vs midpoint integration" {
+    scene {
+      canvas #ffffff size 800 336
+      @calc {
+        def a(t) = 1 + 3 * t * t
+        W = 270
+        H = 168
+        def P(O, t, v) = O + (W * t, -H * v / 4.4)
+        OL = (74, 250)
+        OR = (474, 250)
+        for p, O in enumerate([OL, OR]) {
+          arrow name tax[p] from O to O + (W + 26, 0) { stroke #0c0c0c 1.3 solid head arrow }
+          arrow name vax[p] from O to O + (0, -H - 22) { stroke #0c0c0c 1.3 solid head arrow }
+          for i in range(5) {
+            line name tick[5 * p + i] from P(O, i / 4, 0) to P(O, i / 4, 0) + (0, 5) { stroke #0c0c0c 1.2 solid }
+          }
+        }
+        # Euler: 왼쪽 샘플을 유지한 사각형
+        for i in range(4) {
+          polygon name er[i] points [P(OL, i / 4, 0), P(OL, i / 4, a(i / 4)), P(OL, (i + 1) / 4, a(i / 4)), P(OL, (i + 1) / 4, 0)] { fill #fadecb stroke #c55a11 1.2 solid }
+          polygon name mr[i] points [P(OR, i / 4, 0), P(OR, i / 4, a(i / 4)), P(OR, (i + 1) / 4, a((i + 1) / 4)), P(OR, (i + 1) / 4, 0)] { fill #d4e0cc stroke #6f905c 1.2 solid }
+        }
+        for p, O in enumerate([OL, OR]) {
+          polyline name curve[p] points [P(O, k / 40, a(k / 40)) for k in range(41)] { fill transparent stroke #0b2a5b 2 solid }
+          for i in range(5) {
+            circle name smp[5 * p + i] center P(O, i / 4, a(i / 4)) radius 3.6 { fill #0b2a5b stroke #ffffff 1 solid }
+          }
+        }
+      }
+      text name title0 at 44 14 size 330 26 { stroke transparent 0 solid fill transparent text-padding 0 content "Euler (zero-order hold)" font "Georgia, Times New Roman, serif" 20 #0c0c0c center valign middle }
+      text name vl0 at 30 50 size 36 24 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\hat{a}\\)" font "Pretendard" 18 #0c0c0c center valign middle math auto }
+      text name tl0 at 374 238 size 24 24 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(t\\)" font "Pretendard" 18 #0c0c0c center valign middle math auto }
+      text name tk00 at 50.0 258 size 48 22 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(i\\)" font "Pretendard" 15 #0c0c0c center valign middle math auto }
+      text name tk01 at 117.5 258 size 48 22 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(i{+}1\\)" font "Pretendard" 15 #0c0c0c center valign middle math auto }
+      text name tk02 at 185.0 258 size 48 22 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(i{+}2\\)" font "Pretendard" 15 #0c0c0c center valign middle math auto }
+      text name tk03 at 252.5 258 size 48 22 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(i{+}3\\)" font "Pretendard" 15 #0c0c0c center valign middle math auto }
+      text name tk04 at 320.0 258 size 48 22 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(i{+}4\\)" font "Pretendard" 15 #0c0c0c center valign middle math auto }
+      text name dt0 at 76 216 size 64 20 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\delta t\\)" font "Pretendard" 15 #0c0c0c center valign middle math auto }
+      text name title1 at 444 14 size 330 26 { stroke transparent 0 solid fill transparent text-padding 0 content "Midpoint (first-order hold)" font "Georgia, Times New Roman, serif" 20 #0c0c0c center valign middle }
+      text name vl1 at 430 50 size 36 24 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\hat{a}\\)" font "Pretendard" 18 #0c0c0c center valign middle math auto }
+      text name tl1 at 774 238 size 24 24 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(t\\)" font "Pretendard" 18 #0c0c0c center valign middle math auto }
+      text name tk10 at 450.0 258 size 48 22 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(i\\)" font "Pretendard" 15 #0c0c0c center valign middle math auto }
+      text name tk11 at 517.5 258 size 48 22 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(i{+}1\\)" font "Pretendard" 15 #0c0c0c center valign middle math auto }
+      text name tk12 at 585.0 258 size 48 22 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(i{+}2\\)" font "Pretendard" 15 #0c0c0c center valign middle math auto }
+      text name tk13 at 652.5 258 size 48 22 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(i{+}3\\)" font "Pretendard" 15 #0c0c0c center valign middle math auto }
+      text name tk14 at 720.0 258 size 48 22 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(i{+}4\\)" font "Pretendard" 15 #0c0c0c center valign middle math auto }
+      text name dt1 at 476 216 size 64 20 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\delta t\\)" font "Pretendard" 15 #0c0c0c center valign middle math auto }
+      text name sum0 at 24 290 size 370 30 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\hat\\beta = \\sum_i \\bbox[#fadecb,2px]{\\hat a_i}\\,\\delta t = 1.66\\;\\;(\\text{true}\\;2.00)\\)" font "Pretendard" 17 #0c0c0c center valign middle math auto }
+      text name sum1 at 414 290 size 380 30 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\hat\\beta = \\sum_i \\bbox[#d4e0cc,2px]{\\tfrac12(\\hat a_i + \\hat a_{i+1})}\\,\\delta t = 2.03\\;\\;(\\text{true}\\;2.00)\\)" font "Pretendard" 17 #0c0c0c center valign middle math auto }
+    }
+    animate {
+      @fps 30
+      @range 0f 30f
+    }
+  }
+}

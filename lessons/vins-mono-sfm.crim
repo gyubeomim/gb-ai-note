@@ -1,0 +1,195 @@
+crim 0.1
+# 3.1절 Vision-only SfM (2026-12-18, .crim 원본, 애니메이션).
+# ① 시차가 충분한 두 좌표계(F_t = c_0, F_{t+1})에서 five-point로 상대 포즈(up to scale) → ② 두 프레임으로 triangulation
+# → ③ 나머지 프레임은 PnP → ④ 윈도우 전체 bundle adjustment. 회색 점선 카메라·빈 점은 아직 모르는 값이다.
+deck "Vision-only SfM in the sliding window" {
+  slide figure "Vision-only SfM in the sliding window" {
+    scene {
+      canvas #ffffff size 800 416
+      @calc {
+        Ctr = (400, 70)
+        X = [(96, 268), (212, 290), (332, 300), (452, 300), (572, 290), (692, 268)]
+        Pt = [(250, 84), (322, 46), (378, 104), (436, 58), (492, 110), (552, 50), (600, 96)]
+        rect name ba at (36, 16) size (728, 326) { fill transparent stroke #2e9a4a 1.6 solid stroke-dash 6 4 radius 12 opacity 0 }
+        # 삼각측량 광선 (c_l = X[1], c_n = X[5])
+        for k, q in enumerate(Pt) {
+          line name rl[k] from X[1] to q { stroke #1f6fd1 1.1 solid opacity 0 }
+          line name rn[k] from X[5] to q { stroke #1f6fd1 1.1 solid opacity 0 }
+        }
+        # PnP 광선: 나머지 프레임 → 이미 구한 3D 점 세 개
+        OT = [0, 2, 3, 4]
+        for c in range(4) {
+          for j in range(3) {
+            line name pr[3 * c + j] from X[OT[c]] to Pt[2 * j + 1] { stroke #c55a11 1.1 solid opacity 0 }
+          }
+        }
+        for i, x in enumerate(X) {
+          d = unit(Ctr - x)
+          n = perp(d)
+          polygon name camg[i] points [x, x + 27 * d + 17 * n, x + 27 * d - 17 * n] { fill #ffffff stroke #a6a6a6 1.3 solid stroke-dash 4 3 }
+          polygon name cam[i] points [x, x + 27 * d + 17 * n, x + 27 * d - 17 * n] { fill #d9d9d9 stroke #3b3838 1.4 solid opacity 0 }
+        }
+        for i, x in enumerate(X) {
+          circle name cdot[i] center x radius 3.6 { fill #3b3838 stroke #ffffff 1 solid }
+        }
+        for k, q in enumerate(Pt) {
+          circle name pg[k] center q radius 5 { fill #ffffff stroke #a6a6a6 1.3 solid }
+          circle name pt[k] center q radius 5 { fill #0b2a5b stroke #ffffff 1 solid opacity 0 }
+        }
+        arrow name rel from X[1] + (6, 22) to X[5] + (-10, 22) { stroke #c55a11 1.8 solid head arrow path curved control $((392, 404)) opacity 0 }
+        for i in range(4) {
+          circle name num[i] center (72 + 186 * i, 392) radius 11 { fill #0c0c0c stroke transparent 0 solid opacity 0.25 }
+        }
+      }
+      text name cn1 at 96 300 size 110 24 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(F_t = \\{c_0\\}\\)" font "Pretendard" 17 #0c0c0c center valign middle math auto }
+      text name cn5 at 698 266 size 52 24 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(F_{t+1}\\)" font "Pretendard" 17 #0c0c0c center valign middle math auto }
+      text name rell at 296 314 size 200 24 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf R,\\ \\bar{\\mathbf p}\\ \\ \\text{(up to scale)}\\)" font "Pretendard" 15 #c55a11 center valign middle math auto opacity 0 }
+      text name bal at 560 24 size 190 24 { stroke transparent 0 solid fill transparent text-padding 0 content "bundle adjustment" font "Georgia, Times New Roman, serif" 16 #2e9a4a right valign middle opacity 0 }
+      text name nd0 at 61 381 size 22 22 { stroke transparent 0 solid fill transparent text-padding 0 content "1" font "Pretendard" 14 #ffffff center valign middle font-weight 600 }
+      text name st0 at 90 380 size 156 24 { stroke transparent 0 solid fill transparent text-padding 0 content "five-point" font "Georgia, Times New Roman, serif" 17 #0c0c0c left valign middle opacity 0.25 }
+      text name nd1 at 247 381 size 22 22 { stroke transparent 0 solid fill transparent text-padding 0 content "2" font "Pretendard" 14 #ffffff center valign middle font-weight 600 }
+      text name st1 at 276 380 size 156 24 { stroke transparent 0 solid fill transparent text-padding 0 content "triangulation" font "Georgia, Times New Roman, serif" 17 #0c0c0c left valign middle opacity 0.25 }
+      text name nd2 at 433 381 size 22 22 { stroke transparent 0 solid fill transparent text-padding 0 content "3" font "Pretendard" 14 #ffffff center valign middle font-weight 600 }
+      text name st2 at 462 380 size 156 24 { stroke transparent 0 solid fill transparent text-padding 0 content "PnP" font "Georgia, Times New Roman, serif" 17 #0c0c0c left valign middle opacity 0.25 }
+      text name nd3 at 619 381 size 22 22 { stroke transparent 0 solid fill transparent text-padding 0 content "4" font "Pretendard" 14 #ffffff center valign middle font-weight 600 }
+      text name st3 at 648 380 size 156 24 { stroke transparent 0 solid fill transparent text-padding 0 content "bundle adjustment" font "Georgia, Times New Roman, serif" 17 #0c0c0c left valign middle opacity 0.25 }
+    }
+    animate {
+      @fps 30
+      @range 0f 330f
+      animate num_0.opacity 0.25 -> 1 from 18f to 26f ease in-out
+      animate st0.opacity 0.25 -> 1 from 18f to 26f ease in-out
+      animate cam_1.opacity 0 -> 1 from 24f to 40f ease in-out
+      animate camg_1.opacity 1 -> 0 from 24f to 40f ease in-out
+      animate cam_5.opacity 0 -> 1 from 24f to 40f ease in-out
+      animate camg_5.opacity 1 -> 0 from 24f to 40f ease in-out
+      animate rel.opacity 0 -> 1 from 40f to 46f ease in-out
+      animate rel.strokeProgress 0 -> 1 from 40f to 66f ease in-out
+      animate rell.opacity 0 -> 1 from 60f to 72f ease in-out
+      animate num_1.opacity 0.25 -> 1 from 90f to 98f ease in-out
+      animate st1.opacity 0.25 -> 1 from 90f to 98f ease in-out
+      animate rl_0.opacity 0 -> 0.9 from 96f to 100f ease in-out
+      animate rl_0.strokeProgress 0 -> 1 from 96f to 112f ease out
+      animate rl_0.opacity 0.9 -> 0.16 from 158f to 170f ease in-out
+      animate rn_0.opacity 0 -> 0.9 from 96f to 100f ease in-out
+      animate rn_0.strokeProgress 0 -> 1 from 96f to 112f ease out
+      animate rn_0.opacity 0.9 -> 0.16 from 158f to 170f ease in-out
+      animate pt_0.opacity 0 -> 1 from 110f to 118f ease in-out
+      animate pg_0.opacity 1 -> 0 from 110f to 118f ease in-out
+      animate rl_1.opacity 0 -> 0.9 from 101f to 105f ease in-out
+      animate rl_1.strokeProgress 0 -> 1 from 101f to 117f ease out
+      animate rl_1.opacity 0.9 -> 0.16 from 158f to 170f ease in-out
+      animate rn_1.opacity 0 -> 0.9 from 101f to 105f ease in-out
+      animate rn_1.strokeProgress 0 -> 1 from 101f to 117f ease out
+      animate rn_1.opacity 0.9 -> 0.16 from 158f to 170f ease in-out
+      animate pt_1.opacity 0 -> 1 from 115f to 123f ease in-out
+      animate pg_1.opacity 1 -> 0 from 115f to 123f ease in-out
+      animate rl_2.opacity 0 -> 0.9 from 106f to 110f ease in-out
+      animate rl_2.strokeProgress 0 -> 1 from 106f to 122f ease out
+      animate rl_2.opacity 0.9 -> 0.16 from 158f to 170f ease in-out
+      animate rn_2.opacity 0 -> 0.9 from 106f to 110f ease in-out
+      animate rn_2.strokeProgress 0 -> 1 from 106f to 122f ease out
+      animate rn_2.opacity 0.9 -> 0.16 from 158f to 170f ease in-out
+      animate pt_2.opacity 0 -> 1 from 120f to 128f ease in-out
+      animate pg_2.opacity 1 -> 0 from 120f to 128f ease in-out
+      animate rl_3.opacity 0 -> 0.9 from 111f to 115f ease in-out
+      animate rl_3.strokeProgress 0 -> 1 from 111f to 127f ease out
+      animate rl_3.opacity 0.9 -> 0.16 from 158f to 170f ease in-out
+      animate rn_3.opacity 0 -> 0.9 from 111f to 115f ease in-out
+      animate rn_3.strokeProgress 0 -> 1 from 111f to 127f ease out
+      animate rn_3.opacity 0.9 -> 0.16 from 158f to 170f ease in-out
+      animate pt_3.opacity 0 -> 1 from 125f to 133f ease in-out
+      animate pg_3.opacity 1 -> 0 from 125f to 133f ease in-out
+      animate rl_4.opacity 0 -> 0.9 from 116f to 120f ease in-out
+      animate rl_4.strokeProgress 0 -> 1 from 116f to 132f ease out
+      animate rl_4.opacity 0.9 -> 0.16 from 158f to 170f ease in-out
+      animate rn_4.opacity 0 -> 0.9 from 116f to 120f ease in-out
+      animate rn_4.strokeProgress 0 -> 1 from 116f to 132f ease out
+      animate rn_4.opacity 0.9 -> 0.16 from 158f to 170f ease in-out
+      animate pt_4.opacity 0 -> 1 from 130f to 138f ease in-out
+      animate pg_4.opacity 1 -> 0 from 130f to 138f ease in-out
+      animate rl_5.opacity 0 -> 0.9 from 121f to 125f ease in-out
+      animate rl_5.strokeProgress 0 -> 1 from 121f to 137f ease out
+      animate rl_5.opacity 0.9 -> 0.16 from 158f to 170f ease in-out
+      animate rn_5.opacity 0 -> 0.9 from 121f to 125f ease in-out
+      animate rn_5.strokeProgress 0 -> 1 from 121f to 137f ease out
+      animate rn_5.opacity 0.9 -> 0.16 from 158f to 170f ease in-out
+      animate pt_5.opacity 0 -> 1 from 135f to 143f ease in-out
+      animate pg_5.opacity 1 -> 0 from 135f to 143f ease in-out
+      animate rl_6.opacity 0 -> 0.9 from 126f to 130f ease in-out
+      animate rl_6.strokeProgress 0 -> 1 from 126f to 142f ease out
+      animate rl_6.opacity 0.9 -> 0.16 from 158f to 170f ease in-out
+      animate rn_6.opacity 0 -> 0.9 from 126f to 130f ease in-out
+      animate rn_6.strokeProgress 0 -> 1 from 126f to 142f ease out
+      animate rn_6.opacity 0.9 -> 0.16 from 158f to 170f ease in-out
+      animate pt_6.opacity 0 -> 1 from 140f to 148f ease in-out
+      animate pg_6.opacity 1 -> 0 from 140f to 148f ease in-out
+      animate num_2.opacity 0.25 -> 1 from 176f to 184f ease in-out
+      animate st2.opacity 0.25 -> 1 from 176f to 184f ease in-out
+      animate pr_0.opacity 0 -> 0.9 from 184f to 188f ease in-out
+      animate pr_0.strokeProgress 0 -> 1 from 185f to 196f ease out
+      animate pr_0.opacity 0.9 -> 0 from 206f to 216f ease in-out
+      animate pr_1.opacity 0 -> 0.9 from 184f to 188f ease in-out
+      animate pr_1.strokeProgress 0 -> 1 from 185f to 196f ease out
+      animate pr_1.opacity 0.9 -> 0 from 206f to 216f ease in-out
+      animate pr_2.opacity 0 -> 0.9 from 184f to 188f ease in-out
+      animate pr_2.strokeProgress 0 -> 1 from 185f to 196f ease out
+      animate pr_2.opacity 0.9 -> 0 from 206f to 216f ease in-out
+      animate cam_0.opacity 0 -> 1 from 192f to 202f ease in-out
+      animate camg_0.opacity 1 -> 0 from 192f to 202f ease in-out
+      animate pr_3.opacity 0 -> 0.9 from 200f to 204f ease in-out
+      animate pr_3.strokeProgress 0 -> 1 from 201f to 212f ease out
+      animate pr_3.opacity 0.9 -> 0 from 222f to 232f ease in-out
+      animate pr_4.opacity 0 -> 0.9 from 200f to 204f ease in-out
+      animate pr_4.strokeProgress 0 -> 1 from 201f to 212f ease out
+      animate pr_4.opacity 0.9 -> 0 from 222f to 232f ease in-out
+      animate pr_5.opacity 0 -> 0.9 from 200f to 204f ease in-out
+      animate pr_5.strokeProgress 0 -> 1 from 201f to 212f ease out
+      animate pr_5.opacity 0.9 -> 0 from 222f to 232f ease in-out
+      animate cam_2.opacity 0 -> 1 from 208f to 218f ease in-out
+      animate camg_2.opacity 1 -> 0 from 208f to 218f ease in-out
+      animate pr_6.opacity 0 -> 0.9 from 216f to 220f ease in-out
+      animate pr_6.strokeProgress 0 -> 1 from 217f to 228f ease out
+      animate pr_6.opacity 0.9 -> 0 from 238f to 248f ease in-out
+      animate pr_7.opacity 0 -> 0.9 from 216f to 220f ease in-out
+      animate pr_7.strokeProgress 0 -> 1 from 217f to 228f ease out
+      animate pr_7.opacity 0.9 -> 0 from 238f to 248f ease in-out
+      animate pr_8.opacity 0 -> 0.9 from 216f to 220f ease in-out
+      animate pr_8.strokeProgress 0 -> 1 from 217f to 228f ease out
+      animate pr_8.opacity 0.9 -> 0 from 238f to 248f ease in-out
+      animate cam_3.opacity 0 -> 1 from 224f to 234f ease in-out
+      animate camg_3.opacity 1 -> 0 from 224f to 234f ease in-out
+      animate pr_9.opacity 0 -> 0.9 from 232f to 236f ease in-out
+      animate pr_9.strokeProgress 0 -> 1 from 233f to 244f ease out
+      animate pr_9.opacity 0.9 -> 0 from 254f to 264f ease in-out
+      animate pr_10.opacity 0 -> 0.9 from 232f to 236f ease in-out
+      animate pr_10.strokeProgress 0 -> 1 from 233f to 244f ease out
+      animate pr_10.opacity 0.9 -> 0 from 254f to 264f ease in-out
+      animate pr_11.opacity 0 -> 0.9 from 232f to 236f ease in-out
+      animate pr_11.strokeProgress 0 -> 1 from 233f to 244f ease out
+      animate pr_11.opacity 0.9 -> 0 from 254f to 264f ease in-out
+      animate cam_4.opacity 0 -> 1 from 240f to 250f ease in-out
+      animate camg_4.opacity 1 -> 0 from 240f to 250f ease in-out
+      animate num_3.opacity 0.25 -> 1 from 268f to 276f ease in-out
+      animate st3.opacity 0.25 -> 1 from 268f to 276f ease in-out
+      animate ba.opacity 0 -> 1 from 272f to 288f ease in-out
+      animate bal.opacity 0 -> 1 from 276f to 290f ease in-out
+      animate rl_0.opacity 0.16 -> 0.5 from 276f to 290f ease in-out
+      animate rn_0.opacity 0.16 -> 0.5 from 276f to 290f ease in-out
+      animate rl_1.opacity 0.16 -> 0.5 from 276f to 290f ease in-out
+      animate rn_1.opacity 0.16 -> 0.5 from 276f to 290f ease in-out
+      animate rl_2.opacity 0.16 -> 0.5 from 276f to 290f ease in-out
+      animate rn_2.opacity 0.16 -> 0.5 from 276f to 290f ease in-out
+      animate rl_3.opacity 0.16 -> 0.5 from 276f to 290f ease in-out
+      animate rn_3.opacity 0.16 -> 0.5 from 276f to 290f ease in-out
+      animate rl_4.opacity 0.16 -> 0.5 from 276f to 290f ease in-out
+      animate rn_4.opacity 0.16 -> 0.5 from 276f to 290f ease in-out
+      animate rl_5.opacity 0.16 -> 0.5 from 276f to 290f ease in-out
+      animate rn_5.opacity 0.16 -> 0.5 from 276f to 290f ease in-out
+      animate rl_6.opacity 0.16 -> 0.5 from 276f to 290f ease in-out
+      animate rn_6.opacity 0.16 -> 0.5 from 276f to 290f ease in-out
+      animate rel.opacity 1 -> 0 from 172f to 182f ease in-out
+      animate rell.opacity 1 -> 0 from 172f to 182f ease in-out
+    }
+  }
+}

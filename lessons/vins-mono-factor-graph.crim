@@ -1,0 +1,60 @@
+crim 0.1
+# 4.2절 Cost function의 factor graph (2026-12-18, .crim 원본).
+# 색 이름표: prior 노랑, IMU factor 연초록(2절의 preintegration과 같은 색), visual factor 살구, 상태 x_k 연파랑.
+# 아래 식은 본문 cost function을 같은 색으로 칠한 것이다.
+deck "Sliding-window factor graph" {
+  slide figure "Sliding-window factor graph" {
+    scene {
+      canvas #ffffff size 800 388
+      @calc {
+        X = [(150, 196), (300, 196), (450, 196), (672, 196)]
+        Lm = [(225, 62), (390, 62), (590, 62)]
+        rect name window at (104, 150) size (614, 92) { fill transparent stroke #a6a6a6 1.2 solid stroke-dash 5 4 radius 10 }
+        # prior: 가장 오래된 상태들에 연결
+        PR = (56, 196)
+        line name pl0 from PR to X[0] { stroke #7f7f7f 1.3 solid }
+        polyline name pl1 points [PR, (56, 262), (300, 262), X[1]] { fill transparent stroke #7f7f7f 1.3 solid }
+        # IMU factor: 이웃한 두 상태 사이
+        for k in range(2) {
+          line name il[k] from X[k] to X[k + 1] { stroke #7f7f7f 1.3 solid }
+          rect name imu[k] center lerp(X[k], X[k + 1], 0.5) size (18, 18) { fill #d4e0cc stroke #6f905c 1.4 solid }
+        }
+        line name il2 from X[2] to (520, 196) { stroke #7f7f7f 1.3 solid }
+        line name il3 from (584, 196) to X[3] { stroke #7f7f7f 1.3 solid }
+        rect name imu2 center (614, 196) size (18, 18) { fill #d4e0cc stroke #6f905c 1.4 solid }
+        # visual factor: 특징점과 그 특징점을 관측한 프레임 사이
+        VE = [(0, 0), (0, 1), (1, 1), (1, 2), (2, 2), (2, 3)]
+        for e, v in enumerate(VE) {
+          line name vl[e] from Lm[v.x] to X[v.y] { stroke #7f7f7f 1.3 solid }
+          rect name vis[e] center lerp(Lm[v.x], X[v.y], 0.42) size (14, 14) { fill #fadecb stroke #c55a11 1.4 solid }
+        }
+        for k, x in enumerate(X) {
+          circle name xs[k] center x radius 27 { fill #d0dcf0 stroke #2f528f 1.5 solid }
+        }
+        for l, q in enumerate(Lm) {
+          circle name lm[l] center q radius 21 { fill #ffffff stroke #0c0c0c 1.4 solid }
+        }
+        rect name prior center PR size (22, 22) { fill #fff2a8 stroke #a88a00 1.4 solid }
+        rect name costbox at (40, 296) size (720, 74) { fill #ffffff stroke #2f528f 1.5 solid }
+      }
+      text name xt0 at 126 184 size 48 24 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf x_0\\)" font "Pretendard" 18 #0c0c0c center valign middle math auto }
+      text name xt1 at 276 184 size 48 24 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf x_1\\)" font "Pretendard" 18 #0c0c0c center valign middle math auto }
+      text name xt2 at 426 184 size 48 24 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf x_2\\)" font "Pretendard" 18 #0c0c0c center valign middle math auto }
+      text name xt3 at 648 184 size 48 24 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf x_n\\)" font "Pretendard" 18 #0c0c0c center valign middle math auto }
+      text name lt0 at 205 51 size 40 22 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\lambda_0\\)" font "Pretendard" 17 #0c0c0c center valign middle math auto }
+      text name lt1 at 370 51 size 40 22 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\lambda_1\\)" font "Pretendard" 17 #0c0c0c center valign middle math auto }
+      text name lt2 at 570 51 size 40 22 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\lambda_m\\)" font "Pretendard" 17 #0c0c0c center valign middle math auto }
+      text name dots at 527 184 size 50 24 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\cdots\\)" font "Pretendard" 20 #0c0c0c center valign middle math auto }
+      text name ldots at 470 51 size 50 22 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\cdots\\)" font "Pretendard" 20 #0c0c0c center valign middle math auto }
+      text name wlab at 566 246 size 150 22 { stroke transparent 0 solid fill transparent text-padding 0 content "sliding window" font "Georgia, Times New Roman, serif" 16 #3b3838 right valign middle }
+      text name plab at 16 150 size 80 22 { stroke transparent 0 solid fill transparent text-padding 0 content "prior" font "Georgia, Times New Roman, serif" 16 #3b3838 center valign middle }
+      text name ilab at 186 214 size 80 22 { stroke transparent 0 solid fill transparent text-padding 0 content "IMU" font "Georgia, Times New Roman, serif" 16 #3b3838 center valign middle }
+      text name vlab at 56 100 size 110 22 { stroke transparent 0 solid fill transparent text-padding 0 content "visual" font "Georgia, Times New Roman, serif" 16 #3b3838 right valign middle }
+      text name cost at 46 300 size 708 66 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\min_{\\mathcal X}\\Big\\{ \\bbox[#fff2a8,2px]{\\big\\| \\mathbf r_p - \\mathbf J_p\\mathcal X \\big\\|_{\\mathbf P_M}} + \\sum_{k\\in\\mathcal B} \\bbox[#d4e0cc,2px]{\\big\\| \\mathbf r_{\\mathcal B}(\\hat{\\mathbf z}^{b_k}_{b_{k+1}}, \\mathcal X) \\big\\|_{\\mathbf P_B}} + \\sum_{(l,j)\\in\\mathcal C} \\bbox[#fadecb,2px]{\\big\\| \\mathbf r_{\\mathcal C}(\\hat{\\mathbf z}^{c_j}_{l}, \\mathcal X) \\big\\|_{\\mathbf P^{c_j}_{l}}} \\Big\\}\\)" font "Pretendard" 17 #0c0c0c center valign middle math auto }
+    }
+    animate {
+      @fps 30
+      @range 0f 30f
+    }
+  }
+}
