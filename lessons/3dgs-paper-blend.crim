@@ -1,0 +1,139 @@
+crim 0.1
+# 5.1절 Backward pass 실험 (2026-12-18, .crim 원본, 슬라이더). 색 이름표: 불투명도 α 살구, 투과율 T 연파랑 (본문 \hlp{\alpha}, \hlb{T}).
+# 5절 타일 1의 합성 순서 B → A → C. 슬라이더로 α 세 개를 바꾸면 forward의 T_{i+1} = T_i (1 − α_i) 와 합성 비중 T_i α_i 가 바뀌고,
+# backward는 저장한 T_4 하나에서 T_i = T_{i+1} / (1 − α_i) 로 되짚는다. α 최댓값이 0.99이므로 분모는 0.01 이상이다.
+deck "Front-to-back blending" {
+  interaction {
+    experience single
+    state number ab 0.5 range 0.05 0.99 end
+    state number aa 0.6 range 0.05 0.99 end
+    state number ac 0.75 range 0.05 0.99 end
+    control slider kb object hitb label "가우시안 B의 불투명도" state ab range 0.05 0.99 step 0.01 end
+    control slider ka object hita label "가우시안 A의 불투명도" state aa range 0.05 0.99 step 0.01 end
+    control slider kc object hitc label "가우시안 C의 불투명도" state ac range 0.05 0.99 step 0.01 end
+    control button reset object home label "초기화" end
+    bind kb value state ab
+    bind ka value state aa
+    bind kc value state ac
+    on m1 control kb change { set ab event-value }
+    on m2 control ka change { set aa event-value }
+    on m3 control kc change { set ac event-value }
+    on restore control reset click { set ab 0.5 set aa 0.6 set ac 0.75 }
+  }
+  slide figure "Front-to-back blending" {
+    scene {
+      canvas #ffffff size 760 372
+      @calc {
+        precision 2
+        publish a1 = slider(kb, 0.5)
+        publish a2 = slider(ka, 0.6)
+        publish a3 = slider(kc, 0.75)
+        publish T2 = 1 - a1
+        publish T3 = T2 * (1 - a2)
+        publish T4 = T3 * (1 - a3)
+        publish w1 = a1
+        publish w2 = T2 * a2
+        publish w3 = T3 * a3
+        publish d1 = 1 - a1
+        publish d2 = 1 - a2
+        publish d3 = 1 - a3
+        GX = [222, 410, 598]
+        TX = [128, 316, 504, 692]
+        for r in range(2) {
+          y = 60 + 176 * r
+          for i, gx in enumerate(GX) {
+            rect name box[3 * r + i] at (gx - 48, y - 26) size (96, 52) { fill #ffffff stroke #7f7f7f 1.2 solid radius 4 }
+          }
+        }
+        # forward: 파란 화살표 왼쪽 → 오른쪽
+        for i, gx in enumerate(GX) {
+          arrow name f1[i] from (gx - 61, 60) to (gx - 50, 60) { stroke #1f6fd1 1.6 solid head arrow }
+          arrow name f2[i] from (gx + 50, 60) to (gx + 61, 60) { stroke #1f6fd1 1.6 solid head arrow }
+          arrow name b1[i] from (gx + 61, 236) to (gx + 50, 236) { stroke #c55a11 1.6 solid head arrow }
+          arrow name b2[i] from (gx - 50, 236) to (gx - 61, 236) { stroke #c55a11 1.6 solid head arrow }
+          line name rail[i] from (gx - 44, 104) to (gx + 44, 104) { stroke #c2c2c2 4 solid stroke-cap round }
+        }
+        circle name hb center (222 - 44 + 88 * (a1 - 0.05) / 0.94, 104) radius 7.5 { fill #c55a11 stroke #ffffff 1.5 solid }
+        circle name ha center (410 - 44 + 88 * (a2 - 0.05) / 0.94, 104) radius 7.5 { fill #c55a11 stroke #ffffff 1.5 solid }
+        circle name hc center (598 - 44 + 88 * (a3 - 0.05) / 0.94, 104) radius 7.5 { fill #c55a11 stroke #ffffff 1.5 solid }
+        # 픽셀 색의 구성: 칸 너비 = 합성 비중 T_i α_i, 흰 칸 = 남은 투과율 T_4
+        bx = 128
+        bw = 564
+        rect name seg1 at (bx, 150) size (bw * w1, 16) { fill #0b2a5b fill-opacity 0.2 stroke #ffffff 0.6 solid }
+        rect name seg2 at (bx + bw * w1, 150) size (bw * w2, 16) { fill #0b2a5b fill-opacity 0.45 stroke #ffffff 0.6 solid }
+        rect name seg3 at (bx + bw * (w1 + w2), 150) size (bw * w3, 16) { fill #0b2a5b fill-opacity 0.7 stroke #ffffff 0.6 solid }
+        rect name frame at (bx, 150) size (bw, 16) { fill transparent stroke #7f7f7f 1 solid }
+        line name divider from (16, 192) to (744, 192) { stroke #ececec 1 solid }
+        rect name fbox at (16, 296) size (728, 62) { fill #ffffff stroke #7f7f7f 1.2 solid radius 6 }
+        ellipse name swb center (222 - 36, 47) size (12, 16) { fill #0b2a5b fill-opacity 0.2 stroke #0b2a5b 1 solid }
+        ellipse name swa center (410 - 36, 47) size (12, 16) { fill #0b2a5b fill-opacity 0.45 stroke #0b2a5b 1 solid }
+        ellipse name swc center (598 - 36, 47) size (12, 16) { fill #0b2a5b fill-opacity 0.7 stroke #0b2a5b 1 solid }
+      }
+      rect name hitb at 178 90 size 88 28 { fill transparent stroke transparent 0 solid }
+      rect name hita at 366 90 size 88 28 { fill transparent stroke transparent 0 solid }
+      rect name hitc at 554 90 size 88 28 { fill transparent stroke transparent 0 solid }
+      rect name home at 652 314 size 76 26 { radius 5 fill #ffffff stroke #9a9a9a 1.2 solid }
+      text name homeLabel at 652 314 size 76 26 { stroke transparent 0 solid fill transparent text-padding 0 content "초기화" font "Pretendard" 12 #0c0c0c center valign middle }
+      text name fwd at 16 40 size 90 20 { stroke transparent 0 solid fill transparent text-padding 0 content "**Forward**" font "Pretendard" 13 #0c0c0c left valign middle }
+      text name fwd2 at 16 60 size 90 18 { stroke transparent 0 solid fill transparent text-padding 0 content "앞 → 뒤 합성" font "Pretendard" 11 #3b3838 left valign middle }
+      text name bwd at 16 216 size 90 20 { stroke transparent 0 solid fill transparent text-padding 0 content "**Backward**" font "Pretendard" 13 #0c0c0c left valign middle }
+      text name bwd2 at 16 236 size 90 18 { stroke transparent 0 solid fill transparent text-padding 0 content "뒤 → 앞 되짚기" font "Pretendard" 11 #3b3838 left valign middle }
+      text name nm00 at 198 38 size 70 18 { stroke transparent 0 solid fill transparent text-padding 0 content "**B**  (z = 1.2)" font "Pretendard" 11.5 #0c0c0c left valign middle }
+      text name al00 at 172 60 size 44 20 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\bbox[#fadecb,2px]{\\alpha}=\\)" font "Pretendard" 12.5 #0c0c0c right valign middle math auto }
+      text name av00 at 219 60 size 50 20 { stroke transparent 0 solid fill transparent text-padding 0 content "{@a1:2}" font "Pretendard" 12.5 #0c0c0c left valign middle }
+      text name nm10 at 198 214 size 70 18 { stroke transparent 0 solid fill transparent text-padding 0 content "**B**  (z = 1.2)" font "Pretendard" 11.5 #0c0c0c left valign middle }
+      text name al10 at 172 236 size 44 20 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\bbox[#fadecb,2px]{\\alpha}=\\)" font "Pretendard" 12.5 #0c0c0c right valign middle math auto }
+      text name av10 at 219 236 size 50 20 { stroke transparent 0 solid fill transparent text-padding 0 content "{@a1:2}" font "Pretendard" 12.5 #0c0c0c left valign middle }
+      text name wl0 at 164 122 size 66 18 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\bbox[#d0dcf0,2px]{T_1}\\,\\bbox[#fadecb,2px]{\\alpha}=\\)" font "Pretendard" 11.5 #0c0c0c right valign middle math auto }
+      text name wv0 at 234 122 size 46 18 { stroke transparent 0 solid fill transparent text-padding 0 content "{@w1:3}" font "Pretendard" 11.5 #0c0c0c left valign middle }
+      text name dl0 at 164 266 size 76 18 { stroke transparent 0 solid fill transparent text-padding 0 content "÷ (1 − α) = ÷" font "Pretendard" 11 #3b3838 right valign middle }
+      text name dv0 at 244 266 size 40 18 { stroke transparent 0 solid fill transparent text-padding 0 content "{@d1:2}" font "Pretendard" 11.5 #c55a11 left valign middle font-weight 600 }
+      text name nm01 at 386 38 size 70 18 { stroke transparent 0 solid fill transparent text-padding 0 content "**A**  (z = 2.0)" font "Pretendard" 11.5 #0c0c0c left valign middle }
+      text name al01 at 360 60 size 44 20 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\bbox[#fadecb,2px]{\\alpha}=\\)" font "Pretendard" 12.5 #0c0c0c right valign middle math auto }
+      text name av01 at 407 60 size 50 20 { stroke transparent 0 solid fill transparent text-padding 0 content "{@a2:2}" font "Pretendard" 12.5 #0c0c0c left valign middle }
+      text name nm11 at 386 214 size 70 18 { stroke transparent 0 solid fill transparent text-padding 0 content "**A**  (z = 2.0)" font "Pretendard" 11.5 #0c0c0c left valign middle }
+      text name al11 at 360 236 size 44 20 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\bbox[#fadecb,2px]{\\alpha}=\\)" font "Pretendard" 12.5 #0c0c0c right valign middle math auto }
+      text name av11 at 407 236 size 50 20 { stroke transparent 0 solid fill transparent text-padding 0 content "{@a2:2}" font "Pretendard" 12.5 #0c0c0c left valign middle }
+      text name wl1 at 352 122 size 66 18 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\bbox[#d0dcf0,2px]{T_2}\\,\\bbox[#fadecb,2px]{\\alpha}=\\)" font "Pretendard" 11.5 #0c0c0c right valign middle math auto }
+      text name wv1 at 422 122 size 46 18 { stroke transparent 0 solid fill transparent text-padding 0 content "{@w2:3}" font "Pretendard" 11.5 #0c0c0c left valign middle }
+      text name dl1 at 352 266 size 76 18 { stroke transparent 0 solid fill transparent text-padding 0 content "÷ (1 − α) = ÷" font "Pretendard" 11 #3b3838 right valign middle }
+      text name dv1 at 432 266 size 40 18 { stroke transparent 0 solid fill transparent text-padding 0 content "{@d2:2}" font "Pretendard" 11.5 #c55a11 left valign middle font-weight 600 }
+      text name nm02 at 574 38 size 70 18 { stroke transparent 0 solid fill transparent text-padding 0 content "**C**  (z = 3.5)" font "Pretendard" 11.5 #0c0c0c left valign middle }
+      text name al02 at 548 60 size 44 20 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\bbox[#fadecb,2px]{\\alpha}=\\)" font "Pretendard" 12.5 #0c0c0c right valign middle math auto }
+      text name av02 at 595 60 size 50 20 { stroke transparent 0 solid fill transparent text-padding 0 content "{@a3:2}" font "Pretendard" 12.5 #0c0c0c left valign middle }
+      text name nm12 at 574 214 size 70 18 { stroke transparent 0 solid fill transparent text-padding 0 content "**C**  (z = 3.5)" font "Pretendard" 11.5 #0c0c0c left valign middle }
+      text name al12 at 548 236 size 44 20 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\bbox[#fadecb,2px]{\\alpha}=\\)" font "Pretendard" 12.5 #0c0c0c right valign middle math auto }
+      text name av12 at 595 236 size 50 20 { stroke transparent 0 solid fill transparent text-padding 0 content "{@a3:2}" font "Pretendard" 12.5 #0c0c0c left valign middle }
+      text name wl2 at 540 122 size 66 18 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\bbox[#d0dcf0,2px]{T_3}\\,\\bbox[#fadecb,2px]{\\alpha}=\\)" font "Pretendard" 11.5 #0c0c0c right valign middle math auto }
+      text name wv2 at 610 122 size 46 18 { stroke transparent 0 solid fill transparent text-padding 0 content "{@w3:3}" font "Pretendard" 11.5 #0c0c0c left valign middle }
+      text name dl2 at 540 266 size 76 18 { stroke transparent 0 solid fill transparent text-padding 0 content "÷ (1 − α) = ÷" font "Pretendard" 11 #3b3838 right valign middle }
+      text name dv2 at 620 266 size 40 18 { stroke transparent 0 solid fill transparent text-padding 0 content "{@d3:2}" font "Pretendard" 11.5 #c55a11 left valign middle font-weight 600 }
+      text name tl00 at 90 50 size 34 20 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\bbox[#d0dcf0,2px]{T_1}=\\)" font "Pretendard" 12.5 #0c0c0c right valign middle math auto }
+      text name tv00 at 127 50 size 42 20 { stroke transparent 0 solid fill transparent text-padding 0 content "1" font "Pretendard" 12.5 #0c0c0c left valign middle }
+      text name tl01 at 278 50 size 34 20 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\bbox[#d0dcf0,2px]{T_2}=\\)" font "Pretendard" 12.5 #0c0c0c right valign middle math auto }
+      text name tv01 at 315 50 size 42 20 { stroke transparent 0 solid fill transparent text-padding 0 content "{@T2:3}" font "Pretendard" 12.5 #0c0c0c left valign middle }
+      text name tl02 at 466 50 size 34 20 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\bbox[#d0dcf0,2px]{T_3}=\\)" font "Pretendard" 12.5 #0c0c0c right valign middle math auto }
+      text name tv02 at 503 50 size 42 20 { stroke transparent 0 solid fill transparent text-padding 0 content "{@T3:3}" font "Pretendard" 12.5 #0c0c0c left valign middle }
+      text name tl03 at 654 50 size 34 20 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\bbox[#d0dcf0,2px]{T_4}=\\)" font "Pretendard" 12.5 #0c0c0c right valign middle math auto }
+      text name tv03 at 691 50 size 42 20 { stroke transparent 0 solid fill transparent text-padding 0 content "{@T4:3}" font "Pretendard" 12.5 #0c0c0c left valign middle }
+      text name tl10 at 90 226 size 34 20 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\bbox[#d0dcf0,2px]{T_1}=\\)" font "Pretendard" 12.5 #0c0c0c right valign middle math auto }
+      text name tv10 at 127 226 size 42 20 { stroke transparent 0 solid fill transparent text-padding 0 content "1" font "Pretendard" 12.5 #0c0c0c left valign middle }
+      text name tl11 at 278 226 size 34 20 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\bbox[#d0dcf0,2px]{T_2}=\\)" font "Pretendard" 12.5 #0c0c0c right valign middle math auto }
+      text name tv11 at 315 226 size 42 20 { stroke transparent 0 solid fill transparent text-padding 0 content "{@T2:3}" font "Pretendard" 12.5 #0c0c0c left valign middle }
+      text name tl12 at 466 226 size 34 20 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\bbox[#d0dcf0,2px]{T_3}=\\)" font "Pretendard" 12.5 #0c0c0c right valign middle math auto }
+      text name tv12 at 503 226 size 42 20 { stroke transparent 0 solid fill transparent text-padding 0 content "{@T3:3}" font "Pretendard" 12.5 #0c0c0c left valign middle }
+      text name tl13 at 654 226 size 34 20 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\bbox[#d0dcf0,2px]{T_4}=\\)" font "Pretendard" 12.5 #0c0c0c right valign middle math auto }
+      text name tv13 at 691 226 size 42 20 { stroke transparent 0 solid fill transparent text-padding 0 content "{@T4:3}" font "Pretendard" 12.5 #0c0c0c left valign middle }
+      text name barl at 16 148 size 100 20 { stroke transparent 0 solid fill transparent text-padding 0 content "픽셀 색의 구성" font "Pretendard" 11 #3b3838 left valign middle }
+      text name barn at 128 168 size 564 16 { stroke transparent 0 solid fill transparent text-padding 0 content "칸 너비 : 합성 비중, 흰 칸 : 남은 투과율 (픽셀마다 final_T로 저장)" font "Pretendard" 11 #3b3838 right valign middle }
+      text name start at 660 262 size 84 16 { stroke transparent 0 solid fill transparent text-padding 0 content "여기서 시작" font "Pretendard" 11 #c55a11 center valign middle }
+      text name eq at 32 302 size 150 50 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\bbox[#d0dcf0,2px]{T_i}=\\dfrac{\\bbox[#d0dcf0,2px]{T_{i+1}}}{1-\\bbox[#fadecb,2px]{\\alpha_i}}\\)" font "Pretendard" 15 #0c0c0c left valign middle math auto }
+      text name note1 at 220 306 size 420 18 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\alpha\\)는 0.99로 자르므로 분모 \\(1-\\alpha\\ge0.01\\)" font "Pretendard" 12 #3b3838 left valign middle math auto }
+      text name note2 at 220 328 size 420 18 { stroke transparent 0 solid fill transparent text-padding 0 content "슬라이더를 끝까지 올려도 분모는 0이 되지 않는다" font "Pretendard" 11 #3b3838 left valign middle }
+    }
+    animate {
+      @fps 30
+      @range 0f 30f
+    }
+  }
+}

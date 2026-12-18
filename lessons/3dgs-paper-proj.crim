@@ -1,0 +1,111 @@
+crim 0.1
+# 3.3절 Projection 실험 (2026-12-18, .crim 원본, 슬라이더). 색 이름표: Σ 연초록, J 살구 (본문 \hlg{\boldsymbol\Sigma}, \hlp{\mathbf J}).
+# 카메라 좌표계의 옆모습(z 오른쪽, y 위). 초점 거리 f = 1. 가우시안 중심 μ = (z, y)를 슬라이더로 옮긴다.
+# 파란 구간: 1σ 타원에 접하는 두 광선이 이미지 평면과 만나는 실제 프로젝션. t는 t²(z² − Σzz) − 2t(yz − Σzy) + (y² − Σyy) = 0 의 두 근.
+# 살구 구간: EWA 근사. 중심 v0 = y/z, J = [∂v/∂z, ∂v/∂y] = [−y/z², 1/z], σ'² = J Σ Jᵀ. 오른쪽은 v0를 기준으로 5배 확대한 것.
+deck "EWA projection" {
+  interaction {
+    experience single
+    state number dz 4 range 2.5 7 end
+    state number dy 0.6 range -1 1 end
+    control slider kz object hitz label "가우시안의 깊이 z" state dz range 2.5 7 step 0.1 end
+    control slider ky object hity label "가우시안의 높이 y" state dy range -1 1 step 0.05 end
+    control button reset object home label "초기화" end
+    bind kz value state dz
+    bind ky value state dy
+    on m1 control kz change { set dz event-value }
+    on m2 control ky change { set dy event-value }
+    on restore control reset click { set dz 4 set dy 0.6 }
+  }
+  slide figure "EWA projection" {
+    scene {
+      canvas #ffffff size 760 392
+      @calc {
+        precision 2
+        C = (56, 168)
+        U = 62
+        publish z = slider(kz, 4)
+        publish y = slider(ky, 0.6)
+        c25 = cos(radians(25))
+        s25 = sin(radians(25))
+        Szz = 0.81 * c25 * c25 + 0.16 * s25 * s25
+        Szy = 0.65 * c25 * s25
+        Syy = 0.81 * s25 * s25 + 0.16 * c25 * c25
+        M = C + U * (z, -y)
+
+        rect name scard at (12, 12) size (508, 306) { fill #ffffff stroke #dbdbdb 1.2 solid radius 2 }
+        rect name zcard at (532, 12) size (216, 306) { fill #ffffff stroke #dbdbdb 1.2 solid radius 2 }
+        arrow name zaxis from C to C + (452, 0) { stroke #d0d0d0 1 solid head arrow }
+        line name plane from C + (U, -1.4 * U) to C + (U, 1.4 * U) { stroke #3b4a66 2.4 solid }
+        line name fr1 from C to C + (U, -1.4 * U) { stroke #a6a6a6 1 solid }
+        line name fr2 from C to C + (U, 1.4 * U) { stroke #a6a6a6 1 solid }
+        ellipse name gauss center M size (2 * U * 0.9, 2 * U * 0.4) rotate -25 { fill #2e9a4a fill-opacity 0.2 stroke #2e9a4a 1.4 solid }
+
+        # 실제 프로젝션: 접선 두 개
+        qa = z * z - Szz
+        qb = y * z - Szy
+        qc = y * y - Syy
+        disc = sqrt(qb * qb - qa * qc)
+        t1 = (qb - disc) / qa
+        t2 = (qb + disc) / qa
+        def tz(t) = z - (Szy - t * Szz) * (y - t * z) / (Syy - 2 * t * Szy + t * t * Szz)
+        line name ray1 from C to C + U * tz(t1) * (1, -t1) { stroke #5b7fce 1.3 solid stroke-dash 4 3 }
+        line name ray2 from C to C + U * tz(t2) * (1, -t2) { stroke #5b7fce 1.3 solid stroke-dash 4 3 }
+        line name exact from C + U * (1, -t1) to C + U * (1, -t2) { stroke #1f6fd1 5 solid }
+
+        # EWA 근사
+        v0 = y / z
+        publish Jz = -y / (z * z)
+        publish Jy = 1 / z
+        sp = sqrt(Jz * Jz * Szz + 2 * Jz * Jy * Szy + Jy * Jy * Syy)
+        line name mray from C to M { stroke #c55a11 1.2 solid stroke-dash 2 3 }
+        line name ewa from C + (U + 7, -U * (v0 - sp)) to C + (U + 7, -U * (v0 + sp)) { stroke #c55a11 5 solid }
+        circle name mu center M radius 3 { fill #0b2a5b stroke transparent 0 solid }
+        circle name cam center C radius 4.5 { fill #0c0c0c stroke transparent 0 solid }
+        publish wX = t2 - t1
+        publish wE = 2 * sp
+        publish err = 100 * (wE - wX) / wX
+        publish off = 100 * ((t1 + t2) / 2 - v0) / wX
+
+        # 확대: v0 기준, 5배 (U × 5 = 310 px 가 이미지 좌표 1)
+        ZC = (640, 168)
+        Z = 310
+        line name zmid from ZC + (-84, 0) to ZC + (84, 0) { stroke #d0d0d0 1 solid stroke-dash 3 3 }
+        line name zexact from ZC + (-34, -Z * (t1 - v0)) to ZC + (-34, -Z * (t2 - v0)) { stroke #1f6fd1 12 solid }
+        line name zewa from ZC + (34, Z * sp) to ZC + (34, -Z * sp) { stroke #c55a11 12 solid }
+
+        # 슬라이더
+        line name railz from (150, 344) to (350, 344) { stroke #c2c2c2 4 solid stroke-cap round }
+        line name raily from (150, 372) to (350, 372) { stroke #c2c2c2 4 solid stroke-cap round }
+        circle name hz center (150 + 200 * (z - 2.5) / 4.5, 344) radius 8 { fill #2e9a4a stroke #ffffff 1.5 solid }
+        circle name hy center (150 + 200 * (y + 1) / 2, 372) radius 8 { fill #2e9a4a stroke #ffffff 1.5 solid }
+      }
+      rect name hitz at 150 330 size 200 28 { fill transparent stroke transparent 0 solid }
+      rect name hity at 150 358 size 200 28 { fill transparent stroke transparent 0 solid }
+      rect name home at 668 352 size 76 26 { radius 5 fill #ffffff stroke #9a9a9a 1.2 solid }
+      text name homeLabel at 668 352 size 76 26 { stroke transparent 0 solid fill transparent text-padding 0 content "초기화" font "Pretendard" 12 #0c0c0c center valign middle }
+      text name t1 at 26 18 size 300 22 { stroke transparent 0 solid fill transparent text-padding 0 content "카메라 좌표계의 옆모습" font "Pretendard" 13 #0c0c0c left valign middle font-weight 500 }
+      text name t2 at 546 18 size 190 22 { stroke transparent 0 solid fill transparent text-padding 0 content "이미지 평면 위 구간 (5배 확대)" font "Pretendard" 12.5 #0c0c0c left valign middle font-weight 500 }
+      text name zl at 480 172 size 30 18 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(z\\)" font "Pretendard" 12 #7f7f7f center valign middle math auto }
+      text name pl at 96 40 size 60 16 { stroke transparent 0 solid fill transparent text-padding 0 content "이미지 평면" font "Pretendard" 11 #3b3838 center valign middle }
+      text name lx at 556 286 size 100 18 { stroke transparent 0 solid fill transparent text-padding 0 content "실제 프로젝션" font "Pretendard" 11 #1f6fd1 center valign middle }
+      text name le at 624 286 size 100 18 { stroke transparent 0 solid fill transparent text-padding 0 content "EWA 근사 \\(\\bbox[#fadecb,2px]{\\mathbf J}\\)" font "Pretendard" 11 #c55a11 center valign middle math auto }
+      text name lm at 544 44 size 190 16 { stroke transparent 0 solid fill transparent text-padding 0 content "점선 : \\(\\boldsymbol\\mu\\)의 프로젝션" font "Pretendard" 11 #7f7f7f left valign middle math auto }
+      text name wxl at 556 264 size 100 18 { stroke transparent 0 solid fill transparent text-padding 0 content "폭 {@wX:3}" font "Pretendard" 11.5 #1f6fd1 center valign middle }
+      text name wel at 624 264 size 100 18 { stroke transparent 0 solid fill transparent text-padding 0 content "폭 {@wE:3}" font "Pretendard" 11.5 #c55a11 center valign middle }
+      text name sz at 26 334 size 60 20 { stroke transparent 0 solid fill transparent text-padding 0 content "깊이 \\(z\\)" font "Pretendard" 12 #0c0c0c left valign middle math auto }
+      text name szv at 92 334 size 50 20 { stroke transparent 0 solid fill transparent text-padding 0 content "{@z:1}" font "Pretendard" 12 #3b3838 left valign middle }
+      text name sy at 26 362 size 60 20 { stroke transparent 0 solid fill transparent text-padding 0 content "높이 \\(y\\)" font "Pretendard" 12 #0c0c0c left valign middle math auto }
+      text name syv at 92 362 size 50 20 { stroke transparent 0 solid fill transparent text-padding 0 content "{@y:2}" font "Pretendard" 12 #3b3838 left valign middle }
+      text name jl at 372 332 size 150 24 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\bbox[#fadecb,2px]{\\mathbf J}=\\big[\\,-\\tfrac{y}{z^2},\\ \\tfrac{1}{z}\\,\\big]=\\)" font "Pretendard" 12.5 #0c0c0c right valign middle math auto }
+      text name jv at 528 332 size 130 24 { stroke transparent 0 solid fill transparent text-padding 0 content "[ {@Jz:3},  {@Jy:3} ]" font "Pretendard" 12 #0c0c0c left valign middle }
+      text name el at 372 360 size 150 22 { stroke transparent 0 solid fill transparent text-padding 0 content "폭의 차이 (EWA − 실제)" font "Pretendard" 11.5 #3b3838 right valign middle }
+      text name ev at 528 360 size 70 22 { stroke transparent 0 solid fill transparent text-padding 0 content "{@err:1} %" font "Pretendard" 12 #c00000 left valign middle font-weight 600 }
+      text name gl at 372 290 size 140 18 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\bbox[#d4e0cc,2px]{\\boldsymbol\\Sigma}\\) : 고정, 1σ 타원" font "Pretendard" 11 #3b3838 right valign middle math auto }
+    }
+    animate {
+      @fps 30
+      @range 0f 30f
+    }
+  }
+}
