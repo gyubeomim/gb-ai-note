@@ -46,43 +46,52 @@ function controlVideo(video, controls) {
 // Only substitute an export of the exact same animation. A revised GIF keeps
 // its own frames until a matching vector version is available.
 const gifSources = new WeakMap();
+const inlineVectors = new Map([
+  ['268d47bd1d066b8548820d7cc9ea703f98a0aeaf95a28edd08b2d4ab61c279b4', 'cov-17c056b844281a81.svg'],
+  ['fa8a30201f53069aa188011c989f2dc52fe478fa7cc1ffb2a006b33009ffe91f', 'densify-dfa771d8fa0587e4.svg'],
+  ['8e9cdfdcbedd5ac5b13dc084e8e85bf4c679fab8590fd787f9bff5fc30e34c16', 'tiles-a5d897531165aeb4.svg']
+]);
 const vectorFiles = new Map([
+  ...inlineVectors,
   ['f608cd78f185b8d839d523febe8567c31e312fef29eb8df2f2bac53928a38a94', 'submap-9b278ebd807ba27e.svg'],
   ['f19695e85aa2e8274ddca51b1119b2d627a316f0cd21a36821a6284375bd00f9', 'loopopt-573753e56a89b3f4.svg']
 ]);
 
-export async function mountGifVector(canvas, picture) {
+export async function mountGifVector(canvas, picture, files = vectorFiles) {
   const source = gifSources.get(canvas);
   if (!source || !crypto.subtle) return;
-  const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', source.bytes));
-  const file = vectorFiles.get(Array.from(digest, b => b.toString(16).padStart(2, '0')).join(''));
+  source.key ??= crypto.subtle.digest('SHA-256', source.bytes).then(digest =>
+    Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join(''));
+  const file = files.get(await source.key);
   if (!file || !picture.isConnected) return;
   const object = document.createElement('object');
   object.type = 'image/svg+xml';
   object.data = new URL('./crimate/media/' + file, import.meta.url);
   object.tabIndex = -1;
   object.setAttribute('aria-hidden', 'true');
-  object.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;visibility:hidden';
+  object.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;visibility:hidden;pointer-events:none';
   let svg, last = -1;
   object.onload = () => {
     const root = object.contentDocument?.documentElement;
     if (!root?.pauseAnimations) return;
     root.pauseAnimations();
     svg = root;
+    draw(); // A paused figure may not receive another animation tick.
   };
   picture.append(object);
-  return () => {
+  function draw() {
     const frame = source.frame();
     if (!svg || frame < 0) return false;
     if (last !== frame) {
-      // The two 30 fps exports use discrete frames. Follow the GIF decoder
+      // The 30 fps exports use discrete frames. Follow the GIF decoder
       // through its rounded delays, seeks, pauses, speed changes and loops.
       svg.setCurrentTime((frame + 0.5) / 30);
       object.style.visibility = 'visible';
       last = frame;
     }
     return true;
-  };
+  }
+  return draw;
 }
 
 async function controlGif(img, controls) {
@@ -100,7 +109,7 @@ async function controlGif(img, controls) {
   canvas.width = reader.width; canvas.height = reader.height;
   const ctx = canvas.getContext('2d');
   let image;
-  let drawn = -1, previous;
+  let drawn = -1, previous, drawInline;
   gifSources.set(canvas, {bytes, frame: () => drawn});
   function paint(ms) {
     let target = ends.findIndex(end => ms < end);
@@ -121,6 +130,7 @@ async function controlGif(img, controls) {
       reader.decodeAndBlitFrameRGBA(drawn, image.data);
     }
     ctx.putImageData(image, 0, 0);
+    drawInline?.();
   }
   // Preserve the original image's accessible name, dimensions and responsive layout.
   const surface = document.createElement('div');
@@ -132,6 +142,10 @@ async function controlGif(img, controls) {
   const spacer = document.createElement('source');
   spacer.srcset = 'data:image/svg+xml,' + encodeURIComponent(
     '<svg xmlns="http://www.w3.org/2000/svg" width="' + reader.width + '" height="' + reader.height + '"/>');
+  // Wrapping the image breaks the article's direct-child sizing rule.
+  if (img.matches('figure.af > img')) {
+    Object.assign(img.style, {display:'block', width:'100%', height:'auto'});
+  }
   (existing ?? img).before(surface);
   if (!existing) picture.append(img);
   picture.prepend(spacer);
@@ -175,7 +189,19 @@ async function controlGif(img, controls) {
     if (enabled && time >= duration) { time = 0; repeats = 0; }
     sync(); schedule();
   });
-  observePlaybackVisibility(surface, shown => { visible = shown; if (shown) sync(); schedule(); });
+  let requested = false;
+  observePlaybackVisibility(surface, shown => {
+    visible = shown;
+    if (shown) {
+      sync();
+      if (!requested) {
+        requested = true;
+        mountGifVector(canvas, surface, inlineVectors)
+          .then(draw => { drawInline = draw; }).catch(() => { /* Keep the GIF canvas. */ });
+      }
+    }
+    schedule();
+  });
 }
 
 export function enhanceAnimations(media) {
