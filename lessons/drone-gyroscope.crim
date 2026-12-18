@@ -13,23 +13,51 @@ deck "드론의 기울기와 자이로스코프" {
     on slow-run control slow click { set frequency 0.16666666666666666 experiment enter 0 }
     control button again object reset-target label "설명 복귀" end
     on reset control again click { set frequency 0.25 experiment resume }
+    control button initial4 object jumpinitial4 label "처음 장면" end
+    on goinitial4 control initial4 click { experiment reset 0 }
+    bind jumpfirstturn2 visible choose state frequency { case "0.5" true case "0.25" false fallback false }
+    control button firstturn2 object jumpfirstturn2 label "첫 반전 장면" end
+    on gofirstturn2 control firstturn2 click { experiment seek 15 }
+    bind jumpfirstturn4 visible choose state frequency { case "0.5" false case "0.25" true fallback false }
+    control button firstturn4 object jumpfirstturn4 label "첫 반전 장면" end
+    on gofirstturn4 control firstturn4 click { experiment seek 30 }
+    bind jumpfirstturn6 visible choose state frequency { case "0.5" false case "0.25" false fallback true }
+    control button firstturn6 object jumpfirstturn6 label "첫 반전 장면" end
+    on gofirstturn6 control firstturn6 click { experiment seek 45 }
+    bind jumplastturn2 visible choose state frequency { case "0.5" true case "0.25" false fallback false }
+    control button lastturn2 object jumplastturn2 label "둘째 반전 장면" end
+    on golastturn2 control lastturn2 click { experiment seek 45 }
+    bind jumplastturn4 visible choose state frequency { case "0.5" false case "0.25" true fallback false }
+    control button lastturn4 object jumplastturn4 label "둘째 반전 장면" end
+    on golastturn4 control lastturn4 click { experiment seek 90 }
+    bind jumplastturn6 visible choose state frequency { case "0.5" false case "0.25" false fallback true }
+    control button lastturn6 object jumplastturn6 label "둘째 반전 장면" end
+    on golastturn6 control lastturn6 click { experiment seek 135 }
   }
   slide main "드론의 롤 각도와 각속도" {
-    direction size 1000 1240 {
+    direction size 1000 1310 {
       event start "출발" pivot 0 contact 0 release 1 speed 1
       event peak "첫 반전" motion roll crossing velocity 0
       event trough "둘째 반전" motion roll crossing velocity 0 occurrence 2
-      step ask question title on start offset 0 text "드론이 기울수록 자이로 값도 커질까?"
-      step predict prediction insight on start offset 0 text "기울기가 가장 클 때 바늘이 가리킬 값을 예상해 보자."
-      step observe measurement insight on peak offset 0 text "첫 반전에서 기울기는 24°, 각속도는 0°/s다."
-      step explain conclusion insight on trough offset 0 text "자이로는 각속도를 잰다. 방향을 바꿀 때마다 0을 지난다."
+      step ask question title on start offset 0 text "드론의 회전이 멎을 때 자이로 값은?"
+      step predict prediction insight on start offset 0 text "오른쪽 날개가 내려갈 때 바늘을 보자."
+      step observe measurement insight on peak offset 0 text "방향이 바뀌는 순간, 각속도는 0이다."
+      step explain conclusion insight on trough offset 0 text "기울기가 반대여도 그 순간의 각속도는 0이다."
       cue first capture first-data on peak offset 0 duration 0 ease linear
       cue second capture second-data on trough offset 0 duration 0 ease linear
       cue first-flash highlight gyro-value on peak offset 0 duration 9 ease smooth
       cue second-flash highlight gyro-value on trough offset 0 duration 9 ease smooth
+      cue firstcuebegin reveal firstcue on peak offset -6 duration 5 ease smooth
+      cue firstcueend conceal firstcue on peak offset 5 duration 4 ease smooth
+      cue nextcuebegin reveal nextcue on trough offset -6 duration 5 ease smooth
+      cue nextcueend conceal nextcue on trough offset 5 duration 4 ease smooth
+      cue untilinitial conceal spotinitial on peak offset -1 duration 1 ease linear
+      cue fromfirstturn reveal spotfirstturn on peak offset -1 duration 1 ease linear
+      cue untilfirstturn conceal spotfirstturn on trough offset -1 duration 1 ease linear
+      cue fromlastturn reveal spotlastturn on trough offset -1 duration 1 ease linear
     }
     scene {
-      canvas #ffffff size 1000 1240
+      canvas #ffffff size 1000 1310
       palette "alida-style" "alida-style" {
         paper-source #ffffff
         paper #ffffff
@@ -85,17 +113,44 @@ deck "드론의 기울기와 자이로스코프" {
       text name second-time at 510 946 size 120 52 { group second-data fill #ffffff stroke transparent 0 solid content "0.00 s" font "Pretendard" 34 #192f48 center font-weight 600 valign middle text-padding 0 }
       text name time-label at 697 946 size 108 52 { stroke transparent 0 solid content "시간" font "Pretendard" 34 #465970 left valign middle text-padding 0 }
       text name time at 820 946 size 132 52 { stroke transparent 0 solid content "0.00 s" font "Pretendard" 34 #192f48 right font-weight 600 valign middle text-padding 0 }
-      rect name fast-target at 50 1026 size 210 78 { fill #ffffff stroke #9eafc0 2 solid radius 9 }
-      text name fast-text at 50 1030 size 210 68 { stroke transparent 0 solid content "주기 2초" font "Pretendard" 34 #192f48 center valign middle text-padding 0 }
-      rect name normal-target at 280 1026 size 210 78 { fill #ffffff stroke #9eafc0 2 solid radius 9 }
-      text name normal-text at 280 1030 size 210 68 { stroke transparent 0 solid content "주기 4초" font "Pretendard" 34 #192f48 center valign middle text-padding 0 }
-      rect name slow-target at 510 1026 size 210 78 { fill #ffffff stroke #9eafc0 2 solid radius 9 }
-      text name slow-text at 510 1030 size 210 68 { stroke transparent 0 solid content "주기 6초" font "Pretendard" 34 #192f48 center valign middle text-padding 0 }
-      rect name reset-target at 740 1026 size 210 78 { fill #ffffff stroke #9eafc0 2 solid radius 9 }
-      text name reset-text at 740 1030 size 210 68 { stroke transparent 0 solid content "설명 복귀" font "Pretendard" 34 #192f48 center valign middle text-padding 0 }
-      rect name selection at 302 1099 size 166 6 { fill #215eaa stroke transparent 0 solid }
-      text name insight at 18 1120 size 964 55 { stroke transparent 0 solid content "주기를 바꿔 두 그래프를 비교해 보자." font "Pretendard" 34 #192f48 center valign middle text-padding 0 }
+      rect name fast-target at 50 1012 size 210 78 { fill #ffffff stroke #9eafc0 2 solid radius 9 }
+      text name fast-text at 50 1016 size 210 68 { stroke transparent 0 solid content "주기 2초" font "Pretendard" 34 #192f48 center valign middle text-padding 0 }
+      rect name normal-target at 280 1012 size 210 78 { fill #ffffff stroke #9eafc0 2 solid radius 9 }
+      text name normal-text at 280 1016 size 210 68 { stroke transparent 0 solid content "주기 4초" font "Pretendard" 34 #192f48 center valign middle text-padding 0 }
+      rect name slow-target at 510 1012 size 210 78 { fill #ffffff stroke #9eafc0 2 solid radius 9 }
+      text name slow-text at 510 1016 size 210 68 { stroke transparent 0 solid content "주기 6초" font "Pretendard" 34 #192f48 center valign middle text-padding 0 }
+      rect name reset-target at 740 1012 size 210 78 { fill #ffffff stroke #9eafc0 2 solid radius 9 }
+      text name reset-text at 740 1016 size 210 68 { stroke transparent 0 solid content "설명 복귀" font "Pretendard" 34 #192f48 center valign middle text-padding 0 }
+      rect name selection at 302 1085 size 166 6 { fill #215eaa stroke transparent 0 solid }
+      rect name captionbg at 132 1115 size 736 47 { fill #0b1016 stroke transparent 0 solid radius 5 }
+      text name insight at 18 1109 size 964 59 { stroke transparent 0 solid content "주기를 바꿔 두 그래프를 비교해 보자." font "Pretendard" 35 #ffffff center valign middle text-padding 0 }
       text name note at 20 1179 size 960 43 { stroke transparent 0 solid content "시계 방향이 양수  ·  점선은 첫 두 반전 시각" font "Pretendard" 34 #465970 center valign middle text-padding 0 }
+      rect name firstcuewash at 0 533 size 1000 469 { group firstcue fill #ffffff stroke transparent 0 solid radius 0 }
+      rect name firstcueleft at 0 196 size 519 303 { group firstcue fill #ffffff stroke transparent 0 solid radius 0 }
+      text name firstcuetag at 167 110 size 477 57 { group firstcue fill transparent stroke transparent 0 solid content "회전 방향이 바뀌는 순간" font "Pretendard" 36 #183d5c center font-weight 600 valign middle text-padding 0 }
+      rect name firstcueclear at 545 173 size 430 63 { group firstcue fill #ffffff stroke transparent 0 solid radius 0 }
+      draw name firstcueline-stem at 623 148 size 132.5651 80.8553 { group firstcue fill transparent stroke #183d5c 4 solid points 0 0, 1 1 }
+      draw name firstcueline-tip at 742.6345 215.6716 size 21.3655 18.3284 { group firstcue fill #183d5c stroke #183d5c 1.6 solid points 1 1, 0 0.9204, 0.4816 0, 1 1 }
+      rect name nextcuewash at 0 533 size 1000 469 { group nextcue fill #ffffff stroke transparent 0 solid radius 0 }
+      rect name nextcueleft at 0 196 size 519 303 { group nextcue fill #ffffff stroke transparent 0 solid radius 0 }
+      text name nextcuetag at 167 110 size 477 57 { group nextcue fill transparent stroke transparent 0 solid content "회전 방향이 바뀌는 순간" font "Pretendard" 36 #183d5c center font-weight 600 valign middle text-padding 0 }
+      rect name nextcueclear at 545 173 size 430 63 { group nextcue fill #ffffff stroke transparent 0 solid radius 0 }
+      draw name nextcueline-stem at 623 148 size 132.5651 80.8553 { group nextcue fill transparent stroke #183d5c 4 solid points 0 0, 1 1 }
+      draw name nextcueline-tip at 742.6345 215.6716 size 21.3655 18.3284 { group nextcue fill #183d5c stroke #183d5c 1.6 solid points 1 1, 0 0.9204, 0.4816 0, 1 1 }
+      rect name chapters at 47 1194 size 906 87 { fill #f0f4f8 stroke transparent 0 solid radius 42 }
+      text name chapterinitial at 47 1194 size 302 87 { fill transparent stroke transparent 0 solid content "처음" font "Pretendard" 37 #183d5c center font-weight 500 valign middle text-padding 0 }
+      rect name jumpinitial4 at 47 1194 size 302 87 { fill transparent stroke transparent 0 solid radius 32 }
+      rect name spotinitial at 166 1260 size 64 5 { fill #1b5a92 stroke transparent 0 solid radius 2 }
+      text name chapterfirstturn at 349 1194 size 302 87 { fill transparent stroke transparent 0 solid content "첫 반전" font "Pretendard" 37 #183d5c center font-weight 500 valign middle text-padding 0 }
+      rect name jumpfirstturn2 at 349 1194 size 302 87 { fill transparent stroke transparent 0 solid radius 32 }
+      rect name jumpfirstturn4 at 349 1194 size 302 87 { fill transparent stroke transparent 0 solid radius 32 }
+      rect name jumpfirstturn6 at 349 1194 size 302 87 { fill transparent stroke transparent 0 solid radius 32 }
+      rect name spotfirstturn at 468 1260 size 64 5 { fill #1b5a92 stroke transparent 0 solid radius 2 }
+      text name chapterlastturn at 651 1194 size 302 87 { fill transparent stroke transparent 0 solid content "둘째 반전" font "Pretendard" 37 #183d5c center font-weight 500 valign middle text-padding 0 }
+      rect name jumplastturn2 at 651 1194 size 302 87 { fill transparent stroke transparent 0 solid radius 32 }
+      rect name jumplastturn4 at 651 1194 size 302 87 { fill transparent stroke transparent 0 solid radius 32 }
+      rect name jumplastturn6 at 651 1194 size 302 87 { fill transparent stroke transparent 0 solid radius 32 }
+      rect name spotlastturn at 770 1260 size 64 5 { fill #1b5a92 stroke transparent 0 solid radius 2 }
     }
     animate {
       @fps 30 @range 0f 180f
@@ -116,6 +171,12 @@ deck "드론의 기울기와 자이로스코프" {
         readout second-time time digits 2 suffix " s"
         readout time time digits 2 suffix " s"
       }
+      animate subtitle.alpha 0 -> 0 from 0f to 180f ease linear
+      animate note.alpha 0 -> 0 from 0f to 180f ease linear
+      animate firstcuewash.alpha 0.69 -> 0.69 from 0f to 180f ease linear
+      animate firstcueleft.alpha 0.42 -> 0.42 from 0f to 180f ease linear
+      animate nextcuewash.alpha 0.69 -> 0.69 from 0f to 180f ease linear
+      animate nextcueleft.alpha 0.42 -> 0.42 from 0f to 180f ease linear
     }
   }
 }

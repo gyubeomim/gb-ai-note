@@ -31,6 +31,16 @@ deck "자동차 경적 · 2.5D와 실제 속도" {
   asset keycap image "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMjAiIGhlaWdodD0iMjg2IiB2aWV3Qm94PSIwIDAgMTYwIDE0MyI+PGRlZnM+PHJhZGlhbEdyYWRpZW50IGlkPSJwb2x5IiBjeD0iLjM4IiBjeT0iLjI2IiByPSIuNzkiPjxzdG9wIG9mZnNldD0iMC4wMDAwIiBzdG9wLWNvbG9yPSIjNjU3NDgxIi8+PHN0b3Agb2Zmc2V0PSIwLjMzMzMiIHN0b3AtY29sb3I9IiMzODQ3NTgiLz48c3RvcCBvZmZzZXQ9IjAuNjY2NyIgc3RvcC1jb2xvcj0iIzIzMzQ0NiIvPjxzdG9wIG9mZnNldD0iMS4wMDAwIiBzdG9wLWNvbG9yPSIjMWMyYjNmIi8+PC9yYWRpYWxHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9ImJvZHkiIHgyPSIxIiB5Mj0iMCI+PHN0b3Agb2Zmc2V0PSIwLjAwMDAiIHN0b3AtY29sb3I9IiMwZTFjMjkiLz48c3RvcCBvZmZzZXQ9IjAuMTI1MCIgc3RvcC1jb2xvcj0iIzM1NDk1NyIvPjxzdG9wIG9mZnNldD0iMC4yNTAwIiBzdG9wLWNvbG9yPSIjNWE3MDdlIi8+PHN0b3Agb2Zmc2V0PSIwLjM3NTAiIHN0b3AtY29sb3I9IiMzNDRhNTkiLz48c3RvcCBvZmZzZXQ9IjAuNTAwMCIgc3RvcC1jb2xvcj0iIzFhMzAzZSIvPjxzdG9wIG9mZnNldD0iMC42MjUwIiBzdG9wLWNvbG9yPSIjMTAyMjMwIi8+PHN0b3Agb2Zmc2V0PSIwLjc1MDAiIHN0b3AtY29sb3I9IiMxMjIzMzIiLz48c3RvcCBvZmZzZXQ9IjAuODc1MCIgc3RvcC1jb2xvcj0iIzMwNDc1NCIvPjxzdG9wIG9mZnNldD0iMS4wMDAwIiBzdG9wLWNvbG9yPSIjMTAyNDMxIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHBhdGggZD0iTTI4IDU4IGE1MiAzMyAwIDAgMCAxMDQgMCB2MjIgYTUyIDMzIDAgMCAxIC0xMDQgMFoiIGZpbGw9InVybCgjYm9keSkiIHN0cm9rZT0iIzE4MjkzOSIgc3Ryb2tlLXdpZHRoPSIxLjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxlbGxpcHNlIGN4PSI4MCIgY3k9IjU4IiByeD0iNTIiIHJ5PSIzMyIgZmlsbD0idXJsKCNwb2x5KSIgc3Ryb2tlPSIjMTgyOTM5IiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTI4IDU5IGE1MiAzMyAwIDAgMCAxMDQgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjY2FkOWRhIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODAgNTgpIHNjYWxlKC45NiAuNjUpIj48cGF0aCBkPSJNLTI4IC05IEgtMTQgTDggLTI0IFYyNCBMLTE0IDkgSC0yOCBaIiBmaWxsPSJub25lIiBzdHJva2U9IiNmM2Y3ZmIiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTIwIC0xMiBRMzAgMCAyMCAxMiBNMzAgLTIxIFE0OCAwIDMwIDIxIiBmaWxsPSJub25lIiBzdHJva2U9IiNmM2Y3ZmIiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9nPjwvc3ZnPg=="
   asset keylit image "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMjAiIGhlaWdodD0iMjg2IiB2aWV3Qm94PSIwIDAgMTYwIDE0MyI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJlbmFtZWwiIHgyPSIuNyIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMC4wMDAwIiBzdG9wLWNvbG9yPSIjZmY3OTUyIi8+PHN0b3Agb2Zmc2V0PSIwLjMzMzMiIHN0b3AtY29sb3I9IiNlMzRhMjgiLz48c3RvcCBvZmZzZXQ9IjAuNjY2NyIgc3RvcC1jb2xvcj0iI2JkMmQxYiIvPjxzdG9wIG9mZnNldD0iMS4wMDAwIiBzdG9wLWNvbG9yPSIjOGUxYjExIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9InJlZGQiIHgyPSIxIiB5Mj0iMCI+PHN0b3Agb2Zmc2V0PSIwLjAwMDAiIHN0b3AtY29sb3I9IiM2MTE3MTIiLz48c3RvcCBvZmZzZXQ9IjAuMTY2NyIgc3RvcC1jb2xvcj0iI2IzMmQxYiIvPjxzdG9wIG9mZnNldD0iMC4zMzMzIiBzdG9wLWNvbG9yPSIjZjE1YjM4Ii8+PHN0b3Agb2Zmc2V0PSIwLjUwMDAiIHN0b3AtY29sb3I9IiNkZDM1MTYiLz48c3RvcCBvZmZzZXQ9IjAuNjY2NyIgc3RvcC1jb2xvcj0iIzlkMWIwZSIvPjxzdG9wIG9mZnNldD0iMC44MzMzIiBzdG9wLWNvbG9yPSIjNTkxNDEwIi8+PHN0b3Agb2Zmc2V0PSIxLjAwMDAiIHN0b3AtY29sb3I9IiM5ZDJhMWIiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cGF0aCBkPSJNMjggNTggYTUyIDMzIDAgMCAwIDEwNCAwIHYxOCBhNTIgMzMgMCAwIDEgLTEwNCAwWiIgZmlsbD0idXJsKCNyZWRkKSIgc3Ryb2tlPSIjYTYzNzE4IiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGVsbGlwc2UgY3g9IjgwIiBjeT0iNTgiIHJ4PSI1MiIgcnk9IjMzIiBmaWxsPSJ1cmwoI2VuYW1lbCkiIHN0cm9rZT0iI2E2MzcxOCIgc3Ryb2tlLXdpZHRoPSIxLjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yOCA1OSBhNTIgMzMgMCAwIDAgMTA0IDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y3ODY2MCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDgwIDU4KSBzY2FsZSguOTYgLjY1KSI+PHBhdGggZD0iTS0yOCAtOSBILTE0IEw4IC0yNCBWMjQgTC0xNCA5IEgtMjggWiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjNmN2ZiIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yMCAtMTIgUTMwIDAgMjAgMTIgTTMwIC0yMSBRNDggMCAzMCAyMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjNmN2ZiIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvZz48L3N2Zz4="
   asset topdisc image "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgwIiBoZWlnaHQ9IjEyODAiIHZpZXdCb3g9Ii0zMjAgLTMyMCA2NDAgNjQwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9InNpbHZlciIgeDI9Ii43IiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwLjAwMDAiIHN0b3AtY29sb3I9IiNmNmZhZmMiLz48c3RvcCBvZmZzZXQ9IjAuMzMzMyIgc3RvcC1jb2xvcj0iI2MyZDJkZiIvPjxzdG9wIG9mZnNldD0iMC42NjY3IiBzdG9wLWNvbG9yPSIjOGZhNmI5Ii8+PHN0b3Agb2Zmc2V0PSIxLjAwMDAiIHN0b3AtY29sb3I9IiM1MTY2N2EiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iZWRnZSIgeDI9IjEiIHkyPSIwIj48c3RvcCBvZmZzZXQ9IjAuMDAwMCIgc3RvcC1jb2xvcj0iIzM1NDg1OSIvPjxzdG9wIG9mZnNldD0iMC4yNTAwIiBzdG9wLWNvbG9yPSIjOTVhY2JkIi8+PHN0b3Agb2Zmc2V0PSIwLjUwMDAiIHN0b3AtY29sb3I9IiM0NTU5NmIiLz48c3RvcCBvZmZzZXQ9IjAuNzUwMCIgc3RvcC1jb2xvcj0iIzFiMjkzYiIvPjxzdG9wIG9mZnNldD0iMS4wMDAwIiBzdG9wLWNvbG9yPSIjNjI3MjgyIi8+PC9saW5lYXJHcmFkaWVudD48cmFkaWFsR3JhZGllbnQgaWQ9ImNhcCIgY3g9Ii4zOCIgY3k9Ii4yNiIgcj0iLjc5Ij48c3RvcCBvZmZzZXQ9IjAuMDAwMCIgc3RvcC1jb2xvcj0iI2ZhZmNmZiIvPjxzdG9wIG9mZnNldD0iMC4yNTAwIiBzdG9wLWNvbG9yPSIjYzdkNmUwIi8+PHN0b3Agb2Zmc2V0PSIwLjUwMDAiIHN0b3AtY29sb3I9IiM5M2E1YjUiLz48c3RvcCBvZmZzZXQ9IjAuNzUwMCIgc3RvcC1jb2xvcj0iIzUwNjU3OSIvPjxzdG9wIG9mZnNldD0iMS4wMDAwIiBzdG9wLWNvbG9yPSIjMjYzODQ3Ii8+PC9yYWRpYWxHcmFkaWVudD48cmFkaWFsR3JhZGllbnQgaWQ9ImRpc2NmYWNlIiBjeD0iLjM4IiBjeT0iLjI2IiByPSIuNzkiPjxzdG9wIG9mZnNldD0iMC4wMDAwIiBzdG9wLWNvbG9yPSIjZGJmOGZmIi8+PHN0b3Agb2Zmc2V0PSIwLjI1MDAiIHN0b3AtY29sb3I9IiM5YmRmZjUiLz48c3RvcCBvZmZzZXQ9IjAuNTAwMCIgc3RvcC1jb2xvcj0iIzc1YmZkZiIvPjxzdG9wIG9mZnNldD0iMC43NTAwIiBzdG9wLWNvbG9yPSIjNDk5OWJkIi8+PHN0b3Agb2Zmc2V0PSIxLjAwMDAiIHN0b3AtY29sb3I9IiMyNzY5OGIiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz48ZWxsaXBzZSBjeD0iMCIgY3k9IjAiIHJ4PSIzMTciIHJ5PSIzMTciIGZpbGw9InVybCgjZWRnZSkiIHN0cm9rZT0iIzE3MjQzMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48ZWxsaXBzZSBjeD0iMCIgY3k9IjAiIHJ4PSIzMDMiIHJ5PSIzMDMiIGZpbGw9InVybCgjZGlzY2ZhY2UpIiBzdHJva2U9IiMxNjM5NGMiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGVsbGlwc2UgY3g9IjAiIGN5PSIwIiByeD0iMjk4IiByeT0iMjk4IiBmaWxsPSJub25lIiBzdHJva2U9IiNjZGYyZmYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGVsbGlwc2UgY3g9IjAiIGN5PSIwIiByeD0iMjQ4IiByeT0iMjQ4IiBmaWxsPSJub25lIiBzdHJva2U9IiM1ODkxYjgiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGVsbGlwc2UgY3g9IjAiIGN5PSIwIiByeD0iMjU3IiByeT0iMjU3IiBmaWxsPSJub25lIiBzdHJva2U9IiNhMmQ3ZjQiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGVsbGlwc2UgY3g9IjAiIGN5PSIwIiByeD0iMjY2IiByeT0iMjY2IiBmaWxsPSJub25lIiBzdHJva2U9IiM1ODkxYjgiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGVsbGlwc2UgY3g9IjAiIGN5PSIwIiByeD0iNjgiIHJ5PSI2OCIgZmlsbD0idXJsKCNjYXApIiBzdHJva2U9IiMzZjVlNzMiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMC4wMCAwLjAwKSBzY2FsZSgyLjYxMTEpIHJvdGF0ZSg1KSI+PGVsbGlwc2UgY3g9IjAiIGN5PSIyIiByeD0iMTgiIHJ5PSIxOCIgZmlsbD0iIzEwMWMyYSIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjAiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxlbGxpcHNlIGN4PSIwIiBjeT0iMCIgcng9IjE2IiByeT0iMTYiIGZpbGw9InVybCgjZWRnZSkiIHN0cm9rZT0iIzFjMmU0MSIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxlbGxpcHNlIGN4PSIwIiBjeT0iMCIgcng9IjEzIiByeT0iMTMiIGZpbGw9InVybCgjc2lsdmVyKSIgc3Ryb2tlPSIjYTFiNGM3IiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xMS4wMDAgMC4wMDAgTDUuNTAwIDkuNTI2IEwtNS41MDAgOS41MjYgTC0xMS4wMDAgMC4wMDAgTC01LjUwMCAtOS41MjYgTDUuNTAwIC05LjUyNloiIGZpbGw9InVybCgjc2lsdmVyKSIgc3Ryb2tlPSIjM2M0ZTVmIiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik01LjAwMCAwLjAwMCBMMi41MDAgNC4zMzAgTC0yLjUwMCA0LjMzMCBMLTUuMDAwIDAuMDAwIEwtMi41MDAgLTQuMzMwIEwyLjUwMCAtNC4zMzBaIiBmaWxsPSIjMjQzNzRiIiBzdHJva2U9IiNmMmY2ZjciIHN0cm9rZS13aWR0aD0iMC44NSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9nPjwvc3ZnPg=="
+  asset irisfacefade image "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgODAwIiB3aWR0aD0iODAwIiBoZWlnaHQ9IjgwMCI+PGRlZnM+PHJhZGlhbEdyYWRpZW50IGlkPSJ2Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IndoaXRlIiBzdG9wLW9wYWNpdHk9IjAiLz48c3RvcCBvZmZzZXQ9Ii4xMTkiIHN0b3AtY29sb3I9IndoaXRlIiBzdG9wLW9wYWNpdHk9IjAiLz48c3RvcCBvZmZzZXQ9Ii4yOTUiIHN0b3AtY29sb3I9IndoaXRlIiBzdG9wLW9wYWNpdHk9IjEiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjgwMCIgZmlsbD0idXJsKCN2KSIvPjwvc3ZnPg=="
+  asset leaderhead image "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MiA0MCIgd2lkdGg9IjQyIiBoZWlnaHQ9IjQwIj48cGF0aCBkPSJNNCA3IEwzOCAyMCBMNCAzMyBMMTAgMjAgWiIgZmlsbD0iIzE4M2Q1YyIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg=="
+  asset irisstemfade image "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgODAwIiB3aWR0aD0iODAwIiBoZWlnaHQ9IjgwMCI+PGRlZnM+PHJhZGlhbEdyYWRpZW50IGlkPSJ2Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IndoaXRlIiBzdG9wLW9wYWNpdHk9IjAiLz48c3RvcCBvZmZzZXQ9Ii4xMTkiIHN0b3AtY29sb3I9IndoaXRlIiBzdG9wLW9wYWNpdHk9IjAiLz48c3RvcCBvZmZzZXQ9Ii4yOTUiIHN0b3AtY29sb3I9IndoaXRlIiBzdG9wLW9wYWNpdHk9IjEiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjgwMCIgZmlsbD0idXJsKCN2KSIvPjwvc3ZnPg=="
+  asset irisswitchfade image "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgODAwIiB3aWR0aD0iODAwIiBoZWlnaHQ9IjgwMCI+PGRlZnM+PHJhZGlhbEdyYWRpZW50IGlkPSJ2Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IndoaXRlIiBzdG9wLW9wYWNpdHk9IjAiLz48c3RvcCBvZmZzZXQ9Ii4xMTkiIHN0b3AtY29sb3I9IndoaXRlIiBzdG9wLW9wYWNpdHk9IjAiLz48c3RvcCBvZmZzZXQ9Ii4yOTUiIHN0b3AtY29sb3I9IndoaXRlIiBzdG9wLW9wYWNpdHk9IjEiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjgwMCIgZmlsbD0idXJsKCN2KSIvPjwvc3ZnPg=="
+  asset iriscoilfade image "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgODAwIiB3aWR0aD0iODAwIiBoZWlnaHQ9IjgwMCI+PGRlZnM+PHJhZGlhbEdyYWRpZW50IGlkPSJ2Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IndoaXRlIiBzdG9wLW9wYWNpdHk9IjAiLz48c3RvcCBvZmZzZXQ9Ii4xMTkiIHN0b3AtY29sb3I9IndoaXRlIiBzdG9wLW9wYWNpdHk9IjAiLz48c3RvcCBvZmZzZXQ9Ii4yOTUiIHN0b3AtY29sb3I9IndoaXRlIiBzdG9wLW9wYWNpdHk9IjEiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjgwMCIgZmlsbD0idXJsKCN2KSIvPjwvc3ZnPg=="
+  asset irispinfade image "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgODAwIiB3aWR0aD0iODAwIiBoZWlnaHQ9IjgwMCI+PGRlZnM+PHJhZGlhbEdyYWRpZW50IGlkPSJ2Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IndoaXRlIiBzdG9wLW9wYWNpdHk9IjAiLz48c3RvcCBvZmZzZXQ9Ii4xMTkiIHN0b3AtY29sb3I9IndoaXRlIiBzdG9wLW9wYWNpdHk9IjAiLz48c3RvcCBvZmZzZXQ9Ii4yOTUiIHN0b3AtY29sb3I9IndoaXRlIiBzdG9wLW9wYWNpdHk9IjEiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjgwMCIgZmlsbD0idXJsKCN2KSIvPjwvc3ZnPg=="
+  asset irisgapfade image "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgODAwIiB3aWR0aD0iODAwIiBoZWlnaHQ9IjgwMCI+PGRlZnM+PHJhZGlhbEdyYWRpZW50IGlkPSJ2Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IndoaXRlIiBzdG9wLW9wYWNpdHk9IjAiLz48c3RvcCBvZmZzZXQ9Ii4xMTkiIHN0b3AtY29sb3I9IndoaXRlIiBzdG9wLW9wYWNpdHk9IjAiLz48c3RvcCBvZmZzZXQ9Ii4yOTUiIHN0b3AtY29sb3I9IndoaXRlIiBzdG9wLW9wYWNpdHk9IjEiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjgwMCIgZmlsbD0idXJsKCN2KSIvPjwvc3ZnPg=="
+  asset irisspringfade image "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgODAwIiB3aWR0aD0iODAwIiBoZWlnaHQ9IjgwMCI+PGRlZnM+PHJhZGlhbEdyYWRpZW50IGlkPSJ2Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IndoaXRlIiBzdG9wLW9wYWNpdHk9IjAiLz48c3RvcCBvZmZzZXQ9Ii4xMTkiIHN0b3AtY29sb3I9IndoaXRlIiBzdG9wLW9wYWNpdHk9IjAiLz48c3RvcCBvZmZzZXQ9Ii4yOTUiIHN0b3AtY29sb3I9IndoaXRlIiBzdG9wLW9wYWNpdHk9IjEiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjgwMCIgZmlsbD0idXJsKCN2KSIvPjwvc3ZnPg=="
+  asset irisclosedfade image "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgODAwIiB3aWR0aD0iODAwIiBoZWlnaHQ9IjgwMCI+PGRlZnM+PHJhZGlhbEdyYWRpZW50IGlkPSJ2Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IndoaXRlIiBzdG9wLW9wYWNpdHk9IjAiLz48c3RvcCBvZmZzZXQ9Ii4xMTkiIHN0b3AtY29sb3I9IndoaXRlIiBzdG9wLW9wYWNpdHk9IjAiLz48c3RvcCBvZmZzZXQ9Ii4yOTUiIHN0b3AtY29sb3I9IndoaXRlIiBzdG9wLW9wYWNpdHk9IjEiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjgwMCIgZmlsbD0idXJsKCN2KSIvPjwvc3ZnPg=="
+  asset irispressurefade image "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgODAwIiB3aWR0aD0iODAwIiBoZWlnaHQ9IjgwMCI+PGRlZnM+PHJhZGlhbEdyYWRpZW50IGlkPSJ2Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IndoaXRlIiBzdG9wLW9wYWNpdHk9IjAiLz48c3RvcCBvZmZzZXQ9Ii4xMTkiIHN0b3AtY29sb3I9IndoaXRlIiBzdG9wLW9wYWNpdHk9IjAiLz48c3RvcCBvZmZzZXQ9Ii4yOTUiIHN0b3AtY29sb3I9IndoaXRlIiBzdG9wLW9wYWNpdHk9IjEiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjgwMCIgZmlsbD0idXJsKCN2KSIvPjwvc3ZnPg=="
   interaction {
     control button start object k-start label "처음 장면 재생" end
     on jump-start control start click { experiment reset 0 }
@@ -167,6 +177,53 @@ deck "자동차 경적 · 2.5D와 실제 속도" {
       draw name pull-tip at 467.96 424 size 28.08 27 { group pullcue fill #cce5ff stroke #cce5ff 1.6 solid points 0.5 1, 0 0, 1 0, 0.5 1 }
       draw name release-stem at 482 343.04 size 1 107.96 { group releasecue fill transparent stroke #cce5ff 9 solid points 0 1, 0 0 }
       draw name release-tip at 467.96 329 size 28.08 27 { group releasecue fill #cce5ff stroke #cce5ff 1.6 solid points 0.5 0, 1 1, 0 1, 0.5 0 }
+      image name irisface uses irisfacefade at -769 -831 size 2718 2310 { stroke transparent 0 solid }
+      rect name discnamerim at 248.5039 215.1439 size 253.8162 10 { group discname fill #ffffff stroke transparent 0 solid radius 2.5 }
+      rect name discnamebar at 248.5039 217.6439 size 253.8162 5 { group discname fill #183d5c stroke transparent 0 solid radius 2.5 }
+      image name discnametip uses leaderhead at 422.394 310.8443 size 42 40 { group discname stroke transparent 0 solid }
+      text name discnametag at 152.5 38 size 211 68 { group discname fill transparent stroke transparent 0 solid content "진동판" font "Pretendard" 47 #183d5c center font-weight 600 valign middle text-padding 0 }
+      image name irisstem uses irisstemfade at -480 -867 size 2160 2430 { stroke transparent 0 solid }
+      rect name stemnamerim at 333.6571 237.8988 size 279.2795 10 { group stemname fill #ffffff stroke transparent 0 solid radius 2.5 }
+      rect name stemnamebar at 333.6571 240.3988 size 279.2795 5 { group stemname fill #183d5c stroke transparent 0 solid radius 2.5 }
+      image name stemnametip uses leaderhead at 547.5981 329.0297 size 42 40 { group stemname stroke transparent 0 solid }
+      text name stemnametag at 253 66 size 164 68 { group stemname fill transparent stroke transparent 0 solid content "철심" font "Pretendard" 47 #183d5c center font-weight 600 valign middle text-padding 0 }
+      image name irisswitch uses irisswitchfade at -332 -694 size 2226 2160 { stroke transparent 0 solid }
+      rect name switchnamerim at 730.7548 238.2582 size 260.7082 10 { group switchname fill #ffffff stroke transparent 0 solid radius 2.5 }
+      rect name switchnamebar at 730.7548 240.7582 size 260.7082 5 { group switchname fill #183d5c stroke transparent 0 solid radius 2.5 }
+      image name switchnametip uses leaderhead at 777.8164 341.169 size 42 40 { group switchname stroke transparent 0 solid }
+      text name switchnametag at 806.5 54 size 305 68 { group switchname fill transparent stroke transparent 0 solid content "내부 접점" font "Pretendard" 47 #183d5c center font-weight 600 valign middle text-padding 0 }
+      image name iriscoil uses iriscoilfade at -612 -525.84 size 2424 2196 { stroke transparent 0 solid }
+      rect name coilnamerim at 228.7819 513.4658 size 271.6219 10 { group coilname fill #ffffff stroke transparent 0 solid radius 2.5 }
+      rect name coilnamebar at 228.7819 515.9658 size 271.6219 5 { group coilname fill #183d5c stroke transparent 0 solid radius 2.5 }
+      image name coilnametip uses leaderhead at 466.8496 562.3115 size 42 40 { group coilname stroke transparent 0 solid }
+      text name coilnametag at 110 384 size 164 68 { group coilname fill transparent stroke transparent 0 solid content "코일" font "Pretendard" 47 #183d5c center font-weight 600 valign middle text-padding 0 }
+      image name irispin uses irispinfade at -504.446 -784.734 size 2418 2274 { stroke transparent 0 solid }
+      image name irisgap uses irisgapfade at -467 -669 size 2316 2178 { stroke transparent 0 solid }
+      rect name pinnamerim at 327.1981 253.4081 size 319.6742 10 { group pinname fill #ffffff stroke transparent 0 solid radius 2.5 }
+      rect name pinnamebar at 327.1981 255.9081 size 319.6742 5 { group pinname fill #183d5c stroke transparent 0 solid radius 2.5 }
+      image name pinnametip uses leaderhead at 555.7227 374.3201 size 42 40 { group pinname stroke transparent 0 solid }
+      text name pinnametag at 274 53 size 164 68 { group pinname fill transparent stroke transparent 0 solid content "돌기" font "Pretendard" 47 #183d5c center font-weight 600 valign middle text-padding 0 }
+      rect name gapnamecuerim at 640.6682 270.465 size 350.6433 10 { group gapnamecue fill #ffffff stroke transparent 0 solid radius 2.5 }
+      rect name gapnamecuebar at 640.6682 272.965 size 350.6433 5 { group gapnamecue fill #183d5c stroke transparent 0 solid radius 2.5 }
+      image name gapnamecuetip uses leaderhead at 718.6961 416.6415 size 42 40 { group gapnamecue stroke transparent 0 solid }
+      text name gapnamecuetag at 775.5 43 size 305 68 { group gapnamecue fill transparent stroke transparent 0 solid content "열린 접점" font "Pretendard" 47 #183d5c center font-weight 600 valign middle text-padding 0 }
+      image name irisspring uses irisspringfade at -735 -825 size 2670 2160 { stroke transparent 0 solid }
+      rect name backnamerim at 353.8503 176.7128 size 211.9979 10 { group backname fill #ffffff stroke transparent 0 solid radius 2.5 }
+      rect name backnamebar at 353.8503 179.2128 size 211.9979 5 { group backname fill #183d5c stroke transparent 0 solid radius 2.5 }
+      image name backnametip uses leaderhead at 520.9583 233.3987 size 42 40 { group backname stroke transparent 0 solid }
+      text name backnametag at 162 42 size 352 68 { group backname fill transparent stroke transparent 0 solid content "진동판 복귀" font "Pretendard" 47 #183d5c center font-weight 600 valign middle text-padding 0 }
+      image name irisclosed uses irisclosedfade at -382 -709 size 2328 2208 { stroke transparent 0 solid }
+      rect name closednamerim at 723.2643 231.9815 size 272.3675 10 { group closedname fill #ffffff stroke transparent 0 solid radius 2.5 }
+      rect name closednamebar at 723.2643 234.4815 size 272.3675 5 { group closedname fill #183d5c stroke transparent 0 solid radius 2.5 }
+      image name closednametip uses leaderhead at 776.5622 341.6501 size 42 40 { group closedname stroke transparent 0 solid }
+      text name closednametag at 810.5 43 size 305 68 { group closedname fill transparent stroke transparent 0 solid content "닫힌 접점" font "Pretendard" 47 #183d5c center font-weight 600 valign middle text-padding 0 }
+      image name irispressure uses irispressurefade at -741 -869 size 2682 2232 { stroke transparent 0 solid }
+      rect name motionnamerim at 335.1736 179.3173 size 247.2943 10 { group motionname fill #ffffff stroke transparent 0 solid radius 2.5 }
+      rect name motionnamebar at 335.1736 181.8173 size 247.2943 5 { group motionname fill #183d5c stroke transparent 0 solid radius 2.5 }
+      image name motionnametip uses leaderhead at 539.0392 240.4378 size 42 40 { group motionname stroke transparent 0 solid }
+      text name motionnametag at 217.5 36 size 211 68 { group motionname fill transparent stroke transparent 0 solid content "진동판" font "Pretendard" 47 #183d5c center font-weight 600 valign middle text-padding 0 }
+      text name slowread at 32 43 size 365 60 { fill transparent stroke transparent 0 solid content "느린 재생" font "Pretendard" 35 #51677c center font-weight 500 valign middle text-padding 0 }
+      text name fullnote at 155 20 size 890 64 { fill transparent stroke transparent 0 solid content "실제 속도   ·   400 Hz" font "Pretendard" 44 #183d5c center font-weight 600 valign middle text-padding 0 }
       draw name greyin at 255 867 size 100 38 { group unpowered fill transparent stroke #506176 5 solid points 0 1, 0 0, 1 0 }
       draw name greybetween at 459 867 size 100 1 { group unpowered fill transparent stroke #506176 5 solid points 0 0, 1 0 }
       draw name greyback at 255 839.15339 size 689 117.84661 { group unpowered fill transparent stroke #506176 5 solid points 0.58926 0.2363, 0.72134 0.2363, 0.72134 0.2363, 0.72189 0.1869, 0.72353 0.13966, 0.72619 0.09664, 0.72974 0.05973, 0.73403 0.03053, 0.73889 0.01033, 0.74408 0, 0.74939 0, 0.75458 0.01033, 0.75943 0.03053, 0.76373 0.05973, 0.76728 0.09664, 0.76994 0.13966, 0.77158 0.1869, 0.77213 0.2363, 0.77213 0.2363, 0.77269 0.1869, 0.77433 0.13966, 0.77698 0.09664, 0.78054 0.05973, 0.78483 0.03053, 0.78968 0.01033, 0.79488 0, 0.80019 0, 0.80538 0.01033, 0.81023 0.03053, 0.81453 0.05973, 0.81808 0.09664, 0.82074 0.13966, 0.82238 0.1869, 0.82293 0.2363, 0.82293 0.2363, 0.82349 0.1869, 0.82513 0.13966, 0.82778 0.09664, 0.83134 0.05973, 0.83563 0.03053, 0.84048 0.01033, 0.84568 0, 0.85099 0, 0.85618 0.01033, 0.86103 0.03053, 0.86533 0.05973, 0.86888 0.09664, 0.87153 0.13966, 0.87318 0.1869, 0.87373 0.2363, 0.87373 0.2363, 0.87429 0.1869, 0.87593 0.13966, 0.87858 0.09664, 0.88213 0.05973, 0.88643 0.03053, 0.89128 0.01033, 0.89647 0, 0.90178 0, 0.90698 0.01033, 0.91183 0.03053, 0.91612 0.05973, 0.91968 0.09664, 0.92233 0.13966, 0.92397 0.1869, 0.92453 0.2363, 1 0.2363, 1 1, 0 1, 0 0.71997 }
@@ -234,7 +291,7 @@ deck "자동차 경적 · 2.5D와 실제 속도" {
       text name cutnote at 242 100 size 716 54 { group note fill transparent stroke transparent 0 solid content "느린 재생  ·  변위를 확대한 단면도" font "Pretendard" 30 #506176 center font-weight 500 valign middle text-padding 0 }
       text name opening at 214 866 size 772 66 { group openinfo fill transparent stroke transparent 0 solid content "400 Hz 합성음" font "Pretendard" 34 #506176 center font-weight 500 valign middle text-padding 0 }
       text name speedtip at 216 84 size 768 60 { group accel fill transparent stroke transparent 0 solid content "느린 재생에서 정상 속도로" font "Pretendard" 31 #506176 center font-weight 500 valign middle text-padding 0 }
-      text name reallegend at 200 84 size 800 59 { group real fill transparent stroke transparent 0 solid content "시간은 1배속  ·  진동 폭은 확대" font "Pretendard" 31 #506176 center font-weight 500 valign middle text-padding 0 }
+      text name reallegend at 200 84 size 800 59 { group real fill transparent stroke transparent 0 solid content "진동 폭은 확대" font "Pretendard" 31 #506176 center font-weight 500 valign middle text-padding 0 }
       text name change at 260 781 size 680 60 { group accel fill transparent stroke transparent 0 solid content "한 번 왕복하는 데 걸리는 시간" font "Pretendard" 33 #506176 center font-weight 500 valign middle text-padding 0 }
       text name periodval at 240 836 size 720 91 { group accel fill transparent stroke transparent 0 solid content "2.5 ms" font "Pretendard" 54 #214f92 center font-weight 600 valign middle text-padding 0 }
       text name heldtime at 200 767 size 340 60 { group real fill transparent stroke transparent 0 solid content "버튼을 누른 시간" font "Pretendard" 33 #506176 center font-weight 500 valign middle text-padding 0 }
@@ -250,6 +307,7 @@ deck "자동차 경적 · 2.5D와 실제 속도" {
       draw name compression0 at 388 160.01139 size 424 31.98861 { fill transparent stroke #214f92 3.5 solid points 0 1, 0.01887 0.92593, 0.03774 0.8547, 0.0566 0.78632, 0.07547 0.7208, 0.09434 0.65812, 0.11321 0.59829, 0.13208 0.54131, 0.15094 0.48718, 0.16981 0.4359, 0.18868 0.38746, 0.20755 0.34188, 0.22642 0.29915, 0.24528 0.25926, 0.26415 0.22222, 0.28302 0.18803, 0.30189 0.1567, 0.32075 0.12821, 0.33962 0.10256, 0.35849 0.07977, 0.37736 0.05983, 0.39623 0.04274, 0.41509 0.02849, 0.43396 0.01709, 0.45283 0.00855, 0.4717 0.00285, 0.49057 0, 0.50943 0, 0.5283 0.00285, 0.54717 0.00855, 0.56604 0.01709, 0.58491 0.02849, 0.60377 0.04274, 0.62264 0.05983, 0.64151 0.07977, 0.66038 0.10256, 0.67925 0.12821, 0.69811 0.1567, 0.71698 0.18803, 0.73585 0.22222, 0.75472 0.25926, 0.77358 0.29915, 0.79245 0.34188, 0.81132 0.38746, 0.83019 0.4359, 0.84906 0.48718, 0.86792 0.54131, 0.88679 0.59829, 0.90566 0.65812, 0.92453 0.7208, 0.9434 0.78632, 0.96226 0.8547, 0.98113 0.92593, 1 1 }
       draw name compression1 at 388 160.01139 size 424 31.98861 { fill transparent stroke #214f92 3.5 solid points 0 1, 0.01887 0.92593, 0.03774 0.8547, 0.0566 0.78632, 0.07547 0.7208, 0.09434 0.65812, 0.11321 0.59829, 0.13208 0.54131, 0.15094 0.48718, 0.16981 0.4359, 0.18868 0.38746, 0.20755 0.34188, 0.22642 0.29915, 0.24528 0.25926, 0.26415 0.22222, 0.28302 0.18803, 0.30189 0.1567, 0.32075 0.12821, 0.33962 0.10256, 0.35849 0.07977, 0.37736 0.05983, 0.39623 0.04274, 0.41509 0.02849, 0.43396 0.01709, 0.45283 0.00855, 0.4717 0.00285, 0.49057 0, 0.50943 0, 0.5283 0.00285, 0.54717 0.00855, 0.56604 0.01709, 0.58491 0.02849, 0.60377 0.04274, 0.62264 0.05983, 0.64151 0.07977, 0.66038 0.10256, 0.67925 0.12821, 0.69811 0.1567, 0.71698 0.18803, 0.73585 0.22222, 0.75472 0.25926, 0.77358 0.29915, 0.79245 0.34188, 0.81132 0.38746, 0.83019 0.4359, 0.84906 0.48718, 0.86792 0.54131, 0.88679 0.59829, 0.90566 0.65812, 0.92453 0.7208, 0.9434 0.78632, 0.96226 0.8547, 0.98113 0.92593, 1 1 }
       draw name compression2 at 388 160.01139 size 424 31.98861 { fill transparent stroke #214f92 3.5 solid points 0 1, 0.01887 0.92593, 0.03774 0.8547, 0.0566 0.78632, 0.07547 0.7208, 0.09434 0.65812, 0.11321 0.59829, 0.13208 0.54131, 0.15094 0.48718, 0.16981 0.4359, 0.18868 0.38746, 0.20755 0.34188, 0.22642 0.29915, 0.24528 0.25926, 0.26415 0.22222, 0.28302 0.18803, 0.30189 0.1567, 0.32075 0.12821, 0.33962 0.10256, 0.35849 0.07977, 0.37736 0.05983, 0.39623 0.04274, 0.41509 0.02849, 0.43396 0.01709, 0.45283 0.00855, 0.4717 0.00285, 0.49057 0, 0.50943 0, 0.5283 0.00285, 0.54717 0.00855, 0.56604 0.01709, 0.58491 0.02849, 0.60377 0.04274, 0.62264 0.05983, 0.64151 0.07977, 0.66038 0.10256, 0.67925 0.12821, 0.69811 0.1567, 0.71698 0.18803, 0.73585 0.22222, 0.75472 0.25926, 0.77358 0.29915, 0.79245 0.34188, 0.81132 0.38746, 0.83019 0.4359, 0.84906 0.48718, 0.86792 0.54131, 0.88679 0.59829, 0.90566 0.65812, 0.92453 0.7208, 0.9434 0.78632, 0.96226 0.8547, 0.98113 0.92593, 1 1 }
+      rect name circuitwash at 0 750 size 1200 268 { fill #ffffff stroke transparent 0 solid radius 0 }
       rect name captionbox at 147 1026 size 906 44 { fill #090a0c stroke transparent 0 solid radius 4 }
       text name lead at 28 1018 size 1144 62 { fill transparent stroke transparent 0 solid content "운전자는 버튼을 한 번 누른다. 소리는 어떻게 계속 이어질까?" font "Pretendard" 38 #ffffff center font-weight 500 valign middle text-padding 0 }
       rect name rail at 54 1095 size 1092 84 { fill #f0f4f8 stroke transparent 0 solid radius 42 }
@@ -664,16 +722,8 @@ deck "자동차 경적 · 2.5D와 실제 속도" {
       animate pulse02.alpha 0.47 -> 0 from 82f to 90f ease linear
       animate pulse22.alpha 0 -> 0.47 from 60f to 64f ease linear
       animate pulse22.alpha 0.47 -> 0 from 82f to 90f ease linear
-      animate labsheet.alpha 0 -> 1 from 181f to 189f ease linear
-      animate labsheet.alpha 1 -> 0 from 212f to 220f ease linear
       animate mat.alpha 0 -> 1 from 256f to 274f ease linear
       animate mat.alpha 1 -> 0 from 1558f to 1576f ease linear
-      animate labrod.alpha 0 -> 1 from 254f to 262f ease linear
-      animate labrod.alpha 1 -> 0 from 309f to 317f ease linear
-      animate labinside.alpha 0 -> 1 from 319f to 327f ease linear
-      animate labinside.alpha 1 -> 0 from 407f to 415f ease linear
-      animate plunger.alpha 0 -> 1 from 550f to 558f ease linear
-      animate plunger.alpha 1 -> 0 from 603f to 611f ease linear
       motion motionpin from 0f to 1680f {
         samples csv "frame,x0\n0,-92.4\n435,-92.4\n438,-92.347\n441,-92.186\n444,-91.92\n447,-91.547\n450,-91.068\n453,-90.485\n456,-89.798\n459,-89.008\n462,-88.117\n464,-87.467\n465,-87.125\n468,-86.034\n471,-84.847\n474,-83.564\n477,-82.188\n480,-80.721\n483,-79.165\n486,-77.522\n489,-75.796\n492,-73.989\n495,-72.102\n498,-70.141\n501,-68.107\n504,-66.003\n507,-63.834\n510,-61.601\n513,-59.309\n516,-56.961\n519,-54.562\n522,-52.113\n525,-49.62\n528,-47.086\n531,-44.515\n534,-41.911\n537,-39.278\n540,-36.62\n543,-33.941\n546,-31.245\n548,-29.441\n549,-28.537\n552,-25.821\n558,-20.379\n561,-17.663\n563,-15.856\n564,-14.955\n567,-12.259\n570,-9.58\n573,-6.922\n576,-4.289\n579,-1.685\n582,0.886\n585,3.42\n588,5.913\n591,8.362\n594,10.761\n597,13.109\n600,15.401\n603,17.634\n606,19.803\n609,21.907\n612,23.941\n615,25.902\n618,27.789\n621,29.596\n624,31.322\n627,32.965\n630,34.521\n633,35.988\n636,37.364\n639,38.647\n642,39.834\n645,40.925\n648,41.917\n651,42.808\n654,43.598\n657,44.285\n660,44.868\n663,45.347\n666,45.72\n669,45.986\n672,46.147\n675,46.2\n678,46.147\n681,45.986\n684,45.72\n687,45.347\n690,44.868\n693,44.285\n696,43.598\n699,42.808\n702,41.917\n705,40.925\n708,39.834\n711,38.647\n714,37.364\n717,35.988\n720,34.521\n723,32.965\n726,31.322\n729,29.596\n731,28.4\n732,27.789\n735,25.902\n738,23.941\n741,21.907\n744,19.803\n747,17.634\n750,15.401\n753,13.109\n756,10.761\n759,8.362\n762,5.913\n765,3.42\n768,0.886\n771,-1.685\n774,-4.289\n777,-6.922\n780,-9.58\n783,-12.259\n786,-14.955\n789,-17.663\n792,-20.379\n798,-25.821\n801,-28.537\n804,-31.245\n807,-33.941\n810,-36.62\n813,-39.278\n816,-41.911\n819,-44.515\n822,-47.086\n825,-49.62\n828,-52.113\n831,-54.562\n834,-56.961\n837,-59.309\n840,-61.601\n843,-63.834\n846,-66.003\n849,-68.107\n852,-70.141\n855,-72.102\n858,-73.989\n861,-75.796\n864,-77.522\n867,-79.165\n870,-80.721\n873,-82.188\n876,-83.564\n879,-84.847\n882,-86.034\n885,-87.125\n888,-88.117\n891,-89.008\n894,-89.798\n897,-90.485\n900,-91.068\n903,-91.547\n906,-91.92\n909,-92.186\n912,-92.347\n915,-92.4\n944,-92.4\n946,-91.547\n948,-89.008\n950,-84.847\n952,-79.165\n954,-72.102\n956,-63.834\n958,-54.562\n960,-44.515\n962,-33.941\n963,-28.537\n965,-17.663\n966,-12.259\n968,-1.685\n970,8.362\n972,17.634\n974,25.902\n976,32.965\n978,38.647\n980,42.808\n982,45.347\n984,46.2\n986,45.347\n988,42.808\n990,38.647\n992,32.965\n994,25.902\n996,17.634\n998,8.362\n1000,-1.685\n1002,-12.259\n1003,-17.663\n1005,-28.537\n1006,-33.941\n1008,-44.515\n1010,-54.562\n1012,-63.834\n1014,-72.102\n1016,-79.165\n1018,-84.847\n1020,-89.008\n1022,-91.547\n1024,-92.4\n1026,-91.547\n1028,-89.008\n1030,-84.847\n1032,-79.165\n1034,-72.102\n1036,-63.834\n1038,-54.562\n1040,-44.515\n1042,-33.941\n1043,-28.537\n1045,-17.663\n1046,-12.259\n1048,-1.685\n1050,8.362\n1052,17.634\n1054,25.902\n1056,32.965\n1058,38.647\n1060,42.808\n1062,45.347\n1064,46.2\n1066,45.347\n1068,42.808\n1070,38.647\n1072,32.965\n1074,25.902\n1076,17.634\n1078,8.362\n1080,-1.685\n1082,-12.259\n1083,-17.663\n1085,-28.537\n1086,-33.941\n1088,-44.515\n1090,-54.562\n1092,-63.834\n1094,-72.102\n1096,-79.165\n1098,-84.847\n1100,-89.008\n1102,-91.547\n1104,-92.4\n1106,-91.547\n1108,-89.008\n1110,-84.847\n1112,-79.165\n1114,-72.102\n1116,-63.834\n1118,-54.562\n1120,-44.515\n1122,-33.941\n1123,-28.537\n1125,-17.663\n1126,-12.259\n1128,-1.685\n1130,8.362\n1132,17.634\n1134,25.902\n1136,32.965\n1138,38.647\n1140,42.808\n1142,45.347\n1144,46.2\n1146,45.347\n1148,42.808\n1150,38.647\n1152,32.965\n1154,25.902\n1156,17.634\n1158,8.362\n1160,-1.685\n1162,-12.259\n1163,-17.663\n1165,-28.537\n1166,-33.941\n1168,-44.515\n1170,-54.562\n1172,-63.834\n1174,-72.102\n1176,-79.165\n1178,-84.847\n1180,-89.008\n1182,-91.547\n1184,-92.4\n1185,-92.171\n1186,-91.454\n1187,-90.179\n1188,-88.276\n1189,-85.675\n1190,-82.307\n1191,-78.107\n1192,-73.021\n1193,-67.005\n1194,-60.035\n1195,-52.115\n1196,-43.279\n1197,-33.608\n1198,-23.233\n1199,-12.348\n1200,-1.219\n1201,9.809\n1202,20.31\n1203,29.776\n1204,37.631\n1205,43.249\n1206,45.991\n1207,45.26\n1208,40.566\n1209,31.623\n1210,18.445\n1211,1.458\n1212,-18.407\n1213,-39.651\n1214,-60.214\n1215,-77.588\n1216,-89.064\n1217,-92.135\n1218,-85.063\n1219,-67.513\n1220,-41.16\n1221,-10.033\n1222,19.656\n1223,40.453\n1224,45.486\n1225,30.964\n1226,-1.299\n1227,-42.508\n1228,-78.041\n1229,-92.052\n1230,-75.003\n1231,-31.193\n1232,18.748\n1233,45.301\n1234,27.654\n1235,-27.242\n1236,-80.669\n1237,-86.134\n1238,-32.466\n1239,32.252\n1240,36.722\n1241,-31.418\n1242,-89.85\n1243,-53.518\n1244,30.465\n1245,25.095\n1246,-67.664\n1247,-73.093\n1248,26.447\n1249,12.875\n1250,-86.798\n1251,-20.014\n1252,35.277\n1253,-79.931\n1254,-15.395\n1255,18.628\n1256,-86.908\n1257,36.343\n1258,-65.512\n1259,2.06\n1260,-37.418\n1261,-10.879\n1262,-42.38\n1263,11.235\n1264,-75.116\n1265,35.593\n1266,-58.249\n1267,-43.032\n1268,32.712\n1269,-31.005\n1270,-76.155\n1271,-35.999\n1272,11.16\n1273,25.087\n1274,19.609\n1275,13.788\n1276,14.403\n1277,16.739\n1278,5.281\n1279,-31.488\n1280,-54.733\n1281,-11.219\n1282,-11.41\n1283,-41.388\n1284,-7.182\n1285,-31.206\n1286,-27.695\n1287,-14.503\n1288,-20.075\n1289,-23.289\n1290,-23.387\n1291,-25.959\n1292,-30.265\n1293,-17.031\n1294,-24.733\n1295,-18.113\n1296,-37.594\n1297,-24.629\n1298,-18.386\n1299,-25.167\n1300,-34.931\n1301,-15.898\n1302,-29.16\n1303,-21.488\n1304,-23.143\n1305,-24.17\n1306,-17.068\n1307,-30.993\n1308,-23.837\n1309,-22.503\n1310,-29.926\n1311,-18.941\n1312,-23.682\n1313,-22.809\n1314,-27.544\n1315,-20.821\n1316,-19.751\n1317,-27.254\n1318,-22.244\n1319,-23.804\n1320,-20.215\n1321,-18.269\n1322,-23.906\n1323,-23.031\n1324,-22.418\n1325,-27.063\n1326,-22.407\n1327,-22.672\n1328,-26.165\n1329,-60.57\n1330,-91.495\n1331,-91.667\n1333,-92.061\n1334,-92.232\n1335,-92.354\n1336,-92.4\n1379,-92.4\n1380,-83.167\n1381,-26.044\n1382,-25.912\n1383,-17.391\n1384,-25.964\n1385,-25.966\n1386,-17.368\n1387,-25.966\n1388,-25.966\n1389,-17.368\n1390,-25.966\n1391,-25.966\n1392,-17.368\n1393,-25.966\n1394,-25.966\n1395,-17.368\n1396,-25.966\n1397,-25.966\n1398,-17.368\n1399,-25.966\n1400,-25.966\n1401,-17.368\n1402,-25.966\n1403,-25.966\n1404,-17.368\n1405,-25.966\n1406,-25.966\n1407,-17.368\n1408,-25.966\n1409,-25.966\n1410,-21.184\n1411,-77.578\n1412,-89.08\n1413,-91.643\n1414,-92.239\n1415,-92.364\n1416,-92.392\n1417,-92.398\n1418,-92.4\n1442,-92.4\n1443,-83.167\n1444,-26.044\n1445,-25.912\n1446,-17.391\n1447,-25.964\n1448,-25.966\n1449,-17.368\n1450,-25.966\n1451,-25.966\n1452,-21.184\n1453,-77.578\n1454,-89.08\n1455,-91.643\n1456,-92.239\n1457,-92.364\n1458,-92.392\n1459,-92.398\n1460,-92.4\n1461,-83.167\n1462,-26.044\n1463,-25.912\n1464,-17.391\n1465,-25.964\n1466,-25.966\n1467,-17.368\n1468,-25.966\n1469,-25.966\n1470,-21.184\n1471,-77.578\n1472,-89.08\n1473,-91.643\n1474,-92.239\n1475,-92.364\n1476,-92.392\n1477,-92.398\n1478,-92.4\n1514,-92.4\n1515,-83.167\n1516,-26.044\n1517,-25.912\n1518,-17.391\n1519,-25.964\n1520,-25.966\n1521,-17.368\n1522,-25.966\n1523,-25.966\n1524,-17.368\n1525,-25.966\n1526,-25.966\n1527,-17.368\n1528,-25.966\n1529,-25.966\n1530,-17.368\n1531,-25.966\n1532,-25.966\n1533,-17.368\n1534,-25.966\n1535,-25.966\n1536,-17.368\n1537,-25.966\n1538,-25.966\n1539,-17.368\n1540,-25.966\n1541,-25.966\n1542,-17.368\n1543,-25.966\n1544,-25.966\n1545,-21.184\n1546,-77.578\n1547,-89.08\n1548,-91.643\n1549,-92.239\n1550,-92.364\n1551,-92.392\n1552,-92.398\n1553,-92.4\n1680,-92.4" condition "Section geometry. Shared angular phase. Excursion and switch gap enlarged for clarity."
         follow plunger.shiftY x0
@@ -683,10 +733,6 @@ deck "자동차 경적 · 2.5D와 실제 속도" {
         follow gaptick1.y x0 offset -65
         follow caliper.height x1
       }
-      animate gapmark.alpha 0 -> 1 from 613f to 622f ease linear
-      animate gapmark.alpha 1 -> 0 from 662f to 671f ease linear
-      animate labreturn.alpha 0 -> 1 from 798f to 806f ease linear
-      animate labreturn.alpha 1 -> 0 from 895f to 903f ease linear
       animate pullcue.alpha 0 -> 1 from 429f to 440f ease linear
       animate pullcue.alpha 1 -> 0 from 485f to 496f ease linear
       animate releasecue.alpha 0 -> 1 from 723f to 734f ease linear
@@ -766,16 +812,10 @@ deck "자동차 경적 · 2.5D와 실제 속도" {
       animate dim2span.alpha 1 -> 0 from 1202f to 1210f ease linear
       animate headline.opacity 1 -> 0 from 405f to 418f ease in-out
       animate headline.opacity 0 -> 1 from 923f to 935f ease in-out
-      animate meter.alpha 0 -> 1 from 417f to 429f ease linear
-      animate meter.alpha 1 -> 0 from 912f to 924f ease linear
       motion timecode from 0f to 1680f {
         samples csv "frame,ms\n0,0\n435,0\n915,2.5\n1680,2.5" condition "One illustrative period at 400 Hz. Slow view over 16 seconds. Contact timing is idealized."
         readout time ms digits 2 suffix " ms"
       }
-      animate openmarkg.alpha 0 -> 1 from 550f to 558f ease linear
-      animate openmarkg.alpha 1 -> 0 from 646f to 654f ease linear
-      animate closemarkg.alpha 0 -> 1 from 789f to 797f ease linear
-      animate closemarkg.alpha 1 -> 0 from 865f to 873f ease linear
       motion motionripple0 from 0f to 1680f {
         samples csv "frame,x0,x1\n0,2258.054,0\n981,349.081,0\n987,337.405,0\n990,331.568,0\n996,319.892,0\n999,314.054,0.01\n1002,308.216,0.143\n1005,302.378,0.363\n1008,296.541,0.589\n1011,290.703,0.739\n1014,284.865,0.76\n1023,267.351,0.76\n1026,261.514,0.76\n1044,226.486,0.76\n1047,220.649,0.76\n1059,197.297,0.76\n1062,191.459,0.757\n1065,185.622,0.739\n1068,179.784,0.708\n1071,173.946,0.664\n1074,168.108,0.612\n1077,162.27,0.551\n1080,156.432,0.486\n1083,150.595,0.417\n1086,144.757,0.347\n1089,138.919,0.278\n1092,133.081,0.212\n1095,127.243,0.152\n1098,121.405,0.098\n1101,120,0.054\n1104,120,0.022\n1107,120,0.004\n1110,120,0\n1680,120,0" condition "Section geometry. Shared angular phase. Excursion and switch gap enlarged for clarity."
         follow ripple0.y x0 offset -65
@@ -791,14 +831,6 @@ deck "자동차 경적 · 2.5D와 실제 속도" {
         follow ripple2.y x0 offset -65
         follow ripple2.opacity x1
       }
-      animate type.alpha 1 -> 1 from 0f to 111f ease linear
-      animate type.alpha 1 -> 0 from 111f to 123f ease linear
-      animate note.alpha 0 -> 1 from 420f to 430f ease linear
-      animate note.alpha 1 -> 0 from 754f to 770f ease linear
-      animate note.alpha 0 -> 1 from 909f to 926f ease linear
-      animate note.alpha 1 -> 0 from 972f to 996f ease linear
-      animate openinfo.alpha 0 -> 1 from 46f to 54f ease linear
-      animate openinfo.alpha 1 -> 0 from 94f to 116f ease linear
       animate accel.alpha 0 -> 1 from 1213f to 1223f ease linear
       animate accel.alpha 1 -> 0 from 1331f to 1341f ease linear
       animate real.alpha 0 -> 1 from 1342f to 1352f ease linear
@@ -858,6 +890,204 @@ deck "자동차 경적 · 2.5D와 실제 속도" {
       animate marker.x 568 -> 724 from 703f to 711f ease in-out
       animate marker.x 724 -> 880 from 926f to 934f ease in-out
       animate marker.x 880 -> 1036 from 1335f to 1343f ease in-out
+      animate labsheet.alpha 0 -> 0 from 0f to 1680f ease linear
+      animate labrod.alpha 0 -> 0 from 0f to 1680f ease linear
+      animate labinside.alpha 0 -> 0 from 0f to 1680f ease linear
+      animate plunger.alpha 0 -> 0 from 0f to 1680f ease linear
+      animate gapmark.alpha 0 -> 0 from 0f to 1680f ease linear
+      animate labreturn.alpha 0 -> 0 from 0f to 1680f ease linear
+      animate type.alpha 0 -> 0 from 0f to 1680f ease linear
+      animate meter.alpha 0 -> 0 from 0f to 1680f ease linear
+      animate openmarkg.alpha 0 -> 0 from 0f to 1680f ease linear
+      animate closemarkg.alpha 0 -> 0 from 0f to 1680f ease linear
+      animate note.alpha 0 -> 0 from 0f to 1680f ease linear
+      animate headline.alpha 0 -> 0 from 0f to 1680f ease linear
+      animate openinfo.alpha 0 -> 0 from 0f to 1680f ease linear
+      animate irisface.alpha 0 -> 0.63 from 151f to 161f ease linear
+      animate irisface.alpha 0.63 -> 0 from 219f to 229f ease linear
+      motion cuediscname from 0f to 1680f {
+        samples csv "frame,p0,p1,p2,p3,p4,p5,p6,p7,p8,p9,p10\n0,248.504,215.144,253.816,58.446,248.504,217.644,253.816,58.446,422.394,310.844,58.446\n1680,248.504,215.144,253.816,58.446,248.504,217.644,253.816,58.446,422.394,310.844,58.446" condition "Projected position in the same frame as the moving part."
+        follow discnamerim.x p0
+        follow discnamerim.y p1
+        follow discnamerim.width p2
+        follow discnamerim.rotation p3
+        follow discnamebar.x p4
+        follow discnamebar.y p5
+        follow discnamebar.width p6
+        follow discnamebar.rotation p7
+        follow discnametip.x p8
+        follow discnametip.y p9
+        follow discnametip.rotation p10
+      }
+      animate discname.alpha 0 -> 1 from 160f to 168f ease linear
+      animate discname.alpha 1 -> 0 from 220f to 228f ease linear
+      animate irisstem.alpha 0 -> 0.76 from 242f to 252f ease linear
+      animate irisstem.alpha 0.76 -> 0 from 310f to 320f ease linear
+      motion cuestemname from 0f to 1680f {
+        samples csv "frame,p0,p1,p2,p3,p4,p5,p6,p7,p8,p9,p10\n0,333.657,237.899,279.28,48.077,333.657,240.399,279.28,48.077,547.598,329.03,48.077\n1680,333.657,237.899,279.28,48.077,333.657,240.399,279.28,48.077,547.598,329.03,48.077" condition "Projected position in the same frame as the moving part."
+        follow stemnamerim.x p0
+        follow stemnamerim.y p1
+        follow stemnamerim.width p2
+        follow stemnamerim.rotation p3
+        follow stemnamebar.x p4
+        follow stemnamebar.y p5
+        follow stemnamebar.width p6
+        follow stemnamebar.rotation p7
+        follow stemnametip.x p8
+        follow stemnametip.y p9
+        follow stemnametip.rotation p10
+      }
+      animate stemname.alpha 0 -> 1 from 249f to 257f ease linear
+      animate stemname.alpha 1 -> 0 from 309f to 317f ease linear
+      animate irisswitch.alpha 0 -> 0.76 from 313f to 323f ease linear
+      animate irisswitch.alpha 0.76 -> 0 from 412f to 422f ease linear
+      motion cueswitchname from 0f to 1680f {
+        samples csv "frame,p0,p1,p2,p3,p4,p5,p6,p7,p8,p9,p10\n0,730.755,238.258,260.708,117.848,730.755,240.758,260.708,117.848,777.816,341.169,117.848\n1680,730.755,238.258,260.708,117.848,730.755,240.758,260.708,117.848,777.816,341.169,117.848" condition "Projected position in the same frame as the moving part."
+        follow switchnamerim.x p0
+        follow switchnamerim.y p1
+        follow switchnamerim.width p2
+        follow switchnamerim.rotation p3
+        follow switchnamebar.x p4
+        follow switchnamebar.y p5
+        follow switchnamebar.width p6
+        follow switchnamebar.rotation p7
+        follow switchnametip.x p8
+        follow switchnametip.y p9
+        follow switchnametip.rotation p10
+      }
+      animate switchname.alpha 0 -> 1 from 320f to 328f ease linear
+      animate switchname.alpha 1 -> 0 from 406f to 414f ease linear
+      motion cueiriscoil from 0f to 1680f {
+        samples csv "frame,p0,p1\n0,-612,-525.84\n464,-612,-525.84\n467,-612.145,-525.596\n470,-612.99,-524.212\n473,-614.77,-521.316\n476,-617.555,-516.98\n479,-621.365,-511.259\n482,-626.28,-504.25\n485,-632.355,-496.001\n488,-639.68,-486.599\n491,-648.285,-476.1\n494,-658.235,-464.617\n497,-665.615,-456.442\n1680,-665.615,-456.442" condition "Projected position in the same frame as the moving part."
+        follow iriscoil.x p0
+        follow iriscoil.y p1
+      }
+      animate iriscoil.alpha 0 -> 0.72 from 410f to 420f ease linear
+      animate iriscoil.alpha 0.72 -> 0 from 486f to 496f ease linear
+      motion cuecoilname from 0f to 1680f {
+        samples csv "frame,p0,p1,p2,p3,p4,p5,p6,p7,p8,p9,p10\n0,228.782,513.466,271.622,27.384,228.782,515.966,271.622,27.384,466.85,562.312,27.384\n464,228.782,513.466,271.622,27.384,228.782,515.966,271.622,27.384,466.85,562.312,27.384\n466,228.747,513.527,271.565,27.419,228.747,516.027,271.565,27.419,466.721,562.436,27.419\n468,228.675,513.649,271.439,27.491,228.675,516.149,271.439,27.491,466.45,562.683,27.491\n470,228.305,514.281,270.836,27.859,228.305,516.781,270.836,27.859,465.098,563.964,27.859\n472,227.778,515.162,270.004,28.377,227.778,517.662,270.004,28.377,463.2,565.749,28.377\n474,227.085,516.294,268.949,29.048,227.085,518.794,268.949,29.048,460.741,568.044,29.048\n476,226.069,517.893,267.482,30.011,226.069,520.393,267.482,30.011,457.217,571.288,30.011\n478,224.862,519.717,265.87,31.126,224.862,522.217,265.87,31.126,453.161,574.985,31.126\n480,223.444,521.765,264.166,32.396,223.444,524.265,264.166,32.396,448.586,579.138,32.396\n482,221.645,524.22,262.178,33.956,221.645,526.72,262.178,33.956,442.957,584.116,33.956\n484,219.582,526.881,260.223,35.676,219.582,529.381,260.223,35.676,436.824,589.511,35.676\n486,217.23,529.735,258.338,37.557,217.23,532.235,258.338,37.557,430.175,595.298,37.557\n488,214.388,532.953,256.419,39.733,214.388,535.453,256.419,39.733,422.501,601.823,39.733\n490,211.175,536.355,254.774,42.071,211.175,538.855,254.774,42.071,414.35,608.721,42.071\n492,209.396,538.143,254.053,43.316,209.396,540.643,254.053,43.316,410.027,612.344,43.316\n1680,209.396,538.143,254.053,43.316,209.396,540.643,254.053,43.316,410.027,612.344,43.316" condition "Projected position in the same frame as the moving part."
+        follow coilnamerim.x p0
+        follow coilnamerim.y p1
+        follow coilnamerim.width p2
+        follow coilnamerim.rotation p3
+        follow coilnamebar.x p4
+        follow coilnamebar.y p5
+        follow coilnamebar.width p6
+        follow coilnamebar.rotation p7
+        follow coilnametip.x p8
+        follow coilnametip.y p9
+        follow coilnametip.rotation p10
+      }
+      animate coilname.alpha 0 -> 1 from 414f to 422f ease linear
+      animate coilname.alpha 1 -> 0 from 483f to 491f ease linear
+      motion cueirispin from 0f to 1680f {
+        samples csv "frame,p0,p1\n0,-504.446,-784.734\n490,-504.446,-784.734\n493,-507.278,-785.379\n496,-511.067,-785.683\n499,-515.889,-785.574\n502,-521.779,-784.986\n505,-528.753,-783.9\n508,-536.756,-782.266\n511,-545.704,-780.096\n514,-555.485,-777.404\n517,-565.95,-774.212\n520,-576.859,-770.578\n523,-588.006,-766.567\n526,-599.105,-762.274\n529,-609.863,-757.78\n532,-619.958,-753.191\n535,-629.072,-748.637\n538,-636.872,-744.244\n541,-643.033,-740.126\n544,-647.243,-736.411\n547,-649.379,-733.163\n550,-649.656,-730.381\n553,-649.656,-728.571\n1680,-649.656,-728.571" condition "Projected position in the same frame as the moving part."
+        follow irispin.x p0
+        follow irispin.y p1
+      }
+      animate irispin.alpha 0 -> 0.61 from 490f to 500f ease linear
+      animate irispin.alpha 0.61 -> 0 from 542f to 552f ease linear
+      animate irisgap.alpha 0 -> 0.81 from 539f to 549f ease linear
+      animate irisgap.alpha 0.81 -> 0 from 695f to 705f ease linear
+      motion cuepinname from 0f to 1680f {
+        samples csv "frame,p0,p1,p2,p3,p4,p5,p6,p7,p8,p9,p10\n0,327.198,253.408,319.674,56.579,327.198,255.908,319.674,56.579,555.723,374.32,56.579\n545,327.198,253.408,319.674,56.579,327.198,255.908,319.674,56.579,555.723,374.32,56.579\n547,326.364,254.434,321.445,56.766,326.364,256.934,321.445,56.766,555.818,376.377,56.766\n549,325.622,255.345,323.02,56.929,325.622,257.845,323.02,56.929,555.901,378.203,56.929\n551,324.906,256.222,324.538,57.085,324.906,258.722,324.538,57.085,555.981,379.962,57.085\n553,324.188,257.1,326.061,57.24,324.188,259.6,326.061,57.24,556.061,381.723,57.24\n555,323.468,257.979,327.588,57.394,323.468,260.479,327.588,57.394,556.14,383.486,57.394\n557,322.746,258.859,329.117,57.547,322.746,261.359,329.117,57.547,556.219,385.25,57.547\n559,322.023,259.739,330.648,57.698,322.023,262.239,330.648,57.698,556.297,387.013,57.698\n561,321.299,260.617,332.18,57.848,321.299,263.117,332.18,57.848,556.374,388.775,57.848\n563,320.575,261.495,333.711,57.996,320.575,263.995,333.711,57.996,556.451,390.534,57.996\n565,319.853,262.369,335.238,58.142,319.853,264.869,335.238,58.142,556.527,392.286,58.142\n567,319.129,263.242,336.766,58.287,319.129,265.742,336.766,58.287,556.602,394.037,58.287\n569,318.41,264.11,338.286,58.43,318.41,266.61,338.286,58.43,556.676,395.777,58.43\n571,317.691,264.975,339.803,58.571,317.691,267.475,339.803,58.571,556.75,397.511,58.571\n573,316.974,265.837,341.316,58.711,316.974,268.337,341.316,58.711,556.823,399.238,58.711\n575,316.262,266.691,342.818,58.848,316.262,269.191,342.818,58.848,556.894,400.95,58.848\n577,315.553,267.541,344.313,58.983,315.553,270.041,344.313,58.983,556.965,402.653,58.983\n579,314.847,268.386,345.801,59.117,314.847,270.886,345.801,59.117,557.035,404.347,59.117\n581,314.148,269.221,347.273,59.248,314.148,271.721,347.273,59.248,557.104,406.02,59.248\n583,313.453,270.05,348.737,59.377,313.453,272.55,348.737,59.377,557.171,407.682,59.377\n585,312.762,270.873,350.191,59.504,312.762,273.373,350.191,59.504,557.238,409.332,59.504\n587,312.081,271.684,351.624,59.628,312.081,274.184,351.624,59.628,557.303,410.955,59.628\n589,311.405,272.487,353.047,59.75,311.405,274.987,353.047,59.75,557.368,412.565,59.75\n591,310.734,273.283,354.458,59.87,310.734,275.783,354.458,59.87,557.431,414.161,59.87\n593,310.075,274.063,355.842,59.987,310.075,276.563,355.842,59.987,557.493,415.725,59.987\n595,309.423,274.836,357.213,60.101,309.423,277.336,357.213,60.101,557.554,417.272,60.101\n597,308.776,275.6,358.571,60.214,308.776,278.1,358.571,60.214,557.613,418.803,60.214\n599,308.144,276.346,359.897,60.323,308.144,278.846,359.897,60.323,557.671,420.298,60.323\n601,307.52,277.082,361.209,60.431,307.52,279.582,361.209,60.431,557.728,421.774,60.431\n603,306.902,277.809,362.504,60.536,306.902,280.309,362.504,60.536,557.784,423.231,60.536\n605,306.302,278.516,363.764,60.637,306.302,281.016,363.764,60.637,557.838,424.646,60.637\n607,305.709,279.212,365.006,60.736,305.709,281.712,365.006,60.736,557.891,426.041,60.736\n609,305.125,279.898,366.23,60.834,305.125,282.398,366.23,60.834,557.943,427.415,60.834\n1680,305.125,279.898,366.23,60.834,305.125,282.398,366.23,60.834,557.943,427.415,60.834" condition "Projected position in the same frame as the moving part."
+        follow pinnamerim.x p0
+        follow pinnamerim.y p1
+        follow pinnamerim.width p2
+        follow pinnamerim.rotation p3
+        follow pinnamebar.x p4
+        follow pinnamebar.y p5
+        follow pinnamebar.width p6
+        follow pinnamebar.rotation p7
+        follow pinnametip.x p8
+        follow pinnametip.y p9
+        follow pinnametip.rotation p10
+      }
+      animate pinname.alpha 0 -> 1 from 545f to 553f ease linear
+      animate pinname.alpha 1 -> 0 from 601f to 609f ease linear
+      motion cuegapnamecue from 0f to 1680f {
+        samples csv "frame,p0,p1,p2,p3,p4,p5,p6,p7,p8,p9,p10\n0,640.668,270.465,350.643,115.331,640.668,272.965,350.643,115.331,718.696,416.642,115.331\n608,640.668,270.465,350.643,115.331,640.668,272.965,350.643,115.331,718.696,416.642,115.331\n610,640.347,270.805,351.267,115.286,640.347,273.305,351.267,115.286,718.678,417.323,115.286\n612,640.03,271.14,351.88,115.243,640.03,273.64,351.88,115.243,718.661,417.993,115.243\n614,639.725,271.462,352.471,115.201,639.725,273.962,352.471,115.201,718.645,418.639,115.201\n616,639.426,271.778,353.052,115.159,639.426,274.278,353.052,115.159,718.628,419.272,115.159\n618,639.133,272.089,353.621,115.119,639.133,274.589,353.621,115.119,718.613,419.894,115.119\n620,638.851,272.386,354.167,115.081,638.851,274.886,354.167,115.081,718.597,420.489,115.081\n622,638.576,272.677,354.7,115.044,638.576,275.177,354.7,115.044,718.583,421.071,115.044\n624,638.308,272.96,355.221,115.007,638.308,275.46,355.221,115.007,718.568,421.64,115.007\n626,638.052,273.231,355.718,114.973,638.052,275.731,355.718,114.973,718.555,422.181,114.973\n628,637.803,273.494,356.201,114.939,637.803,275.994,356.201,114.939,718.541,422.708,114.939\n630,637.56,273.75,356.671,114.906,637.56,276.25,356.671,114.906,718.528,423.221,114.906\n632,637.332,273.991,357.115,114.876,637.332,276.491,357.115,114.876,718.516,423.704,114.876\n634,637.11,274.225,357.545,114.846,637.11,276.725,357.545,114.846,718.505,424.172,114.846\n636,636.896,274.451,357.961,114.818,636.896,276.951,357.961,114.818,718.493,424.626,114.818\n638,636.696,274.663,358.349,114.791,636.696,277.163,358.349,114.791,718.483,425.049,114.791\n640,636.503,274.866,358.723,114.765,636.503,277.366,358.723,114.765,718.473,425.456,114.765\n642,636.318,275.061,359.082,114.741,636.318,277.561,359.082,114.741,718.463,425.847,114.741\n644,636.148,275.241,359.413,114.718,636.148,277.741,359.413,114.718,718.454,426.206,114.718\n646,635.985,275.412,359.728,114.697,635.985,277.912,359.728,114.697,718.445,426.55,114.697\n648,635.831,275.575,360.029,114.677,635.831,278.075,360.029,114.677,718.437,426.877,114.677\n650,635.692,275.722,360.298,114.658,635.692,278.222,360.298,114.658,718.43,427.17,114.658\n652,635.56,275.86,360.553,114.641,635.56,278.36,360.553,114.641,718.423,427.447,114.641\n654,635.437,275.99,360.792,114.625,635.437,278.49,360.792,114.625,718.417,427.708,114.625\n656,635.33,276.103,361.001,114.611,635.33,278.603,361.001,114.611,718.411,427.934,114.611\n658,635.231,276.208,361.193,114.598,635.231,278.708,361.193,114.598,718.406,428.143,114.598\n660,635.14,276.304,361.37,114.586,635.14,278.804,361.37,114.586,718.401,428.336,114.586\n662,635.065,276.383,361.515,114.576,635.065,278.883,361.515,114.576,718.398,428.493,114.576\n664,634.999,276.453,361.644,114.567,634.999,278.953,361.644,114.567,718.394,428.634,114.567\n666,634.94,276.514,361.757,114.56,634.94,279.014,361.757,114.56,718.391,428.757,114.56\n668,634.899,276.558,361.838,114.554,634.899,279.058,361.838,114.554,718.389,428.844,114.554\n670,634.866,276.593,361.903,114.55,634.866,279.093,361.903,114.55,718.387,428.915,114.55\n672,634.84,276.62,361.951,114.547,634.84,279.12,361.951,114.547,718.386,428.968,114.547\n674,635.019,276.432,361.605,114.57,635.019,278.932,361.605,114.57,718.395,428.591,114.57\n676,635.375,276.055,360.913,114.617,635.375,278.555,360.913,114.617,718.414,427.838,114.617\n678,635.91,275.491,359.874,114.687,635.91,277.991,359.874,114.687,718.442,426.708,114.687\n680,636.745,274.611,358.254,114.798,636.745,277.111,358.254,114.798,718.485,424.945,114.798\n682,637.697,273.606,356.407,114.925,637.697,276.106,356.407,114.925,718.536,422.932,114.925\n684,638.766,272.476,354.332,115.069,638.766,274.976,354.332,115.069,718.593,420.669,115.069\n686,640.005,271.166,351.929,115.239,640.005,273.666,351.929,115.239,718.66,418.046,115.239\n688,641.296,269.801,349.427,115.418,641.296,272.301,349.427,115.418,718.731,415.311,115.418\n1680,641.296,269.801,349.427,115.418,641.296,272.301,349.427,115.418,718.731,415.311,115.418" condition "Projected position in the same frame as the moving part."
+        follow gapnamecuerim.x p0
+        follow gapnamecuerim.y p1
+        follow gapnamecuerim.width p2
+        follow gapnamecuerim.rotation p3
+        follow gapnamecuebar.x p4
+        follow gapnamecuebar.y p5
+        follow gapnamecuebar.width p6
+        follow gapnamecuebar.rotation p7
+        follow gapnamecuetip.x p8
+        follow gapnamecuetip.y p9
+        follow gapnamecuetip.rotation p10
+      }
+      animate gapnamecue.alpha 0 -> 1 from 608f to 616f ease linear
+      animate gapnamecue.alpha 1 -> 0 from 680f to 688f ease linear
+      animate irisspring.alpha 0 -> 0.64 from 708f to 718f ease linear
+      animate irisspring.alpha 0.64 -> 0 from 782f to 792f ease linear
+      motion cuebackname from 0f to 1680f {
+        samples csv "frame,p0,p1,p2,p3,p4,p5,p6,p7,p8,p9,p10\n0,353.85,176.713,211.998,41.123,353.85,179.213,211.998,41.123,520.958,233.399,41.123\n717,353.85,176.713,211.998,41.123,353.85,179.213,211.998,41.123,520.958,233.399,41.123\n719,353.229,178.629,218.42,40.986,353.229,181.129,218.42,40.986,526.142,237.225,40.986\n721,352.649,180.346,224.041,40.901,352.649,182.846,224.041,40.901,530.606,240.657,40.901\n723,352.118,181.854,228.841,40.859,352.118,184.354,228.841,40.859,534.346,243.671,40.859\n725,351.756,182.85,231.947,40.846,351.756,185.35,231.947,40.846,536.729,245.663,40.846\n727,351.52,183.532,234.139,40.823,351.52,186.032,234.139,40.823,538.45,247.025,40.823\n729,351.41,183.899,235.427,40.788,351.41,186.399,235.427,40.788,539.519,247.757,40.788\n731,351.53,183.727,235.251,40.715,351.53,186.227,235.251,40.715,539.586,247.411,40.715\n733,351.678,183.491,234.906,40.636,351.678,185.991,234.906,40.636,539.539,246.935,40.636\n735,351.831,183.246,234.548,40.553,351.831,185.746,234.548,40.553,539.49,246.442,40.553\n737,351.987,182.997,234.184,40.469,351.987,185.497,234.184,40.469,539.44,245.94,40.469\n739,352.148,182.739,233.808,40.381,352.148,185.239,233.808,40.381,539.389,245.421,40.381\n741,352.311,182.476,233.426,40.292,352.311,184.976,233.426,40.292,539.336,244.893,40.292\n743,352.477,182.21,233.039,40.201,352.477,184.71,233.039,40.201,539.283,244.356,40.201\n745,352.647,181.934,232.639,40.107,352.647,184.434,232.639,40.107,539.228,243.801,40.107\n747,352.82,181.655,232.233,40.01,352.82,184.155,232.233,40.01,539.172,243.238,40.01\n749,352.996,181.371,231.822,39.912,352.996,183.871,231.822,39.912,539.115,242.666,39.912\n751,353.173,181.082,231.406,39.813,353.173,183.582,231.406,39.813,539.057,242.085,39.813\n753,353.353,180.79,230.984,39.711,353.353,183.29,230.984,39.711,538.998,241.496,39.711\n755,353.538,180.489,230.55,39.606,353.538,182.989,230.55,39.606,538.937,240.89,39.606\n757,353.725,180.183,230.11,39.499,353.725,182.683,230.11,39.499,538.875,240.274,39.499\n759,353.912,179.878,229.672,39.392,353.912,182.378,229.672,39.392,538.813,239.659,39.392\n761,354.103,179.564,229.222,39.282,354.103,182.064,229.222,39.282,538.75,239.027,39.282\n763,354.294,179.25,228.773,39.171,354.294,181.75,228.773,39.171,538.686,238.395,39.171\n765,354.487,178.932,228.319,39.058,354.487,181.432,228.319,39.058,538.621,237.755,39.058\n767,354.682,178.61,227.859,38.943,354.682,181.11,227.859,38.943,538.556,237.106,38.943\n769,354.879,178.284,227.395,38.826,354.879,180.784,227.395,38.826,538.489,236.448,38.826\n771,355.075,177.957,226.931,38.709,355.075,180.457,226.931,38.709,538.423,235.791,38.709\n773,355.274,177.627,226.463,38.59,355.274,180.127,226.463,38.59,538.355,235.125,38.59\n775,355.474,177.293,225.989,38.469,355.474,179.793,225.989,38.469,538.287,234.451,38.469\n777,355.674,176.958,225.517,38.347,355.674,179.458,225.517,38.347,538.218,233.778,38.347\n779,355.873,176.624,225.046,38.225,355.873,179.124,225.046,38.225,538.15,233.105,38.225\n781,356.074,176.286,224.571,38.101,356.074,178.786,224.571,38.101,538.08,232.423,38.101\n783,356.277,175.944,224.09,37.975,356.277,178.444,224.09,37.975,538.01,231.733,37.975\n785,356.48,175.602,223.611,37.849,356.48,178.102,223.611,37.849,537.939,231.044,37.849\n787,356.679,175.264,223.139,37.724,356.679,177.764,223.139,37.724,537.869,230.364,37.724\n789,356.882,174.918,222.656,37.595,356.882,177.418,222.656,37.595,537.798,229.666,37.595\n791,356.983,174.747,222.418,37.531,356.983,177.247,222.418,37.531,537.763,229.322,37.531\n1680,356.983,174.747,222.418,37.531,356.983,177.247,222.418,37.531,537.763,229.322,37.531" condition "Projected position in the same frame as the moving part."
+        follow backnamerim.x p0
+        follow backnamerim.y p1
+        follow backnamerim.width p2
+        follow backnamerim.rotation p3
+        follow backnamebar.x p4
+        follow backnamebar.y p5
+        follow backnamebar.width p6
+        follow backnamebar.rotation p7
+        follow backnametip.x p8
+        follow backnametip.y p9
+        follow backnametip.rotation p10
+      }
+      animate backname.alpha 0 -> 1 from 717f to 725f ease linear
+      animate backname.alpha 1 -> 0 from 782f to 790f ease linear
+      animate irisclosed.alpha 0 -> 0.76 from 791f to 801f ease linear
+      animate irisclosed.alpha 0.76 -> 0 from 875f to 885f ease linear
+      motion cueclosedname from 0f to 1680f {
+        samples csv "frame,p0,p1,p2,p3,p4,p5,p6,p7,p8,p9,p10\n0,723.264,231.981,272.368,116.4,723.264,234.481,272.368,116.4,776.562,341.65,116.4\n1680,723.264,231.981,272.368,116.4,723.264,234.481,272.368,116.4,776.562,341.65,116.4" condition "Projected position in the same frame as the moving part."
+        follow closednamerim.x p0
+        follow closednamerim.y p1
+        follow closednamerim.width p2
+        follow closednamerim.rotation p3
+        follow closednamebar.x p4
+        follow closednamebar.y p5
+        follow closednamebar.width p6
+        follow closednamebar.rotation p7
+        follow closednametip.x p8
+        follow closednametip.y p9
+        follow closednametip.rotation p10
+      }
+      animate closedname.alpha 0 -> 1 from 798f to 806f ease linear
+      animate closedname.alpha 1 -> 0 from 875f to 883f ease linear
+      animate irispressure.alpha 0 -> 0.54 from 959f to 969f ease linear
+      animate irispressure.alpha 0.54 -> 0 from 1193f to 1203f ease linear
+      motion cuemotionname from 0f to 1680f {
+        samples csv "frame,p0,p1,p2,p3,p4,p5,p6,p7,p8,p9,p10\n0,335.174,179.317,247.294,36.945,335.174,181.817,247.294,36.945,539.039,240.438,36.945\n999,335.174,179.317,247.294,36.945,335.174,181.817,247.294,36.945,539.039,240.438,36.945\n1001,336.317,177.338,244.629,36.257,336.317,179.838,244.629,36.257,538.681,236.45,36.257\n1003,337.477,175.294,241.914,35.532,337.477,177.794,241.914,35.532,538.31,232.332,35.532\n1005,338.631,173.228,239.208,34.782,338.631,175.728,239.208,34.782,537.933,228.168,34.782\n1007,339.742,171.2,236.592,34.029,339.742,173.7,236.592,34.029,537.562,224.079,34.029\n1009,340.791,169.25,234.114,33.29,340.791,171.75,234.114,33.29,537.205,220.146,33.29\n1011,341.751,167.433,231.841,32.587,341.751,169.933,231.841,32.587,536.871,216.481,32.587\n1013,342.603,165.791,229.818,31.94,342.603,168.291,229.818,31.94,536.57,213.168,31.94\n1015,343.335,164.357,228.076,31.366,343.335,166.857,228.076,31.366,536.307,210.275,31.366\n1017,343.933,163.168,226.649,30.883,343.933,165.668,226.649,30.883,536.089,207.876,30.883\n1019,344.387,162.252,225.562,30.507,344.387,164.752,225.562,30.507,535.922,206.028,30.507\n1021,344.694,161.63,224.829,30.249,344.694,164.13,224.829,30.249,535.808,204.772,30.249\n1023,344.849,161.313,224.457,30.117,344.849,163.813,224.457,30.117,535.75,204.131,30.117\n1025,344.849,161.313,224.457,30.117,344.849,163.813,224.457,30.117,535.75,204.131,30.117\n1027,344.694,161.63,224.829,30.249,344.694,164.13,224.829,30.249,535.808,204.772,30.249\n1029,344.387,162.252,225.562,30.507,344.387,164.752,225.562,30.507,535.922,206.028,30.507\n1031,343.933,163.168,226.649,30.883,343.933,165.668,226.649,30.883,536.089,207.876,30.883\n1033,343.335,164.357,228.076,31.366,343.335,166.857,228.076,31.366,536.307,210.275,31.366\n1035,342.603,165.791,229.818,31.94,342.603,168.291,229.818,31.94,536.57,213.168,31.94\n1037,341.751,167.433,231.841,32.587,341.751,169.933,231.841,32.587,536.871,216.481,32.587\n1039,340.791,169.25,234.114,33.29,340.791,171.75,234.114,33.29,537.205,220.146,33.29\n1041,339.742,171.2,236.592,34.029,339.742,173.7,236.592,34.029,537.562,224.079,34.029\n1043,338.631,173.228,239.208,34.782,338.631,175.728,239.208,34.782,537.933,228.168,34.782\n1045,337.477,175.294,241.914,35.532,337.477,177.794,241.914,35.532,538.31,232.332,35.532\n1047,336.317,177.338,244.629,36.257,336.317,179.838,244.629,36.257,538.681,236.45,36.257\n1049,335.174,179.317,247.294,36.945,335.174,181.817,247.294,36.945,539.039,240.438,36.945\n1051,334.085,181.175,249.825,37.577,334.085,183.675,249.825,37.577,539.373,244.179,37.577\n1053,333.082,182.864,252.151,38.141,333.082,185.364,252.151,38.141,539.675,247.58,38.141\n1055,332.191,184.347,254.213,38.628,332.191,186.847,254.213,38.628,539.939,250.567,38.628\n1057,331.442,185.583,255.943,39.028,331.442,188.083,255.943,39.028,540.158,253.055,39.028\n1059,330.859,186.539,257.289,39.333,330.859,189.039,257.289,39.333,540.326,254.979,39.333\n1061,330.459,187.19,258.21,39.54,330.459,189.69,258.21,39.54,540.441,256.289,39.54\n1063,330.254,187.522,258.681,39.645,330.254,190.022,258.681,39.645,540.499,256.959,39.645\n1065,330.254,187.522,258.681,39.645,330.254,190.022,258.681,39.645,540.499,256.959,39.645\n1067,330.459,187.19,258.21,39.54,330.459,189.69,258.21,39.54,540.441,256.289,39.54\n1069,330.859,186.539,257.289,39.333,330.859,189.039,257.289,39.333,540.326,254.979,39.333\n1071,331.442,185.583,255.943,39.028,331.442,188.083,255.943,39.028,540.158,253.055,39.028\n1073,332.191,184.347,254.213,38.628,332.191,186.847,254.213,38.628,539.939,250.567,38.628\n1075,333.082,182.864,252.151,38.141,333.082,185.364,252.151,38.141,539.675,247.58,38.141\n1077,334.085,181.175,249.825,37.577,334.085,183.675,249.825,37.577,539.373,244.179,37.577\n1079,335.174,179.317,247.294,36.945,335.174,181.817,247.294,36.945,539.039,240.438,36.945\n1081,336.317,177.338,244.629,36.257,336.317,179.838,244.629,36.257,538.681,236.45,36.257\n1083,337.477,175.294,241.914,35.532,337.477,177.794,241.914,35.532,538.31,232.332,35.532\n1085,338.631,173.228,239.208,34.782,338.631,175.728,239.208,34.782,537.933,228.168,34.782\n1087,339.742,171.2,236.592,34.029,339.742,173.7,236.592,34.029,537.562,224.079,34.029\n1089,340.791,169.25,234.114,33.29,340.791,171.75,234.114,33.29,537.205,220.146,33.29\n1091,341.751,167.433,231.841,32.587,341.751,169.933,231.841,32.587,536.871,216.481,32.587\n1093,342.603,165.791,229.818,31.94,342.603,168.291,229.818,31.94,536.57,213.168,31.94\n1095,343.335,164.357,228.076,31.366,343.335,166.857,228.076,31.366,536.307,210.275,31.366\n1097,343.933,163.168,226.649,30.883,343.933,165.668,226.649,30.883,536.089,207.876,30.883\n1099,344.387,162.252,225.562,30.507,344.387,164.752,225.562,30.507,535.922,206.028,30.507\n1101,344.694,161.63,224.829,30.249,344.694,164.13,224.829,30.249,535.808,204.772,30.249\n1103,344.849,161.313,224.457,30.117,344.849,163.813,224.457,30.117,535.75,204.131,30.117\n1105,344.849,161.313,224.457,30.117,344.849,163.813,224.457,30.117,535.75,204.131,30.117\n1107,344.694,161.63,224.829,30.249,344.694,164.13,224.829,30.249,535.808,204.772,30.249\n1109,344.387,162.252,225.562,30.507,344.387,164.752,225.562,30.507,535.922,206.028,30.507\n1111,343.933,163.168,226.649,30.883,343.933,165.668,226.649,30.883,536.089,207.876,30.883\n1113,343.335,164.357,228.076,31.366,343.335,166.857,228.076,31.366,536.307,210.275,31.366\n1115,342.603,165.791,229.818,31.94,342.603,168.291,229.818,31.94,536.57,213.168,31.94\n1117,341.751,167.433,231.841,32.587,341.751,169.933,231.841,32.587,536.871,216.481,32.587\n1119,340.791,169.25,234.114,33.29,340.791,171.75,234.114,33.29,537.205,220.146,33.29\n1121,339.742,171.2,236.592,34.029,339.742,173.7,236.592,34.029,537.562,224.079,34.029\n1123,338.631,173.228,239.208,34.782,338.631,175.728,239.208,34.782,537.933,228.168,34.782\n1125,337.477,175.294,241.914,35.532,337.477,177.794,241.914,35.532,538.31,232.332,35.532\n1127,336.317,177.338,244.629,36.257,336.317,179.838,244.629,36.257,538.681,236.45,36.257\n1129,335.174,179.317,247.294,36.945,335.174,181.817,247.294,36.945,539.039,240.438,36.945\n1131,334.085,181.175,249.825,37.577,334.085,183.675,249.825,37.577,539.373,244.179,37.577\n1133,333.082,182.864,252.151,38.141,333.082,185.364,252.151,38.141,539.675,247.58,38.141\n1135,332.191,184.347,254.213,38.628,332.191,186.847,254.213,38.628,539.939,250.567,38.628\n1137,331.442,185.583,255.943,39.028,331.442,188.083,255.943,39.028,540.158,253.055,39.028\n1139,330.859,186.539,257.289,39.333,330.859,189.039,257.289,39.333,540.326,254.979,39.333\n1141,330.459,187.19,258.21,39.54,330.459,189.69,258.21,39.54,540.441,256.289,39.54\n1143,330.254,187.522,258.681,39.645,330.254,190.022,258.681,39.645,540.499,256.959,39.645\n1145,330.204,187.603,258.796,39.67,330.204,190.103,258.796,39.67,540.513,257.122,39.67\n1680,330.204,187.603,258.796,39.67,330.204,190.103,258.796,39.67,540.513,257.122,39.67" condition "Projected position in the same frame as the moving part."
+        follow motionnamerim.x p0
+        follow motionnamerim.y p1
+        follow motionnamerim.width p2
+        follow motionnamerim.rotation p3
+        follow motionnamebar.x p4
+        follow motionnamebar.y p5
+        follow motionnamebar.width p6
+        follow motionnamebar.rotation p7
+        follow motionnametip.x p8
+        follow motionnametip.y p9
+        follow motionnametip.rotation p10
+      }
+      animate motionname.alpha 0 -> 1 from 999f to 1007f ease linear
+      animate motionname.alpha 1 -> 0 from 1136f to 1144f ease linear
+      animate slowread.alpha 0 -> 1 from 421f to 430f ease linear
+      animate slowread.alpha 1 -> 0 from 482f to 491f ease linear
+      animate fullnote.alpha 0 -> 1 from 1341f to 1351f ease linear
+      animate fullnote.alpha 1 -> 0 from 1567f to 1577f ease linear
+      animate circuitwash.alpha 0 -> 0.46 from 274f to 314f ease linear
+      animate circuitwash.alpha 0.46 -> 0.15 from 388f to 418f ease linear
+      animate circuitwash.alpha 0.15 -> 0.78 from 485f to 531f ease linear
+      animate circuitwash.alpha 0.78 -> 0.15 from 598f to 630f ease linear
+      animate circuitwash.alpha 0.15 -> 0.68 from 701f to 733f ease linear
+      animate circuitwash.alpha 0.68 -> 0.1 from 789f to 817f ease linear
+      animate circuitwash.alpha 0.1 -> 0.16 from 884f to 916f ease linear
+      animate circuitwash.alpha 0.16 -> 0.07 from 917f to 952f ease linear
+      animate circuitwash.alpha 0.07 -> 0 from 1190f to 1210f ease linear
     }
   }
 }
