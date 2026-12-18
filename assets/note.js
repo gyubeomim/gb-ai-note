@@ -60,6 +60,7 @@
     installTheme(document.querySelector('header.site .in'));
     return;
   }
+  import(new URL('figure-viewer.mjs', me.src).href);
   var root = new URL('../', me.src);            // assets/의 한 단계 위 = 사이트 루트
   var here = decodeURIComponent(location.pathname);
   var rootPath = decodeURIComponent(root.pathname);
