@@ -1,0 +1,143 @@
+crim 0.1
+deck "드론 자이로스코프 · 2.5D 단면" {
+  interaction {
+    experience single
+    state number frequency 0.25 range 0.1 0.5 end
+    state number section 1 range 0 1 end
+    bind angle motionInput state frequency
+    bind section-target motionInput state section
+    bind front-target fill choose state section { case "0" "#dbeafe" fallback "#ffffff" }
+    bind section-target fill choose state section { case "1" "#dbeafe" fallback "#ffffff" }
+    bind subtitle text choose state section { case "0" "파란 선은 드론의 기울기, 주황색 선은 회전 속도다." fallback "드론이 방향을 바꿀 때 주황색 칩과 바늘을 함께 보자." }
+    control button frontal object front-target label "2D 정면" end
+    on show-front control frontal click { set section 0 }
+    control button sectional object section-target label "2.5D 단면" end
+    on show-section control sectional click { set section 1 }
+    bind selection x choose state frequency { case "0.5" 72 case "0.25" 302 fallback 532 }
+    control button fast object fast-target label "주기 2초" end
+    on fast-run control fast click { set frequency 0.5 experiment enter 0 }
+    control button normal object normal-target label "주기 4초" end
+    on normal-run control normal click { set frequency 0.25 experiment enter 0 }
+    control button slow object slow-target label "주기 6초" end
+    on slow-run control slow click { set frequency 0.16666666666666666 experiment enter 0 }
+    control button again object reset-target label "설명 복귀" end
+    on reset control again click { set frequency 0.25 experiment resume }
+  }
+  slide main "드론의 롤 각도와 각속도" {
+    direction size 1000 1240 {
+      event start "출발" pivot 0 contact 0 release 1 speed 1
+      event peak "첫 반전" motion roll crossing velocity 0
+      event trough "둘째 반전" motion roll crossing velocity 0 occurrence 2
+      step ask question title on start offset 0 text "드론이 기울수록 자이로 값도 커질까?"
+      step predict prediction insight on start offset 0 text "기울기가 가장 클 때 바늘이 가리킬 값을 예상해 보자."
+      step observe measurement insight on peak offset 0 text "첫 반전에서 기울기는 24°, 각속도는 0°/s다."
+      step explain conclusion insight on trough offset 0 text "자이로는 각속도를 잰다. 방향을 바꿀 때마다 0을 지난다."
+      cue inside view craft-sensor on peak offset -11 duration 31 ease smooth scope craft zoom 3.1 in-place viewport 0.48 0.18 ramp 11 return 11 parallax 21 -9 cutaway 0.6
+      cue reverse view craft-sensor on trough offset -11 duration 31 ease smooth scope craft zoom 1.8 in-place viewport 0.48 0.18 ramp 11 return 11 parallax -21 -9 cutaway 0.6
+      cue first capture first-data on peak offset 0 duration 0 ease linear
+      cue second capture second-data on trough offset 0 duration 0 ease linear
+      cue first-flash highlight gyro-value on peak offset 0 duration 9 ease smooth
+      cue second-flash highlight gyro-value on trough offset 0 duration 9 ease smooth
+    }
+    scene {
+      canvas #ffffff size 1000 1240
+      palette "alida-style" "alida-style" {
+        paper-source #ffffff
+        paper #ffffff
+        ink #192f48
+        guide #b6c4d2
+        outline #465970
+        frame #215eaa
+        result #bc4b18
+      }
+      text name title at 25 20 size 950 76 { stroke transparent 0 solid content "드론의 기울기와 자이로스코프" font "Pretendard" 51 #192f48 center font-weight 600 valign middle text-padding 0 }
+      text name subtitle at 16 91 size 968 56 { stroke transparent 0 solid content "드론이 방향을 바꿀 때 주황색 칩과 바늘을 함께 보자." font "Pretendard" 34 #465970 center valign middle text-padding 0 }
+      rect name front-target at 53 151 size 196 62 { fill #ffffff stroke #9eafc0 2 solid radius 9 }
+      text name front-text at 53 151 size 196 62 { stroke transparent 0 solid content "2D 정면" font "Pretendard" 34 #215eaa center font-weight 600 valign middle text-padding 0 }
+      rect name section-target at 265 151 size 236 62 { fill #dbeafe stroke #9eafc0 2 solid radius 9 }
+      text name section-text at 265 151 size 236 62 { stroke transparent 0 solid content "2.5D 단면" font "Pretendard" 34 #215eaa center font-weight 600 valign middle text-padding 0 }
+      text name instrument at 548 178 size 412 54 { stroke transparent 0 solid content "자이로 각속도" font "Pretendard" 34 #bc4b18 center font-weight 600 valign middle text-padding 0 }
+      draw name split at 527 198 size 1 308 { fill transparent stroke #d4dee7 2 solid points 0 0, 0 1 }
+      draw name level at 42 364 size 476 1 { fill transparent stroke #91a6bd 2 solid stroke-dash 9 8 points 0 0, 1 0 }
+      instance name flat of quadrotor at 45 279.4 { width 470 height 169.2 accent #215eaa }
+      instance name craft of quadrotor at 80 245 { width 400 height 192 projection "oblique" accent #215eaa chip #bc4b18 }
+      instance name gyro of signed-meter at 554 239 { limit 90 }
+      text name angle at 140 451 size 280 56 { stroke transparent 0 solid content "0.0°" font "Pretendard" 40 #215eaa center font-weight 600 valign middle text-padding 0 }
+      draw name rule at 52 534 size 896 1 { fill transparent stroke #b6c4d2 2 solid points 0 0, 1 0 }
+      draw name tick0 at 172 581 size 1 291 { fill transparent stroke #dfe5ed 1.6 solid stroke-dash 5 7 points 0 0, 0 1 }
+      text name t0 at 135 898 size 74 42 { stroke transparent 0 solid content "0초" font "Pretendard" 34 #465970 center valign middle text-padding 0 }
+      draw name tick1 at 298 581 size 1 291 { fill transparent stroke #dfe5ed 1.6 solid stroke-dash 5 7 points 0 0, 0 1 }
+      text name t1 at 261 898 size 74 42 { stroke transparent 0 solid content "1초" font "Pretendard" 34 #465970 center valign middle text-padding 0 }
+      draw name tick2 at 424 581 size 1 291 { fill transparent stroke #dfe5ed 1.6 solid stroke-dash 5 7 points 0 0, 0 1 }
+      text name t2 at 387 898 size 74 42 { stroke transparent 0 solid content "2초" font "Pretendard" 34 #465970 center valign middle text-padding 0 }
+      draw name tick3 at 550 581 size 1 291 { fill transparent stroke #dfe5ed 1.6 solid stroke-dash 5 7 points 0 0, 0 1 }
+      text name t3 at 513 898 size 74 42 { stroke transparent 0 solid content "3초" font "Pretendard" 34 #465970 center valign middle text-padding 0 }
+      draw name tick4 at 676 581 size 1 291 { fill transparent stroke #dfe5ed 1.6 solid stroke-dash 5 7 points 0 0, 0 1 }
+      text name t4 at 639 898 size 74 42 { stroke transparent 0 solid content "4초" font "Pretendard" 34 #465970 center valign middle text-padding 0 }
+      draw name tick5 at 802 581 size 1 291 { fill transparent stroke #dfe5ed 1.6 solid stroke-dash 5 7 points 0 0, 0 1 }
+      text name t5 at 765 898 size 74 42 { stroke transparent 0 solid content "5초" font "Pretendard" 34 #465970 center valign middle text-padding 0 }
+      draw name tick6 at 928 581 size 1 291 { fill transparent stroke #dfe5ed 1.6 solid stroke-dash 5 7 points 0 0, 0 1 }
+      text name t6 at 891 898 size 74 42 { stroke transparent 0 solid content "6초" font "Pretendard" 34 #465970 center valign middle text-padding 0 }
+      text name position-label at 14 618 size 143 44 { stroke transparent 0 solid content "기울기" font "Pretendard" 34 #215eaa center font-weight 600 valign middle text-padding 0 }
+      text name position-high at 5 558 size 146 39 { stroke transparent 0 solid content "+24°" font "Pretendard" 34 #465970 right valign middle text-padding 0 }
+      text name position-low at 5 682 size 146 39 { stroke transparent 0 solid content "−24°" font "Pretendard" 34 #465970 right valign middle text-padding 0 }
+      draw name position-axis at 172 640 size 756 1 { fill transparent stroke #92a5b8 2 solid points 0 0, 1 0 }
+      draw name position-trace at 172 640 size 1 1 { fill transparent stroke #215eaa 5 solid points 0 0, 1 1 }
+      text name rate-label at 14 790 size 143 44 { stroke transparent 0 solid content "각속도" font "Pretendard" 34 #bc4b18 center font-weight 600 valign middle text-padding 0 }
+      text name rate-high at 5 730 size 146 39 { stroke transparent 0 solid content "+80°/s" font "Pretendard" 34 #465970 right valign middle text-padding 0 }
+      text name rate-low at 5 854 size 146 39 { stroke transparent 0 solid content "−80°/s" font "Pretendard" 34 #465970 right valign middle text-padding 0 }
+      draw name rate-axis at 172 812 size 756 1 { fill transparent stroke #92a5b8 2 solid points 0 0, 1 0 }
+      draw name rate-trace at 172 812 size 1 1 { fill transparent stroke #bc4b18 5 solid points 0 0, 1 1 }
+      draw name first-guide at 172 572 size 1 304 { group first-data fill transparent stroke #60778e 2.4 solid stroke-dash 7 6 points 0 0, 0 1 }
+      draw name second-guide at 172 572 size 1 304 { group second-data fill transparent stroke #60778e 2.4 solid stroke-dash 7 6 points 0 0, 0 1 }
+      ellipse name angle-tip at 162 630 size 20 20 { fill #215eaa stroke #ffffff 3 solid }
+      ellipse name speed-tip at 162 802 size 20 20 { fill #bc4b18 stroke #ffffff 3 solid }
+      text name first-label at 55 946 size 151 52 { stroke transparent 0 solid content "첫 반전" font "Pretendard" 34 #465970 left valign middle text-padding 0 }
+      draw name first-wait at 243 972 size 33 1 { fill transparent stroke #465970 2 solid points 0 0, 1 0 }
+      text name first-time at 200 946 size 120 52 { group first-data fill #ffffff stroke transparent 0 solid content "0.00 s" font "Pretendard" 34 #192f48 center font-weight 600 valign middle text-padding 0 }
+      text name second-label at 365 946 size 151 52 { stroke transparent 0 solid content "둘째 반전" font "Pretendard" 34 #465970 left valign middle text-padding 0 }
+      draw name second-wait at 553 972 size 33 1 { fill transparent stroke #465970 2 solid points 0 0, 1 0 }
+      text name second-time at 510 946 size 120 52 { group second-data fill #ffffff stroke transparent 0 solid content "0.00 s" font "Pretendard" 34 #192f48 center font-weight 600 valign middle text-padding 0 }
+      text name time-label at 697 946 size 108 52 { stroke transparent 0 solid content "시간" font "Pretendard" 34 #465970 left valign middle text-padding 0 }
+      text name time at 820 946 size 132 52 { stroke transparent 0 solid content "0.00 s" font "Pretendard" 34 #192f48 right font-weight 600 valign middle text-padding 0 }
+      rect name fast-target at 50 1026 size 210 78 { fill #ffffff stroke #9eafc0 2 solid radius 9 }
+      text name fast-text at 50 1030 size 210 68 { stroke transparent 0 solid content "주기 2초" font "Pretendard" 34 #192f48 center valign middle text-padding 0 }
+      rect name normal-target at 280 1026 size 210 78 { fill #ffffff stroke #9eafc0 2 solid radius 9 }
+      text name normal-text at 280 1030 size 210 68 { stroke transparent 0 solid content "주기 4초" font "Pretendard" 34 #192f48 center valign middle text-padding 0 }
+      rect name slow-target at 510 1026 size 210 78 { fill #ffffff stroke #9eafc0 2 solid radius 9 }
+      text name slow-text at 510 1030 size 210 68 { stroke transparent 0 solid content "주기 6초" font "Pretendard" 34 #192f48 center valign middle text-padding 0 }
+      rect name reset-target at 740 1026 size 210 78 { fill #ffffff stroke #9eafc0 2 solid radius 9 }
+      text name reset-text at 740 1030 size 210 68 { stroke transparent 0 solid content "설명 복귀" font "Pretendard" 34 #192f48 center valign middle text-padding 0 }
+      rect name selection at 302 1099 size 166 6 { fill #215eaa stroke transparent 0 solid }
+      text name insight at 18 1120 size 964 55 { stroke transparent 0 solid content "주기를 바꿔 두 그래프를 비교해 보자." font "Pretendard" 34 #192f48 center valign middle text-padding 0 }
+      text name note at 20 1179 size 960 43 { stroke transparent 0 solid content "시계 방향이 양수  ·  점선은 첫 두 반전 시각" font "Pretendard" 34 #465970 center valign middle text-padding 0 }
+    }
+    animate {
+      @fps 30 @range 0f 180f
+      motion projection from 0f to 180f {
+        parameter 1 input section-target
+        follow craft.alpha value
+        follow flat.alpha value scale -1 offset 1
+        follow level.opacity value scale -1 offset 1
+      }
+      motion roll from 0f to 180f {
+        harmonic frequency-hz 0.25 amplitude 24 input angle
+        drive craft value
+        drive flat value
+        drive gyro velocity
+        readout angle value digits 1 suffix "°"
+        trace position-trace time value scale 126 -2.5 offset 172 640
+        trace rate-trace time velocity scale 126 -0.75 offset 172 812
+        follow angle-tip.x time scale 126 offset 162
+        follow angle-tip.y value scale -2.5 offset 630
+        follow speed-tip.x time scale 126 offset 162
+        follow speed-tip.y velocity scale -0.75 offset 802
+        follow first-guide.x time scale 126 offset 172
+        follow second-guide.x time scale 126 offset 172
+        readout first-time time digits 2 suffix " s"
+        readout second-time time digits 2 suffix " s"
+        readout time time digits 2 suffix " s"
+      }
+    }
+  }
+}
