@@ -85,8 +85,34 @@ dialog.gbn-viewer {
 .gbn-viewer::backdrop { background:rgb(11 15 21 / 89%); backdrop-filter:blur(3px); }
 .gbn-view {
   position:absolute; overflow:hidden; touch-action:none;
-  inset:calc(54px + env(safe-area-inset-top)) max(12px, 2vw) calc(72px + env(safe-area-inset-bottom));
+  inset:max(12%, 76px + env(safe-area-inset-top)) 10% max(12%, 84px + env(safe-area-inset-bottom));
+  max-width:1440px; margin-inline:auto;
 }
+@media (max-width:680px) {
+  .gbn-view { inset-inline:max(24px, 7%); top:max(12%, 94px + env(safe-area-inset-top)); }
+}
+.gbn-playback {
+  position:absolute; right:0; transform:translateY(calc(-100% - 8px));
+  color-scheme:light;
+}
+@media (max-height:520px) {
+  .gbn-view { inset-block:calc(56px + env(safe-area-inset-top)) calc(66px + env(safe-area-inset-bottom)); }
+  .gbn-playback { right:calc(46px + max(12px, env(safe-area-inset-right))); }
+}
+.gbn-playback > div { font-family:var(--gbn-sans); }
+@media (min-width:700px) {
+  .gbn-playback > div:not(.controls) { zoom:1.2; }
+}
+.gbn-playback .controls {
+  background:#f5f8fa; color:#27394a; padding:4px 8px 4px 4px; border-radius:7px;
+  flex-wrap:nowrap; gap:10px; font:500 13px/1.25 var(--gbn-sans);
+}
+.gbn-playback .controls button.play {
+  display:inline-flex; flex:none; min-width:96px; height:32px; color:white; background:#246981;
+}
+.gbn-playback .controls button.play svg { width:14px; height:14px; fill:currentColor; stroke:none; }
+.gbn-playback .scrub label { color:inherit; white-space:nowrap; }
+.gbn-playback .scrub input { width:0; accent-color:#246981; }
 .gbn-picture {
   position:absolute; top:0; left:0; overflow:hidden; border-radius:5px;
   background:#fff; cursor:zoom-in; color:var(--gbn-text);

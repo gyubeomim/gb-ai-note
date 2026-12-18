@@ -2,6 +2,58 @@
 // so inline players, slide state and the reader's position survive zooming.
 const clamp = (n, min, max) => Math.max(min, Math.min(n, max));
 
+function playbackFor(source) {
+  // The lesson canvas is inside its own document. Its overlays stay in the player.
+  if (source.matches('.stage > canvas')) {
+    return source.ownerDocument.querySelector('.animation-bar > div');
+  }
+  // In the optimization demo only the rendered views and overhead plot change.
+  if (source.matches('.render canvas, .top-wrap canvas')) {
+    return source.closest('.lab')?.querySelector('.controls:has(#play):has(#step)');
+  }
+  if (!source.matches('img, video')) return;
+  const media = source.closest('picture')?.parentElement || source;
+  const host = media.previousElementSibling;
+  return host?.shadowRoot?.getElementById('play') ? host : null;
+}
+
+function mountPlayback(dialog, source) {
+  const bar = playbackFor(source);
+  if (!bar) return;
+  // Borrow the live controls, including the player's event handlers and timebase.
+  // Reserve their inline height so the canvas doesn't resize or scroll out of view.
+  const slot = bar.ownerDocument.createElement('div');
+  slot.style.height = bar.getBoundingClientRect().height + 'px';
+  const toggle = bar.shadowRoot?.getElementById('toggle');
+  const expanded = toggle?.getAttribute('aria-expanded');
+  bar.replaceWith(slot);
+  if (expanded === 'false') toggle.click();
+  const dock = document.createElement('div');
+  dock.className = 'gbn-playback';
+  dock.append(bar);
+  dialog.append(dock);
+  dock.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      e.stopPropagation();
+      dialog.close();
+    }
+  }, true);
+  return {
+    place(view, w, h) {
+      const left = Math.max(0, (view.clientWidth - w) / 2);
+      const top = Math.max(0, (view.clientHeight - h) / 2);
+      dock.style.left = view.offsetLeft + left + 'px';
+      dock.style.top = view.offsetTop + top + 'px';
+      dock.style.maxWidth = Math.min(view.clientWidth - left, clamp(w, 270, 540)) + 'px';
+    },
+    restore() {
+      bar.remove();
+      if (toggle && toggle.getAttribute('aria-expanded') !== expanded) toggle.click();
+      slot.replaceWith(bar);
+    }
+  };
+}
+
 function mountPicture(picture, source) {
   // Enhanced GIFs have a transparent sizing image and a composited canvas.
   const surface = source.closest('picture')?.nextElementSibling;
@@ -72,14 +124,17 @@ function openFigure(source, trigger) {
   const [close, minus, fit, plus] = dialog.querySelectorAll('button');
   picture.setAttribute('role', 'img');
   picture.setAttribute('aria-label', source.getAttribute('alt') || source.closest('figure')?.querySelector('figcaption')?.textContent.trim() || '그림');
-  const {width, height, flow, stop} = mountPicture(picture, source);
+  let media = mountPicture(picture, source);
+  let playback = mountPlayback(dialog, source);
   let zoom = 1, x = 0, y = 0;
   const maxZoom = 8;
   function draw() {
+    const {width, height, flow} = media;
     const vw = view.clientWidth, vh = view.clientHeight;
     const contentHeight = flow ? flow.offsetHeight : height;
     const scale = Math.min(vw / width, vh / contentHeight) * zoom;
     const w = width * scale, h = contentHeight * scale;
+    playback?.place(view, w, h);
     const dx = Math.max(0, (w - vw) / 2), dy = Math.max(0, (h - vh) / 2);
     x = clamp(x, -dx, dx);
     y = clamp(y, -dy, dy);
@@ -109,12 +164,13 @@ function openFigure(source, trigger) {
   close.onclick = () => dialog.close();
   picture.ondblclick = e => scaleAt(zoom > 1 ? 1 : 2, e);
   dialog.addEventListener('wheel', e => {
+    if (e.target.closest('.gbn-playback')) return;
     e.preventDefault();
     const pixels = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? view.clientHeight : 1);
     scaleAt(zoom * Math.exp(-pixels * (e.ctrlKey ? .01 : .0025)), e);
   }, {passive:false});
   dialog.onkeydown = e => {
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest('.gbn-playback')) return;
     switch (e.key) {
       case '+': case '=': plus.click(); break;
       case '-': minus.click(); break;
@@ -155,9 +211,24 @@ function openFigure(source, trigger) {
     if (backdrop && (e.target === view || e.target === dialog)) dialog.close();
   };
   const observer = new ResizeObserver(draw);
+  // The reader can open a GIF before its decoder and controls finish loading.
+  let pending;
+  if (!playback && source.localName === 'img' && /^data:image\/gif[;,]|\.gif(?:[?#]|$)/i.test(source.currentSrc || source.src)) {
+    pending = new MutationObserver(() => {
+      playback = mountPlayback(dialog, source);
+      if (!playback) return;
+      pending.disconnect();
+      picture.replaceChildren();
+      media = mountPicture(picture, source);
+      draw();
+    });
+    pending.observe(source.closest('figure'), {childList:true, subtree:true});
+  }
   dialog.onclose = () => {
     observer.disconnect();
-    stop();
+    pending?.disconnect();
+    media.stop();
+    playback?.restore();
     dialog.remove();
     trigger.focus({preventScroll:true});
   };
@@ -165,7 +236,7 @@ function openFigure(source, trigger) {
   dialog.showModal();
   draw();
   observer.observe(view);
-  if (flow) observer.observe(flow);
+  if (media.flow) observer.observe(media.flow);
 }
 
 function enable(source, label) {
