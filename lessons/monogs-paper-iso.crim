@@ -1,0 +1,70 @@
+crim 0.1
+# 6.1절 Isotropic regularisation 실험 (2026-12-18, .crim 원본, 슬라이더). 가우시안은 살구(정지 그림 iso의 w/o E_iso 쪽과 같은 색).
+# 세 축 크기의 합을 1로 고정하고(평균 s̃ = 1/3) 시선 방향 크기 s3만 움직인다: s1 = s2 = (1 − s3) / 2.
+# E_iso 항 ‖s − s̃ 1‖₁ = 2|s1 − 1/3| + |s3 − 1/3|. s3 = 0.8 → 0.933, s3 = 0.4 → 0.133 (본문 숫자 예제와 같다).
+# 학습 시점에서는 s1 × s2 단면만 보이므로 s3가 늘어나도 이미지가 거의 같고, 옆에서 본 새 시점에서만 길게 번진다.
+deck "Isotropic regularisation" {
+  interaction {
+    experience single
+    state number dz 0.8 range 0.34 0.9 end
+    control slider kz object hit label "시선 방향 크기 s3" state dz range 0.34 0.9 step 0.01 end
+    control button reset object home label "초기화" end
+    bind kz value state dz
+    on m1 control kz change { set dz event-value }
+    on restore control reset click { set dz 0.8 }
+  }
+  slide figure "Isotropic regularisation" {
+    scene {
+      canvas #ffffff size 760 392
+      @calc {
+        precision 3
+        K = 112
+        K2 = 54
+        publish sz = slider(kz, 0.8)
+        publish sx = (1 - sz) / 2
+        publish e = 2 * abs(sx - 1 / 3) + abs(sz - 1 / 3)
+        rect name cardL at (14, 14) size (438, 306) { fill #ffffff stroke #dbdbdb 1.2 solid radius 2 }
+        rect name cardR at (464, 14) size (282, 306) { fill #ffffff stroke #dbdbdb 1.2 solid radius 2 }
+        G = (272, 138)
+        # 학습 시점 (왼쪽에서 오른쪽으로 본다)
+        polygon name camA points [(46, 138), (78, 122), (78, 154)] { fill #d9d9d9 stroke #595959 1.1 solid }
+        circle name eyeA center (46, 138) radius 3.4 { fill #0c0c0c stroke transparent 0 solid }
+        line name rayA from (82, 138) to (432, 138) { stroke #1f6fd1 1.1 solid stroke-dash 5 3 }
+        # 새 시점 (아래에서 위로 본다)
+        polygon name camB points [(272, 262), (256, 230), (288, 230)] { fill #d9d9d9 stroke #595959 1.1 solid }
+        circle name eyeB center (272, 262) radius 3.4 { fill #0c0c0c stroke transparent 0 solid }
+        line name rayB from (272, 226) to (272, 138 + K * sx + 4) { stroke #1f6fd1 1.1 solid stroke-dash 5 3 }
+        ellipse name gs center G size (2 * K * sz, 2 * K * sx) { fill #fadecb stroke #c55a11 1.6 solid }
+        # 두 시점에서 본 모양
+        rect name imA at (484, 62) size (112, 112) { fill #f6f6f6 stroke #9a9a9a 1.1 solid radius 2 }
+        rect name imB at (614, 62) size (112, 112) { fill #f6f6f6 stroke #9a9a9a 1.1 solid radius 2 }
+        ellipse name seenA center (540, 118) size (2 * K2 * sx, 2 * K2 * sx) { fill #fadecb stroke #c55a11 1.4 solid }
+        ellipse name seenB center (670, 118) size (2 * K2 * sz, 2 * K2 * sx) { fill #fadecb stroke #c55a11 1.4 solid }
+        # E_iso 항 막대 (최댓값 1.133)
+        line name barBg from (484, 262) to (724, 262) { stroke #e4e4e4 10 solid stroke-cap round }
+        line name barFg from (484, 262) to (484 + 240 * e / 1.2 + 0.01, 262) { stroke #c55a11 10 solid stroke-cap round }
+        # 슬라이더
+        line name rail from (250, 356) to (560, 356) { stroke #c2c2c2 4 solid stroke-cap round }
+        circle name knob center (250 + 310 * (sz - 0.34) / 0.56, 356) radius 8 { fill #c55a11 stroke #ffffff 1.5 solid }
+      }
+      rect name hit at 250 342 size 310 28 { fill transparent stroke transparent 0 solid }
+      rect name home at 668 343 size 76 26 { radius 5 fill #ffffff stroke #9a9a9a 1.2 solid }
+      text name homeLabel at 668 343 size 76 26 { stroke transparent 0 solid fill transparent text-padding 0 content "초기화" font "Pretendard" 12 #0c0c0c center valign middle }
+      text name tL at 28 22 size 400 22 { stroke transparent 0 solid fill transparent text-padding 0 content "가우시안을 위에서 본 모양" font "Pretendard" 13 #0c0c0c left valign middle font-weight 500 }
+      text name tR at 478 22 size 250 22 { stroke transparent 0 solid fill transparent text-padding 0 content "두 시점의 이미지에 찍히는 모양" font "Pretendard" 13 #0c0c0c left valign middle font-weight 500 }
+      text name camAl at 28 160 size 90 16 { stroke transparent 0 solid fill transparent text-padding 0 content "학습 시점" font "Pretendard" 11 #3b3838 left valign middle }
+      text name camBl at 296 238 size 90 16 { stroke transparent 0 solid fill transparent text-padding 0 content "새 시점 (옆)" font "Pretendard" 11 #3b3838 left valign middle }
+      text name rayAl at 322 112 size 114 16 { stroke transparent 0 solid fill transparent text-padding 0 content "학습 시점의 시선 방향" font "Pretendard" 11 #1f6fd1 right valign middle }
+      text name sAll at 28 284 size 410 22 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf s=(s_1,s_2,s_3)=\\) ({@sx:2}, {@sx:2}, {@sz:2}),  \\(\\tilde s=0.333\\)" font "Pretendard" 13 #0c0c0c center valign middle math auto }
+      text name imAl at 484 180 size 112 16 { stroke transparent 0 solid fill transparent text-padding 0 content "학습 시점" font "Pretendard" 11 #3b3838 center valign middle }
+      text name imBl at 614 180 size 112 16 { stroke transparent 0 solid fill transparent text-padding 0 content "새 시점 (옆)" font "Pretendard" 11 #3b3838 center valign middle }
+      text name eLab at 484 218 size 240 24 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\lVert\\mathbf s-\\tilde s\\,\\mathbf 1\\rVert_1=\\) {@e:3}" font "Pretendard" 14 #c55a11 left valign middle math auto }
+      text name eNote at 484 280 size 250 16 { stroke transparent 0 solid fill transparent text-padding 0 content "구에 가까울수록 0에 가까워진다" font "Pretendard" 11 #3b3838 left valign middle }
+      text name sl at 28 345 size 214 22 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(s_3\\) (시선 방향 크기) = {@sz:2}" font "Pretendard" 13 #0c0c0c left valign middle math auto }
+    }
+    animate {
+      @fps 30
+      @range 0f 30f
+    }
+  }
+}

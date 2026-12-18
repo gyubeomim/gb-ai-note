@@ -1,0 +1,125 @@
+crim 0.1
+# 5.2절 윈도우 관리 애니메이션 (2026-12-18, .crim 원본, GIF). 공식 코드 add_to_window(utils/slam_frontend.py 227–286)의 두 단계.
+# 1차원 예시: 키프레임을 궤적을 따라 한 줄에 놓았다. 윈도우 크기 8, 최근 2개(N_dont_touch)는 제거 대상에서 뺀다.
+# ① 새 키프레임과의 OC가 kf_cutoff = 0.3 이하인 키프레임 중 가장 오래된 것 하나를 뺀다(예: 0.21, 0.28 → 0.21만 제거).
+# ② ①에 해당하는 것이 없고 9개가 되면 s_i = sqrt(d_i0) Σ_{j≠i} 1/(d_ij + ε)가 가장 큰 것을 뺀다.
+#    d는 화면 거리 100 px = 1로 계산했다: 10.1, 16.1, 18.2, 15.1, 9.6, 7.6, 4.6 → 간격이 촘촘한 세 번째(18.2)를 제거.
+deck "window" {
+  slide figure "Keyframe window management" {
+    scene {
+      canvas #ffffff size 760 300
+      @calc {
+        precision 2
+        def ramp(a, b) = 0.5 - 0.5 * cos(pi * min(max((frame - a) / (b - a), 0), 1))
+        Y = 96
+        xl = 142 + 60 * ramp(112, 130)
+        xr = 568 + 60 * ramp(20, 38) + 60 * ramp(150, 168)
+        px = 512 + 60 * ramp(150, 168)
+        rect name box at (xl, Y - 30) size (xr - xl, 60) { fill #d0dcf0 fill-opacity 0.7 stroke transparent 0 solid radius 8 }
+        line name track from (92, Y) to (690, Y) { stroke #c2c2c2 1.2 solid }
+        rect name protect at (px, Y - 22) size (116, 44) { fill transparent stroke #a07800 1.6 solid radius 8 }
+        circle name old center (110, Y) radius 9 { fill #e4e4e4 stroke #9a9a9a 1.2 solid }
+        circle name kf0 center (170, Y) radius 10 { fill #7f9be0 stroke #1f4fa8 1.3 solid }
+        circle name kf1 center (230, Y) radius 10 { fill #7f9be0 stroke #1f4fa8 1.3 solid }
+        circle name kf2 center (290, Y) radius 10 { fill #7f9be0 stroke #1f4fa8 1.3 solid }
+        circle name kf3 center (320, Y) radius 10 { fill #7f9be0 stroke #1f4fa8 1.3 solid }
+        circle name kf4 center (350, Y) radius 10 { fill #7f9be0 stroke #1f4fa8 1.3 solid }
+        circle name kf5 center (420, Y) radius 10 { fill #7f9be0 stroke #1f4fa8 1.3 solid }
+        circle name kf6 center (480, Y) radius 10 { fill #7f9be0 stroke #1f4fa8 1.3 solid }
+        circle name kf7 center (540, Y) radius 10 { fill #7f9be0 stroke #1f4fa8 1.3 solid }
+        circle name n1 center (600, Y) radius 10 { fill #7f9be0 stroke #1f4fa8 1.3 solid }
+        circle name n2 center (660, Y) radius 10 { fill #7f9be0 stroke #1f4fa8 1.3 solid }
+        circle name gone_a center (170, Y) radius 10 { fill #e4e4e4 stroke #9a9a9a 1.2 solid }
+        line name x1_a from (162, Y - 8) to (178, Y + 8) { stroke #c00000 2.4 solid }
+        line name x2_a from (162, Y + 8) to (178, Y - 8) { stroke #c00000 2.4 solid }
+        circle name gone_b center (320, Y) radius 10 { fill #e4e4e4 stroke #9a9a9a 1.2 solid }
+        line name x1_b from (312, Y - 8) to (328, Y + 8) { stroke #c00000 2.4 solid }
+        line name x2_b from (312, Y + 8) to (328, Y - 8) { stroke #c00000 2.4 solid }
+      }
+      text name lk at 14 87 size 70 18 { stroke transparent 0 solid fill transparent text-padding 0 content "키프레임" font "Pretendard" 12 #0c0c0c left valign middle }
+      text name loc at 14 133 size 70 18 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(OC_{cov}\\)" font "Pretendard" 12.5 #0c0c0c left valign middle math auto }
+      text name lsc at 14 159 size 70 18 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(s_i\\)" font "Pretendard" 12.5 #0c0c0c left valign middle math auto }
+      text name time at 640 20 size 106 18 { stroke transparent 0 solid fill transparent text-padding 0 content "카메라 진행 방향 →" font "Pretendard" 11 #3b3838 right valign middle }
+      text name wlab at 150 40 size 200 18 { stroke transparent 0 solid fill transparent text-padding 0 content "윈도우 \\(\\mathcal W_k\\) (최대 8개)" font "Pretendard" 12 #1f4fa8 left valign middle math auto font-weight 500 }
+      text name plab at 470 40 size 220 18 { stroke transparent 0 solid fill transparent text-padding 0 content "최근 2개는 제외 (N_dont_touch)" font "Pretendard" 11 #a07800 right valign middle }
+      text name new1 at 560 130 size 80 16 { stroke transparent 0 solid fill transparent text-padding 0 content "새 키프레임" font "Pretendard" 11 #3b3838 center valign middle }
+      text name new2 at 620 130 size 80 16 { stroke transparent 0 solid fill transparent text-padding 0 content "새 키프레임" font "Pretendard" 11 #3b3838 center valign middle }
+      text name oca0 at 148 133 size 44 18 { stroke transparent 0 solid fill transparent text-padding 0 content "0.21" font "Pretendard" 12 #c00000 center valign middle font-weight 600 }
+      text name oca1 at 208 133 size 44 18 { stroke transparent 0 solid fill transparent text-padding 0 content "0.28" font "Pretendard" 12 #c00000 center valign middle font-weight 600 }
+      text name oca2 at 268 133 size 44 18 { stroke transparent 0 solid fill transparent text-padding 0 content "0.45" font "Pretendard" 12 #0c0c0c center valign middle }
+      text name oca3 at 298 133 size 44 18 { stroke transparent 0 solid fill transparent text-padding 0 content "0.52" font "Pretendard" 12 #0c0c0c center valign middle }
+      text name oca4 at 328 133 size 44 18 { stroke transparent 0 solid fill transparent text-padding 0 content "0.58" font "Pretendard" 12 #0c0c0c center valign middle }
+      text name oca5 at 398 133 size 44 18 { stroke transparent 0 solid fill transparent text-padding 0 content "0.69" font "Pretendard" 12 #0c0c0c center valign middle }
+      text name oca6 at 458 133 size 44 18 { stroke transparent 0 solid fill transparent text-padding 0 content "0.78" font "Pretendard" 12 #0c0c0c center valign middle }
+      text name ocb0 at 208 133 size 44 18 { stroke transparent 0 solid fill transparent text-padding 0 content "0.34" font "Pretendard" 12 #0c0c0c center valign middle }
+      text name ocb1 at 268 133 size 44 18 { stroke transparent 0 solid fill transparent text-padding 0 content "0.41" font "Pretendard" 12 #0c0c0c center valign middle }
+      text name ocb2 at 298 133 size 44 18 { stroke transparent 0 solid fill transparent text-padding 0 content "0.47" font "Pretendard" 12 #0c0c0c center valign middle }
+      text name ocb3 at 328 133 size 44 18 { stroke transparent 0 solid fill transparent text-padding 0 content "0.52" font "Pretendard" 12 #0c0c0c center valign middle }
+      text name ocb4 at 398 133 size 44 18 { stroke transparent 0 solid fill transparent text-padding 0 content "0.63" font "Pretendard" 12 #0c0c0c center valign middle }
+      text name ocb5 at 458 133 size 44 18 { stroke transparent 0 solid fill transparent text-padding 0 content "0.72" font "Pretendard" 12 #0c0c0c center valign middle }
+      text name ocb6 at 518 133 size 44 18 { stroke transparent 0 solid fill transparent text-padding 0 content "0.80" font "Pretendard" 12 #0c0c0c center valign middle }
+      text name sc0 at 208 159 size 44 18 { stroke transparent 0 solid fill transparent text-padding 0 content "10.1" font "Pretendard" 12 #0c0c0c center valign middle }
+      text name sc1 at 268 159 size 44 18 { stroke transparent 0 solid fill transparent text-padding 0 content "16.1" font "Pretendard" 12 #0c0c0c center valign middle }
+      text name sc2 at 298 159 size 44 18 { stroke transparent 0 solid fill transparent text-padding 0 content "18.2" font "Pretendard" 12 #c00000 center valign middle font-weight 600 }
+      text name sc3 at 328 159 size 44 18 { stroke transparent 0 solid fill transparent text-padding 0 content "15.1" font "Pretendard" 12 #0c0c0c center valign middle }
+      text name sc4 at 398 159 size 44 18 { stroke transparent 0 solid fill transparent text-padding 0 content "9.6" font "Pretendard" 12 #0c0c0c center valign middle }
+      text name sc5 at 458 159 size 44 18 { stroke transparent 0 solid fill transparent text-padding 0 content "7.6" font "Pretendard" 12 #0c0c0c center valign middle }
+      text name sc6 at 518 159 size 44 18 { stroke transparent 0 solid fill transparent text-padding 0 content "4.6" font "Pretendard" 12 #0c0c0c center valign middle }
+      rect name r1box at 14 196 size 732 40 { fill #ffffff stroke #dbdbdb 1.2 solid radius 4 }
+      rect name r2box at 14 246 size 732 40 { fill #ffffff stroke #dbdbdb 1.2 solid radius 4 }
+      text name r1 at 28 206 size 704 20 { stroke transparent 0 solid fill transparent text-padding 0 content "① \\(OC_{cov}\\le kf_c=0.3\\)인 키프레임 중 가장 오래된 것 하나를 제거한다" font "Pretendard" 12.5 #0c0c0c left valign middle math auto }
+      text name r2 at 28 256 size 704 20 { stroke transparent 0 solid fill transparent text-padding 0 content "② ①이 없고 9개가 되면 \\(s_i=\\sqrt{d_{i0}}\\,\\sum_{j\\ne i}1/(d_{ij}+\\epsilon)\\)가 가장 큰 것을 제거한다" font "Pretendard" 12.5 #0c0c0c left valign middle math auto }
+    }
+    animate {
+      @fps 30
+      @range 0f 320f
+      animate n1.opacity 0 -> 1 from 20f to 34f ease out
+      animate new1.opacity 0 -> 1 from 24f to 36f ease out
+      animate protect.opacity 0 -> 1 from 42f to 54f ease out
+      animate plab.opacity 0 -> 1 from 42f to 54f ease out
+      animate loc.opacity 0 -> 1 from 62f to 72f ease out
+      animate r1box.opacity 0 -> 1 from 62f to 72f ease out
+      animate r1.opacity 0 -> 1 from 62f to 72f ease out
+      animate oca0.opacity 0 -> 1 from 62f to 74f ease out
+      animate oca1.opacity 0 -> 1 from 64f to 76f ease out
+      animate oca2.opacity 0 -> 1 from 66f to 78f ease out
+      animate oca3.opacity 0 -> 1 from 68f to 80f ease out
+      animate oca4.opacity 0 -> 1 from 70f to 82f ease out
+      animate oca5.opacity 0 -> 1 from 72f to 84f ease out
+      animate oca6.opacity 0 -> 1 from 74f to 86f ease out
+      animate x1_a.opacity 0 -> 1 from 96f to 104f ease out
+      animate x2_a.opacity 0 -> 1 from 100f to 108f ease out
+      animate gone_a.opacity 0 -> 1 from 112f to 128f ease out
+      animate n2.opacity 0 -> 1 from 150f to 164f ease out
+      animate new2.opacity 0 -> 1 from 154f to 166f ease out
+      animate ocb0.opacity 0 -> 1 from 174f to 186f ease out
+      animate ocb1.opacity 0 -> 1 from 176f to 188f ease out
+      animate ocb2.opacity 0 -> 1 from 178f to 190f ease out
+      animate ocb3.opacity 0 -> 1 from 180f to 192f ease out
+      animate ocb4.opacity 0 -> 1 from 182f to 194f ease out
+      animate ocb5.opacity 0 -> 1 from 184f to 196f ease out
+      animate ocb6.opacity 0 -> 1 from 186f to 198f ease out
+      animate lsc.opacity 0 -> 1 from 206f to 216f ease out
+      animate r2box.opacity 0 -> 1 from 206f to 216f ease out
+      animate r2.opacity 0 -> 1 from 206f to 216f ease out
+      animate sc0.opacity 0 -> 1 from 206f to 218f ease out
+      animate sc1.opacity 0 -> 1 from 208f to 220f ease out
+      animate sc2.opacity 0 -> 1 from 210f to 222f ease out
+      animate sc3.opacity 0 -> 1 from 212f to 224f ease out
+      animate sc4.opacity 0 -> 1 from 214f to 226f ease out
+      animate sc5.opacity 0 -> 1 from 216f to 228f ease out
+      animate sc6.opacity 0 -> 1 from 218f to 230f ease out
+      animate x1_b.opacity 0 -> 1 from 238f to 246f ease out
+      animate x2_b.opacity 0 -> 1 from 242f to 250f ease out
+      animate gone_b.opacity 0 -> 1 from 252f to 268f ease out
+      animate oca0.opacity 1 -> 0 from 124f to 136f ease in
+      animate oca1.opacity 1 -> 0 from 124f to 136f ease in
+      animate oca2.opacity 1 -> 0 from 124f to 136f ease in
+      animate oca3.opacity 1 -> 0 from 124f to 136f ease in
+      animate oca4.opacity 1 -> 0 from 124f to 136f ease in
+      animate oca5.opacity 1 -> 0 from 124f to 136f ease in
+      animate oca6.opacity 1 -> 0 from 124f to 136f ease in
+      animate new1.opacity 1 -> 0 from 124f to 136f ease in
+    }
+  }
+}

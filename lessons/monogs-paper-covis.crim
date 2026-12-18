@@ -1,0 +1,84 @@
+crim 0.1
+# 5.2절 Gaussian covisibility 실험 (2026-12-18, .crim 원본, 슬라이더). 색 이름표: 시점 i 살구, 시점 j 연파랑, 공통 가우시안 연초록(본문 식의 \hlp, \hlb, \hlg와 같다).
+# |G_i| = 1,000개로 고정하고 공통 가우시안 수 n(0–1,000)과 |G_j|(1,000–2,000)를 움직인다. 막대 길이는 가우시안 수에 비례한다(1개 = 0.2 px).
+# IOU = n / (|G_i| + |G_j| − n), OC = n / min(|G_i|, |G_j|) = n / 1000.
+# 판정: IOU < kf_cov = 0.90 이면 키프레임 등록(TUM 설정), OC ≤ kf_c = 0.3 이면 윈도우에서 제거(공식 코드는 ≤).
+deck "Gaussian covisibility" {
+  interaction {
+    experience single
+    state number nn 250 range 0 1000 end
+    state number nb 1200 range 1000 2000 end
+    control slider kn object hit1 label "공통 가우시안 수" state nn range 0 1000 step 10 end
+    control slider kb object hit2 label "시점 j의 가우시안 수" state nb range 1000 2000 step 50 end
+    control button reset object home label "초기화" end
+    bind kn value state nn
+    bind kb value state nb
+    on m1 control kn change { set nn event-value }
+    on m2 control kb change { set nb event-value }
+    derive dkf subtract multiply 0.9 subtract add 1000 state nb state nn state nn
+    derive doc subtract 300 state nn
+    bind kfYes visible greater-than derived dkf 0
+    bind kfNo visible less-than-or-equal derived dkf 0
+    bind ocNo visible less-than derived doc 0
+    bind ocYes visible greater-than-or-equal derived doc 0
+    on restore control reset click { set nn 250 set nb 1200 }
+  }
+  slide figure "Gaussian covisibility" {
+    scene {
+      canvas #ffffff size 760 400
+      @calc {
+        precision 3
+        X0 = 80
+        S = 0.2
+        publish n = slider(kn, 250)
+        publish B = slider(kb, 1200)
+        publish iou = n / (1000 + B - n)
+        publish oc = n / 1000
+        rect name card at (14, 14) size (732, 296) { fill #ffffff stroke #dbdbdb 1.2 solid radius 2 }
+        rect name barI at (X0, 62) size (S * 1000, 30) { fill #fadecb stroke #c55a11 1.4 solid radius 3 }
+        rect name barJ at (X0 + S * (1000 - n), 102) size (S * B, 30) { fill #d0dcf0 stroke #1f6fd1 1.4 solid radius 3 }
+        rect name both at (X0 + S * (1000 - n), 56) size (S * n + 0.01, 82) { fill #2e9a4a fill-opacity 0.22 stroke #2e9a4a 1.4 solid radius 3 }
+        # IOU, OC 눈금 막대
+        line name iouBg from (40, 214) to (340, 214) { stroke #e4e4e4 10 solid stroke-cap round }
+        line name iouFg from (40, 214) to (40 + 300 * iou + 0.01, 214) { stroke #2e9a4a 10 solid stroke-cap round }
+        line name iouTh from (40 + 300 * 0.9, 202) to (40 + 300 * 0.9, 226) { stroke #c00000 1.6 solid }
+        line name ocBg from (420, 214) to (720, 214) { stroke #e4e4e4 10 solid stroke-cap round }
+        line name ocFg from (420, 214) to (420 + 300 * oc + 0.01, 214) { stroke #2e9a4a 10 solid stroke-cap round }
+        line name ocTh from (420 + 300 * 0.3, 202) to (420 + 300 * 0.3, 226) { stroke #c00000 1.6 solid }
+        rect name kfYesBase at (40, 256) size (146, 30) { fill #f7f7f7 stroke #cfcfcf 1 solid radius 4 } rect name kfNoBase at (194, 256) size (146, 30) { fill #f7f7f7 stroke #cfcfcf 1 solid radius 4 } rect name ocYesBase at (420, 256) size (146, 30) { fill #f7f7f7 stroke #cfcfcf 1 solid radius 4 } rect name ocNoBase at (574, 256) size (146, 30) { fill #f7f7f7 stroke #cfcfcf 1 solid radius 4 }
+        rect name kfYes at (40, 256) size (146, 30) { fill #e2f0d9 stroke #2e9a4a 1.5 solid radius 4 }
+        rect name kfNo at (194, 256) size (146, 30) { fill #e4e4e4 stroke #3b3838 1.5 solid radius 4 }
+        rect name ocYes at (420, 256) size (146, 30) { fill #fbe9e7 stroke #c00000 1.5 solid radius 4 }
+        rect name ocNo at (574, 256) size (146, 30) { fill #e4e4e4 stroke #3b3838 1.5 solid radius 4 }
+        # 슬라이더
+        line name rail1 from (250, 342) to (560, 342) { stroke #c2c2c2 4 solid stroke-cap round }
+        line name rail2 from (250, 374) to (560, 374) { stroke #c2c2c2 4 solid stroke-cap round }
+        circle name knob1 center (250 + 310 * n / 1000, 342) radius 8 { fill #2e9a4a stroke #ffffff 1.5 solid }
+        circle name knob2 center (250 + 310 * (B - 1000) / 1000, 374) radius 8 { fill #1f6fd1 stroke #ffffff 1.5 solid }
+      }
+      rect name hit1 at 250 328 size 310 28 { fill transparent stroke transparent 0 solid }
+      rect name hit2 at 250 360 size 310 28 { fill transparent stroke transparent 0 solid }
+      rect name home at 668 346 size 76 26 { radius 5 fill #ffffff stroke #9a9a9a 1.2 solid }
+      text name homeLabel at 668 346 size 76 26 { stroke transparent 0 solid fill transparent text-padding 0 content "초기화" font "Pretendard" 12 #0c0c0c center valign middle }
+      text name ti at 80 30 size 330 22 { stroke transparent 0 solid fill transparent text-padding 0 content "시점 \\(i\\)에서 보이는 가우시안 \\(\\lvert\\bbox[#fadecb,2px]{\\mathcal G^v_i}\\rvert=\\) 1000" font "Pretendard" 12.5 #0c0c0c left valign middle math auto }
+      text name tj at 80 146 size 330 22 { stroke transparent 0 solid fill transparent text-padding 0 content "시점 \\(j\\)에서 보이는 가우시안 \\(\\lvert\\bbox[#d0dcf0,2px]{\\mathcal G^v_j}\\rvert=\\) {@B:0}" font "Pretendard" 12.5 #0c0c0c left valign middle math auto }
+      text name tn at 440 30 size 292 22 { stroke transparent 0 solid fill transparent text-padding 0 content "공통 \\(\\lvert\\bbox[#d4e0cc,2px]{\\mathcal G^v_i\\cap\\mathcal G^v_j}\\rvert=\\) {@n:0}" font "Pretendard" 12.5 #0c0c0c right valign middle math auto }
+      text name li at 36 66 size 40 22 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(i\\)" font "Pretendard" 14 #0c0c0c center valign middle math auto }
+      text name lj at 36 106 size 40 22 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(j\\)" font "Pretendard" 14 #0c0c0c center valign middle math auto }
+      text name iouT at 40 178 size 300 22 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(IOU_{cov}=\\) {@iou:2}" font "Pretendard" 14 #0c0c0c left valign middle math auto }
+      text name iouThT at 250 230 size 120 16 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(kf_{cov}=0.90\\)" font "Pretendard" 11 #c00000 center valign middle math auto }
+      text name ocT at 420 178 size 300 22 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(OC_{cov}=\\) {@oc:2}" font "Pretendard" 14 #0c0c0c left valign middle math auto }
+      text name ocThT at 450 230 size 120 16 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(kf_c=0.3\\)" font "Pretendard" 11 #c00000 center valign middle math auto }
+      text name kfYesT at 40 256 size 146 30 { stroke transparent 0 solid fill transparent text-padding 0 content "IOU < 0.90 → 키프레임 등록" font "Pretendard" 11 #262626 center valign middle }
+      text name kfNoT at 194 256 size 146 30 { stroke transparent 0 solid fill transparent text-padding 0 content "IOU ≥ 0.90 → 다음 프레임" font "Pretendard" 11 #262626 center valign middle }
+      text name ocYesT at 420 256 size 146 30 { stroke transparent 0 solid fill transparent text-padding 0 content "OC ≤ 0.3 → 윈도우에서 제거" font "Pretendard" 11 #262626 center valign middle }
+      text name ocNoT at 574 256 size 146 30 { stroke transparent 0 solid fill transparent text-padding 0 content "OC > 0.3 → 윈도우에 유지" font "Pretendard" 11 #262626 center valign middle }
+      text name s1 at 28 331 size 214 22 { stroke transparent 0 solid fill transparent text-padding 0 content "공통 가우시안 수 = {@n:0}" font "Pretendard" 12.5 #0c0c0c left valign middle }
+      text name s2 at 28 363 size 214 22 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\lvert\\mathcal G^v_j\\rvert=\\) {@B:0}" font "Pretendard" 12.5 #0c0c0c left valign middle math auto }
+    }
+    animate {
+      @fps 30
+      @range 0f 30f
+    }
+  }
+}
