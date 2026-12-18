@@ -93,8 +93,7 @@ export function createAnimationBar(host, actions, links = {}) {
   const policy = siteAutoplay();
   let lastPlaying;
   function syncButtons() {
-    quick.hidden = !panel.hidden || lastPlaying !== false;
-    if (quick.hidden && root.activeElement === quick) toggle.focus({preventScroll:true});
+    quick.hidden = !panel.hidden;
     auto.setAttribute('aria-checked', String(policy.enabled()));
   }
   auto.onclick = () => { policy.set(!policy.enabled()); syncButtons(); };
@@ -124,8 +123,11 @@ export function createAnimationBar(host, actions, links = {}) {
   return function update({frame, start, end, fps, playing, rate}) {
     if (lastPlaying !== playing) {
       const label = playing ? '일시 정지' : '재생';
-      play.title = label; play.setAttribute('aria-label', label);
-      play.querySelector('path').setAttribute('d', playing ? 'M3 2h4v12H3zM9 2h4v12H9z' : 'M4 2l9 6-9 6z');
+      for (const button of [quick, play]) {
+        button.title = button === quick ? '애니메이션 ' + label : label;
+        button.setAttribute('aria-label', button.title);
+        button.querySelector('path').setAttribute('d', playing ? 'M3 2h4v12H3zM9 2h4v12H9z' : 'M4 2l9 6-9 6z');
+      }
       lastPlaying = playing;
       syncButtons();
     }

@@ -65,12 +65,34 @@ function mountPlayback(dialog, source) {
   };
 }
 
+// Crimate repaints the scene when its stage changes size. Counter-scale the CSS
+// box so the original lesson stays in place and keeps its responsive layout.
+function enlargeLesson(canvas, width, height) {
+  const stage = canvas.parentElement;
+  const original = {width: stage.style.width, zoom: stage.style.zoom};
+  const ratio = width / height;
+  const limit = Math.min(4096, 4096 * ratio, Math.sqrt(6291456 * ratio));
+  let current = 0;
+  return {
+    resize(w) {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      const pixels = Math.min(limit, Math.ceil(w * Math.max(1.5, dpr) / 128) * 128);
+      const next = Math.max(width, Math.ceil(pixels / dpr));
+      if (next === current) return;
+      current = next;
+      stage.style.width = next + 'px';
+      stage.style.zoom = width / next;
+    },
+    restore() { Object.assign(stage.style, original); }
+  };
+}
+
 function mountPicture(picture, source) {
   // Enhanced GIFs have a transparent sizing image and a composited canvas.
   const surface = source.closest('picture')?.nextElementSibling;
   if (surface?.matches('canvas')) source = surface;
   let {width, height} = source.getBoundingClientRect();
-  let animation, flow;
+  let animation, flow, lesson;
   if (source.localName === 'svg') {
     const vb = source.viewBox.baseVal;
     if (vb.width && vb.height) { width = vb.width; height = vb.height; }
@@ -89,18 +111,26 @@ function mountPicture(picture, source) {
     if (source.naturalWidth) { width = source.naturalWidth; height = source.naturalHeight; }
     picture.append(img);
   } else if (source.localName === 'canvas' || source.localName === 'video') {
+    if (source.matches('.stage > canvas')) lesson = enlargeLesson(source, width, height);
+    if (surface === source) { width = source.width; height = source.height; }
     // Keep the original player and mirror its current frame only while the dialog is open.
     const canvas = document.createElement('canvas');
     const ctx = canvas.getContext('2d');
     picture.append(canvas);
+    let drawVector;
+    if (surface === source) {
+      import('./animation-media.mjs').then(module => module.mountGifVector(source, picture))
+        .then(draw => { drawVector = draw; }).catch(() => { /* Keep mirroring the GIF. */ });
+    }
     function mirror() {
+      animation = requestAnimationFrame(mirror);
+      if (drawVector?.()) return;
       const w = source.videoWidth || source.width, h = source.videoHeight || source.height;
       if (w && h && (source.localName !== 'video' || source.readyState >= 2)) {
         if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
         ctx.clearRect(0, 0, w, h);
         ctx.drawImage(source, 0, 0);
       }
-      animation = requestAnimationFrame(mirror);
     }
     mirror();
   } else {
@@ -111,7 +141,10 @@ function mountPicture(picture, source) {
     flow.style.width = width + 'px';
     picture.append(flow);
   }
-  return {width, height, flow, stop: () => cancelAnimationFrame(animation)};
+  return {width, height, flow, resize: lesson?.resize, stop() {
+    cancelAnimationFrame(animation);
+    lesson?.restore();
+  }};
 }
 
 function openFigure(source, trigger) {
@@ -145,6 +178,7 @@ function openFigure(source, trigger) {
     const contentHeight = flow ? flow.offsetHeight : height;
     const scale = Math.min(vw / width, vh / contentHeight) * zoom;
     const w = width * scale, h = contentHeight * scale;
+    media.resize?.(w);
     playback?.place(view, w, h);
     const dx = Math.max(0, (w - vw) / 2), dy = Math.max(0, (h - vh) / 2);
     x = clamp(x, -dx, dx);

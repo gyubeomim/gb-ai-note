@@ -43,10 +43,53 @@ function controlVideo(video, controls) {
   sync();
 }
 
+// Only substitute an export of the exact same animation. A revised GIF keeps
+// its own frames until a matching vector version is available.
+const gifSources = new WeakMap();
+const vectorFiles = new Map([
+  ['f608cd78f185b8d839d523febe8567c31e312fef29eb8df2f2bac53928a38a94', 'submap-9b278ebd807ba27e.svg'],
+  ['f19695e85aa2e8274ddca51b1119b2d627a316f0cd21a36821a6284375bd00f9', 'loopopt-573753e56a89b3f4.svg']
+]);
+
+export async function mountGifVector(canvas, picture) {
+  const source = gifSources.get(canvas);
+  if (!source || !crypto.subtle) return;
+  const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', source.bytes));
+  const file = vectorFiles.get(Array.from(digest, b => b.toString(16).padStart(2, '0')).join(''));
+  if (!file || !picture.isConnected) return;
+  const object = document.createElement('object');
+  object.type = 'image/svg+xml';
+  object.data = new URL('./crimate/media/' + file, import.meta.url);
+  object.tabIndex = -1;
+  object.setAttribute('aria-hidden', 'true');
+  object.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;visibility:hidden';
+  let svg, last = -1;
+  object.onload = () => {
+    const root = object.contentDocument?.documentElement;
+    if (!root?.pauseAnimations) return;
+    root.pauseAnimations();
+    svg = root;
+  };
+  picture.append(object);
+  return () => {
+    const frame = source.frame();
+    if (!svg || frame < 0) return false;
+    if (last !== frame) {
+      // The two 30 fps exports use discrete frames. Follow the GIF decoder
+      // through its rounded delays, seeks, pauses, speed changes and loops.
+      svg.setCurrentTime((frame + 0.5) / 30);
+      object.style.visibility = 'visible';
+      last = frame;
+    }
+    return true;
+  };
+}
+
 async function controlGif(img, controls) {
   const response = await fetch(img.currentSrc || img.src);
   if (!response.ok) return;
-  const reader = new GifReader(new Uint8Array(await response.arrayBuffer()));
+  const bytes = new Uint8Array(await response.arrayBuffer());
+  const reader = new GifReader(bytes);
   if (reader.numFrames() < 2) return;
   // Keep the compressed source and a single composited image. Delta frames can
   // depend on earlier disposal operations, including when scrubbing backwards.
@@ -58,6 +101,7 @@ async function controlGif(img, controls) {
   const ctx = canvas.getContext('2d');
   let image;
   let drawn = -1, previous;
+  gifSources.set(canvas, {bytes, frame: () => drawn});
   function paint(ms) {
     let target = ends.findIndex(end => ms < end);
     if (target < 0) target = ends.length - 1;
