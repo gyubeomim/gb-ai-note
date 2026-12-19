@@ -131,12 +131,15 @@ body:has(.ct-figure.horn-side) .gbo,.horn-side #horn-menu .to-other,#horn-fast{d
 .camera-info summary{cursor:pointer;color:var(--gbn-accent,#17675f)}
 .camera-info a{color:var(--gbn-accent,#17675f);text-underline-offset:3px}
 .slam-nav,.slam-info{display:none}
-.ct-figure:has(#ct-lesson:is([src*="/visual-slam.html"],[src*="/visual-slam-residual.html"])) .slam-nav{display:flex;gap:20px;align-items:center;margin-bottom:8px;font-size:15px;line-height:1.5}
+.ct-figure:has(#ct-lesson:is([src*="/visual-slam.html"],[src*="/visual-slam-residual.html"],[src*="/visual-slam-2d.html"])) .slam-nav{display:flex;gap:20px;align-items:center;margin-bottom:8px;font-size:15px;line-height:1.5}
 .slam-nav a{color:var(--gbn-secondary,#56636e);text-decoration:none;padding:3px 0;border-bottom:2px solid transparent}
-.ct-figure:has(#ct-lesson[src*="/visual-slam-residual.html"]) .slam-nav a:first-child,
-.ct-figure:has(#ct-lesson[src*="/visual-slam.html"]) .slam-nav a:last-child{color:var(--gbn-accent,#17675f);border-color:currentColor;font-weight:600}
-.ct-figure:has(#ct-lesson:is([src*="/visual-slam.html"],[src*="/visual-slam-residual.html"])) .slam-info{display:block;font-size:14px;line-height:1.65;color:var(--gbn-secondary,#4b5760);margin:12px 0;word-break:keep-all}
+.ct-figure:has(#ct-lesson[src*="/visual-slam-2d.html"]) .slam-nav [href="#visual-slam-2d"],
+.ct-figure:has(#ct-lesson[src*="/visual-slam.html"]) .slam-nav [href="#visual-slam"],
+.ct-figure:has(#ct-lesson[src*="/visual-slam-residual.html"]) .slam-nav [href="#visual-slam-residual"]{color:var(--gbn-accent,#17675f);border-color:currentColor;font-weight:600}
+.ct-figure:has(#ct-lesson:is([src*="/visual-slam.html"],[src*="/visual-slam-residual.html"],[src*="/visual-slam-2d.html"])) .slam-info{display:block;font-size:14px;line-height:1.65;color:var(--gbn-secondary,#4b5760);margin:12px 0;word-break:keep-all}
 .slam-info p{margin:7px 0;font-size:inherit;line-height:inherit}
+.slam-diagram-note,.ct-figure:has(#ct-lesson[src*="/visual-slam-2d.html"]) .slam-street-note{display:none}
+.ct-figure:has(#ct-lesson[src*="/visual-slam-2d.html"]) .slam-diagram-note{display:block}
 .slam-info a{color:var(--gbn-accent,#17675f);text-underline-offset:3px}
 </style>
 <meta name="robots" content="noindex, nofollow">
@@ -174,7 +177,7 @@ body:has(.ct-figure.horn-side) .gbo,.horn-side #horn-menu .to-other,#horn-fast{d
 <div class="ct-grid">
 <div class="ct-figure">
 <nav class="camera-nav" aria-label="이미지 센서와 노출"><a href="#image-sensor">이미지 센서 원리</a><a href="#camera-exposure">노출 실험</a></nav>
-<nav class="slam-nav" aria-label="Visual SLAM 보기"><a href="#visual-slam-residual">오차 비교</a><a href="#visual-slam">전체 강의</a></nav>
+<nav class="slam-nav" aria-label="Visual SLAM 보기"><a href="#visual-slam-2d">2D 도식</a><a href="#visual-slam">2.5D 강의</a><a href="#visual-slam-residual">픽셀 실험</a></nav>
 <div id="lift-menu" hidden>
 <nav id="lift-versions" aria-label="엘리베이터 보기"><a href="#elevator-traction">2D</a><a href="#elevator-depth">2.5D</a></nav>
 <div id="lift-phases" role="group" aria-label="같은 장면에서 두 영상 멈추기">
@@ -218,7 +221,8 @@ body:has(.ct-figure.horn-side) .gbo,.horn-side #horn-menu .to-other,#horn-fast{d
 <div class="horn-note">자동차 경적(클락션)의 ‘1×’ 장면에서는 1초와 0.3초 동안 버튼을 누른다. 400 Hz로 진동한다고 가정하면 각각 400번과 120번 왕복한다. <a href="https://patents.google.com/patent/GB2199685A/en" target="_blank" rel="noopener">디스크 경적의 작동 원리</a>를 따라 진동 폭을 키운 모식도다. 정상 속도에서는 <a href="https://people.csail.mit.edu/fredo/comp-photo-book/12-video-01-motion-blur-and-temporal-sampling.html" target="_blank" rel="noopener">노출 시간</a> 1/120초 동안의 움직임을 잔상으로 나타냈다. 소리는 합성음이다.</div>
 <p class="ct-note"></p>
 <div class="slam-info">
-<p>표지판 모서리의 관측 위치는 517 px이다. 오차 비교에서 슬라이더를 516 px에 놓으면 두 사진의 중심 밝기는 41로 같지만 주황색으로 표시된 주변 픽셀의 밝기는 달라진다. 517 px에서는 위치와 여덟 곳의 밝기가 모두 일치한다.</p>
+<p class="slam-diagram-note">‘오차 비교’에서 슬라이더를 516 px와 518 px에 번갈아 놓아 보자. 관측점 517 px에서 두 위치까지의 거리는 1 px로 같고, 여덟 곳의 평균 절대 밝기 차이는 각각 20.5와 39.75다.</p>
+<p class="slam-street-note">표지판 모서리의 관측 위치는 517 px이다. 오차 비교에서 슬라이더를 516 px에 놓으면 두 사진의 중심 밝기는 41로 같지만 주황색으로 표시된 주변 픽셀의 밝기는 달라진다. 517 px에서는 위치와 여덟 곳의 밝기가 모두 일치한다.</p>
 <p>이 실험은 가로 위치 차이와 여덟 곳의 평균 절대 밝기 차이를 나란히 보여 준다. 실제 DSO는 밝기 보정과 가중치를 적용한다. <a href="https://alida.tistory.com/43">ALIDA</a> · <a href="https://arxiv.org/abs/1610.06475">ORB-SLAM2</a> · <a href="https://arxiv.org/abs/1607.02565">DSO</a></p>
 </div>
 <div class="camera-info">
@@ -236,6 +240,7 @@ body:has(.ct-figure.horn-side) .gbo,.horn-side #horn-menu .to-other,#horn-fast{d
 <nav aria-label="실험 목록" class="ct-list">
 <!-- crimate-catalog -->
 <div class="ct-category">2026.12.19</div>
+<a data-case="visual-slam-2d" data-owned="1" href="#visual-slam-2d" data-file="visual-slam-2d" data-rev="3803a6d7c6b3" data-size="1200 1200" data-slides="1" data-added="2026-12-19T17:31:29+09:00" data-topic="기타 실험" data-rank="56" data-note=""><span class="ct-name">Visual SLAM 2D · 관측에서 지도로</span><span class="ct-new">NEW</span></a>
 <a data-case="surface-visibility" data-owned="1" href="#surface-visibility" data-file="surface-visibility" data-rev="9779bc23d0d5" data-size="1200 1000" data-slides="1" data-added="2026-12-19T15:29:24+09:00" data-topic="공학 원리" data-rank="55" data-note="센서 앞면에 붙인 A와 B를 따라가 보자. 카메라가 옆으로 돌면 두 점이 왜 사라지고 C만 보일까?"><span class="ct-name">앞면의 점은 언제 사라질까?</span><span class="ct-new">NEW</span></a>
 <a data-case="visual-slam-residual" data-owned="1" href="#visual-slam-residual" data-file="visual-slam-residual" data-rev="c657c0874772" data-size="1200 1100" data-slides="1" data-added="2026-12-19T15:24:04+09:00" data-topic="기타 실험" data-rank="53" data-note=""><span class="ct-name">Visual SLAM · ORB-SLAM2와 DSO 오차 비교</span><span class="ct-new">NEW</span></a>
 <a data-case="visual-slam" data-owned="1" href="#visual-slam" data-file="visual-slam" data-rev="89e86f55cbce" data-size="1200 1200" data-slides="1" data-added="2026-12-19T15:24:04+09:00" data-topic="기타 실험" data-rank="54" data-note=""><span class="ct-name">Visual SLAM · 카메라는 어떻게 지도를 그릴까?</span><span class="ct-new">NEW</span></a>
