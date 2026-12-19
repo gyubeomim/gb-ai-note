@@ -3,7 +3,7 @@
 const clamp = (n, min, max) => Math.max(min, Math.min(n, max));
 
 function playbackFor(source) {
-  // The lesson canvas is inside its own document. Its overlays stay in the player.
+  // The lesson canvas is inside its own document.
   if (source.matches('.stage > canvas')) {
     return source.ownerDocument.querySelector('.animation-bar > div');
   }
@@ -32,6 +32,10 @@ function mountPlayback(dialog, source) {
   if (expanded === 'false') toggle.click();
   const dock = document.createElement('div');
   dock.className = 'gbn-playback';
+  // Use the full row height for seeking without changing the inline player.
+  const seek = bar.shadowRoot?.querySelector('input[type=range]');
+  const align = seek?.style.alignSelf;
+  if (seek) seek.style.alignSelf = 'stretch';
   dock.append(bar);
   dialog.append(dock);
   dock.addEventListener('keydown', e => {
@@ -43,6 +47,7 @@ function mountPlayback(dialog, source) {
   // At a zoom limit the focused button becomes disabled and focus falls back to body.
   function onSpace(e) {
     if (e.key !== ' ' || e.defaultPrevented || e.isComposing || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.target.closest('[data-interaction-control]')) return;
     if (!dialog.open || (e.target !== document.body && !dialog.contains(e.target))) return;
     e.preventDefault();
     if (!e.repeat) play.click();
@@ -58,6 +63,7 @@ function mountPlayback(dialog, source) {
     },
     restore() {
       document.removeEventListener('keydown', onSpace);
+      if (seek) seek.style.alignSelf = align;
       bar.remove();
       if (toggle && toggle.getAttribute('aria-expanded') !== expanded) toggle.click();
       slot.replaceWith(bar);
@@ -87,12 +93,58 @@ function enlargeLesson(canvas, width, height) {
   };
 }
 
+// The canvas paints the timeline, but Crimate handles hits on a separate layer.
+// Keep its percentage geometry so the targets follow the picture through pan and zoom.
+// React listens inside the iframe, so send actions to the original controls there.
+function mountLessonControls(picture, canvas) {
+  const layer = canvas.parentElement.querySelector('[data-interaction-control-layer]');
+  if (!layer) return;
+  const proxies = new Map();
+  function syncControls() {
+    for (const [control, proxy] of proxies) {
+      if (layer.contains(control)) continue;
+      proxy.remove();
+      proxies.delete(control);
+    }
+    for (const control of layer.querySelectorAll(':scope > :is(button,input[type=range])[data-interaction-control]')) {
+      if (proxies.has(control)) continue;
+      const proxy = document.importNode(control, false);
+      if (control.localName === 'button') {
+        proxy.onclick = () => control.click();
+      } else {
+        proxy.oninput = () => {
+          control.value = proxy.value;
+          control.dispatchEvent(new Event('input', {bubbles:true}));
+        };
+      }
+      proxies.set(control, proxy);
+      picture.append(proxy);
+    }
+    picture.setAttribute('role', proxies.size ? 'group' : 'img');
+  }
+  syncControls();
+  // Chapters and their buttons can change during playback. Keep focus and
+  // ongoing drags intact by updating the existing targets in place.
+  const observer = new MutationObserver(records => {
+    if (records.some(r => r.type === 'childList')) syncControls();
+    for (const {target, attributeName: name} of records) {
+      const proxy = proxies.get(target);
+      if (!proxy || !name) continue;
+      if (name === 'value') proxy.value = target.value;
+      else if (target.hasAttribute(name)) proxy.setAttribute(name, target.getAttribute(name));
+      else proxy.removeAttribute(name);
+    }
+  });
+  observer.observe(layer, {subtree:true, childList:true, attributes:true});
+  return observer;
+}
+
 function mountPicture(picture, source) {
   // Enhanced GIFs have a transparent sizing image and a composited canvas.
   const surface = source.closest('picture')?.nextElementSibling;
   if (surface?.matches('canvas')) source = surface;
   let {width, height} = source.getBoundingClientRect();
-  let animation, flow, lesson;
+  let animation, flow, lesson, controls;
   if (source.localName === 'svg') {
     const vb = source.viewBox.baseVal;
     if (vb.width && vb.height) { width = vb.width; height = vb.height; }
@@ -117,6 +169,7 @@ function mountPicture(picture, source) {
     const canvas = document.createElement('canvas');
     const ctx = canvas.getContext('2d');
     picture.append(canvas);
+    if (lesson) controls = mountLessonControls(picture, source);
     let drawVector;
     if (surface === source) {
       import('./animation-media.mjs').then(module => module.mountGifVector(source, picture))
@@ -143,6 +196,7 @@ function mountPicture(picture, source) {
   }
   return {width, height, flow, resize: lesson?.resize, stop() {
     cancelAnimationFrame(animation);
+    controls?.disconnect();
     lesson?.restore();
   }};
 }
@@ -207,7 +261,9 @@ function openFigure(source, trigger) {
   fit.onclick = () => scaleAt(1);
   plus.onclick = () => scaleAt(zoom * 1.25);
   close.onclick = () => dialog.close();
-  picture.ondblclick = e => scaleAt(zoom > 1 ? 1 : 2, e);
+  picture.ondblclick = e => {
+    if (!e.target.closest('[data-interaction-control]')) scaleAt(zoom > 1 ? 1 : 2, e);
+  };
   dialog.addEventListener('wheel', e => {
     if (e.target.closest('.gbn-playback')) return;
     e.preventDefault();
@@ -215,7 +271,7 @@ function openFigure(source, trigger) {
     scaleAt(zoom * Math.exp(-pixels * (e.ctrlKey ? .01 : .0025)), e);
   }, {passive:false});
   dialog.onkeydown = e => {
-    if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest('.gbn-playback')) return;
+    if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest('.gbn-playback, input[data-interaction-control]')) return;
     switch (e.key) {
       case '+': case '=': plus.click(); break;
       case '-': minus.click(); break;
@@ -238,7 +294,7 @@ function openFigure(source, trigger) {
   let backdrop = false;
   dialog.onpointerdown = e => {
     backdrop = !pointers.size && (e.target === view || e.target === dialog);
-    if (e.button !== 0 || !view.contains(e.target) || pointers.size >= 2) return;
+    if (e.button !== 0 || !view.contains(e.target) || pointers.size >= 2 || e.target.closest('[data-interaction-control]')) return;
     pointers.set(e.pointerId, e);
     e.target.setPointerCapture(e.pointerId);
   };

@@ -122,6 +122,10 @@ dialog.gbn-viewer {
 .gbn-picture.can-pan:active { cursor:grabbing; }
 .gbn-picture > :is(img,canvas) { display:block; width:100%; height:100%; max-width:none; }
 .gbn-picture > * { pointer-events:none; }
+.gbn-viewer .gbn-picture > [data-interaction-control] { min-width:0; touch-action:none; }
+.gbn-viewer .gbn-picture > [data-interaction-control]:focus-visible {
+  outline:2px solid #146d90; outline-offset:-2px;
+}
 .gbn-picture:has(> .flow) { background:var(--card); }
 .gbn-picture > .flow { margin:0; transform-origin:0 0; box-sizing:border-box; }
 .gbn-viewer .gbn-zoom, .gbn-viewer .gbn-close {
