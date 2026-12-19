@@ -117,6 +117,19 @@ body:has(.ct-figure.horn-side) .gbo,.horn-side #horn-menu .to-other,#horn-fast{d
  .lift-side #horn-companion{margin-top:14px}
  #lift-menu :is(a,button){padding:6px 7px}
 }
+/* Switch between the CMOS explanation and the hands-on camera. */
+.camera-nav,.camera-info{display:none}
+.ct-figure:has(#ct-lesson:is([src*="/image-sensor.html"],[src*="/camera-exposure.html"])) .camera-nav{display:flex;gap:20px;align-items:center;min-height:32px;margin-bottom:8px;font-size:15px;line-height:1.5}
+.camera-nav a{color:var(--gbn-secondary,#56636e);text-decoration:none;padding:3px 0;border-bottom:2px solid transparent}
+.ct-figure:has(#ct-lesson[src*="/image-sensor.html"]) .camera-nav a:first-child,
+.ct-figure:has(#ct-lesson[src*="/camera-exposure.html"]) .camera-nav a:last-child{color:var(--gbn-accent,#17675f);border-color:currentColor;font-weight:600}
+.ct-picture:has(#ct-lesson[src*="/camera-exposure.html"]){overflow:visible}
+#ct-lesson[src*="/camera-exposure.html"]{border-radius:5px}
+#ct-lesson[src*="/camera-exposure.html"]~.ct-tools{left:auto;right:0;top:-37px;flex-direction:row-reverse}
+.ct-picture:has(#ct-lesson[src*="/camera-exposure.html"])~.camera-info{display:block;font-size:14px;line-height:1.65;color:var(--gbn-secondary,#4b5760);margin:12px 0;word-break:keep-all}
+.camera-info p{margin:7px 0;font-size:inherit;line-height:inherit}
+.camera-info summary{cursor:pointer;color:var(--gbn-accent,#17675f)}
+.camera-info a{color:var(--gbn-accent,#17675f);text-underline-offset:3px}
 </style>
 <meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="assets/note.css"><script defer src="assets/note.js?v=1f72c0c6ab7f"></script>
@@ -138,6 +151,7 @@ body:has(.ct-figure.horn-side) .gbo,.horn-side #horn-menu .to-other,#horn-fast{d
 <div class="ct-log" id="ct-log" hidden>
 <div><time class="ct-added"></time><b>추가</b><span class="ct-additions"></span></div>
 <div><time datetime="2026-12-19">2026.12.19</time><b>개선</b><span><a href="#wheel-encoder">광학식 엔코더</a>에서 원판과 표시등, 신호 그래프가 같은 식으로 움직인다. 신호가 0에서 1로 바뀌는 순간에 멈춰 보자.</span></div>
+<div><time datetime="2026-12-19">2026.12.19</time><b>실험</b><span><a href="#camera-exposure">카메라 노출 실험</a>에서 조리개, 셔터 속도, ISO를 직접 조절할 수 있다. 사진과 센서 위의 전자 수를 함께 보면서 <a href="#image-sensor">이미지 센서 원리</a>에서 배운 내용을 확인해 보자.</span></div>
 <div><time datetime="2026-12-19">2026.12.19</time><b>확장</b><span><a href="?chapter=noise#image-sensor">어두운 곳에서 찍은 사진은 왜 거칠까?</a> 한 픽셀에서 <a href="?chapter=shot#image-sensor">광자 샷 노이즈</a>, <a href="?chapter=readout#image-sensor">읽기 노이즈</a>, <a href="?chapter=dark#image-sensor">암전류</a>가 생기는 과정을 따라간다. <a href="?chapter=iso#image-sensor">ISO 실험</a>에서 ‘짧게’ 두 조건은 같은 신호를 증폭한다. ‘길게’와 비교하면 빛을 더 모았을 때의 차이가 보인다. <a href="?chapter=compare#image-sensor">실사 비교</a>의 전자 수는 초당 광전자 10개를 가정한 예시다. 사진은 Rodrigo.Argenton의 Canon EOS 100D 촬영본으로 <a href="https://commons.wikimedia.org/wiki/File:Image_noise_in_low_light_sample_(Canon_100D)_at_ISO_200_(detail).jpg">ISO 200 · 30초</a>와 <a href="https://commons.wikimedia.org/wiki/File:Image_noise_in_low_light_sample_(Canon_100D)_at_ISO_6400_(detail).jpg">ISO 6400 · 1.6초</a> 모두 f/4, 현상 시 +1 EV다. <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. 참고 자료는 <a href="https://www.emva.org/wp-content/uploads/EMVA1288Linear_4.0Release.pdf#page=12">EMVA 1288</a>, <a href="https://camera.hamamatsu.com/us/en/learn/technical_information/thechnical_guide/dark_noise.html">Hamamatsu</a>, <a href="https://www.photonstophotos.net/Emil%20Martinec/noise-p3.html">Martinec</a>.</span></div>
 <div><time datetime="2026-12-19">2026.12.19</time><b>실험</b><span><a href="#image-sensor">이미지 센서</a>에서 등대 불빛이 사진으로 기록되는 과정을 따라가 보자. <a href="?chapter=time#image-sensor">노출 실험</a>에서 5, 10, 20 ms를 눌러 비교할 수 있다. 표시한 수치는 예시 조건의 평균값이다. <a href="https://www.cie.co.at/datatable/cie-spectral-luminous-efficiency-photopic-vision" target="_blank" rel="noopener">CIE 시감도</a> · <a href="https://graphics.stanford.edu/courses/cs348b-10/lectures/camera/camera.pdf#page=16" target="_blank" rel="noopener">렌즈와 복사조도</a> · <a href="https://www.emva.org/wp-content/uploads/EMVA1288Linear_4.0Release.pdf#page=8" target="_blank" rel="noopener">EMVA 센서 모델</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9570612/" target="_blank" rel="noopener">전하와 전압</a> · <a href="https://docs.baslerweb.com/knowledge/handling-missing-pixel-values-caused-by-debayering" target="_blank" rel="noopener">색 복원</a></span></div>
 <div><time datetime="2026-12-19">2026.12.19</time><b>확장</b><span><a href="?chapter=pull#fan">선풍기 회전 버튼</a>을 당기면 작은 기어가 올라간다. <a href="?chapter=press#fan">다시 누르는 순간</a>에 두 기어의 톱니가 맞물리는 모습을 살펴보자. <a href="https://www.fsshining.com/news/24how-to-implement-the-fan-mechanical-gearshift-buttons-and-oscillate-design" target="_blank" rel="noopener">기계식 회전 장치</a>의 고정용 구슬과 스프링은 생략했다.</span></div>
@@ -150,6 +164,7 @@ body:has(.ct-figure.horn-side) .gbo,.horn-side #horn-menu .to-other,#horn-fast{d
 <select aria-label="실험 선택" class="ct-mobile"></select>
 <div class="ct-grid">
 <div class="ct-figure">
+<nav class="camera-nav" aria-label="이미지 센서와 노출"><a href="#image-sensor">이미지 센서 원리</a><a href="#camera-exposure">노출 실험</a></nav>
 <div id="lift-menu" hidden>
 <nav id="lift-versions" aria-label="엘리베이터 보기"><a href="#elevator-traction">2D</a><a href="#elevator-depth">2.5D</a></nav>
 <div id="lift-phases" role="group" aria-label="같은 장면에서 두 영상 멈추기">
@@ -192,6 +207,14 @@ body:has(.ct-figure.horn-side) .gbo,.horn-side #horn-menu .to-other,#horn-fast{d
 </section>
 <div class="horn-note">자동차 경적(클락션)의 ‘1×’ 장면에서는 1초와 0.3초 동안 버튼을 누른다. 400 Hz로 진동한다고 가정하면 각각 400번과 120번 왕복한다. <a href="https://patents.google.com/patent/GB2199685A/en" target="_blank" rel="noopener">디스크 경적의 작동 원리</a>를 따라 진동 폭을 키운 모식도다. 정상 속도에서는 <a href="https://people.csail.mit.edu/fredo/comp-photo-book/12-video-01-motion-blur-and-temporal-sampling.html" target="_blank" rel="noopener">노출 시간</a> 1/120초 동안의 움직임을 잔상으로 나타냈다. 소리는 합성음이다.</div>
 <p class="ct-note"></p>
+<div class="camera-info">
+<p>사진을 눌러 하늘을 4배로 확대해 보자. ‘ISO 높이기’와 ‘조리개 열기’를 번갈아 누르면 밝기가 비슷해도 입자의 거칠기가 달라진다.</p>
+<details><summary>사진 출처와 계산 방법</summary>
+<p>Susanne Nilsson의 <a href="https://commons.wikimedia.org/wiki/File:Lighthouse_at_blue_hour_(30207146414).jpg" lang="en">Lighthouse at blue hour</a>를 4대 3으로 잘라 노출과 노이즈를 모의했다. 사진과 변환 이미지에는 <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>을 적용한다. 실제 촬영본 한 장에서 만든 모형으로, 표시한 전자 수는 설명을 위해 가정한 값이다.</p>
+<p>원 안의 녹색 픽셀은 f/8, 1/15초에서 평균 256개의 광전자를 모은다고 가정한다. 조리개를 한 단계 열거나 노출 시간을 한 단계 늘리면 두 배가 된다. 눈금에는 카메라의 통상적인 한 스톱 값을 썼다. ISO는 전자 수를 바꾸지 않고 읽은 신호에 적용하는 증폭률을 바꾼다.</p>
+<p>광전자 수의 평균을 S라 두고, 읽기 노이즈의 표준편차를 전자 두 개로 가정했다. 포화 전 상대 노이즈는 √(S + 4) / S다. 점은 전하의 밀도를 보여 준다. 짧은 노출에서 암전류의 영향은 무시했고 피사계 심도와 움직임에 따른 흐림은 고정했다. <a href="https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/a-basic-look-at-the-basics-of-exposure">Nikon의 노출 설명</a>과 <a href="https://www.emva.org/wp-content/uploads/EMVA1288Linear_4.0Release.pdf#page=12">EMVA 1288</a>을 참고했다.</p>
+</details>
+</div>
 <nav class="flight-links ts-links" aria-label="드론 예제 비교"><span>드론 비교</span><a href="#drone-cartoon-flight">마당 비행</a><a href="#drone-gyroscope-3d">기존 3D</a><a href="#drone-roll-feedback">자세 제어</a></nav>
 </div>
 <div class="ct-picker">
@@ -199,6 +222,7 @@ body:has(.ct-figure.horn-side) .gbo,.horn-side #horn-menu .to-other,#horn-fast{d
 <nav aria-label="실험 목록" class="ct-list">
 <!-- crimate-catalog -->
 <div class="ct-category">2026.12.19</div>
+<a data-case="camera-exposure" data-owned="1" href="#camera-exposure" data-file="camera-exposure" data-rev="451090e2dc74" data-size="1200 1200" data-slides="1" data-added="2026-12-19T14:36:48+09:00" data-topic="기타 실험" data-rank="51" data-note=""><span class="ct-name">카메라 노출 실험 · 조리개, 셔터 속도, ISO</span><span class="ct-new">NEW</span></a>
 <a data-case="arm-reach" data-owned="1" href="#arm-reach" data-file="arm-reach" data-rev="ace1d1fd88b8" data-size="1200 1000" data-slides="1" data-added="2026-12-19T14:34:19+09:00" data-topic="공학 원리" data-rank="49" data-note="길이가 15 cm인 두 마디를 이었다. 슬라이더로 목표까지의 거리를 29 cm, 30 cm, 31 cm로 바꾸면 팔꿈치를 놓을 수 있는 곳은 몇 군데일까?"><span class="ct-name">로봇 팔은 몇 가지 자세로 닿을까?</span><span class="ct-new">NEW</span></a>
 <a data-case="crank-piston" data-owned="1" href="#crank-piston" data-file="crank-piston" data-rev="848d16c73098" data-size="1200 1000" data-slides="1" data-added="2026-12-19T14:34:19+09:00" data-topic="공학 원리" data-rank="50" data-note="크랭크 핀이 30 mm 내려갈 때 피스톤은 얼마나 내려갈까? 90°에서 멈추고 연결봉의 기울기와 두 그래프를 비교해 보자."><span class="ct-name">90° 돌리면 피스톤은 절반만 내려갈까?</span><span class="ct-new">NEW</span></a>
 <a data-case="wheel-encoder" data-owned="1" href="#wheel-encoder" data-file="wheel-encoder" data-rev="9313f91512e0" data-size="1200 1000" data-slides="1" data-added="2026-12-19T11:32:45+09:00" data-topic="공학 원리" data-rank="47" data-note="구멍 12개가 난 원판을 한 방향으로 돌린다. 센서 신호가 0에서 1로 바뀔 때마다 표시된 각도는 얼마나 늘어날까?"><span class="ct-name">빛으로 회전각을 어떻게 잴까?</span><span class="ct-new">NEW</span></a>
