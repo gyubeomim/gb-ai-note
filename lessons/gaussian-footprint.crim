@@ -1,0 +1,115 @@
+crim 0.1
+deck "같은 가우시안인데 왜 폭이 달라질까?" {
+  interaction {
+    control button jump0 object hit0 label "가로 단면" end
+    on go0 control jump0 click { experiment reset 0 }
+    control button jump1 object hit1 label "폭의 기준" end
+    on go1 control jump1 click { experiment reset 180 }
+    control button jump2 object hit2 label "90°에서" end
+    on go2 control jump2 click { experiment reset 360 }
+    control button jump3 object hit3 label "45°에서" end
+    on go3 control jump3 click { experiment reset 540 }
+  }
+  slide lesson "같은 가우시안인데 왜 폭이 달라질까?" {
+    direction size 1200 1000 {
+      event begin "Chapters" pivot 0 contact 0 release 1 speed 1
+      step say0 question lead on begin offset 0 text "가로선을 따라 점을 옮기며 파란색의 진하기를 재 보자."
+      step say1 measurement lead on begin offset 90 text "가운데가 가장 진하고 양쪽으로 갈수록 옅어진다."
+      step say2 measurement lead on begin offset 180 text "중심의 진하기가 1일 때 약 0.61인 두 점을 찾자."
+      step say3 measurement lead on begin offset 278 text "두 점 사이의 거리인 144 px을 폭으로 정하자."
+      step say4 measurement lead on begin offset 360 text "가로선은 그대로 두고 타원만 90° 돌려 보자."
+      step say5 measurement lead on begin offset 466 text "짧은 축이 가로로 놓이니 폭이 48 px로 줄었다."
+      step say6 measurement lead on begin offset 540 text "그럼 45°에서는 두 폭의 평균인 96 px일까?"
+      step say7 conclusion lead on begin offset 633 text "64.4 px이다. 가로선이 안쪽 타원을 지나는 길이다."
+    }
+    scene {
+      canvas #ffffff size 1200 1000
+      palette "alida-style" "alida-style" { paper-source #ffffff paper #ffffff ink #152637 guide #acbdce outline #556b7f frame #265d9b orange #cd551b }
+      text name question at 54 30 size 1092 78 { fill transparent stroke transparent 0 solid content "같은 가우시안인데 왜 폭이 달라질까?" font "Pretendard" 53 #152637 center font-weight 600 valign middle text-padding 0 }
+      @calc {
+        precision 3
+        def ramp(lo,hi) = min(1,max(0,(frame-lo)/(hi-lo)))
+        def ease(u) = u*u*(3-2*u)
+        def move(lo,hi) = ease(ramp(lo,hi))
+        # A centre slice, not a projection. Distances in pixels.
+        A = 72
+        B = 24
+        C = (302,415)
+        publish angle = 90*move(368,462)-45*move(559,628)
+        theta = radians(angle)
+        c = cos(theta)
+        s = sin(theta)
+        sigma = 1/sqrt((c/A)**2+(s/B)**2)
+        publish span = 2*sigma
+        def g(x) = exp(-0.5*(x/sigma)**2)
+        def plot(x,y) = (899+x,560-309*y)
+        v = move(170,215)
+        guide = move(208,266)
+        ref = move(350,395)
+        sample = -191+382*move(6,157)
+        publish intensity = g(sample)
+        cut = exp(-0.5)
+        # Width and height cover six standard deviations of the same spot.
+        ellipse name blob center C size (6*A,6*B) rotate angle { fill-gradient gaussian 0.5 0.5 0.5 0.5 0 #145ba5 stroke transparent 0 solid }
+        ellipse name outer center C size (6*A,6*B) rotate angle { fill transparent stroke #b6cddd 2 solid }
+        ellipse name middle center C size (4*A,4*B) rotate angle { fill transparent stroke #72a2c8 2 solid }
+        ellipse name inner center C size (2*A,2*B) rotate angle opacity 0.35+0.65*v { fill transparent stroke #12487b 3.5 solid }
+        line name axis from C-218*(c,s) to C+218*(c,s) opacity ref*0.8 { stroke #244667 2.5 solid stroke-dash 8 7 }
+        line name slice from C-(240,0) to C+(240,0) { stroke #cc5419 3.5 solid }
+        circle name centerMark center C radius 4.5 { fill #ffffff stroke #152637 2 solid }
+        # Keep the same horizontal scale on the left and right.
+        line name baseline from plot(-230,0) to plot(230,0) { stroke #678296 2.5 solid }
+        line name height from plot(0,0) to plot(0,1.05) { stroke #a2b6c8 2 solid stroke-dash 7 6 }
+        line name peak from plot(-226,1) to plot(0,1) { stroke #b4c6d6 2 solid stroke-dash 7 6 }
+        line name level from plot(-225,cut) to plot(225,cut) opacity 0.26+0.74*v { stroke #cc5419 2.6 solid stroke-dash 8 7 }
+        old = [plot(6*i,exp(-0.5*(6*i/A)**2)) for i in range(-36,37)]
+        polyline name refCurve points old opacity ref*0.76 { stroke #8aa4bc 3 solid stroke-dash 8 6 fill transparent }
+        line name keyDash from (780,614) to (843,614) opacity ref { stroke #8aa4bc 3 solid stroke-dash 8 6 }
+        text name refLabel center (932,614) size (174,53) opacity ref { fill transparent stroke transparent 0 solid content "0° 단면" font "Pretendard" 31 #516b83 center font-weight 500 valign middle text-padding 0 }
+        # Fill the part between the curve and the chosen level.
+        cap = [plot(i*sigma/16,g(i*sigma/16)) for i in range(-16,17)]
+        base = [plot(-sigma,cut),plot(sigma,cut)]
+        back = reverse(base)
+        shading = concat(cap,back)
+        polygon name section points shading opacity 0.19*v { fill #2263a4 stroke transparent 0 solid }
+        curve = [plot(i*4,g(i*4)) for i in range(-54,55)]
+        polyline name profile points curve { fill transparent stroke #1e5995 5.5 solid }
+        for i in range(2) {
+          x = (2*i-1)*sigma
+          line name drop[i] from plot(x,cut) to plot(x,0) opacity guide { stroke #cd551b 2.8 solid stroke-dash 7 6 }
+          circle name edgeSpot[i] center C+(x,0) radius 8 opacity v { fill #cd551b stroke #ffffff 2.7 solid }
+          circle name edgePlot[i] center plot(x,cut) radius 8 opacity v { fill #cd551b stroke #ffffff 2.7 solid }
+        }
+        line name interval from plot(-sigma,0) to plot(sigma,0) opacity guide { stroke #cd551b 7 solid }
+        line name scan from plot(sample,0) to plot(sample,g(sample)) opacity 1-v { stroke #cd551b 3 solid }
+        circle name probe center C+(sample,0) radius 9 opacity 1-v { fill #cd551b stroke #ffffff 3 solid }
+        circle name scanTop center plot(sample,g(sample)) radius 9 opacity 1-v { fill #cd551b stroke #ffffff 3 solid }
+        text name sampleLabel center (899,689) size (530,62) opacity 1-move(172,193) { fill transparent stroke transparent 0 solid content "진하기   {@intensity:2}" font "Pretendard" 42 #bd4d1c center font-weight 600 valign middle text-padding 0 }
+        text name read center (899,689) size (530,62) opacity move(193,213) { fill transparent stroke transparent 0 solid content "단면의 폭   {@span:1} px" font "Pretendard" 42 #bd4d1c center font-weight 600 valign middle text-padding 0 }
+      }
+      text name spotName at 72 114 size 460 62 { fill transparent stroke transparent 0 solid content "2차원 가우시안" font "Pretendard" 36 #152637 center font-weight 600 valign middle text-padding 0 }
+      text name profileName at 699 114 size 400 62 { fill transparent stroke transparent 0 solid content "가로 단면" font "Pretendard" 36 #152637 center font-weight 600 valign middle text-padding 0 }
+      text name valueTop at 569 220 size 94 62 { fill transparent stroke transparent 0 solid content "1" font "Pretendard" 30 #4f687c center font-weight 500 valign middle text-padding 0 }
+      text name valueMid at 569 342 size 94 62 { fill transparent stroke transparent 0 solid content "0.61" font "Pretendard" 30 #c04b18 center font-weight 500 valign middle text-padding 0 }
+      text name valueLow at 569 529 size 94 62 { fill transparent stroke transparent 0 solid content "0" font "Pretendard" 30 #4f687c center font-weight 500 valign middle text-padding 0 }
+      text name rot at 67 658 size 470 62 { fill transparent stroke transparent 0 solid content "회전각   {@angle:0}°" font "Pretendard" 42 #1e5995 center font-weight 600 valign middle text-padding 0 }
+      rect name rule at 58 761 size 1084 2 { fill #cfd8df stroke transparent 0 solid }
+      text name lead at 22 782 size 1156 80 { fill transparent stroke transparent 0 solid content "가로선을 따라 점을 옮기며 파란색의 진하기를 재 보자." font "Pretendard" 39 #152637 center font-weight 500 valign middle text-padding 0 }
+      rect name hit0 at 60 887 size 270 90 { fill transparent stroke transparent 0 solid }
+      text name chapter0 at 60 884 size 270 76 { fill transparent stroke transparent 0 solid content "가로 단면" font "Pretendard" 36 #152f51 center font-weight 500 valign middle text-padding 0 }
+      rect name hit1 at 330 887 size 270 90 { fill transparent stroke transparent 0 solid }
+      text name chapter1 at 330 884 size 270 76 { fill transparent stroke transparent 0 solid content "폭의 기준" font "Pretendard" 36 #152f51 center font-weight 500 valign middle text-padding 0 }
+      rect name hit2 at 600 887 size 270 90 { fill transparent stroke transparent 0 solid }
+      text name chapter2 at 600 884 size 270 76 { fill transparent stroke transparent 0 solid content "90°에서" font "Pretendard" 36 #152f51 center font-weight 500 valign middle text-padding 0 }
+      rect name hit3 at 870 887 size 270 90 { fill transparent stroke transparent 0 solid }
+      text name chapter3 at 870 884 size 270 76 { fill transparent stroke transparent 0 solid content "45°에서" font "Pretendard" 36 #152f51 center font-weight 500 valign middle text-padding 0 }
+      rect name marker at 145 962 size 100 6 { fill #cd551b stroke transparent 0 solid radius 3 }
+    }
+    animate {
+      @fps 30 @range 0f 720f
+      animate marker.x 145 -> 415 from 179f to 180f ease linear
+      animate marker.x 415 -> 685 from 359f to 360f ease linear
+      animate marker.x 685 -> 955 from 539f to 540f ease linear
+    }
+  }
+}
