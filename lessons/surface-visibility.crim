@@ -1,0 +1,115 @@
+crim 0.1
+deck "앞면의 점은 언제 사라질까?" {
+  world sensor {
+    unit mm
+    subject housing
+    light -0.45 0.85 1
+    box housing { size 100 64 38 bevel 3 color #a5b9ca metallic 0.25 roughness 0.48 }
+    # Lower front face. The three observed points sit directly on the housing.
+    box faceplate { parent housing at 0 -10 19 size 74 20 1.8 bevel 1.5 color #405a72 }
+    box windowFrame { parent housing at -20 -10 20 size 30 13 1.5 bevel 1.5 color #728ca2 }
+    box windowGlass { parent housing at -20 -10 21 size 26 9.5 1.2 bevel 1.2 color #233f59 gloss 0.45 }
+    box windowInset { parent housing at -20 -10 21.65 size 18 4.8 0.15 bevel 0.6 color #4e6f8f }
+    box vent0 { parent housing at 15 -6 20 size 26 1.4 0.7 bevel 0.4 color #8ca4b6 }
+    box vent1 { parent housing at 15 -10 20 size 26 1.4 0.7 bevel 0.4 color #8ca4b6 }
+    box vent2 { parent housing at 15 -14 20 size 26 1.4 0.7 bevel 0.4 color #8ca4b6 }
+    # Rear connector and two machined rails give the turning body a clear orientation.
+    box backplate { parent housing at 0 -8 -19 size 68 22 1.6 bevel 1.4 color #577188 }
+    box jackFrame { parent housing at 0 -8 -20.2 size 29 13 2.5 bevel 1.4 color #8296a5 }
+    box jack { parent housing at 0 -8 -21.55 size 19 6.8 0.45 bevel 0.6 color #2b4156 }
+    box railLeft { parent housing at -49 -15 0 size 3 5 32 bevel 1.1 color #667e94 }
+    box railRight { parent housing at 49 -15 0 size 3 5 32 bevel 1.1 color #667e94 }
+    cylinder screwFL { parent housing at -41 22 19 rotate 90 0 0 radius 2.5 height 0.8 color #526c81 }
+    cylinder screwFR { parent housing at 41 22 19 rotate 90 0 0 radius 2.5 height 0.8 color #526c81 }
+    cylinder screwBL { parent housing at -41 22 -19 rotate 90 0 0 radius 2.5 height 0.8 color #526c81 }
+    cylinder screwBR { parent housing at 41 22 -19 rotate 90 0 0 radius 2.5 height 0.8 color #526c81 }
+    camera main { projection orthographic orbit
+      key 0 eye 40 48 196 target 0 0 0 fov 24 bank 0
+      key 74 eye 40 48 196 target 0 0 0 fov 24 bank 0
+      key 144 eye 153 48 129 target 0 0 0 fov 24 bank 0
+      key 180 eye 198 48 -28 target 0 0 0 fov 24 bank 0
+      key 231 eye 198 48 -28 target 0 0 0 fov 24 bank 0
+      key 288 eye 141 48 -141 target 0 0 0 fov 24 bank 0
+      key 352 eye 0 48 -200 target 0 0 0 fov 24 bank 0
+      key 424 eye 0 48 -200 target 0 0 0 fov 24 bank 0
+      key 472 eye -141 48 -141 target 0 0 0 fov 24 bank 0
+      key 510 eye -173 48 100 target 0 0 0 fov 24 bank 0
+      key 540 eye -40 48 196 target 0 0 0 fov 24 bank 0
+      key 610 eye -40 48 196 target 0 0 0 fov 24 bank 0
+      key 680 eye 40 48 196 target 0 0 0 fov 24 bank 0
+    }
+  }
+  interaction {
+    control button jump0 object hit0 label "정면" end
+    on go0 control jump0 click { experiment reset 0 }
+    control button jump1 object hit1 label "모서리 너머" end
+    on go1 control jump1 click { experiment reset 180 }
+    control button jump2 object hit2 label "뒷면" end
+    on go2 control jump2 click { experiment reset 360 }
+    control button jump3 object hit3 label "다시 정면" end
+    on go3 control jump3 click { experiment reset 540 }
+  }
+  slide lesson "앞면의 점은 언제 사라질까?" {
+    direction size 1200 1000 {
+      event begin "Chapters" pivot 0 contact 0 release 1 speed 1
+      step say0 question lead on begin offset 0 text "센서 앞면에 표식 A와 B가 있다."
+      step say1 measurement lead on begin offset 90 text "카메라가 모서리를 지날 때 두 점을 따라가 보자."
+      step say2 measurement lead on begin offset 180 text "하우징이 A와 B를 가리면 두 주석도 사라진다."
+      step say3 measurement lead on begin offset 270 text "카메라가 더 돌면 C가 붙은 면이 넓게 보인다."
+      step say4 measurement lead on begin offset 360 text "뒷면에서는 C만 보인다."
+      step say5 measurement lead on begin offset 439 text "시선이 표식보다 하우징을 먼저 만나면 표식이 가려진다."
+      step say6 measurement lead on begin offset 540 text "앞면으로 돌아오면 A와 B의 주석이 다시 나타난다."
+      step say7 conclusion lead on begin offset 640 text "표식은 표면에 고정되어 있고, 보이는 점은 시점에 따라 달라진다."
+    }
+    scene {
+      canvas #ffffff size 1200 1000
+      palette "alida-style" "alida-style" { paper-source #ffffff paper #ffffff ink #152637 guide #acbdce outline #556b7f frame #265d9b orange #cd551b }
+      text name question at 54 30 size 1092 78 { fill transparent stroke transparent 0 solid content "앞면의 점은 언제 사라질까?" font "Pretendard" 53 #152637 center font-weight 600 valign middle text-padding 0 }
+      instance name model of world-view at 60 198 { world "sensor" width 1080 height 460 renderStyle "lit" }
+      @calc {
+        aLocal = (-18,14,19)
+        bLocal = (18,14,19)
+        cLocal = (-8,14,-19)
+        A = screen("model","housing",aLocal)
+        B = screen("model","housing",bLocal)
+        C = screen("model","housing",cLocal)
+        showA = screenSurfaceVisible("model","housing",aLocal)
+        showB = screenSurfaceVisible("model","housing",bLocal)
+        showC = screenSurfaceVisible("model","housing",cLocal)
+        publish count = showA + showB + showC
+        circle name dotA center A radius 8 opacity showA { fill #b95019 stroke #ffffff 2 solid }
+        circle name dotB center B radius 8 opacity showB { fill #b95019 stroke #ffffff 2 solid }
+        circle name dotC center C radius 8 opacity showC { fill #285890 stroke #ffffff 2 solid }
+
+        # Both front labels prefer the same slot. The layout moves each
+        # label with its leader's start while the head stays on its point.
+        preferred = (600,142)
+        tail = preferred + (0,24)
+        arrow name leadA from preferred+(-94,15) to A opacity showA { group calloutOne stroke #a64315 2.6 solid }
+        text name labelA center preferred size (174,45) opacity showA { group calloutOne fill transparent stroke transparent 0 solid content "앞면 표식 A" font "Pretendard" 34 #a64315 center font-weight 500 valign middle text-padding 0 }
+        arrow name leadB from preferred+(94,15) to B opacity showB { group calloutTwo stroke #a64315 2.6 solid }
+        text name labelB center preferred size (174,45) opacity showB { group calloutTwo fill transparent stroke transparent 0 solid content "앞면 표식 B" font "Pretendard" 34 #a64315 center font-weight 500 valign middle text-padding 0 }
+        arrow name leadC from tail to C opacity showC { group calloutThree stroke #254e82 2.6 solid }
+        text name labelC center preferred size (174,45) opacity showC { group calloutThree fill transparent stroke transparent 0 solid content "뒷면 표식 C" font "Pretendard" 34 #254e82 center font-weight 500 valign middle text-padding 0 }
+      }
+      text name visibleCaption at 310 684 size 580 58 { fill transparent stroke transparent 0 solid content "지금 보이는 표식   {@count:0} / 3" font "Pretendard" 37 #152637 center font-weight 500 valign middle text-padding 0 }
+      rect name rule at 58 761 size 1084 2 { fill #cfd8df stroke transparent 0 solid }
+      text name lead at 22 782 size 1156 80 { fill transparent stroke transparent 0 solid content "센서 앞면에 표식 A와 B가 있다." font "Pretendard" 39 #152637 center font-weight 500 valign middle text-padding 0 }
+      rect name hit0 at 60 887 size 270 90 { fill transparent stroke transparent 0 solid }
+      text name chapter0 at 60 884 size 270 76 { fill transparent stroke transparent 0 solid content "정면" font "Pretendard" 36 #152f51 center font-weight 500 valign middle text-padding 0 }
+      rect name hit1 at 330 887 size 270 90 { fill transparent stroke transparent 0 solid }
+      text name chapter1 at 330 884 size 270 76 { fill transparent stroke transparent 0 solid content "모서리 너머" font "Pretendard" 36 #152f51 center font-weight 500 valign middle text-padding 0 }
+      rect name hit2 at 600 887 size 270 90 { fill transparent stroke transparent 0 solid }
+      text name chapter2 at 600 884 size 270 76 { fill transparent stroke transparent 0 solid content "뒷면" font "Pretendard" 36 #152f51 center font-weight 500 valign middle text-padding 0 }
+      rect name hit3 at 870 887 size 270 90 { fill transparent stroke transparent 0 solid }
+      text name chapter3 at 870 884 size 270 76 { fill transparent stroke transparent 0 solid content "다시 정면" font "Pretendard" 36 #152f51 center font-weight 500 valign middle text-padding 0 }
+      rect name marker at 145 962 size 100 6 { fill #cd551b stroke transparent 0 solid radius 3 }
+    }
+    animate {
+      @fps 30 @range 0f 720f
+      animate marker.x 145 -> 415 from 179f to 180f ease linear
+      animate marker.x 415 -> 685 from 359f to 360f ease linear
+      animate marker.x 685 -> 955 from 539f to 540f ease linear
+    }
+  }
+}
