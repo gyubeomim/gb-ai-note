@@ -221,8 +221,7 @@ body:has(.ct-figure.horn-side) .gbo,.horn-side #horn-menu .to-other,#horn-fast{d
 <div class="horn-note">자동차 경적(클락션)의 ‘1×’ 장면에서는 1초와 0.3초 동안 버튼을 누른다. 400 Hz로 진동한다고 가정하면 각각 400번과 120번 왕복한다. <a href="https://patents.google.com/patent/GB2199685A/en" target="_blank" rel="noopener">디스크 경적의 작동 원리</a>를 따라 진동 폭을 키운 모식도다. 정상 속도에서는 <a href="https://people.csail.mit.edu/fredo/comp-photo-book/12-video-01-motion-blur-and-temporal-sampling.html" target="_blank" rel="noopener">노출 시간</a> 1/120초 동안의 움직임을 잔상으로 나타냈다. 소리는 합성음이다.</div>
 <p class="ct-note"></p>
 <div class="slam-info">
-<p class="slam-diagram-note">연노랑은 특징점을 찾는 이미지 평면이고, 연파랑은 밝기를 읽는 이미지 평면이다. 짙은 점 P에서 나온 시선을 따라가면 지도 점이 각 이미지에 맺히는 위치를 볼 수 있다.</p>
-<p class="slam-diagram-note">‘오차 비교’에서 슬라이더를 516 px와 518 px에 번갈아 놓아 보자. 관측점 517 px에서 두 위치까지의 거리는 1 px로 같고, 여덟 곳의 평균 절대 밝기 차이는 각각 20.5와 39.75다.</p>
+<p class="slam-diagram-note">5번에서 516 px와 518 px를 비교해 보자. 위치는 둘 다 1 px 차이지만 밝기 차이는 20.5와 39.75다. 6번은 키프레임 5개에서 관측한 지도 점 12개를 함께 보정하는 예다.</p>
 <p class="slam-street-note">표지판 모서리의 관측 위치는 517 px이다. 오차 비교에서 슬라이더를 516 px에 놓으면 두 사진의 중심 밝기는 41로 같지만 주황색으로 표시된 주변 픽셀의 밝기는 달라진다. 517 px에서는 위치와 여덟 곳의 밝기가 모두 일치한다.</p>
 <p>이 실험은 가로 위치 차이와 여덟 곳의 평균 절대 밝기 차이를 나란히 보여 준다. 실제 DSO는 밝기 보정과 가중치를 적용한다. <a href="https://alida.tistory.com/43">ALIDA의 VO 비교</a> · <a href="https://alida.tistory.com/51">Bundle Adjustment</a> · <a href="https://alida.tistory.com/16">Pose Graph Optimization</a> · <a href="https://arxiv.org/abs/1610.06475">ORB-SLAM2</a> · <a href="https://arxiv.org/abs/1607.02565">DSO</a></p>
 </div>
@@ -241,7 +240,7 @@ body:has(.ct-figure.horn-side) .gbo,.horn-side #horn-menu .to-other,#horn-fast{d
 <nav aria-label="실험 목록" class="ct-list">
 <!-- crimate-catalog -->
 <div class="ct-category">2026.12.19</div>
-<a data-case="visual-slam-2d" data-owned="1" href="#visual-slam-2d" data-file="visual-slam-2d" data-rev="79bc6edf1d6b" data-size="1200 1200" data-slides="1" data-added="2026-12-19T17:31:29+09:00" data-topic="기타 실험" data-rank="56" data-note=""><span class="ct-name">Visual SLAM 2D · 관측에서 지도로</span><span class="ct-new">NEW</span></a>
+<a data-case="visual-slam-2d" data-owned="1" href="#visual-slam-2d" data-file="visual-slam-2d" data-rev="666c7803a948" data-size="1200 1200" data-slides="1" data-added="2026-12-19T17:31:29+09:00" data-topic="기타 실험" data-rank="56" data-note=""><span class="ct-name">Visual SLAM 2D · 관측에서 지도로</span><span class="ct-new">NEW</span></a>
 <a data-case="surface-visibility" data-owned="1" href="#surface-visibility" data-file="surface-visibility" data-rev="9779bc23d0d5" data-size="1200 1000" data-slides="1" data-added="2026-12-19T15:29:24+09:00" data-topic="공학 원리" data-rank="55" data-note="센서 앞면에 붙인 A와 B를 따라가 보자. 카메라가 옆으로 돌면 두 점이 왜 사라지고 C만 보일까?"><span class="ct-name">앞면의 점은 언제 사라질까?</span><span class="ct-new">NEW</span></a>
 <a data-case="visual-slam-residual" data-owned="1" href="#visual-slam-residual" data-file="visual-slam-residual" data-rev="c657c0874772" data-size="1200 1100" data-slides="1" data-added="2026-12-19T15:24:04+09:00" data-topic="기타 실험" data-rank="53" data-note=""><span class="ct-name">Visual SLAM · ORB-SLAM2와 DSO 오차 비교</span><span class="ct-new">NEW</span></a>
 <a data-case="visual-slam" data-owned="1" href="#visual-slam" data-file="visual-slam" data-rev="89e86f55cbce" data-size="1200 1200" data-slides="1" data-added="2026-12-19T15:24:04+09:00" data-topic="기타 실험" data-rank="54" data-note=""><span class="ct-name">Visual SLAM · 카메라는 어떻게 지도를 그릴까?</span><span class="ct-new">NEW</span></a>
