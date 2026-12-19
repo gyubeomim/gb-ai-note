@@ -526,6 +526,15 @@ deck "90° 돌리면 피스톤은 절반만 내려갈까?" {
       key 63 eye 7 5.3 18.4 target 0 1.8 0 fov 19.4
       key 110 eye 1.2 2.4 19.95 target 0 1.8 0 fov 19.4
       key 144 eye 0 1.8 20 target 0 1.8 0 fov 19.4
+      # Orbit the stopped linkage. A level camera keeps the two projected heights comparable.
+      key 180 eye 0 1.8 20 target 0 1.8 0 fov 19.4
+      key 196 eye 2.2 1.765 19.878 target 0 1.765 0 fov 19.64
+      key 220 eye 8.3 1.6 18.196 target 0 1.6 0 fov 20.8
+      key 241 eye 11.4 1.5 16.432 target 0 1.5 0 fov 21.5
+      key 259 eye 11.4 1.5 16.432 target 0 1.5 0 fov 21.5
+      key 278 eye 9.4 1.55 17.653 target 0 1.55 0 fov 21.15
+      key 314 eye 2.4 1.75 19.855 target 0 1.75 0 fov 19.75
+      key 335 eye 0 1.8 20 target 0 1.8 0 fov 19.4
       key 720 eye 0 1.8 20 target 0 1.8 0 fov 19.4
     }
   }
@@ -603,25 +612,60 @@ deck "90° 돌리면 피스톤은 절반만 내려갈까?" {
         line name legendOrange from (856,162) to (907,162) { stroke #cf591b 4 solid }
         circle name keyOrange center (881,162) radius 7 { fill #cf591b stroke transparent 0 solid }
         # On the 90-degree hold, relate the rod's vertical span to the gap between the curves.
-        top = 232+distanceDown*3
-        bottom = top+3*separation
-        line name levelPin from (402,bottom) to (468,bottom) { group measure stroke #40576d 2 solid }
-        line name levelWrist from (398,top) to (468,top) { group measure stroke #40576d 2 solid }
-        line name span from (455,top) to (455,bottom) { group measure stroke #40576d 2.3 solid }
-        polygon name upperTip points [(455,top),(449,top+16),(461,top+16)] { group measure fill #40576d stroke transparent 0 solid }
-        polygon name lowerTip points [(455,bottom),(449,bottom-16),(461,bottom-16)] { group measure fill #40576d stroke transparent 0 solid }
         y1 = below(30)
         y2 = below(30+extra)
         polyline name bracket points [(759,y1),(788,y1),(788,y2),(759,y2)] { group measure fill transparent stroke #40576d 3 solid }
         polyline name guideGap points [(788,(y1+y2)/2),(808,(y1+y2)/2),(848,313)] { group measure fill transparent stroke #40576d 2.5 solid }
-        # The ruler follows the front view. Zero is the initial wrist pin height.
-        line name ruler from (126,232) to (126,412) { group front stroke #7b91a5 2.5 solid }
-        for i in range(3) {
-          line name graduation[i] from (116,232+i*90) to (140,232+i*90) { group front stroke #7b91a5 3 solid }
-        }
-        polygon name cursor points [(130,232+distanceDown*3),(165,224+distanceDown*3),(165,240+distanceDown*3)] { group front fill #265d9b stroke transparent 0 solid }
       }
-      text name measured at 391 279 size 143 54 { group measure fill transparent stroke transparent 0 solid content "{@separation:1} mm" font "Pretendard" 31 #183c61 center font-weight 600 valign middle text-padding 0 }
+      @calc {
+        precision 3
+        # The pin centres and connecting rod move with the linkage. Only the drawing
+        # coordinates come from the camera. The millimetres come from the mechanism.
+        A = screen("engineview","wristPin")
+        B = screen("engineview","pinCap")
+        C = screen("engineview","channel",(0,0,0.007))
+
+        # Track the near and far edges of the guide so that the annotations stay outside.
+        LF = screen("engineview","sleeveLeft",(-0.1165,0,0.775))
+        LB = screen("engineview","sleeveLeft",(-0.1165,0,-0.775))
+        RF = screen("engineview","sleeveRight",(0.1165,0,0.775))
+        RB = screen("engineview","sleeveRight",(0.1165,0,-0.775))
+        left = min(LF.x,LB.x)
+        right = max(RF.x,RB.x)
+        dim = right+48
+        def onDim(y) = (dim,y)
+        line name witness from A+(20,0) to (right,A.y) { group measure stroke #ffffff 2 solid }
+        line name levelWrist from (right,A.y) to onDim(A.y)+(13,0) { group measure stroke #40576d 2 solid }
+        line name pinWitness from B+(33,0) to onDim(B.y) { group measure stroke #ffffff 4.5 solid }
+        line name levelPin from B+(33,0) to onDim(B.y)+(13,0) { group measure stroke #40576d 2 solid }
+        line name span from onDim(A.y) to onDim(B.y) { group measure stroke #40576d 2.3 solid }
+        polygon name upperTip points [onDim(A.y),onDim(A.y)+(-6,16),onDim(A.y)+(6,16)] { group measure fill #40576d stroke transparent 0 solid }
+        polygon name lowerTip points [onDim(B.y),onDim(B.y)+(-6,-16),onDim(B.y)+(6,-16)] { group measure fill #40576d stroke transparent 0 solid }
+        text name measured center onDim(A.y)+(27,-35) size (144,50) { group measure fill transparent stroke transparent 0 solid content "{@separation:1} mm" font "Pretendard" 31 #183c61 center font-weight 600 valign middle text-padding 0 }
+
+        # The rear wall is stationary, centred at (0,3.235,-0.94). These two
+        # reference points are the wrist pin positions at the limits of travel.
+        T = screen("engineview","rearWall",(0,0.765,1.842))
+        D = screen("engineview","rearWall",(0,-1.235,1.842))
+        rulerX = left-55
+        def tick(i) = (rulerX,T.y+(D.y-T.y)*i/2)
+        line name ruler from tick(0) to tick(2) { group front stroke #7b91a5 2.5 solid }
+        for i in range(3) {
+          line name graduation[i] from tick(i)+(-10,0) to tick(i)+(14,0) { group front stroke #7b91a5 3 solid }
+        }
+        M = (rulerX,A.y)
+        polygon name cursor points [M+(4,0),M+(39,-8),M+(39,8)] { group front fill #265d9b stroke transparent 0 solid }
+        text name tick0 center tick(0)+(-49,0) size (72,48) { group front fill transparent stroke transparent 0 solid content "0" font "Pretendard" 29 #465f77 center font-weight 500 valign middle text-padding 0 }
+        text name tick1 center tick(1)+(-49,0) size (72,48) { group front fill transparent stroke transparent 0 solid content "30" font "Pretendard" 29 #465f77 center font-weight 500 valign middle text-padding 0 }
+        text name tick2 center tick(2)+(-49,0) size (72,48) { group front fill transparent stroke transparent 0 solid content "60" font "Pretendard" 29 #465f77 center font-weight 500 valign middle text-padding 0 }
+        text name unit center tick(0)+(-49,-51) size (80,50) { group front fill transparent stroke transparent 0 solid content "mm" font "Pretendard" 28 #465f77 center font-weight 500 valign middle text-padding 0 }
+
+        # Point at the metal channel, not at the centre of the flywheel.
+        leader = (rulerX+28,max(D.y+56,C.y))
+        line name pointRodHalo from leader to C+(-14,0) { group measure stroke #ffffff 5 solid }
+        arrow name pointRod from leader to C+(-8,0) { group measure stroke #183c61 2.8 solid }
+        text name rodLabel center leader+(-67,0) size (121,50) { group measure fill transparent stroke transparent 0 solid content "연결봉" font "Pretendard" 31 #183c61 center font-weight 500 valign middle text-padding 0 }
+      }
       text name difference at 831 261 size 247 56 { group measure fill #ffffff stroke transparent 0 solid content "{@extra:1} mm 차이" font "Pretendard" 35 #183c61 center font-weight 600 valign middle text-padding 0 }
       text name labelPiston at 667 130 size 151 64 { fill transparent stroke transparent 0 solid content "피스톤" font "Pretendard" 36 #265d9b center font-weight 600 valign middle text-padding 0 }
       text name labelPin at 911 130 size 206 64 { fill transparent stroke transparent 0 solid content "크랭크 핀" font "Pretendard" 36 #c4531b center font-weight 600 valign middle text-padding 0 }
@@ -637,10 +681,6 @@ deck "90° 돌리면 피스톤은 절반만 내려갈까?" {
       text name distanceTitle at 807 582 size 348 59 { fill transparent stroke transparent 0 solid content "피스톤이 내려간 거리" font "Pretendard" 35 #183c61 center font-weight 500 valign middle text-padding 0 }
       text name angle at 511 645 size 280 77 { fill transparent stroke transparent 0 solid content "{@degrees:0}°" font "Pretendard" 53 #152637 center font-weight 600 valign middle text-padding 0 }
       text name travel at 811 645 size 340 77 { fill transparent stroke transparent 0 solid content "{@distanceDown:1} mm" font "Pretendard" 53 #265d9b center font-weight 600 valign middle text-padding 0 }
-      text name tick0 at 27 206 size 91 51 { group front fill transparent stroke transparent 0 solid content "0" font "Pretendard" 29 #465f77 center font-weight 500 valign middle text-padding 0 }
-      text name tick1 at 27 296 size 91 51 { group front fill transparent stroke transparent 0 solid content "30" font "Pretendard" 29 #465f77 center font-weight 500 valign middle text-padding 0 }
-      text name tick2 at 27 386 size 91 51 { group front fill transparent stroke transparent 0 solid content "60" font "Pretendard" 29 #465f77 center font-weight 500 valign middle text-padding 0 }
-      text name unit at 24 149 size 100 53 { group front fill transparent stroke transparent 0 solid content "mm" font "Pretendard" 28 #465f77 center font-weight 500 valign middle text-padding 0 }
       rect name rule at 58 761 size 1084 2 { fill #cfd8df stroke transparent 0 solid }
       text name lead at 22 782 size 1156 80 { fill transparent stroke transparent 0 solid content "이 피스톤은 위에서 아래까지 60 mm를 움직인다." font "Pretendard" 39 #152637 center font-weight 500 valign middle text-padding 0 }
       rect name hit0 at 60 887 size 270 90 { fill transparent stroke transparent 0 solid }

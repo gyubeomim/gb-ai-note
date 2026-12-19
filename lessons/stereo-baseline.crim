@@ -1,0 +1,138 @@
+crim 0.1
+deck "두 렌즈 사이가 왜 좁아 보일까?" {
+  world stereo {
+    unit mm
+    subject rail
+    light -0.4 0.75 1
+    box rail { at 0 0 -17 size 151 25 17 bevel 3 color #486782 gloss 0.32 }
+    box trim { at 0 0 -8.7 size 109 21 1 bevel 0.4 color #adc3d2 }
+    box foot { at 0 -14 -16 size 36 5 15 bevel 1.1 color #263f56 }
+    box seat { at 0 -17 -16 size 31 1 11 color #70889b }
+    box window { at 0 -4.8 -7.8 size 17 6 1.2 bevel 0.5 color #2c465e }
+    cylinder status { at 4 -4.8 -6.9 rotate 90 0 0 radius 1.5 height 0.65 color #f79449 emissive 0.25 }
+    cylinder sensor { at -4 -4.8 -6.9 rotate 90 0 0 radius 1.6 height 0.65 color #7294ac }
+    pivot left { at -60 0 0 }
+    box leftFrame { parent left at 0 0 -12 size 31 30 23 bevel 3.25 color #214264 gloss 0.22 }
+    cylinder leftFlange { parent left at 0 0 -1 rotate 90 0 0 radius 13.1 height 5 color #8ca4b6 }
+    cylinder leftBezel { parent left at 0 0 0 rotate 90 0 0 radius 11.8 height 5 color #16344e }
+    cylinder leftRim { parent left at 0 0 2.3 rotate 90 0 0 radius 10 height 0.8 color #729ab0 }
+    cylinder leftLens { parent left at 0 0 2.9 rotate 90 0 0 radius 9.2 height 0.55 color #1d466d }
+    cylinder leftCoating { parent left at 0 0 3.2 rotate 90 0 0 radius 7.6 height 0.18 color #29608b }
+    cylinder leftPupil { parent left at 0 0 3.34 rotate 90 0 0 radius 5.7 height 0.14 color #102a42 }
+    cylinder leftGlint { parent left at -3.5 3.5 3.52 rotate 90 0 0 radius 1.45 height 0.16 color #acd8ee }
+    cylinder leftBolt0 { parent left at -12 11.5 -0.6 rotate 90 0 0 radius 1.08 height 0.5 color #9cb3c6 }
+    cylinder leftBolt1 { parent left at 12 11.5 -0.6 rotate 90 0 0 radius 1.08 height 0.5 color #9cb3c6 }
+    cylinder leftBolt2 { parent left at -12 -11.5 -0.6 rotate 90 0 0 radius 1.08 height 0.5 color #9cb3c6 }
+    cylinder leftBolt3 { parent left at 12 -11.5 -0.6 rotate 90 0 0 radius 1.08 height 0.5 color #9cb3c6 }
+    pivot right { at 60 0 0 }
+    box rightFrame { parent right at 0 0 -12 size 31 30 23 bevel 3.25 color #214264 gloss 0.22 }
+    cylinder rightFlange { parent right at 0 0 -1 rotate 90 0 0 radius 13.1 height 5 color #8ca4b6 }
+    cylinder rightBezel { parent right at 0 0 0 rotate 90 0 0 radius 11.8 height 5 color #16344e }
+    cylinder rightRim { parent right at 0 0 2.3 rotate 90 0 0 radius 10 height 0.8 color #729ab0 }
+    cylinder rightLens { parent right at 0 0 2.9 rotate 90 0 0 radius 9.2 height 0.55 color #1d466d }
+    cylinder rightCoating { parent right at 0 0 3.2 rotate 90 0 0 radius 7.6 height 0.18 color #29608b }
+    cylinder rightPupil { parent right at 0 0 3.34 rotate 90 0 0 radius 5.7 height 0.14 color #102a42 }
+    cylinder rightGlint { parent right at -3.5 3.5 3.52 rotate 90 0 0 radius 1.45 height 0.16 color #acd8ee }
+    cylinder rightBolt0 { parent right at -12 11.5 -0.6 rotate 90 0 0 radius 1.08 height 0.5 color #9cb3c6 }
+    cylinder rightBolt1 { parent right at 12 11.5 -0.6 rotate 90 0 0 radius 1.08 height 0.5 color #9cb3c6 }
+    cylinder rightBolt2 { parent right at -12 -11.5 -0.6 rotate 90 0 0 radius 1.08 height 0.5 color #9cb3c6 }
+    cylinder rightBolt3 { parent right at 12 -11.5 -0.6 rotate 90 0 0 radius 1.08 height 0.5 color #9cb3c6 }
+    # At the three stops, the camera is 200 mm from the midpoint.
+    camera main { projection orthographic orbit
+      key 0 eye 0 0 200 target 0 0 0 fov 22.619865 bank 0
+      key 82 eye 0 0 200 target 0 0 0 fov 22.619865 bank 0
+      key 166 eye 100 0 173.205081 target 0 0 0 fov 22.619865 bank 0
+      key 184 eye 100 0 173.205081 target 0 0 0 fov 22.619865 bank 0
+      key 278 eye 173.205081 0 100 target 0 0 0 fov 22.619865 bank 0
+      key 366 eye 173.205081 0 100 target 0 0 0 fov 22.619865 bank 0
+      key 448 eye 173.205081 0 100 target 0 0 0 fov 22.619865 bank 25
+      key 500 eye 173.205081 0 100 target 0 0 0 fov 22.619865 bank 25
+      key 540 eye 173.205081 0 100 target 0 0 0 fov 22.619865 bank 0
+      key 594 eye 100 0 173.205081 target 0 0 0 fov 22.619865 bank 0
+      key 645 eye 0 0 200 target 0 0 0 fov 22.619865 bank 0
+    }
+  }
+  interaction {
+    control button jump0 object hit0 label "정면" end
+    on go0 control jump0 click { experiment reset 0 }
+    control button jump1 object hit1 label "옆에서" end
+    on go1 control jump1 click { experiment reset 180 }
+    control button jump2 object hit2 label "화면 회전" end
+    on go2 control jump2 click { experiment reset 360 }
+    control button jump3 object hit3 label "다시 정면" end
+    on go3 control jump3 click { experiment reset 540 }
+  }
+  slide lesson "두 렌즈 사이가 왜 좁아 보일까?" {
+    direction size 1200 1000 {
+      event begin "Chapters" pivot 0 contact 0 release 1 speed 1
+      step say0 question lead on begin offset 0 text "두 렌즈의 중심은 120 mm 떨어져 있다."
+      step say1 measurement lead on begin offset 92 text "두 점 사이가 화면에서 얼마나 좁아지는지 보자."
+      step say2 measurement lead on begin offset 180 text "정면에서 60° 옆으로 가서 보면 어떨까?"
+      step say3 measurement lead on begin offset 285 text "화면에서 두 점 사이의 거리는 정면의 절반이다."
+      step say4 measurement lead on begin offset 360 text "이번에는 그 자리에서 화면만 돌려 보자."
+      step say5 measurement lead on begin offset 450 text "선이 기울어도 화면에서 잰 길이는 그대로다."
+      step say6 measurement lead on begin offset 540 text "두 점을 잇는 선이 다시 길어진다."
+      step say7 conclusion lead on begin offset 649 text "보는 방향이 바뀌어도 실제 거리는 120 mm다."
+    }
+    scene {
+      canvas #ffffff size 1200 1000
+      palette "alida-style" "alida-style" { paper-source #ffffff paper #ffffff ink #152637 guide #acbdce outline #556b7f frame #265d9b orange #cd551b }
+      text name question at 54 30 size 1092 78 { fill transparent stroke transparent 0 solid content "두 렌즈 사이가 왜 좁아 보일까?" font "Pretendard" 53 #152637 center font-weight 600 valign middle text-padding 0 }
+      instance name rig of world-view at 40 160 { world "stereo" width 1120 height 480 renderStyle "lit" }
+      @calc {
+        precision 4
+        # Centroids at the front glass, 120 mm apart in model space.
+        A = screen("rig","left",(0,0,3.5))
+        B = screen("rig","right",(0,0,3.5))
+        mid = (A+B)/2
+        span = length(B-A)
+        axis = (B-A)/max(1,span)
+        above = (axis.y,-axis.x)
+        L = A + above*154
+        R = B + above*154
+        line name underGuideA from A+above*19 to L { stroke #ffffff 5 solid }
+        line name underGuideB from B+above*19 to R { stroke #ffffff 5 solid }
+        line name guideA from A+above*19 to L+above*14 { stroke #526f85 2 solid }
+        line name guideB from B+above*19 to R+above*14 { stroke #526f85 2 solid }
+        line name actual from L to R { stroke #1a426b 3 solid }
+        polygon name tipA points [L,L+axis*19+above*7,L+axis*19-above*7] { fill #1a426b stroke transparent 0 solid }
+        polygon name tipB points [R,R-axis*19+above*7,R-axis*19-above*7] { fill #1a426b stroke transparent 0 solid }
+        text name dimension center mid+above*(205+abs(axis.y)*92) size (220,56) { fill transparent stroke transparent 0 solid content "120 mm" font "Pretendard" 44 #1a426b center font-weight 600 valign middle text-padding 0 }
+        line name projected from A to B { stroke #ffffff 8 solid }
+        line name baseline from A to B { stroke #ce5619 4 solid }
+        circle name pinA center A radius 10 { fill #d85411 stroke #ffffff 3 solid }
+        circle name pinB center B radius 10 { fill #d85411 stroke #ffffff 3 solid }
+        C = A
+        line name calloutOutline from C+(-130,119) to C+(-13,12) { stroke #ffffff 7 solid }
+        arrow name calloutBorder from C+(-130,119) to C+(-13,12) { stroke #ffffff 5 solid }
+        arrow name leftCallout from C+(-130,119) to C+(-13,12) { stroke #163a5d 3 solid }
+        text name lens center C+(-118,156) size (210,46) { fill transparent stroke transparent 0 solid content "렌즈 중심" font "Pretendard" 34 #163a5d center font-weight 500 valign middle text-padding 0 }
+        # 480 slide units / 80 mm at the front view, independent of device resolution.
+        publish percent = span/720*100
+        line name reference from (240,655) to (960,655) { stroke #c4d0d9 7 solid }
+        line name reading from (240,655) to (240+span,655) { stroke #cd551b 7 solid }
+        line name scaleHalf from (600,637) to (600,670) { stroke #526f85 2 solid }
+        circle name head center (240+span,655) radius 11 { fill #cd551b stroke #ffffff 3 solid }
+      }
+      text name captionLength at 330 679 size 420 62 { fill transparent stroke transparent 0 solid content "정면에서 본 길이의" font "Pretendard" 36 #283e56 center font-weight 500 valign middle text-padding 0 }
+      text name ratio at 687 679 size 142 62 { fill transparent stroke transparent 0 solid content "{@percent:0}%" font "Pretendard" 42 #ca4b0c center font-weight 600 valign middle text-padding 0 }
+      rect name rule at 58 761 size 1084 2 { fill #cfd8df stroke transparent 0 solid }
+      text name lead at 22 782 size 1156 80 { fill transparent stroke transparent 0 solid content "두 렌즈의 중심은 120 mm 떨어져 있다." font "Pretendard" 39 #152637 center font-weight 500 valign middle text-padding 0 }
+      rect name hit0 at 60 887 size 270 90 { fill transparent stroke transparent 0 solid }
+      text name chapter0 at 60 884 size 270 76 { fill transparent stroke transparent 0 solid content "정면" font "Pretendard" 36 #152f51 center font-weight 500 valign middle text-padding 0 }
+      rect name hit1 at 330 887 size 270 90 { fill transparent stroke transparent 0 solid }
+      text name chapter1 at 330 884 size 270 76 { fill transparent stroke transparent 0 solid content "옆에서" font "Pretendard" 36 #152f51 center font-weight 500 valign middle text-padding 0 }
+      rect name hit2 at 600 887 size 270 90 { fill transparent stroke transparent 0 solid }
+      text name chapter2 at 600 884 size 270 76 { fill transparent stroke transparent 0 solid content "화면 회전" font "Pretendard" 36 #152f51 center font-weight 500 valign middle text-padding 0 }
+      rect name hit3 at 870 887 size 270 90 { fill transparent stroke transparent 0 solid }
+      text name chapter3 at 870 884 size 270 76 { fill transparent stroke transparent 0 solid content "다시 정면" font "Pretendard" 36 #152f51 center font-weight 500 valign middle text-padding 0 }
+      rect name marker at 145 962 size 100 6 { fill #cd551b stroke transparent 0 solid radius 3 }
+    }
+    animate {
+      @fps 30 @range 0f 720f
+      animate marker.x 145 -> 415 from 179f to 180f ease linear
+      animate marker.x 415 -> 685 from 359f to 360f ease linear
+      animate marker.x 685 -> 955 from 539f to 540f ease linear
+    }
+  }
+}
