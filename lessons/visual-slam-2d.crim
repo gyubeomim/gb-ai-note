@@ -95,14 +95,7 @@ deck "Visual SLAM 2D · 관측에서 지도로" {
       text name heading-residuals at 60 34 size 1080 64 { fill transparent stroke transparent 0 solid content "5. Residual curves" font "Pretendard" 51 #262626 left font-weight 500 valign middle text-padding 0 }
       text name heading-mapping at 60 34 size 1080 64 { fill transparent stroke transparent 0 solid content "6. Bundle adjustment" font "Pretendard" 51 #262626 left font-weight 500 valign middle text-padding 0 }
       text name heading-closure at 60 34 size 1080 64 { fill transparent stroke transparent 0 solid content "7. Loop closure" font "Pretendard" 51 #262626 left font-weight 500 valign middle text-padding 0 }
-      draw name first-frustum0 at 93.82542 328.89688 size 118.17458 386.10312 { fill transparent stroke #b0b3b7 2 solid points 1 1, 0 0 }
-      draw name first-frustum1 at 212 405.89688 size 327.82542 309.10312 { fill transparent stroke #b0b3b7 2 solid points 0 1, 1 0 }
-      draw name first-frustum2 at 212 652.89688 size 327.82542 62.10312 { fill transparent stroke #b0b3b7 2 solid points 0 1, 1 0 }
-      draw name first-frustum3 at 93.82542 575.89688 size 118.17458 139.10312 { fill transparent stroke #b0b3b7 2 solid points 1 1, 0 0 }
       draw name first-image at 93.82542 328.89688 size 446 324 { fill #fcf1cb stroke #424a55 3 solid points 0 0, 1 0.23765, 1 1, 0 0.76235, 0 0 }
-      ellipse name first-center at 202 705 size 20 20 { fill #262626 stroke #ffffff 2 solid }
-      text name first-tag at 97.82542 264.89688 size 84 70 { fill transparent stroke transparent 0 solid content "\\(I_0\\)" font "Pretendard" 38 #262626 center valign middle text-padding 0 math auto }
-      text name first-frame at 141 723 size 142 70 { fill transparent stroke transparent 0 solid content "\\(\\{C_0\\}\\)" font "Pretendard" 39 #262626 center valign middle text-padding 0 math auto }
       draw name street-signpost at 411.3514 464.0943 size 13.9152 51.753 { fill #25635b stroke transparent 0 solid points 0 0, 1 0.04642, 1 1, 0 0.95358, 0 0 }
       draw name street-signpanel at 322.642 373.5428 size 133.8 156.48 { fill #25635b stroke transparent 0 solid points 0 0, 1 0.14762, 1 1, 0 0.85238, 0 0 }
       draw name street-signface at 332.008 387.164 size 115.068 130.5714 { fill #fbfcf9 stroke transparent 0 solid points 0 0, 1 0.15215, 1 1, 0 0.84785, 0 0 }
@@ -110,25 +103,24 @@ deck "Visual SLAM 2D · 관측에서 지도로" {
       ellipse name street-signlamp0 at 359.782 470.8388 size 6 6 { fill #25635b stroke #ffffff 0 solid }
       draw name street-signpane1 at 390.88 411.9998 size 37.464 53.151 { fill #25635b stroke transparent 0 solid points 0 0, 1 0.12169, 1 1, 0 0.87831, 0 0 }
       ellipse name street-signlamp1 at 413.302 480.0788 size 6 6 { fill #25635b stroke #ffffff 0 solid }
+      draw name first-frustum0 at 93.82542 328.89688 size 118.17458 386.10312 { fill transparent stroke #8e959e 3 solid points 1 1, 0 0 }
+      draw name first-frustum1 at 212 405.89688 size 327.82542 309.10312 { fill transparent stroke #8e959e 3 solid points 0 1, 1 0 }
+      draw name first-frustum2 at 212 652.89688 size 327.82542 62.10312 { fill transparent stroke #8e959e 3 solid points 0 1, 1 0 }
+      draw name first-frustum3 at 93.82542 575.89688 size 118.17458 139.10312 { fill transparent stroke #8e959e 3 solid points 1 1, 0 0 }
+      ellipse name first-center at 202 705 size 20 20 { fill #262626 stroke #ffffff 2 solid }
+      text name first-tag at 97.82542 264.89688 size 84 70 { fill transparent stroke transparent 0 solid content "\\(I_0\\)" font "Pretendard" 38 #262626 center valign middle text-padding 0 math auto }
+      text name first-frame at 141 723 size 142 70 { fill transparent stroke transparent 0 solid content "\\(\\{C_0\\}\\)" font "Pretendard" 39 #262626 center valign middle text-padding 0 math auto }
       text name projection-name at 42 767 size 208 64 { fill transparent stroke transparent 0 solid content "핀홀 카메라" font "Pretendard" 35 #56575a center font-weight 500 valign middle text-padding 0 }
       ellipse name world-p at 585 210 size 30 30 { fill #152d54 stroke #ffffff 4 solid }
       text name world-label at 634 187 size 260 70 { fill transparent stroke transparent 0 solid content "\\(\\mathbf{P}=(X,Z)\\)" font "Pretendard" 44 #152d54 center valign middle text-padding 0 math auto }
       draw name first-ray at 212 225 size 388 490 { fill transparent stroke #21477e 4 solid stroke-dash 13 points 0 1, 1 0 }
       draw name first-feature at 398.61887 435.3 size 38.04226 36.18034 { fill #b53128 stroke #b53128 2 solid points 0.5 0, 0.63906 0.35154, 1 0.38197, 0.725 0.62966, 0.80902 1, 0.5 0.80154, 0.19098 1, 0.275 0.62966, 0 0.38197, 0.36094 0.35154, 0.5 0 }
-      draw name point-on-first-stem at 252 472.4974 size 148.341 117.5026 { fill transparent stroke #b53128 2.5 solid points 0 1, 1 0 }
-      draw name point-on-first-tip at 391.25221 468.3 size 14.38779 13.37093 { fill #b53128 stroke #b53128 1.6 solid points 1 0, 0.58347 1, 0 0.20738, 1 0 }
-      rect name label-first-paper at 30 573 size 222 55 { fill #ffffff stroke transparent 0 solid radius 5 }
-      text name pixel-first at 30 566 size 222 70 { fill transparent stroke transparent 0 solid content "\\(p_0=697\\,\\mathrm{px}\\)" font "Pretendard" 39 #b53128 center valign middle text-padding 0 math auto }
+      draw name point-on-first-stem at 329 319 size 73.05039 116.5718 { fill transparent stroke #b53128 2.5 solid points 0 0, 1 1 }
+      draw name point-on-first-tip at 393.0087 426.69462 size 12.6313 14.60538 { fill #b53128 stroke #b53128 1.6 solid points 1 1, 0 0.49155, 0.90699 0, 1 1 }
+      text name pixel-first at 171 248 size 222 70 { fill transparent stroke transparent 0 solid content "\\(p_0=697\\,\\mathrm{px}\\)" font "Pretendard" 39 #b53128 center valign middle text-padding 0 math auto }
       text name project-rule at 673.5 470 size 425 70 { fill transparent stroke transparent 0 solid content "\\(u_0=c_x+f\\,X/Z\\)" font "Pretendard" 51 #262626 center valign middle text-padding 0 math auto }
       text name principal-label at 659 542 size 450 64 { fill transparent stroke transparent 0 solid content "cₓ  주점    f  초점 거리" font "Pretendard" 34 #56575a center font-weight 500 valign middle text-padding 0 }
-      draw name second-frustum0 at 578.63021 431.47292 size 421.36979 283.52708 { fill transparent stroke #b0b3b7 2 solid points 1 1, 0 0 }
-      draw name second-frustum1 at 933.63021 371.47292 size 66.36979 343.52708 { fill transparent stroke #b0b3b7 2 solid points 1 1, 0 0 }
-      draw name second-frustum2 at 933.63021 598.47292 size 66.36979 116.52708 { fill transparent stroke #b0b3b7 2 solid points 1 1, 0 0 }
-      draw name second-frustum3 at 578.63021 658.47292 size 421.36979 56.52708 { fill transparent stroke #b0b3b7 2 solid points 1 1, 0 0 }
       draw name second-image at 578.63021 371.47292 size 355 287 { fill #fcf1cb stroke #424a55 3 solid points 0 0.20906, 1 0, 1 0.79094, 0 1, 0 0.20906 }
-      ellipse name second-center at 990 705 size 20 20 { fill #262626 stroke #ffffff 2 solid }
-      text name second-tag at 714.63021 331.47292 size 82 70 { fill transparent stroke transparent 0 solid content "\\(I_1\\)" font "Pretendard" 39 #262626 center valign middle text-padding 0 math auto }
-      text name second-frame at 929 723 size 142 70 { fill transparent stroke transparent 0 solid content "\\(\\{C_1\\}\\)" font "Pretendard" 39 #262626 center valign middle text-padding 0 math auto }
       draw name second-signpost at 786.6608 468.1856 size 11.8144 45.6716 { fill #a6a397 stroke transparent 0 solid points 0 0.04372, 1 0, 1 0.95628, 0 1, 0 0.04372 }
       draw name second-signpanel at 711.344 396.7924 size 113.6 137.24 { fill #a6a397 stroke transparent 0 solid points 0 0.1399, 1 0, 1 0.8601, 0 1, 0 0.1399 }
       draw name second-signface at 719.296 408.76 size 97.696 114.4852 { fill #f6f4e9 stroke transparent 0 solid points 0 0.14423, 1 0, 1 0.85577, 0 1, 0 0.14423 }
@@ -136,6 +128,13 @@ deck "Visual SLAM 2D · 관측에서 지도로" {
       ellipse name second-signlamp0 at 742.424 489.8604 size 6 6 { fill #a6a397 stroke #ffffff 0 solid }
       draw name second-signpane1 at 769.28 424.4324 size 31.808 46.69 { fill #a6a397 stroke transparent 0 solid points 0 0.11514, 1 0, 1 0.88486, 0 1, 0 0.11514 }
       ellipse name second-signlamp1 at 787.864 482.1804 size 6 6 { fill #a6a397 stroke #ffffff 0 solid }
+      draw name second-frustum0 at 578.63021 431.47292 size 421.36979 283.52708 { fill transparent stroke #8e959e 3 solid points 1 1, 0 0 }
+      draw name second-frustum1 at 933.63021 371.47292 size 66.36979 343.52708 { fill transparent stroke #8e959e 3 solid points 1 1, 0 0 }
+      draw name second-frustum2 at 933.63021 598.47292 size 66.36979 116.52708 { fill transparent stroke #8e959e 3 solid points 1 1, 0 0 }
+      draw name second-frustum3 at 578.63021 658.47292 size 421.36979 56.52708 { fill transparent stroke #8e959e 3 solid points 1 1, 0 0 }
+      ellipse name second-center at 990 705 size 20 20 { fill #262626 stroke #ffffff 2 solid }
+      text name second-tag at 714.63021 331.47292 size 82 70 { fill transparent stroke transparent 0 solid content "\\(I_1\\)" font "Pretendard" 39 #262626 center valign middle text-padding 0 math auto }
+      text name second-frame at 929 723 size 142 70 { fill transparent stroke transparent 0 solid content "\\(\\{C_1\\}\\)" font "Pretendard" 39 #262626 center valign middle text-padding 0 math auto }
       draw name baseline at 222 810 size 768 1 { fill transparent stroke #9fa8b3 3 solid points 0 0, 1 0 }
       draw name baselineend0 at 222 800 size 1 20 { fill transparent stroke #9fa8b3 3 solid points 0 0, 0 1 }
       draw name baselineend1 at 990 800 size 1 20 { fill transparent stroke #9fa8b3 3 solid points 0 0, 0 1 }
@@ -152,14 +151,7 @@ deck "Visual SLAM 2D · 관측에서 지도로" {
       text name parallax at 61.5 901 size 555 70 { fill transparent stroke transparent 0 solid content "\\(\\Delta u=697-577=120\\,\\mathrm{px}\\)" font "Pretendard" 43 #b53128 center valign middle text-padding 0 math auto }
       rect name tri-formula-result at 682 891 size 434 85 { fill #dae3f3 stroke transparent 0 solid radius 4 }
       text name tri-distance at 686 891 size 426 86 { fill transparent stroke transparent 0 solid content "\\(Z=\\frac{fB}{\\Delta u}=\\frac{480}{120}=4\\)" font "Pretendard" 42 #152d54 center valign middle text-padding 0 math auto }
-      draw name orb-plane0frustum0 at 65 283 size 132 318 { fill transparent stroke #b0b3b7 2 solid points 1 1, 0 0 }
-      draw name orb-plane0frustum1 at 197 350 size 328 251 { fill transparent stroke #b0b3b7 2 solid points 0 1, 1 0 }
-      draw name orb-plane0frustum2 at 197 561 size 328 40 { fill transparent stroke #b0b3b7 2 solid points 0 1, 1 0 }
-      draw name orb-plane0frustum3 at 65 494 size 132 107 { fill transparent stroke #b0b3b7 2 solid points 1 1, 0 0 }
       draw name orb-plane0image at 65 283 size 460 278 { fill #fcf1cb stroke #424a55 3 solid points 0 0, 1 0.24101, 1 1, 0 0.75899, 0 0 }
-      ellipse name orb-plane0center at 187 591 size 20 20 { fill #262626 stroke #ffffff 2 solid }
-      text name orb-frame0 at 64 211 size 104 70 { fill transparent stroke transparent 0 solid content "\\(I_0\\)" font "Pretendard" 39 #262626 center valign middle text-padding 0 math auto }
-      text name orb-c0 at 126 609 size 142 70 { fill transparent stroke transparent 0 solid content "\\(\\{C_0\\}\\)" font "Pretendard" 39 #262626 center valign middle text-padding 0 math auto }
       draw name orb-sign0post at 392.27697 399.33152 size 14.8304 46.65998 { fill #a6a397 stroke transparent 0 solid points 0 0, 1 0.04629, 1 1, 0 0.95371, 0 0 }
       draw name orb-sign0panel at 297.73317 318.18871 size 142.6 141.04 { fill #a6a397 stroke transparent 0 solid points 0 0, 1 0.14726, 1 1, 0 0.85274, 0 0 }
       draw name orb-sign0face at 307.71517 330.46691 size 122.636 117.6863 { fill #f6f4e9 stroke transparent 0 solid points 0 0, 1 0.15178, 1 1, 0 0.84822, 0 0 }
@@ -167,6 +159,13 @@ deck "Visual SLAM 2D · 관측에서 지도로" {
       ellipse name orb-sign0lamp0 at 337.51317 405.60871 size 6 6 { fill #a6a397 stroke #ffffff 0 solid }
       draw name orb-sign0pane1 at 370.45917 352.83541 size 39.928 47.9101 { fill #a6a397 stroke transparent 0 solid points 0 0, 1 0.12139, 1 1, 0 0.87861, 0 0 }
       ellipse name orb-sign0lamp1 at 394.55317 413.91671 size 6 6 { fill #a6a397 stroke #ffffff 0 solid }
+      draw name orb-plane0frustum0 at 65 283 size 132 318 { fill transparent stroke #8e959e 3 solid points 1 1, 0 0 }
+      draw name orb-plane0frustum1 at 197 350 size 328 251 { fill transparent stroke #8e959e 3 solid points 0 1, 1 0 }
+      draw name orb-plane0frustum2 at 197 561 size 328 40 { fill transparent stroke #8e959e 3 solid points 0 1, 1 0 }
+      draw name orb-plane0frustum3 at 65 494 size 132 107 { fill transparent stroke #8e959e 3 solid points 1 1, 0 0 }
+      ellipse name orb-plane0center at 187 591 size 20 20 { fill #262626 stroke #ffffff 2 solid }
+      text name orb-frame0 at 64 211 size 104 70 { fill transparent stroke transparent 0 solid content "\\(I_0\\)" font "Pretendard" 39 #262626 center valign middle text-padding 0 math auto }
+      text name orb-c0 at 126 609 size 142 70 { fill transparent stroke transparent 0 solid content "\\(\\{C_0\\}\\)" font "Pretendard" 39 #262626 center valign middle text-padding 0 math auto }
       ellipse name other-feature-0-0 at 364.29167 338.13333 size 9 9 { fill #a8a393 stroke #ffffff 0 solid }
       ellipse name other-feature-0-1 at 216.70833 322.35208 size 9 9 { fill #a8a393 stroke #ffffff 0 solid }
       ellipse name other-feature-0-2 at 161.125 326.125 size 9 9 { fill #a8a393 stroke #ffffff 0 solid }
@@ -183,14 +182,7 @@ deck "Visual SLAM 2D · 관측에서 지도로" {
       ellipse name other-feature-0-13 at 384.41667 459.75208 size 9 9 { fill #a8a393 stroke #ffffff 0 solid }
       ellipse name other-feature-0-14 at 374.83333 490.88542 size 9 9 { fill #a8a393 stroke #ffffff 0 solid }
       draw name orb-feature0 at 384.71332 376.86771 size 28.5317 27.13525 { fill #b53128 stroke #b53128 2 solid points 0.5 0, 0.63906 0.35154, 1 0.38197, 0.725 0.62966, 0.80902 1, 0.5 0.80154, 0.19098 1, 0.275 0.62966, 0 0.38197, 0.36094 0.35154, 0.5 0 }
-      draw name orb-plane1frustum0 at 678 349 size 306 251 { fill transparent stroke #b0b3b7 2 solid points 1 1, 0 0 }
-      draw name orb-plane1frustum1 at 984 285 size 150 315 { fill transparent stroke #b0b3b7 2 solid points 0 1, 1 0 }
-      draw name orb-plane1frustum2 at 984 496 size 150 104 { fill transparent stroke #b0b3b7 2 solid points 0 1, 1 0 }
-      draw name orb-plane1frustum3 at 678 560 size 306 40 { fill transparent stroke #b0b3b7 2 solid points 1 1, 0 0 }
       draw name orb-plane1image at 678 285 size 456 275 { fill #fcf1cb stroke #424a55 3 solid points 0 0.23273, 1 0, 1 0.76727, 0 1, 0 0.23273 }
-      ellipse name orb-plane1center at 974 590 size 20 20 { fill #262626 stroke #ffffff 2 solid }
-      text name orb-frame1 at 677 277 size 104 70 { fill transparent stroke transparent 0 solid content "\\(I_2\\)" font "Pretendard" 39 #262626 center valign middle text-padding 0 math auto }
-      text name orb-c1 at 913 608 size 142 70 { fill transparent stroke transparent 0 solid content "\\(\\{C_2\\}\\)" font "Pretendard" 39 #262626 center valign middle text-padding 0 math auto }
       draw name orb-sign1post at 916.93108 382.06537 size 14.70144 46.56326 { fill #a6a397 stroke transparent 0 solid points 0 0.04431, 1 0, 1 0.95569, 0 1, 0 0.04431 }
       draw name orb-sign1panel at 823.2094 310.07035 size 141.36 140.11 { fill #a6a397 stroke transparent 0 solid points 0 0.1416, 1 0, 1 0.8584, 0 1, 0 0.1416 }
       draw name orb-sign1face at 833.1046 322.28345 size 121.5696 116.8865 { fill #f6f4e9 stroke transparent 0 solid points 0 0.14597, 1 0, 1 0.85403, 0 1, 0 0.14597 }
@@ -198,6 +190,13 @@ deck "Visual SLAM 2D · 관측에서 지도로" {
       ellipse name orb-sign1lamp0 at 862.6174 405.14735 size 6 6 { fill #a6a397 stroke #ffffff 0 solid }
       draw name orb-sign1pane1 at 895.303 338.29075 size 39.5808 47.6497 { fill #a6a397 stroke transparent 0 solid points 0 0.11658, 1 0, 1 0.88342, 0 1, 0 0.11658 }
       ellipse name orb-sign1lamp1 at 919.1614 397.21135 size 6 6 { fill #a6a397 stroke #ffffff 0 solid }
+      draw name orb-plane1frustum0 at 678 349 size 306 251 { fill transparent stroke #8e959e 3 solid points 1 1, 0 0 }
+      draw name orb-plane1frustum1 at 984 285 size 150 315 { fill transparent stroke #8e959e 3 solid points 0 1, 1 0 }
+      draw name orb-plane1frustum2 at 984 496 size 150 104 { fill transparent stroke #8e959e 3 solid points 0 1, 1 0 }
+      draw name orb-plane1frustum3 at 678 560 size 306 40 { fill transparent stroke #8e959e 3 solid points 1 1, 0 0 }
+      ellipse name orb-plane1center at 974 590 size 20 20 { fill #262626 stroke #ffffff 2 solid }
+      text name orb-frame1 at 677 277 size 104 70 { fill transparent stroke transparent 0 solid content "\\(I_2\\)" font "Pretendard" 39 #262626 center valign middle text-padding 0 math auto }
+      text name orb-c1 at 913 608 size 142 70 { fill transparent stroke transparent 0 solid content "\\(\\{C_2\\}\\)" font "Pretendard" 39 #262626 center valign middle text-padding 0 math auto }
       ellipse name other-feature-1-0 at 931.9 323.61875 size 9 9 { fill #a8a393 stroke #ffffff 0 solid }
       ellipse name other-feature-1-1 at 799.85 347.86667 size 9 9 { fill #a8a393 stroke #ffffff 0 solid }
       ellipse name other-feature-1-2 at 744.75 367.46875 size 9 9 { fill #a8a393 stroke #ffffff 0 solid }
@@ -248,12 +247,7 @@ deck "Visual SLAM 2D · 관측에서 지도로" {
       text name search-tag at 952 742 size 226 64 { fill transparent stroke transparent 0 solid content "탐색 영역 확대" font "Pretendard" 34 #56575a center font-weight 500 valign middle text-padding 0 }
       text name reprojection-loss at 229 951 size 730 70 { fill transparent stroke transparent 0 solid content "\\(e_u=\\hat u_2-u_2=30\\,\\mathrm{px}\\)" font "Pretendard" 44 #b53128 center valign middle text-padding 0 math auto }
       text name reprojection-zero at 226 951 size 730 70 { fill transparent stroke transparent 0 solid content "\\(\\hat u_2=u_2\\quad\\Rightarrow\\quad e_u=0\\)" font "Pretendard" 44 #21633a center valign middle text-padding 0 math auto }
-      draw name dso-plane0frustum0 at 87 210 size 104 277 { fill transparent stroke #b0b3b7 2 solid points 1 1, 0 0 }
-      draw name dso-plane0frustum1 at 191 276 size 296 211 { fill transparent stroke #b0b3b7 2 solid points 0 1, 1 0 }
-      draw name dso-plane0frustum2 at 191 451 size 296 36 { fill transparent stroke #b0b3b7 2 solid points 0 1, 1 0 }
-      draw name dso-plane0frustum3 at 87 385 size 104 102 { fill transparent stroke #b0b3b7 2 solid points 1 1, 0 0 }
       draw name dso-plane0image at 87 210 size 400 241 { fill #b9cde8 stroke #424a55 3 solid points 0 0, 1 0.27386, 1 1, 0 0.72614, 0 0 }
-      ellipse name dso-plane0center at 181 477 size 20 20 { fill #262626 stroke #ffffff 2 solid }
       draw name dso-sign0post at 371.21267 313.84301 size 13.728 41.11512 { fill #a6a397 stroke transparent 0 solid points 0 0, 1 0.05509, 1 1, 0 0.94491, 0 0 }
       draw name dso-sign0panel at 283.69667 240.95287 size 132 126.78 { fill #a6a397 stroke transparent 0 solid points 0 0, 1 0.17179, 1 1, 0 0.82821, 0 0 }
       draw name dso-sign0face at 292.93667 251.92747 size 113.52 105.8808 { fill #f6f4e9 stroke transparent 0 solid points 0 0, 1 0.1769, 1 1, 0 0.8231, 0 0 }
@@ -261,18 +255,18 @@ deck "Visual SLAM 2D · 관측에서 지도로" {
       ellipse name dso-sign0lamp0 at 320.29667 317.98687 size 6 6 { fill #a6a397 stroke #ffffff 0 solid }
       draw name dso-sign0pane1 at 351.01667 273.06067 size 36.96 42.8484 { fill #a6a397 stroke transparent 0 solid points 0 0, 1 0.14233, 1 1, 0 0.85767, 0 0 }
       ellipse name dso-sign0lamp1 at 373.09667 326.69887 size 6 6 { fill #a6a397 stroke #ffffff 0 solid }
+      draw name dso-plane0frustum0 at 87 210 size 104 277 { fill transparent stroke #8e959e 3 solid points 1 1, 0 0 }
+      draw name dso-plane0frustum1 at 191 276 size 296 211 { fill transparent stroke #8e959e 3 solid points 0 1, 1 0 }
+      draw name dso-plane0frustum2 at 191 451 size 296 36 { fill transparent stroke #8e959e 3 solid points 0 1, 1 0 }
+      draw name dso-plane0frustum3 at 87 385 size 104 102 { fill transparent stroke #8e959e 3 solid points 1 1, 0 0 }
+      ellipse name dso-plane0center at 181 477 size 20 20 { fill #262626 stroke #ffffff 2 solid }
       text name dso-img0 at 102 144 size 94 70 { fill transparent stroke transparent 0 solid content "\\(I_0\\)" font "Pretendard" 38 #262626 center valign middle text-padding 0 math auto }
       ellipse name dso-specimen0 at 365.41667 295.86667 size 24 24 { fill #a94420 stroke #ffffff 3 solid }
       text name dso-pinhole0 at 120 495 size 142 70 { fill transparent stroke transparent 0 solid content "\\(\\{C_0\\}\\)" font "Pretendard" 33 #262626 center valign middle text-padding 0 math auto }
       draw name sample-region0 at 345.41667 279.83667 size 68 58.47 { fill transparent stroke #b24c22 3 solid stroke-dash 9 points 0 0, 1 0.19189, 1 1, 0 0.80811, 0 0 }
       draw name sample-link0a at 154 327.08667 size 191.41667 224.91333 { fill transparent stroke #9fa8b3 2 solid points 1 0, 0 1 }
       draw name sample-link0b at 413.41667 338.30667 size 23.58333 213.69333 { fill transparent stroke #9fa8b3 2 solid points 0 0, 1 1 }
-      draw name dso-plane1frustum0 at 702 278 size 332 202 { fill transparent stroke #b0b3b7 2 solid points 1 1, 0 0 }
-      draw name dso-plane1frustum1 at 1034 215 size 81 265 { fill transparent stroke #b0b3b7 2 solid points 0 1, 1 0 }
-      draw name dso-plane1frustum2 at 1034 390 size 81 90 { fill transparent stroke #b0b3b7 2 solid points 0 1, 1 0 }
-      draw name dso-plane1frustum3 at 702 453 size 332 27 { fill transparent stroke #b0b3b7 2 solid points 1 1, 0 0 }
       draw name dso-plane1image at 702 215 size 413 238 { fill #b9cde8 stroke #424a55 3 solid points 0 0.26471, 1 0, 1 0.73529, 0 1, 0 0.26471 }
-      ellipse name dso-plane1center at 1024 470 size 20 20 { fill #262626 stroke #ffffff 2 solid }
       draw name dso-sign1post at 918.01208 299.83476 size 14.17416 41.01216 { fill #a6a397 stroke transparent 0 solid points 0 0.05272, 1 0, 1 0.94728, 0 1, 0 0.05272 }
       draw name dso-sign1panel at 827.65181 236.54069 size 136.29 125.79 { fill #a6a397 stroke transparent 0 solid points 0 0.16528, 1 0, 1 0.83472, 0 1, 0 0.16528 }
       draw name dso-sign1face at 837.19211 247.44599 size 117.2094 105.0294 { fill #f6f4e9 stroke transparent 0 solid points 0 0.17023, 1 0, 1 0.82977, 0 1, 0 0.17023 }
@@ -280,6 +274,11 @@ deck "Visual SLAM 2D · 관측에서 지도로" {
       ellipse name dso-sign1lamp0 at 865.53881 321.59369 size 6 6 { fill #a6a397 stroke #ffffff 0 solid }
       draw name dso-sign1pane1 at 897.15971 261.90659 size 38.1612 42.5712 { fill #a6a397 stroke transparent 0 solid points 0 0.13674, 1 0, 1 0.86326, 0 1, 0 0.13674 }
       ellipse name dso-sign1lamp1 at 920.05481 313.27769 size 6 6 { fill #a6a397 stroke #ffffff 0 solid }
+      draw name dso-plane1frustum0 at 702 278 size 332 202 { fill transparent stroke #8e959e 3 solid points 1 1, 0 0 }
+      draw name dso-plane1frustum1 at 1034 215 size 81 265 { fill transparent stroke #8e959e 3 solid points 0 1, 1 0 }
+      draw name dso-plane1frustum2 at 1034 390 size 81 90 { fill transparent stroke #8e959e 3 solid points 0 1, 1 0 }
+      draw name dso-plane1frustum3 at 702 453 size 332 27 { fill transparent stroke #8e959e 3 solid points 1 1, 0 0 }
+      ellipse name dso-plane1center at 1024 470 size 20 20 { fill #262626 stroke #ffffff 2 solid }
       text name dso-img1 at 717 212 size 94 70 { fill transparent stroke transparent 0 solid content "\\(I_2\\)" font "Pretendard" 38 #262626 center valign middle text-padding 0 math auto }
       ellipse name dso-specimen1 at 912.41771 282.01979 size 24 24 { fill #a94420 stroke #ffffff 3 solid }
       text name dso-pinhole1 at 963 488 size 142 70 { fill transparent stroke transparent 0 solid content "\\(\\{C_2\\}\\)" font "Pretendard" 33 #262626 center valign middle text-padding 0 math auto }
@@ -380,11 +379,11 @@ deck "Visual SLAM 2D · 관측에서 지도로" {
       rect name camera-update-region at 817 457 size 299 338 { fill #e9e9e9 stroke transparent 0 solid radius 5 }
       draw name map-ray0-3 at 161 271.2 size 466.29 427.8 { fill transparent stroke #88a6cb 3 solid points 0 1, 1 0 }
       draw name map-ray0-4 at 161 223 size 156 476 { fill transparent stroke #88a6cb 3 solid points 0 1, 1 0 }
-      draw name ba-plane0frustum0 at 95 495 size 66 204 { fill transparent stroke #b0b3b7 2 solid points 1 1, 0 0 }
-      draw name ba-plane0frustum1 at 161 539 size 226 160 { fill transparent stroke #b0b3b7 2 solid points 0 1, 1 0 }
-      draw name ba-plane0frustum2 at 161 644 size 226 55 { fill transparent stroke #b0b3b7 2 solid points 0 1, 1 0 }
-      draw name ba-plane0frustum3 at 95 600 size 66 99 { fill transparent stroke #b0b3b7 2 solid points 1 1, 0 0 }
       draw name ba-plane0image at 95 495 size 292 149 { fill #b9cde8 stroke #424a55 3 solid points 0 0, 1 0.2953, 1 1, 0 0.7047, 0 0 }
+      draw name ba-plane0frustum0 at 95 495 size 66 204 { fill transparent stroke #8e959e 3 solid points 1 1, 0 0 }
+      draw name ba-plane0frustum1 at 161 539 size 226 160 { fill transparent stroke #8e959e 3 solid points 0 1, 1 0 }
+      draw name ba-plane0frustum2 at 161 644 size 226 55 { fill transparent stroke #8e959e 3 solid points 0 1, 1 0 }
+      draw name ba-plane0frustum3 at 95 600 size 66 99 { fill transparent stroke #8e959e 3 solid points 1 1, 0 0 }
       ellipse name ba-plane0center at 151 689 size 20 20 { fill #262626 stroke #ffffff 2 solid }
       text name ba-I0 at 86.5 440 size 107 70 { fill transparent stroke transparent 0 solid content "\\(I_0\\)" font "Pretendard" 37 #262626 center valign middle text-padding 0 math auto }
       text name ba-camera0 at 90 707 size 142 70 { fill transparent stroke transparent 0 solid content "\\(\\{C_0\\}\\)" font "Pretendard" 42 #262626 center valign middle text-padding 0 math auto }
@@ -392,11 +391,11 @@ deck "Visual SLAM 2D · 관측에서 지도로" {
       ellipse name ba-pixel0-4 at 197.86455 554.10562 size 16 16 { fill #a94420 stroke #ffffff 1 solid }
       draw name map-ray1-3 at 601 271.2 size 26.29 427.8 { fill transparent stroke #88a6cb 3 solid points 0 1, 1 0 }
       draw name map-ray1-4 at 317 223 size 284 476 { fill transparent stroke #88a6cb 3 solid points 1 1, 0 0 }
-      draw name ba-plane1frustum0 at 430 495 size 171 204 { fill transparent stroke #b0b3b7 2 solid points 1 1, 0 0 }
-      draw name ba-plane1frustum1 at 601 495 size 86 204 { fill transparent stroke #b0b3b7 2 solid points 0 1, 1 0 }
-      draw name ba-plane1frustum2 at 601 600 size 86 99 { fill transparent stroke #b0b3b7 2 solid points 0 1, 1 0 }
-      draw name ba-plane1frustum3 at 430 600 size 171 99 { fill transparent stroke #b0b3b7 2 solid points 1 1, 0 0 }
       draw name ba-plane1image at 430 495 size 257 105 { fill #b9cde8 stroke #424a55 3 solid points 0 0, 1 0, 1 1, 0 1, 0 0 }
+      draw name ba-plane1frustum0 at 430 495 size 171 204 { fill transparent stroke #8e959e 3 solid points 1 1, 0 0 }
+      draw name ba-plane1frustum1 at 601 495 size 86 204 { fill transparent stroke #8e959e 3 solid points 0 1, 1 0 }
+      draw name ba-plane1frustum2 at 601 600 size 86 99 { fill transparent stroke #8e959e 3 solid points 0 1, 1 0 }
+      draw name ba-plane1frustum3 at 430 600 size 171 99 { fill transparent stroke #8e959e 3 solid points 1 1, 0 0 }
       ellipse name ba-plane1center at 591 689 size 20 20 { fill #262626 stroke #ffffff 2 solid }
       text name ba-I1 at 421.5 440 size 107 70 { fill transparent stroke transparent 0 solid content "\\(I_1\\)" font "Pretendard" 37 #262626 center valign middle text-padding 0 math auto }
       text name ba-camera1 at 530 707 size 142 70 { fill transparent stroke transparent 0 solid content "\\(\\{C_1\\}\\)" font "Pretendard" 42 #262626 center valign middle text-padding 0 math auto }
@@ -404,11 +403,11 @@ deck "Visual SLAM 2D · 관측에서 지도로" {
       ellipse name ba-pixel1-4 at 501.3563 537.4 size 16 16 { fill #a94420 stroke #ffffff 1 solid }
       draw name map-ray2-3 at 627.29 271.2 size 332.71 427.8 { fill transparent stroke #88a6cb 3 solid points 1 1, 0 0 }
       draw name map-ray2-4 at 317 223 size 643 476 { fill transparent stroke #88a6cb 3 solid points 1 1, 0 0 }
-      draw name ba-plane2frustum0 at 690 495 size 270 204 { fill transparent stroke #b0b3b7 2 solid points 1 1, 0 0 }
-      draw name ba-plane2frustum1 at 960 450 size 22 249 { fill transparent stroke #b0b3b7 2 solid points 0 1, 1 0 }
-      draw name ba-plane2frustum2 at 960 555 size 22 144 { fill transparent stroke #b0b3b7 2 solid points 0 1, 1 0 }
-      draw name ba-plane2frustum3 at 690 600 size 270 99 { fill transparent stroke #b0b3b7 2 solid points 1 1, 0 0 }
       draw name ba-plane2image at 690 450 size 292 150 { fill #b9cde8 stroke #424a55 3 solid points 0 0.3, 1 0, 1 0.7, 0 1, 0 0.3 }
+      draw name ba-plane2frustum0 at 690 495 size 270 204 { fill transparent stroke #8e959e 3 solid points 1 1, 0 0 }
+      draw name ba-plane2frustum1 at 960 450 size 22 249 { fill transparent stroke #8e959e 3 solid points 0 1, 1 0 }
+      draw name ba-plane2frustum2 at 960 555 size 22 144 { fill transparent stroke #8e959e 3 solid points 0 1, 1 0 }
+      draw name ba-plane2frustum3 at 690 600 size 270 99 { fill transparent stroke #8e959e 3 solid points 1 1, 0 0 }
       ellipse name ba-plane2center at 950 689 size 20 20 { fill #262626 stroke #ffffff 2 solid }
       text name ba-I2 at 681.5 440 size 107 70 { fill transparent stroke transparent 0 solid content "\\(I_2\\)" font "Pretendard" 37 #262626 center valign middle text-padding 0 math auto }
       text name ba-camera2 at 889 707 size 142 70 { fill transparent stroke transparent 0 solid content "\\(\\{C_2\\}\\)" font "Pretendard" 42 #262626 center valign middle text-padding 0 math auto }
@@ -570,14 +569,7 @@ deck "Visual SLAM 2D · 관측에서 지도로" {
       animate heading-mapping.alpha 0 -> 1 from 3120f to 3129f ease linear
       animate heading-mapping.alpha 1 -> 0 from 3711f to 3720f ease linear
       animate heading-closure.alpha 0 -> 1 from 3720f to 3729f ease linear
-      animate first-frustum0.alpha 1 -> 0 from 1071f to 1080f ease linear
-      animate first-frustum1.alpha 1 -> 0 from 1071f to 1080f ease linear
-      animate first-frustum2.alpha 1 -> 0 from 1071f to 1080f ease linear
-      animate first-frustum3.alpha 1 -> 0 from 1071f to 1080f ease linear
       animate first-image.alpha 1 -> 0 from 1071f to 1080f ease linear
-      animate first-center.alpha 1 -> 0 from 1071f to 1080f ease linear
-      animate first-tag.alpha 1 -> 0 from 1071f to 1080f ease linear
-      animate first-frame.alpha 1 -> 0 from 1071f to 1080f ease linear
       animate street-signpost.alpha 1 -> 0 from 1071f to 1080f ease linear
       animate street-signpanel.alpha 1 -> 0 from 1071f to 1080f ease linear
       animate street-signface.alpha 1 -> 0 from 1071f to 1080f ease linear
@@ -585,6 +577,13 @@ deck "Visual SLAM 2D · 관측에서 지도로" {
       animate street-signlamp0.alpha 1 -> 0 from 1071f to 1080f ease linear
       animate street-signpane1.alpha 1 -> 0 from 1071f to 1080f ease linear
       animate street-signlamp1.alpha 1 -> 0 from 1071f to 1080f ease linear
+      animate first-frustum0.alpha 1 -> 0 from 1071f to 1080f ease linear
+      animate first-frustum1.alpha 1 -> 0 from 1071f to 1080f ease linear
+      animate first-frustum2.alpha 1 -> 0 from 1071f to 1080f ease linear
+      animate first-frustum3.alpha 1 -> 0 from 1071f to 1080f ease linear
+      animate first-center.alpha 1 -> 0 from 1071f to 1080f ease linear
+      animate first-tag.alpha 1 -> 0 from 1071f to 1080f ease linear
+      animate first-frame.alpha 1 -> 0 from 1071f to 1080f ease linear
       animate projection-name.alpha 1 -> 0 from 471f to 480f ease linear
       animate world-p.alpha 0 -> 1 from 104f to 113f ease linear
       animate world-p.alpha 1 -> 0 from 1071f to 1080f ease linear
@@ -601,30 +600,14 @@ deck "Visual SLAM 2D · 관측에서 지도로" {
       animate point-on-first-stem.alpha 1 -> 0 from 1071f to 1080f ease linear
       animate point-on-first-tip.alpha 0 -> 1 from 330f to 339f ease linear
       animate point-on-first-tip.alpha 1 -> 0 from 1071f to 1080f ease linear
-      animate label-first-paper.alpha 0 -> 1 from 330f to 339f ease linear
-      animate label-first-paper.alpha 1 -> 0 from 1071f to 1080f ease linear
       animate pixel-first.alpha 0 -> 1 from 330f to 339f ease linear
       animate pixel-first.alpha 1 -> 0 from 1071f to 1080f ease linear
       animate project-rule.alpha 0 -> 1 from 280f to 289f ease linear
       animate project-rule.alpha 1 -> 0 from 471f to 480f ease linear
       animate principal-label.alpha 0 -> 1 from 280f to 289f ease linear
       animate principal-label.alpha 1 -> 0 from 471f to 480f ease linear
-      animate second-frustum0.alpha 0 -> 1 from 480f to 489f ease linear
-      animate second-frustum0.alpha 1 -> 0 from 1071f to 1080f ease linear
-      animate second-frustum1.alpha 0 -> 1 from 480f to 489f ease linear
-      animate second-frustum1.alpha 1 -> 0 from 1071f to 1080f ease linear
-      animate second-frustum2.alpha 0 -> 1 from 480f to 489f ease linear
-      animate second-frustum2.alpha 1 -> 0 from 1071f to 1080f ease linear
-      animate second-frustum3.alpha 0 -> 1 from 480f to 489f ease linear
-      animate second-frustum3.alpha 1 -> 0 from 1071f to 1080f ease linear
       animate second-image.alpha 0 -> 1 from 480f to 489f ease linear
       animate second-image.alpha 1 -> 0 from 1071f to 1080f ease linear
-      animate second-center.alpha 0 -> 1 from 480f to 489f ease linear
-      animate second-center.alpha 1 -> 0 from 1071f to 1080f ease linear
-      animate second-tag.alpha 0 -> 1 from 480f to 489f ease linear
-      animate second-tag.alpha 1 -> 0 from 1071f to 1080f ease linear
-      animate second-frame.alpha 0 -> 1 from 480f to 489f ease linear
-      animate second-frame.alpha 1 -> 0 from 1071f to 1080f ease linear
       animate second-signpost.alpha 0 -> 1 from 480f to 489f ease linear
       animate second-signpost.alpha 1 -> 0 from 1071f to 1080f ease linear
       animate second-signpanel.alpha 0 -> 1 from 480f to 489f ease linear
@@ -639,6 +622,20 @@ deck "Visual SLAM 2D · 관측에서 지도로" {
       animate second-signpane1.alpha 1 -> 0 from 1071f to 1080f ease linear
       animate second-signlamp1.alpha 0 -> 1 from 480f to 489f ease linear
       animate second-signlamp1.alpha 1 -> 0 from 1071f to 1080f ease linear
+      animate second-frustum0.alpha 0 -> 1 from 480f to 489f ease linear
+      animate second-frustum0.alpha 1 -> 0 from 1071f to 1080f ease linear
+      animate second-frustum1.alpha 0 -> 1 from 480f to 489f ease linear
+      animate second-frustum1.alpha 1 -> 0 from 1071f to 1080f ease linear
+      animate second-frustum2.alpha 0 -> 1 from 480f to 489f ease linear
+      animate second-frustum2.alpha 1 -> 0 from 1071f to 1080f ease linear
+      animate second-frustum3.alpha 0 -> 1 from 480f to 489f ease linear
+      animate second-frustum3.alpha 1 -> 0 from 1071f to 1080f ease linear
+      animate second-center.alpha 0 -> 1 from 480f to 489f ease linear
+      animate second-center.alpha 1 -> 0 from 1071f to 1080f ease linear
+      animate second-tag.alpha 0 -> 1 from 480f to 489f ease linear
+      animate second-tag.alpha 1 -> 0 from 1071f to 1080f ease linear
+      animate second-frame.alpha 0 -> 1 from 480f to 489f ease linear
+      animate second-frame.alpha 1 -> 0 from 1071f to 1080f ease linear
       animate baseline.alpha 0 -> 1 from 480f to 489f ease linear
       animate baseline.alpha 1 -> 0 from 1071f to 1080f ease linear
       animate baselineend0.alpha 0 -> 1 from 480f to 489f ease linear
@@ -675,22 +672,8 @@ deck "Visual SLAM 2D · 관측에서 지도로" {
       animate tri-formula-result.alpha 1 -> 0 from 1071f to 1080f ease linear
       animate tri-distance.alpha 0 -> 1 from 960f to 969f ease linear
       animate tri-distance.alpha 1 -> 0 from 1071f to 1080f ease linear
-      animate orb-plane0frustum0.alpha 0 -> 1 from 1080f to 1089f ease linear
-      animate orb-plane0frustum0.alpha 1 -> 0 from 1731f to 1740f ease linear
-      animate orb-plane0frustum1.alpha 0 -> 1 from 1080f to 1089f ease linear
-      animate orb-plane0frustum1.alpha 1 -> 0 from 1731f to 1740f ease linear
-      animate orb-plane0frustum2.alpha 0 -> 1 from 1080f to 1089f ease linear
-      animate orb-plane0frustum2.alpha 1 -> 0 from 1731f to 1740f ease linear
-      animate orb-plane0frustum3.alpha 0 -> 1 from 1080f to 1089f ease linear
-      animate orb-plane0frustum3.alpha 1 -> 0 from 1731f to 1740f ease linear
       animate orb-plane0image.alpha 0 -> 1 from 1080f to 1089f ease linear
       animate orb-plane0image.alpha 1 -> 0 from 1731f to 1740f ease linear
-      animate orb-plane0center.alpha 0 -> 1 from 1080f to 1089f ease linear
-      animate orb-plane0center.alpha 1 -> 0 from 1731f to 1740f ease linear
-      animate orb-frame0.alpha 0 -> 1 from 1080f to 1089f ease linear
-      animate orb-frame0.alpha 1 -> 0 from 1731f to 1740f ease linear
-      animate orb-c0.alpha 0 -> 1 from 1080f to 1089f ease linear
-      animate orb-c0.alpha 1 -> 0 from 1731f to 1740f ease linear
       animate orb-sign0post.alpha 0 -> 1 from 1080f to 1089f ease linear
       animate orb-sign0post.alpha 1 -> 0 from 1731f to 1740f ease linear
       animate orb-sign0panel.alpha 0 -> 1 from 1080f to 1089f ease linear
@@ -705,6 +688,20 @@ deck "Visual SLAM 2D · 관측에서 지도로" {
       animate orb-sign0pane1.alpha 1 -> 0 from 1731f to 1740f ease linear
       animate orb-sign0lamp1.alpha 0 -> 1 from 1080f to 1089f ease linear
       animate orb-sign0lamp1.alpha 1 -> 0 from 1731f to 1740f ease linear
+      animate orb-plane0frustum0.alpha 0 -> 1 from 1080f to 1089f ease linear
+      animate orb-plane0frustum0.alpha 1 -> 0 from 1731f to 1740f ease linear
+      animate orb-plane0frustum1.alpha 0 -> 1 from 1080f to 1089f ease linear
+      animate orb-plane0frustum1.alpha 1 -> 0 from 1731f to 1740f ease linear
+      animate orb-plane0frustum2.alpha 0 -> 1 from 1080f to 1089f ease linear
+      animate orb-plane0frustum2.alpha 1 -> 0 from 1731f to 1740f ease linear
+      animate orb-plane0frustum3.alpha 0 -> 1 from 1080f to 1089f ease linear
+      animate orb-plane0frustum3.alpha 1 -> 0 from 1731f to 1740f ease linear
+      animate orb-plane0center.alpha 0 -> 1 from 1080f to 1089f ease linear
+      animate orb-plane0center.alpha 1 -> 0 from 1731f to 1740f ease linear
+      animate orb-frame0.alpha 0 -> 1 from 1080f to 1089f ease linear
+      animate orb-frame0.alpha 1 -> 0 from 1731f to 1740f ease linear
+      animate orb-c0.alpha 0 -> 1 from 1080f to 1089f ease linear
+      animate orb-c0.alpha 1 -> 0 from 1731f to 1740f ease linear
       animate other-feature-0-0.alpha 0 -> 1 from 1080f to 1089f ease linear
       animate other-feature-0-0.alpha 1 -> 0 from 1731f to 1740f ease linear
       animate other-feature-0-1.alpha 0 -> 1 from 1080f to 1089f ease linear
@@ -737,22 +734,8 @@ deck "Visual SLAM 2D · 관측에서 지도로" {
       animate other-feature-0-14.alpha 1 -> 0 from 1731f to 1740f ease linear
       animate orb-feature0.alpha 0 -> 1 from 1100f to 1109f ease linear
       animate orb-feature0.alpha 1 -> 0 from 1731f to 1740f ease linear
-      animate orb-plane1frustum0.alpha 0 -> 1 from 1080f to 1089f ease linear
-      animate orb-plane1frustum0.alpha 1 -> 0 from 1731f to 1740f ease linear
-      animate orb-plane1frustum1.alpha 0 -> 1 from 1080f to 1089f ease linear
-      animate orb-plane1frustum1.alpha 1 -> 0 from 1731f to 1740f ease linear
-      animate orb-plane1frustum2.alpha 0 -> 1 from 1080f to 1089f ease linear
-      animate orb-plane1frustum2.alpha 1 -> 0 from 1731f to 1740f ease linear
-      animate orb-plane1frustum3.alpha 0 -> 1 from 1080f to 1089f ease linear
-      animate orb-plane1frustum3.alpha 1 -> 0 from 1731f to 1740f ease linear
       animate orb-plane1image.alpha 0 -> 1 from 1080f to 1089f ease linear
       animate orb-plane1image.alpha 1 -> 0 from 1731f to 1740f ease linear
-      animate orb-plane1center.alpha 0 -> 1 from 1080f to 1089f ease linear
-      animate orb-plane1center.alpha 1 -> 0 from 1731f to 1740f ease linear
-      animate orb-frame1.alpha 0 -> 1 from 1080f to 1089f ease linear
-      animate orb-frame1.alpha 1 -> 0 from 1731f to 1740f ease linear
-      animate orb-c1.alpha 0 -> 1 from 1080f to 1089f ease linear
-      animate orb-c1.alpha 1 -> 0 from 1731f to 1740f ease linear
       animate orb-sign1post.alpha 0 -> 1 from 1080f to 1089f ease linear
       animate orb-sign1post.alpha 1 -> 0 from 1731f to 1740f ease linear
       animate orb-sign1panel.alpha 0 -> 1 from 1080f to 1089f ease linear
@@ -767,6 +750,20 @@ deck "Visual SLAM 2D · 관측에서 지도로" {
       animate orb-sign1pane1.alpha 1 -> 0 from 1731f to 1740f ease linear
       animate orb-sign1lamp1.alpha 0 -> 1 from 1080f to 1089f ease linear
       animate orb-sign1lamp1.alpha 1 -> 0 from 1731f to 1740f ease linear
+      animate orb-plane1frustum0.alpha 0 -> 1 from 1080f to 1089f ease linear
+      animate orb-plane1frustum0.alpha 1 -> 0 from 1731f to 1740f ease linear
+      animate orb-plane1frustum1.alpha 0 -> 1 from 1080f to 1089f ease linear
+      animate orb-plane1frustum1.alpha 1 -> 0 from 1731f to 1740f ease linear
+      animate orb-plane1frustum2.alpha 0 -> 1 from 1080f to 1089f ease linear
+      animate orb-plane1frustum2.alpha 1 -> 0 from 1731f to 1740f ease linear
+      animate orb-plane1frustum3.alpha 0 -> 1 from 1080f to 1089f ease linear
+      animate orb-plane1frustum3.alpha 1 -> 0 from 1731f to 1740f ease linear
+      animate orb-plane1center.alpha 0 -> 1 from 1080f to 1089f ease linear
+      animate orb-plane1center.alpha 1 -> 0 from 1731f to 1740f ease linear
+      animate orb-frame1.alpha 0 -> 1 from 1080f to 1089f ease linear
+      animate orb-frame1.alpha 1 -> 0 from 1731f to 1740f ease linear
+      animate orb-c1.alpha 0 -> 1 from 1080f to 1089f ease linear
+      animate orb-c1.alpha 1 -> 0 from 1731f to 1740f ease linear
       animate other-feature-1-0.alpha 0 -> 1 from 1080f to 1089f ease linear
       animate other-feature-1-0.alpha 1 -> 0 from 1731f to 1740f ease linear
       animate other-feature-1-1.alpha 0 -> 1 from 1080f to 1089f ease linear
@@ -875,18 +872,8 @@ deck "Visual SLAM 2D · 관측에서 지도로" {
       animate reprojection-loss.alpha 1 -> 0 from 1551f to 1560f ease linear
       animate reprojection-zero.alpha 0 -> 1 from 1660f to 1669f ease linear
       animate reprojection-zero.alpha 1 -> 0 from 1731f to 1740f ease linear
-      animate dso-plane0frustum0.alpha 0 -> 1 from 1740f to 1749f ease linear
-      animate dso-plane0frustum0.alpha 1 -> 0 from 2391f to 2400f ease linear
-      animate dso-plane0frustum1.alpha 0 -> 1 from 1740f to 1749f ease linear
-      animate dso-plane0frustum1.alpha 1 -> 0 from 2391f to 2400f ease linear
-      animate dso-plane0frustum2.alpha 0 -> 1 from 1740f to 1749f ease linear
-      animate dso-plane0frustum2.alpha 1 -> 0 from 2391f to 2400f ease linear
-      animate dso-plane0frustum3.alpha 0 -> 1 from 1740f to 1749f ease linear
-      animate dso-plane0frustum3.alpha 1 -> 0 from 2391f to 2400f ease linear
       animate dso-plane0image.alpha 0 -> 1 from 1740f to 1749f ease linear
       animate dso-plane0image.alpha 1 -> 0 from 2391f to 2400f ease linear
-      animate dso-plane0center.alpha 0 -> 1 from 1740f to 1749f ease linear
-      animate dso-plane0center.alpha 1 -> 0 from 2391f to 2400f ease linear
       animate dso-sign0post.alpha 0 -> 1 from 1740f to 1749f ease linear
       animate dso-sign0post.alpha 1 -> 0 from 2391f to 2400f ease linear
       animate dso-sign0panel.alpha 0 -> 1 from 1740f to 1749f ease linear
@@ -901,6 +888,16 @@ deck "Visual SLAM 2D · 관측에서 지도로" {
       animate dso-sign0pane1.alpha 1 -> 0 from 2391f to 2400f ease linear
       animate dso-sign0lamp1.alpha 0 -> 1 from 1740f to 1749f ease linear
       animate dso-sign0lamp1.alpha 1 -> 0 from 2391f to 2400f ease linear
+      animate dso-plane0frustum0.alpha 0 -> 1 from 1740f to 1749f ease linear
+      animate dso-plane0frustum0.alpha 1 -> 0 from 2391f to 2400f ease linear
+      animate dso-plane0frustum1.alpha 0 -> 1 from 1740f to 1749f ease linear
+      animate dso-plane0frustum1.alpha 1 -> 0 from 2391f to 2400f ease linear
+      animate dso-plane0frustum2.alpha 0 -> 1 from 1740f to 1749f ease linear
+      animate dso-plane0frustum2.alpha 1 -> 0 from 2391f to 2400f ease linear
+      animate dso-plane0frustum3.alpha 0 -> 1 from 1740f to 1749f ease linear
+      animate dso-plane0frustum3.alpha 1 -> 0 from 2391f to 2400f ease linear
+      animate dso-plane0center.alpha 0 -> 1 from 1740f to 1749f ease linear
+      animate dso-plane0center.alpha 1 -> 0 from 2391f to 2400f ease linear
       animate dso-img0.alpha 0 -> 1 from 1740f to 1749f ease linear
       animate dso-img0.alpha 1 -> 0 from 2391f to 2400f ease linear
       animate dso-specimen0.alpha 0 -> 1 from 1740f to 1749f ease linear
@@ -913,18 +910,8 @@ deck "Visual SLAM 2D · 관측에서 지도로" {
       animate sample-link0a.alpha 1 -> 0 from 2391f to 2400f ease linear
       animate sample-link0b.alpha 0 -> 1 from 1740f to 1749f ease linear
       animate sample-link0b.alpha 1 -> 0 from 2391f to 2400f ease linear
-      animate dso-plane1frustum0.alpha 0 -> 1 from 1980f to 1989f ease linear
-      animate dso-plane1frustum0.alpha 1 -> 0 from 2391f to 2400f ease linear
-      animate dso-plane1frustum1.alpha 0 -> 1 from 1980f to 1989f ease linear
-      animate dso-plane1frustum1.alpha 1 -> 0 from 2391f to 2400f ease linear
-      animate dso-plane1frustum2.alpha 0 -> 1 from 1980f to 1989f ease linear
-      animate dso-plane1frustum2.alpha 1 -> 0 from 2391f to 2400f ease linear
-      animate dso-plane1frustum3.alpha 0 -> 1 from 1980f to 1989f ease linear
-      animate dso-plane1frustum3.alpha 1 -> 0 from 2391f to 2400f ease linear
       animate dso-plane1image.alpha 0 -> 1 from 1980f to 1989f ease linear
       animate dso-plane1image.alpha 1 -> 0 from 2391f to 2400f ease linear
-      animate dso-plane1center.alpha 0 -> 1 from 1980f to 1989f ease linear
-      animate dso-plane1center.alpha 1 -> 0 from 2391f to 2400f ease linear
       animate dso-sign1post.alpha 0 -> 1 from 1980f to 1989f ease linear
       animate dso-sign1post.alpha 1 -> 0 from 2391f to 2400f ease linear
       animate dso-sign1panel.alpha 0 -> 1 from 1980f to 1989f ease linear
@@ -939,6 +926,16 @@ deck "Visual SLAM 2D · 관측에서 지도로" {
       animate dso-sign1pane1.alpha 1 -> 0 from 2391f to 2400f ease linear
       animate dso-sign1lamp1.alpha 0 -> 1 from 1980f to 1989f ease linear
       animate dso-sign1lamp1.alpha 1 -> 0 from 2391f to 2400f ease linear
+      animate dso-plane1frustum0.alpha 0 -> 1 from 1980f to 1989f ease linear
+      animate dso-plane1frustum0.alpha 1 -> 0 from 2391f to 2400f ease linear
+      animate dso-plane1frustum1.alpha 0 -> 1 from 1980f to 1989f ease linear
+      animate dso-plane1frustum1.alpha 1 -> 0 from 2391f to 2400f ease linear
+      animate dso-plane1frustum2.alpha 0 -> 1 from 1980f to 1989f ease linear
+      animate dso-plane1frustum2.alpha 1 -> 0 from 2391f to 2400f ease linear
+      animate dso-plane1frustum3.alpha 0 -> 1 from 1980f to 1989f ease linear
+      animate dso-plane1frustum3.alpha 1 -> 0 from 2391f to 2400f ease linear
+      animate dso-plane1center.alpha 0 -> 1 from 1980f to 1989f ease linear
+      animate dso-plane1center.alpha 1 -> 0 from 2391f to 2400f ease linear
       animate dso-img1.alpha 0 -> 1 from 1980f to 1989f ease linear
       animate dso-img1.alpha 1 -> 0 from 2391f to 2400f ease linear
       animate dso-specimen1.alpha 0 -> 1 from 1980f to 1989f ease linear
@@ -1165,6 +1162,8 @@ deck "Visual SLAM 2D · 관측에서 지도로" {
       animate map-ray0-3.alpha 1 -> 0 from 3711f to 3720f ease linear
       animate map-ray0-4.alpha 0 -> 1 from 3120f to 3129f ease linear
       animate map-ray0-4.alpha 1 -> 0 from 3711f to 3720f ease linear
+      animate ba-plane0image.alpha 0 -> 1 from 3120f to 3129f ease linear
+      animate ba-plane0image.alpha 1 -> 0 from 3711f to 3720f ease linear
       animate ba-plane0frustum0.alpha 0 -> 1 from 3120f to 3129f ease linear
       animate ba-plane0frustum0.alpha 1 -> 0 from 3711f to 3720f ease linear
       animate ba-plane0frustum1.alpha 0 -> 1 from 3120f to 3129f ease linear
@@ -1173,8 +1172,6 @@ deck "Visual SLAM 2D · 관측에서 지도로" {
       animate ba-plane0frustum2.alpha 1 -> 0 from 3711f to 3720f ease linear
       animate ba-plane0frustum3.alpha 0 -> 1 from 3120f to 3129f ease linear
       animate ba-plane0frustum3.alpha 1 -> 0 from 3711f to 3720f ease linear
-      animate ba-plane0image.alpha 0 -> 1 from 3120f to 3129f ease linear
-      animate ba-plane0image.alpha 1 -> 0 from 3711f to 3720f ease linear
       animate ba-plane0center.alpha 0 -> 1 from 3120f to 3129f ease linear
       animate ba-plane0center.alpha 1 -> 0 from 3711f to 3720f ease linear
       animate ba-I0.alpha 0 -> 1 from 3120f to 3129f ease linear
@@ -1213,6 +1210,8 @@ deck "Visual SLAM 2D · 관측에서 지도로" {
       animate map-ray1-3.alpha 1 -> 0 from 3711f to 3720f ease linear
       animate map-ray1-4.alpha 0 -> 1 from 3180f to 3189f ease linear
       animate map-ray1-4.alpha 1 -> 0 from 3711f to 3720f ease linear
+      animate ba-plane1image.alpha 0 -> 1 from 3180f to 3189f ease linear
+      animate ba-plane1image.alpha 1 -> 0 from 3711f to 3720f ease linear
       animate ba-plane1frustum0.alpha 0 -> 1 from 3180f to 3189f ease linear
       animate ba-plane1frustum0.alpha 1 -> 0 from 3711f to 3720f ease linear
       animate ba-plane1frustum1.alpha 0 -> 1 from 3180f to 3189f ease linear
@@ -1221,8 +1220,6 @@ deck "Visual SLAM 2D · 관측에서 지도로" {
       animate ba-plane1frustum2.alpha 1 -> 0 from 3711f to 3720f ease linear
       animate ba-plane1frustum3.alpha 0 -> 1 from 3180f to 3189f ease linear
       animate ba-plane1frustum3.alpha 1 -> 0 from 3711f to 3720f ease linear
-      animate ba-plane1image.alpha 0 -> 1 from 3180f to 3189f ease linear
-      animate ba-plane1image.alpha 1 -> 0 from 3711f to 3720f ease linear
       animate ba-plane1center.alpha 0 -> 1 from 3180f to 3189f ease linear
       animate ba-plane1center.alpha 1 -> 0 from 3711f to 3720f ease linear
       animate ba-I1.alpha 0 -> 1 from 3180f to 3189f ease linear
@@ -1269,6 +1266,8 @@ deck "Visual SLAM 2D · 관측에서 지도로" {
       animate map-ray2-3.alpha 1 -> 0 from 3711f to 3720f ease linear
       animate map-ray2-4.alpha 0 -> 1 from 3240f to 3249f ease linear
       animate map-ray2-4.alpha 1 -> 0 from 3711f to 3720f ease linear
+      animate ba-plane2image.alpha 0 -> 1 from 3240f to 3249f ease linear
+      animate ba-plane2image.alpha 1 -> 0 from 3711f to 3720f ease linear
       animate ba-plane2frustum0.alpha 0 -> 1 from 3240f to 3249f ease linear
       animate ba-plane2frustum0.alpha 1 -> 0 from 3711f to 3720f ease linear
       animate ba-plane2frustum1.alpha 0 -> 1 from 3240f to 3249f ease linear
@@ -1277,8 +1276,6 @@ deck "Visual SLAM 2D · 관측에서 지도로" {
       animate ba-plane2frustum2.alpha 1 -> 0 from 3711f to 3720f ease linear
       animate ba-plane2frustum3.alpha 0 -> 1 from 3240f to 3249f ease linear
       animate ba-plane2frustum3.alpha 1 -> 0 from 3711f to 3720f ease linear
-      animate ba-plane2image.alpha 0 -> 1 from 3240f to 3249f ease linear
-      animate ba-plane2image.alpha 1 -> 0 from 3711f to 3720f ease linear
       animate ba-plane2center.alpha 0 -> 1 from 3240f to 3249f ease linear
       animate ba-plane2center.alpha 1 -> 0 from 3711f to 3720f ease linear
       animate ba-I2.alpha 0 -> 1 from 3240f to 3249f ease linear
