@@ -1,0 +1,172 @@
+crim 0.1
+deck "선풍기 날개는 왜 휘어 보일까?" {
+  # 1200 rpm = 20 rev/s = 7.2 deg/ms. The sensor reads its rows top to bottom in
+  # 10 ms, so the blade turns 72 deg between the first row and the last. The 10 ms
+  # readout plays over frames 195-345 (5 s): 500 times slower than life.
+  interaction {
+    control button jump0 object hit0 label "한순간" end
+    on go0 control jump0 click { experiment reset 0 }
+    control button jump1 object hit1 label "한 줄씩" end
+    on go1 control jump1 click { experiment reset 180 }
+    control button jump2 object hit2 label "행별 시각" end
+    on go2 control jump2 click { experiment reset 360 }
+    control button jump3 object hit3 label "빠른 판독" end
+    on go3 control jump3 click { experiment reset 540 }
+  }
+  slide shutterLab "Rolling shutter" {
+    direction size 1200 1000 {
+      event begin "날개와 센서" pivot 0 contact 0 release 1 speed 1
+      step say0 question lead on begin offset 0 text "분당 1,200회 회전하는 날개는 1 ms에 7.2° 돈다."
+      step say1 measurement lead on begin offset 96 text "모든 행을 동시에 찍으면 날개가 곧게 보인다."
+      step say2 measurement lead on begin offset 180 text "이번에는 위에서 아래로 한 줄씩 시차를 두고 찍는다."
+      step say3 measurement lead on begin offset 262 text "첫 줄과 끝 줄을 찍는 10 ms 사이에 날개가 72° 돈다."
+      step say4 measurement lead on begin offset 360 text "가운데 줄을 찍을 때 날개는 이미 36° 돌아가 있다."
+      step say5 measurement lead on begin offset 450 text "각도가 다른 날개를 한 줄씩 이어 붙이면 곡선이 된다."
+      step say6 measurement lead on begin offset 540 text "첫 줄과 끝 줄의 촬영 간격을 2 ms로 줄여 보자."
+      step say7 conclusion lead on begin offset 640 text "그동안 날개가 14.4°만 돌아서 덜 휘어 보인다."
+      step now6 measurement clock on begin offset 565 text "동시에 찍은 날개"
+      step mode1 measurement mode on begin offset 180 text "롤링 셔터 · 줄마다 다른 시각"
+      step mode2 measurement mode on begin offset 345 text "롤링 셔터 · 위아래 차이 72°"
+      step timing measurement slow on begin offset 180 text "500배 느리게"
+      step mode3 measurement mode on begin offset 637 text "판독 2 ms · 위아래 차이 14.4°"
+      step top1 measurement tick0 on begin offset 180 text "0 ms · 0°"
+      step mid1 measurement tick1 on begin offset 180 text "5 ms · 36°"
+      step end1 measurement tick2 on begin offset 180 text "10 ms · 72°"
+      step mid2 measurement tick1 on begin offset 637 text "1 ms · 7.2°"
+      step end2 measurement tick2 on begin offset 637 text "2 ms · 14.4°"
+    }
+    scene {
+      canvas #ffffff size 1200 1000
+      palette "alida-style" "alida-style" { paper-source #ffffff paper #ffffff ink #152637 guide #acbdce outline #556b7f frame #265d9b orange #cd551b }
+      text name question at 54 30 size 1092 78 { fill transparent stroke transparent 0 solid content "선풍기 날개는 왜 휘어 보일까?" font "Pretendard" 53 #152637 center font-weight 600 valign middle text-padding 0 }
+      text name fanTitle at 40 126 size 460 54 { fill transparent stroke transparent 0 solid content "실제 날개" font "Pretendard" 36 #152f51 center font-weight 600 valign middle text-padding 0 }
+      text name photoTitle at 700 126 size 460 54 { fill transparent stroke transparent 0 solid content "센서에 찍힌 사진" font "Pretendard" 36 #265d9b center font-weight 600 valign middle text-padding 0 }
+      text name slow at 500 126 size 200 54 { fill transparent stroke transparent 0 solid content "느린 재생" font "Pretendard" 24 #cd551b center font-weight 600 valign middle text-padding 0 }
+      # Each panel is a plate lifted off the page: a soft offset layer, then the face.
+      rect name deskBack at 52 212 size 460 440 { fill #dfe6ec stroke transparent 0 solid radius 4 }
+      rect name desk at 40 200 size 460 440 { fill #ffffff stroke #acbdce 2 solid radius 4 }
+      rect name chipBack at 712 212 size 460 440 { fill #c9d5e0 stroke transparent 0 solid radius 4 }
+      rect name chip at 700 200 size 460 440 { fill #f4f7f9 stroke #728ca5 2 solid radius 4 }
+      ellipse name fanShadow at 104 596 size 356 30 opacity 0.08 { fill #23344b stroke transparent 0 solid }
+      @calc {
+        CL = (270, 420)
+        CR = (930, 420)
+        # Sensor rows, drawn every 44 px; the real sensor has about a thousand.
+        for j in range(1, 10) {
+          line name row[j] from (700, 200 + 44*j) to (1160, 200 + 44*j) { stroke #dce4eb 1 solid }
+        }
+        # The guard does not move, so every row sees it in the same place: it stays round.
+        circle name guardL center CL radius 204 { fill transparent stroke #556b7f 3 solid }
+        circle name guardInL center CL radius 196 { fill transparent stroke #acbdce 1.5 solid }
+        circle name guardR center CR radius 204 { fill transparent stroke #556b7f 3 solid }
+        circle name guardInR center CR radius 196 { fill transparent stroke #acbdce 1.5 solid }
+      }
+      @calc {
+        top = 200
+        H = 440
+        CL = (270, 420)
+        CR = (930, 420)
+        R = 185
+        # 72 degrees: 7.2 deg/ms for 10 ms.
+        W0 = 1.2566370614
+        a0 = -1.85
+        def cl(x) = min(1, max(0, x))
+        pre = cl((frame - 20) / 130)
+        prog = cl((frame - 195) / 150)
+        back = cl((frame - 545) / 20)
+        # The fan's angle since the shutter opened. It coasts in over two readouts, turns
+        # 72 degrees while the rows are read, and returns to the 0 ms pose for the comparison.
+        A = W0 * (2*pre - 2 + prog - back)
+        # Turn during one readout: 72 degrees at 10 ms, 14.4 degrees at 2 ms.
+        Wd = W0 * (1 - 0.8 * cl((frame - 573) / 64))
+        publish elapsed = 10*prog
+        publish spin = 72*prog
+        sy = top + H * prog
+        # Row y is read at the fraction (y - top)/H of the readout. A point r along a
+        # blade lands on the row whose own moment puts it there: y = Cy + r sin(a + Wd (y - top)/H).
+        # Iterate the intersection with each row. Maximum contraction is 0.529.
+        def st(y, r, a) = CR.y + r * sin(a + Wd * (y - top) / H)
+        def refine(y,r,a) = st(st(st(st(st(y, r, a), r, a), r, a), r, a), r, a)
+        def yy(r, a) = refine(refine(CR.y,r,a),r,a)
+        def WP(r, a) = (CR.x + r * cos(a + Wd * (yy(r, a) - top) / H), yy(r, a))
+        for k in range(3) {
+          ak = a0 + k * tau / 3
+          line name ghostA[k] from CL + polar(34, ak) to CL + polar(R, ak) { stroke #c8d6e3 24 solid }
+          line name ghostB[k] from CL + polar(34, ak + W0/2) to CL + polar(R, ak + W0/2) { stroke #c8d6e3 24 solid }
+        }
+        for k in range(3) {
+          ak = a0 + k * tau / 3
+          line name fan[k] from CL + polar(34, ak + A) to CL + polar(R, ak + A) { stroke #265d9b 24 solid }
+          polyline name bent[k] points [WP(34 + i * (R - 34) / 11, ak) for i in range(12)] { fill transparent stroke #265d9b 24 solid }
+        }
+        circle name hubL center CL radius 40 { fill #152f51 stroke transparent 0 solid }
+        circle name capL center CL radius 15 { fill #f4f7f9 stroke transparent 0 solid }
+        circle name hubR center CR radius 40 { fill #152f51 stroke transparent 0 solid }
+        circle name capR center CR radius 15 { fill #f4f7f9 stroke transparent 0 solid }
+        # Rows not read yet are still blank.
+        rect name veil at (701, sy) size (458, max(0.01, 640 - sy)) { fill #eef2f5 stroke transparent 0 solid }
+        # The global-shutter photo: every row at 0 ms.
+        for k in range(3) {
+          ak = a0 + k * tau / 3
+          line name still[k] from CR + polar(34, ak + A) to CR + polar(R, ak + A) { stroke #265d9b 24 solid }
+        }
+        circle name hubStill center CR radius 40 { fill #152f51 stroke transparent 0 solid }
+        circle name capStill center CR radius 15 { fill #f4f7f9 stroke transparent 0 solid }
+        # The row being read now, across the fan, the clock and the sensor.
+        line name scan from (40, sy) to (1160, sy) { stroke #cd551b 3 solid }
+        circle name scanDot center (600, sy) radius 7 { fill #cd551b stroke transparent 0 solid }
+      }
+      arrow name order1 from 600 250 to 600 392 { stroke #516b84 2 solid }
+      arrow name order2 from 600 470 to 600 612 { stroke #516b84 2 solid }
+      text name tick0 at 505 196 size 190 44 { fill transparent stroke transparent 0 solid content "0 ms" font "Pretendard" 26 #556b7f center font-weight 500 valign middle text-padding 0 }
+      text name tick1 at 505 410 size 190 44 { fill transparent stroke transparent 0 solid content "0 ms" font "Pretendard" 26 #556b7f center font-weight 500 valign middle text-padding 0 }
+      text name tick2 at 505 624 size 190 44 { fill transparent stroke transparent 0 solid content "0 ms" font "Pretendard" 26 #556b7f center font-weight 500 valign middle text-padding 0 }
+      text name clock at 20 674 size 500 59 { fill transparent stroke transparent 0 solid content "회전 속도   1,200 rpm" font "Pretendard" 34 #152f51 center font-weight 500 valign middle text-padding 0 }
+      text name elapsedLabel at 15 674 size 510 59 { fill transparent stroke transparent 0 solid content "{@elapsed:1} ms   ·   회전각  {@spin:1}°" font "Pretendard" 32 #152f51 center font-weight 500 valign middle text-padding 0 }
+      text name mode at 680 674 size 500 59 { fill transparent stroke transparent 0 solid content "글로벌 셔터 · 모든 줄 0 ms" font "Pretendard" 34 #265d9b center font-weight 500 valign middle text-padding 0 }
+      rect name rule at 58 761 size 1084 2 { fill #cfd8df stroke transparent 0 solid  }
+      text name lead at 22 782 size 1156 80 { fill transparent stroke transparent 0 solid content "분당 1,200회 회전하는 날개는 1 ms에 7.2° 돈다." font "Pretendard" 39 #152637 center font-weight 500 valign middle text-padding 0 }
+      rect name hit0 at 60 887 size 270 90 { fill transparent stroke transparent 0 solid  }
+      text name chapter0 at 60 884 size 270 76 { fill transparent stroke transparent 0 solid content "한순간" font "Pretendard" 36 #152f51 center font-weight 500 valign middle text-padding 0 }
+      rect name hit1 at 330 887 size 270 90 { fill transparent stroke transparent 0 solid  }
+      text name chapter1 at 330 884 size 270 76 { fill transparent stroke transparent 0 solid content "한 줄씩" font "Pretendard" 36 #152f51 center font-weight 500 valign middle text-padding 0 }
+      rect name hit2 at 600 887 size 270 90 { fill transparent stroke transparent 0 solid  }
+      text name chapter2 at 600 884 size 270 76 { fill transparent stroke transparent 0 solid content "행별 시각" font "Pretendard" 36 #152f51 center font-weight 500 valign middle text-padding 0 }
+      rect name hit3 at 870 887 size 270 90 { fill transparent stroke transparent 0 solid  }
+      text name chapter3 at 870 884 size 270 76 { fill transparent stroke transparent 0 solid content "빠른 판독" font "Pretendard" 36 #152f51 center font-weight 500 valign middle text-padding 0 }
+      rect name marker at 145 962 size 100 6 { fill #cd551b stroke transparent 0 solid radius 3 }
+    }
+    animate {
+      @fps 30 @range 0f 720f
+      animate clock.alpha 1 -> 0 from 179f to 180f ease linear
+      animate clock.alpha 0 -> 1 from 564f to 565f ease linear
+      animate elapsedLabel.alpha 0 -> 1 from 179f to 180f ease linear
+      animate elapsedLabel.alpha 1 -> 0 from 539f to 540f ease linear
+      animate slow.alpha 1 -> 0 from 344f to 345f ease linear
+      animate still_0.alpha 1 -> 0 from 183f to 192f ease linear
+      animate still_1.alpha 1 -> 0 from 183f to 192f ease linear
+      animate still_2.alpha 1 -> 0 from 183f to 192f ease linear
+      animate hubStill.alpha 1 -> 0 from 183f to 192f ease linear
+      animate capStill.alpha 1 -> 0 from 183f to 192f ease linear
+      animate scan.alpha 0 -> 1 from 189f to 195f ease linear
+      animate scanDot.alpha 0 -> 1 from 189f to 195f ease linear
+      animate scan.alpha 1 -> 0 from 346f to 354f ease linear
+      animate scanDot.alpha 1 -> 0 from 346f to 354f ease linear
+      animate ghostA_0.alpha 0 -> 1 from 366f to 378f ease linear
+      animate ghostA_1.alpha 0 -> 1 from 366f to 378f ease linear
+      animate ghostA_2.alpha 0 -> 1 from 366f to 378f ease linear
+      animate ghostB_0.alpha 0 -> 1 from 366f to 378f ease linear
+      animate ghostB_1.alpha 0 -> 1 from 366f to 378f ease linear
+      animate ghostB_2.alpha 0 -> 1 from 366f to 378f ease linear
+      animate ghostA_0.alpha 1 -> 0 from 528f to 537f ease linear
+      animate ghostA_1.alpha 1 -> 0 from 528f to 537f ease linear
+      animate ghostA_2.alpha 1 -> 0 from 528f to 537f ease linear
+      animate ghostB_0.alpha 1 -> 0 from 528f to 537f ease linear
+      animate ghostB_1.alpha 1 -> 0 from 528f to 537f ease linear
+      animate ghostB_2.alpha 1 -> 0 from 528f to 537f ease linear
+      animate marker.x 145 -> 415 from 179f to 180f ease linear
+      animate marker.x 415 -> 685 from 359f to 360f ease linear
+      animate marker.x 685 -> 955 from 539f to 540f ease linear
+    }
+  }
+}

@@ -1,0 +1,256 @@
+crim 0.1
+deck "가까운 물체는 왜 더 빨리 지나갈까?" {
+  interaction {
+    control button jump0 object hit0 label "카메라 이동" end
+    on go0 control jump0 click { experiment reset 0 }
+    control button jump1 object hit1 label "시차" end
+    on go1 control jump1 click { experiment reset 180 }
+    control button jump2 object hit2 label "삼각측량" end
+    on go2 control jump2 click { experiment reset 360 }
+    control button jump3 object hit3 label "깊이 비교" end
+    on go3 control jump3 click { experiment reset 540 }
+  }
+  slide lesson "가까운 물체는 왜 더 빨리 지나갈까?" {
+    direction size 1200 1000 {
+      event begin "Chapters" pivot 0 contact 0 release 1 speed 1
+      step say0 question lead on begin offset 0 text "카메라를 오른쪽으로 옮기며 등대와 고깔을 보자."
+      step say1 measurement lead on begin offset 89 text "고깔도 등대도 제자리에 있는데 왼쪽으로 움직인다."
+      step say2 measurement lead on begin offset 180 text "카메라를 1.2 m 옮겼을 때의 시차를 재 보자."
+      step say3 measurement lead on begin offset 272 text "영상에서 고깔은 등대보다 3배 더 멀리 움직였다."
+      step say4 measurement lead on begin offset 360 text "처음과 끝에 고깔을 향한 두 광선을 그어 보자."
+      step say5 measurement lead on begin offset 445 text "두 광선이 만나는 곳이 고깔의 위치이다."
+      step say6 measurement lead on begin offset 540 text "이번에는 더 멀리 있는 등대의 시차로 깊이를 구해 보자."
+      step say7 conclusion lead on begin offset 613 text "시차가 1/3이면 깊이는 3배가 된다."
+    }
+    scene {
+      canvas #ffffff size 1200 1000
+      palette "alida-style" "alida-style" { paper-source #ffffff paper #ffffff ink #152637 guide #acbdce outline #556b7f frame #265d9b orange #cd551b }
+      text name question at 54 30 size 1092 78 { fill transparent stroke transparent 0 solid content "가까운 물체는 왜 더 빨리 지나갈까?" font "Pretendard" 53 #152637 center font-weight 600 valign middle text-padding 0 }
+      @calc {
+        precision 3
+        # Pinhole camera translates along X, the optical axis stays parallel to Z.
+        F = 600
+        B = 1.2
+        def ramp(lo, hi) = min(1, max(0, (frame-lo)/(hi-lo)))
+        def smooth(u) = u*u*(3-2*u)
+        p = smooth(ramp(15,100)) - smooth(ramp(140,178)) + smooth(ramp(192,266))
+        publish baseline = B*p
+        def imageX(X,Z) = 600 + F*(X-baseline)/Z
+        nearZ = 4
+        farZ = 12
+        coneX = imageX(-0.88,nearZ)
+        towerX = imageX(5.2,farZ)
+        publish dn = F*baseline/nearZ
+        publish df = F*baseline/farZ
+        # The sea horizon is 345 px high. Far hills, boats and pier shift at different depths.
+        rect name sky at (48,132) size (1104,216) { fill #f2f7fa stroke transparent 0 solid }
+        rect name cloud at (48,310) size (1104,35) { fill #edf4f7 stroke transparent 0 solid }
+        sun = (239-1.1*p,230)
+        circle name sunDisc center sun radius 39 { fill #ffda9f stroke transparent 0 solid }
+        land = -8*p
+        polygon name cape points [(38,345),(38,279),(land+134,302),(land+227,297),(land+359,319),(land+441,310),(land+578,345)] { fill #c8d9e0 stroke transparent 0 solid }
+        polygon name ridge points [(38,313),(land+117,317),(land+229,330),(land+324,325),(land+450,345),(38,345)] { fill #95b3c4 stroke transparent 0 solid }
+        polygon name capeEast points [(910+land,345),(984+land,324),(1044+land,329),(1160,293),(1160,345)] { fill #b8cdd8 stroke transparent 0 solid }
+        rect name water at (48,345) size (1104,156) { fill #c4dce8 stroke transparent 0 solid }
+        line name horizon from (48,345) to (1152,345) { stroke #8fb2c9 2 solid }
+        for i in range(46) {
+          px0 = 92 + (i*263)%1021
+          py0 = 350 + (i*53)%122
+          drift = p*(py0-345)*1.2/1.4
+          rect name ripple[i] center (px0-drift,py0) size (10+(i*9)%47,1+i%3) { fill #e5f0f4 stroke transparent 0 solid }
+        }
+        def gull(P,w) {
+          polyline name wings points [P+(-w,-3),P+(-w*0.54,-5),P,P+(w*0.59,-8),P+(w,-8)] { stroke #648498 2.3 solid fill transparent }
+        }
+        use gull((520+land,215),19) as birdOne
+        use gull((559+land,243),12) as birdTwo
+        # Sailboat in the distance
+        v = (617 - p*22,372)
+        polygon name hull points [v+(-42,-7),v+(42,-10),v+(26,2),v+(-29,2)] { fill #467086 stroke transparent 0 solid }
+        line name mast from v+(-3,-10) to v+(-3,-78) { stroke #456780 2.5 solid }
+        polygon name sail points [v+(-8,-13),v+(-8,-75),v+(-41,-12)] { fill #ffffff stroke #a8c0ce 1.4 solid }
+        polygon name jib points [v+(3,-16),v+(3,-66),v+(31,-17)] { fill #ffffff stroke #a8c0ce 1.4 solid }
+        # Blue beacon, depth 12 m.
+        L = (towerX,415)
+        ellipse name wake center L+(14,1) size (312,15) { fill #8caebe stroke transparent 0 solid }
+        polygon name rocks points [L+(-145,0),L+(-121,-14),L+(-81,-18),L+(-63,-30),L+(89,-30),L+(111,-15),L+(144,-12),L+(159,0)] { fill #6f899c stroke transparent 0 solid }
+        polygon name rocksSide points [L+(39,-29),L+(89,-30),L+(111,-15),L+(79,-17),L+(61,0),L+(27,0)] { fill #425d70 stroke transparent 0 solid }
+        rect name sill center L+(0,-32) size (133,13) { fill #2c465d stroke transparent 0 solid }
+        polygon name tower points [L+(-49,-38),L+(-31,-169),L+(31,-169),L+(49,-38)] { fill #fcfdfe stroke #305371 2.5 solid }
+        polygon name towerDepth points [L+(16,-39),L+(13,-169),L+(31,-169),L+(49,-39)] { fill #c0d3df stroke transparent 0 solid }
+        polygon name band points [L+(-43,-80),L+(-38,-121),L+(38,-121),L+(43,-80)] { fill #2b639d stroke transparent 0 solid }
+        polygon name bandSide points [L+(15,-80),L+(14,-121),L+(38,-121),L+(43,-80)] { fill #183e69 stroke transparent 0 solid }
+        rect name door center L+(-5,-55) size (19,33) { fill #244568 stroke transparent 0 solid radius 2 }
+        rect name window center L+(-5,-141) size (11,18) { fill #325d7e stroke transparent 0 solid radius 2 }
+        rect name galleryDeck center L+(0,-171) size (96,9) { fill #1d394f stroke transparent 0 solid }
+        for j in range(9) {
+          line name post[j] from L+(-44+11*j,-175) to L+(-44+11*j,-194) { stroke #31546a 2 solid }
+        }
+        line name rail from L+(-45,-194) to L+(45,-194) { stroke #31546a 2.6 solid }
+        rect name lantern center L+(0,-194) size (47,39) { fill #284968 stroke #18384e 2 solid }
+        rect name light center L+(0,-195) size (36,22) { fill #fff4c9 stroke transparent 0 solid }
+        line name finial from L+(0,-212) to L+(0,-249) { stroke #1f4059 3 solid }
+        polygon name cap points [L+(-35,-213),L+(0,-235),L+(35,-213)] { fill #275788 stroke #213d5e 2 solid }
+        # Wooden pier in the foreground
+        rect name deckRim at (48,464) size (1104,141) { fill #c6b6a1 stroke transparent 0 solid }
+        rect name deckFace at (48,468) size (1104,133) { fill #ede5d9 stroke transparent 0 solid }
+        for i in range(10) {
+          xa = 68+125*i
+          line name seam[i] from (xa-106*p,468) to (600+(xa-600)*2.08-219*p,601) { stroke #cec3b5 2 solid }
+        }
+        for i in range(4) {
+          y0 = 478+i*17+i*i*5
+          rect name board[i] at (48,y0) size (1104,2) { fill #c9baa6 stroke transparent 0 solid }
+        }
+        # Reflective cone, depth 4 m.
+        C = (coneX,555)
+        ellipse name coneShadow center C+(28,6) size (202,28) { fill #c5b9a9 stroke transparent 0 solid }
+        polygon name baseEdge points [C+(-77,3),C+(-63,-16),C+(58,-16),C+(77,3),C+(77,13),C+(-77,13)] { fill #252f36 stroke transparent 0 solid }
+        polygon name baseTop points [C+(-77,3),C+(-61,-21),C+(58,-21),C+(77,3)] { fill #465360 stroke transparent 0 solid }
+        ellipse name skirt center C+(0,-10) size (114,18) { fill #a3380d stroke transparent 0 solid }
+        polygon name cone points [C+(-56,-11),C+(-10,-161),C+(10,-161),C+(56,-11)] { fill #e96023 stroke transparent 0 solid }
+        polygon name coneShade points [C+(22,-8),C+(5,-161),C+(10,-161),C+(56,-11)] { fill #bd4114 stroke transparent 0 solid }
+        polygon name stripeOne points [C+(-23,-118),C+(-16,-141),C+(16,-141),C+(23,-118)] { fill #fffaf2 stroke transparent 0 solid }
+        polygon name stripeTwo points [C+(-42,-56),C+(-33,-86),C+(33,-86),C+(42,-56)] { fill #fffaf2 stroke transparent 0 solid }
+        polygon name gloss points [C+(-36,-20),C+(-7,-152),C+(-4,-152),C+(-26,-17)] { fill #ffffff stroke transparent 0 solid opacity 0.24 }
+        ellipse name rim center C+(0,-161) size (20,6) { fill #ba4216 stroke transparent 0 solid }
+        ellipse name hole center C+(0,-161) size (13,3) { fill #6e331a stroke transparent 0 solid }
+
+        # Camera rail shares the same clock.
+        K = (440+282*p,678)
+        line name guide from (440,678) to (722,678) { stroke #9eb2c1 3 solid stroke-dash 8 5 }
+        line name track from (440,678) to (440.1+282*p,678) { stroke #315981 4 solid }
+        circle name baseDot center (440,678) radius 6 { fill #315981 stroke transparent 0 solid }
+        rect name hump center K+(0,-21) size (35,17) { fill #34536b stroke transparent 0 solid radius 4 }
+        rect name camBody center K size (78,48) { fill #233f53 stroke transparent 0 solid radius 7 }
+        circle name rimCam center K radius 19 { fill #162a3e stroke #bdc9cf 3 solid }
+        circle name lensCam center K radius 10 { fill #476d86 stroke transparent 0 solid }
+        circle name glint center K+(-5,-5) radius 4 { fill #ebf7ff stroke transparent 0 solid }
+        rect name shotBtn center K+(25,-24) size (13,7) { fill #cc591f stroke transparent 0 solid radius 2 }
+      }
+      rect name edgeLS at -1200 120 size 1248 500 { fill #ffffff stroke transparent 0 solid }
+      rect name edgeRS at 1152 120 size 1200 500 { fill #ffffff stroke transparent 0 solid }
+      text name travelText at 82 649 size 306 60 { fill transparent stroke transparent 0 solid content "카메라 이동" font "Pretendard" 36 #4f687c center font-weight 500 valign middle text-padding 0 }
+      text name travelNum at 768.5 649 size 341 60 { fill transparent stroke transparent 0 solid content "{@baseline:2} m" font "Pretendard" 43 #152637 center font-weight 600 valign middle text-padding 0 }
+      rect name meter at 46 615 size 1107 132 { fill #ffffff stroke transparent 0 solid }
+      text name measureCone at 50 645 size 540 60 { fill transparent stroke transparent 0 solid content "고깔     {@dn:0} px" font "Pretendard" 43 #c4531b center font-weight 600 valign middle text-padding 0 }
+      text name measureTower at 600 645 size 540 60 { fill transparent stroke transparent 0 solid content "등대     {@df:0} px" font "Pretendard" 43 #245687 center font-weight 600 valign middle text-padding 0 }
+      arrow name coneSpan from 468 345 to 288 345 { stroke #c4531b 4 solid head arrow }
+      arrow name coneStart from 468 335 to 468 392 { stroke #c4531b 2.5 solid head none stroke-dash 6 4 }
+      arrow name coneEnd from 288 335 to 288 392 { stroke #c4531b 2.5 solid head none stroke-dash 6 4 }
+      arrow name lampSpan from 860 454 to 800 454 { stroke #245687 4 solid head arrow }
+      arrow name lampStart from 860 464 to 860 421 { stroke #245687 2.5 solid head none stroke-dash 6 4 }
+      arrow name lampEnd from 800 464 to 800 421 { stroke #245687 2.5 solid head none stroke-dash 6 4 }
+      rect name mask at 32 115 size 1134 637 { fill #ffffff stroke transparent 0 solid }
+      text name birdview at 53 124 size 410 60 { fill transparent stroke transparent 0 solid content "위에서 본 두 시점" font "Pretendard" 36 #152637 center font-weight 600 valign middle text-padding 0 }
+      text name focal at 644 124 size 534 60 { fill transparent stroke transparent 0 solid content "초점 거리   f = 600 px" font "Pretendard" 35 #4f687c center font-weight 500 valign middle text-padding 0 }
+      arrow name opt0 from 235 295 to 1083 295 { stroke #bccdd8 2 solid head none stroke-dash 8 6 }
+      rect name camera0 at 182 276 size 43 38 { fill #152637 stroke transparent 0 solid }
+      rect name lens0 at 225 283 size 10 24 { fill #245687 stroke transparent 0 solid }
+      ellipse name hole0 at 229 289 size 12 12 { fill #ffffff stroke #152637 2 solid }
+      arrow name opt1 from 235 367 to 1083 367 { stroke #bccdd8 2 solid head none stroke-dash 8 6 }
+      rect name camera1 at 182 348 size 43 38 { fill #152637 stroke transparent 0 solid }
+      rect name lens1 at 225 355 size 10 24 { fill #245687 stroke transparent 0 solid }
+      ellipse name hole1 at 229 361 size 12 12 { fill #ffffff stroke #152637 2 solid }
+      arrow name base from 142 295 to 142 367 { stroke #4f687c 2 solid head none }
+      arrow name upper from 134 295 to 159 295 { stroke #4f687c 3 solid head none }
+      arrow name lower from 134 367 to 159 367 { stroke #4f687c 3 solid head none }
+      text name distance at 87.5 412 size 291 60 { fill transparent stroke transparent 0 solid content "B = 1.2 m" font "Pretendard" 33 #152637 center font-weight 500 valign middle text-padding 0 }
+      arrow name move from 91 291 to 91 373 { stroke #152637 2 solid head arrow }
+      arrow name bottom from 64 646 to 1136 646 { stroke #d4dee4 2 solid head none }
+      arrow name nearRay0 from 235 295 to 475 242.2 { stroke #c4531b 3.4 solid head none }
+      arrow name nearRay1 from 235 367 to 475 242.2 { stroke #c4531b 3.4 solid head none }
+      ellipse name coneFill at 463 230.2 size 24 24 { fill #c4531b stroke #ffffff 2 solid }
+      ellipse name coneEye at 455 222.2 size 40 40 { fill transparent stroke #c4531b 2 solid }
+      text name nearTitle at 517 212 size 328 60 { fill transparent stroke transparent 0 solid content "고깔   180 px" font "Pretendard" 38 #c4531b center font-weight 600 valign middle text-padding 0 }
+      arrow name nearGuide from 475 265 to 475 525 { stroke #c4531b 2 solid head none stroke-dash 8 6 }
+      arrow name refZ from 235 483 to 235 530 { stroke #4f687c 2 solid head none }
+      arrow name nearBar from 235 515 to 475 515 { stroke #c4531b 3 solid head none }
+      arrow name nearTick from 475 505 to 475 525 { stroke #c4531b 3 solid head none }
+      text name nearDepth at 248 538 size 214 60 { fill transparent stroke transparent 0 solid content "4 m" font "Pretendard" 42 #c4531b center font-weight 600 valign middle text-padding 0 }
+      text name formulaFirst at 64 671 size 1074 60 { fill transparent stroke transparent 0 solid content "깊이   Z = f B / 시차 = 600 × 1.2 / 180 = 4 m" font "Pretendard" 40 #152637 center font-weight 500 valign middle text-padding 0 }
+      arrow name farRay0 from 235 295 to 955 607 { stroke #245687 3.4 solid head none }
+      arrow name farRay1 from 235 367 to 955 607 { stroke #245687 3.4 solid head none }
+      ellipse name lampFill at 943 595 size 24 24 { fill #245687 stroke #ffffff 2 solid }
+      ellipse name lampEye at 935 587 size 40 40 { fill transparent stroke #245687 2 solid }
+      text name farTitle at 965 497 size 224 60 { fill transparent stroke transparent 0 solid content "등대   60 px" font "Pretendard" 38 #245687 center font-weight 600 valign middle text-padding 0 }
+      arrow name farGuide from 955 585 to 955 313 { stroke #245687 2 solid head none stroke-dash 8 6 }
+      arrow name farBar from 235 332 to 955 332 { stroke #245687 2.5 solid head none }
+      arrow name farTick from 235 322 to 235 342 { stroke #245687 3 solid head none }
+      rect name gapBox at 620 305 size 174 56 { fill #ffffff stroke transparent 0 solid }
+      text name farDepth at 621 302 size 172 60 { fill transparent stroke transparent 0 solid content "12 m" font "Pretendard" 39 #245687 center font-weight 600 valign middle text-padding 0 }
+      text name formulaSecond at 64 671 size 1072 60 { fill transparent stroke transparent 0 solid content "깊이   Z = f B / 시차 = 600 × 1.2 / 60 = 12 m" font "Pretendard" 40 #152637 center font-weight 500 valign middle text-padding 0 }
+      rect name rule at 58 761 size 1084 2 { fill #cfd8df stroke transparent 0 solid }
+      text name lead at 22 782 size 1156 80 { fill transparent stroke transparent 0 solid content "카메라를 오른쪽으로 옮기며 등대와 고깔을 보자." font "Pretendard" 39 #152637 center font-weight 500 valign middle text-padding 0 }
+      rect name hit0 at 60 887 size 270 90 { fill transparent stroke transparent 0 solid }
+      text name chapter0 at 60 884 size 270 76 { fill transparent stroke transparent 0 solid content "카메라 이동" font "Pretendard" 36 #152f51 center font-weight 500 valign middle text-padding 0 }
+      rect name hit1 at 330 887 size 270 90 { fill transparent stroke transparent 0 solid }
+      text name chapter1 at 330 884 size 270 76 { fill transparent stroke transparent 0 solid content "시차" font "Pretendard" 36 #152f51 center font-weight 500 valign middle text-padding 0 }
+      rect name hit2 at 600 887 size 270 90 { fill transparent stroke transparent 0 solid }
+      text name chapter2 at 600 884 size 270 76 { fill transparent stroke transparent 0 solid content "삼각측량" font "Pretendard" 36 #152f51 center font-weight 500 valign middle text-padding 0 }
+      rect name hit3 at 870 887 size 270 90 { fill transparent stroke transparent 0 solid }
+      text name chapter3 at 870 884 size 270 76 { fill transparent stroke transparent 0 solid content "깊이 비교" font "Pretendard" 36 #152f51 center font-weight 500 valign middle text-padding 0 }
+      rect name marker at 145 962 size 100 6 { fill #cd551b stroke transparent 0 solid radius 3 }
+    }
+    animate {
+      @fps 30 @range 0f 720f
+      animate meter.alpha 0 -> 1 from 178f to 180f ease linear
+      animate measureCone.alpha 0 -> 1 from 178f to 180f ease linear
+      animate measureTower.alpha 0 -> 1 from 178f to 180f ease linear
+      animate coneSpan.alpha 0 -> 1 from 265f to 271f ease linear
+      animate coneStart.alpha 0 -> 1 from 265f to 271f ease linear
+      animate coneEnd.alpha 0 -> 1 from 265f to 271f ease linear
+      animate lampSpan.alpha 0 -> 1 from 265f to 271f ease linear
+      animate lampStart.alpha 0 -> 1 from 265f to 271f ease linear
+      animate lampEnd.alpha 0 -> 1 from 265f to 271f ease linear
+      animate mask.alpha 0 -> 1 from 359f to 360f ease linear
+      animate birdview.alpha 0 -> 1 from 359f to 360f ease linear
+      animate focal.alpha 0 -> 1 from 359f to 360f ease linear
+      animate opt0.alpha 0 -> 1 from 359f to 360f ease linear
+      animate camera0.alpha 0 -> 1 from 359f to 360f ease linear
+      animate lens0.alpha 0 -> 1 from 359f to 360f ease linear
+      animate hole0.alpha 0 -> 1 from 359f to 360f ease linear
+      animate opt1.alpha 0 -> 1 from 359f to 360f ease linear
+      animate camera1.alpha 0 -> 1 from 359f to 360f ease linear
+      animate lens1.alpha 0 -> 1 from 359f to 360f ease linear
+      animate hole1.alpha 0 -> 1 from 359f to 360f ease linear
+      animate base.alpha 0 -> 1 from 359f to 360f ease linear
+      animate upper.alpha 0 -> 1 from 359f to 360f ease linear
+      animate lower.alpha 0 -> 1 from 359f to 360f ease linear
+      animate distance.alpha 0 -> 1 from 359f to 360f ease linear
+      animate move.alpha 0 -> 1 from 359f to 360f ease linear
+      animate bottom.alpha 0 -> 1 from 359f to 360f ease linear
+      animate nearRay0.alpha 0 -> 1 from 372f to 386f ease linear
+      animate nearRay1.alpha 0 -> 1 from 401f to 415f ease linear
+      animate coneFill.alpha 0 -> 1 from 410f to 420f ease linear
+      animate coneEye.alpha 0 -> 1 from 410f to 420f ease linear
+      animate nearTitle.alpha 0 -> 1 from 410f to 420f ease linear
+      animate nearGuide.alpha 0 -> 1 from 410f to 420f ease linear
+      animate refZ.alpha 0 -> 1 from 410f to 420f ease linear
+      animate nearBar.alpha 0 -> 1 from 410f to 420f ease linear
+      animate nearTick.alpha 0 -> 1 from 410f to 420f ease linear
+      animate nearDepth.alpha 0 -> 1 from 447f to 457f ease linear
+      animate formulaFirst.alpha 0 -> 1 from 447f to 457f ease linear
+      animate nearGuide.alpha 1 -> 0 from 539f to 540f ease linear
+      animate nearBar.alpha 1 -> 0 from 539f to 540f ease linear
+      animate nearTick.alpha 1 -> 0 from 539f to 540f ease linear
+      animate refZ.alpha 1 -> 0 from 539f to 540f ease linear
+      animate nearDepth.alpha 1 -> 0 from 539f to 540f ease linear
+      animate formulaFirst.alpha 1 -> 0 from 539f to 540f ease linear
+      animate farRay0.alpha 0 -> 1 from 549f to 563f ease linear
+      animate farRay1.alpha 0 -> 1 from 578f to 592f ease linear
+      animate lampFill.alpha 0 -> 1 from 595f to 605f ease linear
+      animate lampEye.alpha 0 -> 1 from 595f to 605f ease linear
+      animate farTitle.alpha 0 -> 1 from 595f to 605f ease linear
+      animate farGuide.alpha 0 -> 1 from 595f to 605f ease linear
+      animate farBar.alpha 0 -> 1 from 595f to 605f ease linear
+      animate farTick.alpha 0 -> 1 from 595f to 605f ease linear
+      animate gapBox.alpha 0 -> 1 from 595f to 605f ease linear
+      animate farDepth.alpha 0 -> 1 from 595f to 605f ease linear
+      animate formulaSecond.alpha 0 -> 1 from 618f to 628f ease linear
+      animate marker.x 145 -> 415 from 179f to 180f ease linear
+      animate marker.x 415 -> 685 from 359f to 360f ease linear
+      animate marker.x 685 -> 955 from 539f to 540f ease linear
+    }
+  }
+}
