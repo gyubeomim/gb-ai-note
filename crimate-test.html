@@ -137,6 +137,7 @@ body:has(.ct-figure.horn-side) .gbo,.horn-side #horn-menu .to-other,#horn-fast{d
 </div>
 <div class="ct-log" id="ct-log" hidden>
 <div><time class="ct-added"></time><b>추가</b><span class="ct-additions"></span></div>
+<div><time datetime="2026-12-19">2026.12.19</time><b>확장</b><span><a href="?chapter=pull#fan">선풍기 회전 버튼</a>을 당기면 작은 기어가 올라간다. <a href="?chapter=press#fan">다시 누르는 순간</a>에 두 기어의 톱니가 맞물리는 모습을 살펴보자. <a href="https://www.fsshining.com/news/24how-to-implement-the-fan-mechanical-gearshift-buttons-and-oscillate-design" target="_blank" rel="noopener">기계식 회전 장치</a>의 고정용 구슬과 스프링은 생략했다.</span></div>
 <div><time datetime="2026-12-18">2026.12.18</time><b>확장</b><span><a href="#fan">선풍기의 좌우 회전</a>에서 ‘좌우’를 누르면 모터 뒤쪽의 감속 기어가 보인다. 마지막에는 연결봉과 선풍기 머리를 나란히 볼 수 있다.</span></div>
 <div><time datetime="2026-12-18">2026.12.18</time><b>비교</b><span><a href="#horn-depth">2.5D 자동차 경적</a>에서 ‘1× 바로 보기’를 누르면 버튼을 누르는 시간에 따라 진동 횟수가 어떻게 달라지는지 볼 수 있다. ‘세 버전 비교’에서는 <a href="#horn-cutaway">2D 단면</a>과 기존 3D 영상도 같은 진동 단계에서 멈춘다. 드론과 경적 실험 세 편은 정사각형 화면에 자막을 한 줄씩 표시한다.</span></div>
 <div><time datetime="2026-12-18">2026.12.18</time><b>비교</b><span><a href="#drone-cartoon-flight">마당을 나는 드론</a>에서 ‘센서’를 누르면 주황색 칩의 덮개가 열리고 두 질량체의 진동이 보인다. <a href="https://people.eecs.berkeley.edu/~pister/147fa14/Papers/Nasiri.pdf#page=3" target="_blank" rel="noopener">진동식 MEMS 자이로의 구조</a>를 참고해 변위를 확대한 모식도다. ‘돌풍’에서는 기체가 기울고 수평을 되찾는 순간을 천천히 볼 수 있다. ‘1×’에서는 같은 동작이 0.60초 동안 이어진다. 각속도와 시간은 예제의 운동 모델에서 계산한 값이다. <a href="#drone-gyroscope-3d">기존 3D 드론</a>에서는 센서 위치를, <a href="#drone-roll-feedback">자세 제어</a>에서는 각속도 그래프를 볼 수 있다. <a href="https://www.instagram.com/reel/Dg5AtVxAak9/" target="_blank" rel="noopener">참고 영상</a></span></div>
@@ -195,7 +196,7 @@ body:has(.ct-figure.horn-side) .gbo,.horn-side #horn-menu .to-other,#horn-fast{d
 <nav aria-label="실험 목록" class="ct-list">
 <!-- crimate-catalog -->
 <div class="ct-category">2026.12.18</div>
-<a data-case="fan" data-owned="1" href="#fan" data-file="fan" data-rev="f11db228b898" data-size="1200 1200" data-slides="1" data-added="2026-12-18T23:40:17+09:00" data-topic="기타 실험" data-rank="34" data-note=""><span class="ct-name">선풍기의 바람과 좌우 회전 · 2.5D</span><span class="ct-new">NEW</span></a>
+<a data-case="fan" data-owned="1" href="#fan" data-file="fan" data-rev="32ca4557b25c" data-size="1200 1200" data-slides="1" data-added="2026-12-18T23:40:17+09:00" data-topic="기타 실험" data-rank="34" data-note=""><span class="ct-name">선풍기의 바람과 좌우 회전 · 2.5D</span><span class="ct-new">NEW</span></a>
 <a data-case="level-shifter" data-owned="1" href="#level-shifter" data-file="level-shifter" data-rev="293c642cff08" data-size="1200 1200" data-slides="1" data-added="2026-12-18T22:14:59+09:00" data-topic="기타 실험" data-rank="38" data-note=""><span class="ct-name">3.3 V와 5 V는 어떻게 신호를 주고받을까? · 2.5D</span><span class="ct-new">NEW</span></a>
 <a data-case="fingerprint" data-owned="1" href="#fingerprint" data-file="fingerprint" data-rev="c3dc5f341c87" data-size="1200 1200" data-slides="1" data-added="2026-12-18T22:06:33+09:00" data-topic="기타 실험" data-rank="35" data-note=""><span class="ct-name">보호필름에 기포가 생기면 왜 지문이 안 읽힐까? · 2.5D</span><span class="ct-new">NEW</span></a>
 <a data-case="usb-port" data-owned="1" href="#usb-port" data-file="usb-port" data-rev="d58a500bfe46" data-size="1200 1200" data-slides="1" data-added="2026-12-18T21:42:12+09:00" data-topic="기타 실험" data-rank="39" data-note=""><span class="ct-name">파란 USB 포트 안에는 무엇이 있을까? · 2.5D</span><span class="ct-new">NEW</span></a>
@@ -264,6 +265,28 @@ body:has(.ct-figure.horn-side) .gbo,.horn-side #horn-menu .to-other,#horn-fast{d
 </div>
 </section>
 <script>
+(() => {
+  // Chapter links use the lesson's own controls, including its playback timing.
+  const chapter = new URLSearchParams(location.search).get('chapter');
+  if (location.hash === '#fan' && (chapter === 'pull' || chapter === 'press')) {
+    const frame = document.getElementById('ct-lesson');
+    frame.addEventListener('load', function enter() {
+      const doc = frame.contentDocument;
+      if (!doc || doc.URL === 'about:blank') return;
+      frame.removeEventListener('load', enter);
+      const tryChapter = () => {
+        const control = doc.querySelector('[data-interaction-control="' + chapter + '"]');
+        if (!control || location.hash !== '#fan') return;
+        observer.disconnect();
+        control.click();
+      };
+      const observer = new MutationObserver(tryChapter);
+      observer.observe(doc.body, {subtree:true, childList:true});
+      tryChapter();
+    });
+  }
+})();
+
 (() => {
   const section = document.querySelector('[data-film="touchscreen"]');
   const film = section.querySelector('video');
