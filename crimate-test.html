@@ -130,6 +130,14 @@ body:has(.ct-figure.horn-side) .gbo,.horn-side #horn-menu .to-other,#horn-fast{d
 .camera-info p{margin:7px 0;font-size:inherit;line-height:inherit}
 .camera-info summary{cursor:pointer;color:var(--gbn-accent,#17675f)}
 .camera-info a{color:var(--gbn-accent,#17675f);text-underline-offset:3px}
+.slam-nav,.slam-info{display:none}
+.ct-figure:has(#ct-lesson:is([src*="/visual-slam.html"],[src*="/visual-slam-residual.html"])) .slam-nav{display:flex;gap:20px;align-items:center;margin-bottom:8px;font-size:15px;line-height:1.5}
+.slam-nav a{color:var(--gbn-secondary,#56636e);text-decoration:none;padding:3px 0;border-bottom:2px solid transparent}
+.ct-figure:has(#ct-lesson[src*="/visual-slam-residual.html"]) .slam-nav a:first-child,
+.ct-figure:has(#ct-lesson[src*="/visual-slam.html"]) .slam-nav a:last-child{color:var(--gbn-accent,#17675f);border-color:currentColor;font-weight:600}
+.ct-figure:has(#ct-lesson:is([src*="/visual-slam.html"],[src*="/visual-slam-residual.html"])) .slam-info{display:block;font-size:14px;line-height:1.65;color:var(--gbn-secondary,#4b5760);margin:12px 0;word-break:keep-all}
+.slam-info p{margin:7px 0;font-size:inherit;line-height:inherit}
+.slam-info a{color:var(--gbn-accent,#17675f);text-underline-offset:3px}
 </style>
 <meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="assets/note.css"><script defer src="assets/note.js?v=1f72c0c6ab7f"></script>
@@ -166,6 +174,7 @@ body:has(.ct-figure.horn-side) .gbo,.horn-side #horn-menu .to-other,#horn-fast{d
 <div class="ct-grid">
 <div class="ct-figure">
 <nav class="camera-nav" aria-label="이미지 센서와 노출"><a href="#image-sensor">이미지 센서 원리</a><a href="#camera-exposure">노출 실험</a></nav>
+<nav class="slam-nav" aria-label="Visual SLAM 보기"><a href="#visual-slam-residual">오차 비교</a><a href="#visual-slam">전체 강의</a></nav>
 <div id="lift-menu" hidden>
 <nav id="lift-versions" aria-label="엘리베이터 보기"><a href="#elevator-traction">2D</a><a href="#elevator-depth">2.5D</a></nav>
 <div id="lift-phases" role="group" aria-label="같은 장면에서 두 영상 멈추기">
@@ -208,6 +217,10 @@ body:has(.ct-figure.horn-side) .gbo,.horn-side #horn-menu .to-other,#horn-fast{d
 </section>
 <div class="horn-note">자동차 경적(클락션)의 ‘1×’ 장면에서는 1초와 0.3초 동안 버튼을 누른다. 400 Hz로 진동한다고 가정하면 각각 400번과 120번 왕복한다. <a href="https://patents.google.com/patent/GB2199685A/en" target="_blank" rel="noopener">디스크 경적의 작동 원리</a>를 따라 진동 폭을 키운 모식도다. 정상 속도에서는 <a href="https://people.csail.mit.edu/fredo/comp-photo-book/12-video-01-motion-blur-and-temporal-sampling.html" target="_blank" rel="noopener">노출 시간</a> 1/120초 동안의 움직임을 잔상으로 나타냈다. 소리는 합성음이다.</div>
 <p class="ct-note"></p>
+<div class="slam-info">
+<p>표지판 모서리의 관측 위치는 517 px이다. 오차 비교에서 슬라이더를 516 px에 놓으면 두 사진의 중심 밝기는 41로 같지만 주황색으로 표시된 주변 픽셀의 밝기는 달라진다. 517 px에서는 위치와 여덟 곳의 밝기가 모두 일치한다.</p>
+<p>이 실험은 가로 위치 차이와 여덟 곳의 평균 절대 밝기 차이를 나란히 보여 준다. 실제 DSO는 밝기 보정과 가중치를 적용한다. <a href="https://alida.tistory.com/43">ALIDA</a> · <a href="https://arxiv.org/abs/1610.06475">ORB-SLAM2</a> · <a href="https://arxiv.org/abs/1607.02565">DSO</a></p>
+</div>
 <div class="camera-info">
 <p>사진을 눌러 하늘을 4배로 확대해 보자. ‘ISO 높이기’와 ‘조리개 열기’를 번갈아 누르면 밝기가 비슷해도 입자의 거칠기가 달라진다.</p>
 <details><summary>사진 출처와 계산 방법</summary>
@@ -223,6 +236,8 @@ body:has(.ct-figure.horn-side) .gbo,.horn-side #horn-menu .to-other,#horn-fast{d
 <nav aria-label="실험 목록" class="ct-list">
 <!-- crimate-catalog -->
 <div class="ct-category">2026.12.19</div>
+<a data-case="visual-slam-residual" data-owned="1" href="#visual-slam-residual" data-file="visual-slam-residual" data-rev="c657c0874772" data-size="1200 1100" data-slides="1" data-added="2026-12-19T15:24:04+09:00" data-topic="기타 실험" data-rank="53" data-note=""><span class="ct-name">Visual SLAM · ORB-SLAM2와 DSO 오차 비교</span><span class="ct-new">NEW</span></a>
+<a data-case="visual-slam" data-owned="1" href="#visual-slam" data-file="visual-slam" data-rev="89e86f55cbce" data-size="1200 1200" data-slides="1" data-added="2026-12-19T15:24:04+09:00" data-topic="기타 실험" data-rank="54" data-note=""><span class="ct-name">Visual SLAM · 카메라는 어떻게 지도를 그릴까?</span><span class="ct-new">NEW</span></a>
 <a data-case="stereo-baseline" data-owned="1" href="#stereo-baseline" data-file="stereo-baseline" data-rev="c2847ceadc61" data-size="1200 1000" data-slides="1" data-added="2026-12-19T15:06:59+09:00" data-topic="공학 원리" data-rank="52" data-note="두 렌즈의 중심은 120 mm 떨어져 있다. 옆으로 60° 이동했을 때와 그 자리에서 화면만 돌렸을 때, 주황색 선의 길이는 어떻게 달라질까?"><span class="ct-name">두 렌즈 사이가 왜 좁아 보일까?</span><span class="ct-new">NEW</span></a>
 <a data-case="camera-exposure" data-owned="1" href="#camera-exposure" data-file="camera-exposure" data-rev="451090e2dc74" data-size="1200 1200" data-slides="1" data-added="2026-12-19T14:36:48+09:00" data-topic="기타 실험" data-rank="51" data-note=""><span class="ct-name">카메라 노출 실험 · 조리개, 셔터 속도, ISO</span><span class="ct-new">NEW</span></a>
 <a data-case="arm-reach" data-owned="1" href="#arm-reach" data-file="arm-reach" data-rev="ace1d1fd88b8" data-size="1200 1000" data-slides="1" data-added="2026-12-19T14:34:19+09:00" data-topic="공학 원리" data-rank="49" data-note="길이가 15 cm인 두 마디를 이었다. 슬라이더로 목표까지의 거리를 29 cm, 30 cm, 31 cm로 바꾸면 팔꿈치를 놓을 수 있는 곳은 몇 군데일까?"><span class="ct-name">로봇 팔은 몇 가지 자세로 닿을까?</span><span class="ct-new">NEW</span></a>
