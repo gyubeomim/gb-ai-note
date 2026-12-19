@@ -4,13 +4,8 @@ deck "빛으로 회전각을 어떻게 잴까?" {
     unit m
     subject rotor
     light -0.34 0.65 1
-    # Clockwise at 30 deg every 48 frames. The fork stays on +X.
-    pivot rotor { at 0 0 0
-      key 0 at 0 0 0 rotate 0 0 0
-      key 36 at 0 0 0 rotate 0 0 0
-      key 612 at 0 0 0 rotate 0 0 -360
-      key 720 at 0 0 0 rotate 0 0 -360
-    }
+    # The slide drives the rotor and receiver from a single sample.
+    pivot rotor { at 0 0 0 }
     cylinder spindle { parent rotor at 0 0 -0.42 rotate 90 0 0 radius 0.26 height 1.33 color #455867 gloss 0.26 }
     cylinder flange { parent rotor at 0 0 -0.16 rotate 90 0 0 radius 0.83 height 0.17 color #1e3448 }
     # Angles in a single pitch, measured counterclockwise from the sensor.
@@ -434,17 +429,7 @@ deck "빛으로 회전각을 어떻게 잴까?" {
     box amplifier { at 2.346 0 0.39 size 0.295 0.494 0.119 color #22374b }
     cylinder lensHousing { at 1.596 0 0.429 rotate 90 0 0 radius 0.139 height 0.042 color #aebfca }
     cylinder lens { at 1.596 0 0.455 rotate 90 0 0 radius 0.096 height 0.022 color #172531 }
-    box active { at 1.596 0 0.484 size 0.108 0.108 0.017 color #ff9a37
-      key 0 at 1.596 0 0.484 rotate 0 0 0
-      # One on/off cycle for each of the 12 openings. Keep the last rising edge.
-      repeatKeys 12 every 48 {
-        key 36 at 1.596 0 0.484 rotate 0 0 0
-        key 59 at 1.596 0 0.484 rotate 0 0 0
-        key 60 at 1.596 0 0.44 rotate 0 0 0
-        key 83 at 1.596 0 0.44 rotate 0 0 0
-      }
-      key 612 at 1.596 0 0.484 rotate 0 0 0
-    }
+    box active { at 1.596 0 0.484 size 0.108 0.108 0.017 color #ff9a37 }
     camera main { projection orthographic
       key 0 eye 10.22 4 16.85 target 0.22 0 0 fov 13
       key 40 eye 10.22 4 16.85 target 0.22 0 0 fov 13
@@ -491,6 +476,9 @@ deck "빛으로 회전각을 어떻게 잴까?" {
         phase = pitch-floor(pitch)
         def level(s) = 1-floor(2*(s-floor(s)))
         lit = level(pitch)
+        drive "encoder" "rotor" rotateZ = -30*pitch
+        drive "encoder" "active" visible = lit
+        drive "encoder" "active" emissive = 0.45*lit
         samples = [level(min(i/2,pitch)) for i in range(25)]
         rises = [max(0,samples[i+1]-samples[i]) for i in range(24)]
         counts = cumsum(rises)

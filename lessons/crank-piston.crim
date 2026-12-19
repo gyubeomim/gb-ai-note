@@ -1,0 +1,666 @@
+crim 0.1
+deck "90° 돌리면 피스톤은 절반만 내려갈까?" {
+  world engine {
+    unit model
+    subject rotor
+    light -0.33 0.62 1
+    # One model unit is 30 mm. +Y is upward, +Z points toward the viewer.
+    # These three pivots share a single angular clock in @calc.
+    pivot rotor { at 0 0 0 }
+    pivot rod { at 0 1 0.24 }
+    pivot piston { at 0 4 0 }
+    # Cutaway cylinder. The front wall is omitted to reveal both joints.
+    box rearWall { at 0 3.235 -0.94 size 1.87 3.34 0.085 color #dbe5eb }
+    box rearShade { at 0 3.235 -0.882 size 1.37 3.34 0.045 color #edf3f7 }
+    box sleeveLeft { at -0.974 3.235 -0.18 size 0.233 3.34 1.55 bevel 0.036 color #435568 }
+    box boreLeft { at -0.877 3.235 -0.174 size 0.046 3.34 1.59 color #b0c1cd }
+    box cutLeft { at -0.993 3.235 0.598 size 0.152 3.286 0.027 color #8ca5b8 }
+    box seatLeft { at -1.02 4.889 -0.178 size 0.325 0.138 1.72 bevel 0.026 color #2a4055 }
+    box footLeft { at -1.02 1.606 -0.178 size 0.325 0.138 1.72 bevel 0.026 color #2a4055 }
+    box sleeveRight { at 0.974 3.235 -0.18 size 0.233 3.34 1.55 bevel 0.036 color #435568 }
+    box boreRight { at 0.877 3.235 -0.174 size 0.046 3.34 1.59 color #b0c1cd }
+    box cutRight { at 0.993 3.235 0.598 size 0.152 3.286 0.027 color #8ca5b8 }
+    box seatRight { at 1.02 4.889 -0.178 size 0.325 0.138 1.72 bevel 0.026 color #2a4055 }
+    box footRight { at 1.02 1.606 -0.178 size 0.325 0.138 1.72 bevel 0.026 color #2a4055 }
+    # Piston, compression rings, skirt and gudgeon pin.
+    cylinder skirt { parent piston at 0 0.142 0 radius 0.832 height 1.06 color #2d69a1 gloss 0.16 }
+    cylinder lip { parent piston at 0 -0.345 0 radius 0.835 height 0.093 color #21476b }
+    cylinder grooves { parent piston at 0 0.459 0 radius 0.836 height 0.325 color #132f49 }
+    cylinder secondRing { parent piston at 0 0.354 0 radius 0.84 height 0.068 color #adc3d2 gloss 0.2 }
+    cylinder topRing { parent piston at 0 0.475 0 radius 0.84 height 0.067 color #d9e4ec gloss 0.25 }
+    cylinder crown { parent piston at 0 0.642 0 radius 0.839 height 0.137 color #7c9db8 gloss 0.18 }
+    cylinder lipTop { parent piston at 0 0.711 0 radius 0.815 height 0.029 color #d0dce3 }
+    cylinder wrist { parent piston at 0 0 0 rotate 90 0 0 radius 0.213 height 1.682 color #17334f }
+    cylinder wristSeat { parent piston at 0 0 0.866 rotate 90 0 0 radius 0.159 height 0.055 color #e0e9f0 }
+    cylinder wristPin { parent piston at 0 0 0.902 rotate 90 0 0 radius 0.108 height 0.025 color #2362aa }
+    # Flywheel, turned rim and open spokes.
+    cylinder shaft { parent rotor at 0 0 -0.584 rotate 90 0 0 radius 0.195 height 1.283 color #3c5062 }
+    cylinder hub { parent rotor at 0 0 -0.366 rotate 90 0 0 radius 0.489 height 0.371 color #364f68 }
+    mesh flywheel {
+      parent rotor at 0 0 0 color #31495f gloss 0.19
+      vertex 1.175 0 -0.281
+      vertex 1.374 0 -0.281
+      vertex 1.374 0 -0.595
+      vertex 1.175 0 -0.595
+      vertex 1.17053 0.10241 -0.281
+      vertex 1.36877 0.11975 -0.281
+      vertex 1.36877 0.11975 -0.595
+      vertex 1.17053 0.10241 -0.595
+      vertex 1.15715 0.20404 -0.281
+      vertex 1.35313 0.23859 -0.281
+      vertex 1.35313 0.23859 -0.595
+      vertex 1.15715 0.20404 -0.595
+      vertex 1.13496 0.30411 -0.281
+      vertex 1.32718 0.35562 -0.281
+      vertex 1.32718 0.35562 -0.595
+      vertex 1.13496 0.30411 -0.595
+      vertex 1.10414 0.40187 -0.281
+      vertex 1.29114 0.46994 -0.281
+      vertex 1.29114 0.46994 -0.595
+      vertex 1.10414 0.40187 -0.595
+      vertex 1.06491 0.49658 -0.281
+      vertex 1.24527 0.58068 -0.281
+      vertex 1.24527 0.58068 -0.595
+      vertex 1.06491 0.49658 -0.595
+      vertex 1.01758 0.5875 -0.281
+      vertex 1.18992 0.687 -0.281
+      vertex 1.18992 0.687 -0.595
+      vertex 1.01758 0.5875 -0.595
+      face 0 1 5
+      face 0 5 4
+      face 1 2 6
+      face 1 6 5
+      face 2 3 7
+      face 2 7 6
+      face 3 0 4
+      face 3 4 7
+      face 4 5 9
+      face 4 9 8
+      face 5 6 10
+      face 5 10 9
+      face 6 7 11
+      face 6 11 10
+      face 7 4 8
+      face 7 8 11
+      face 8 9 13
+      face 8 13 12
+      face 9 10 14
+      face 9 14 13
+      face 10 11 15
+      face 10 15 14
+      face 11 8 12
+      face 11 12 15
+      face 12 13 17
+      face 12 17 16
+      face 13 14 18
+      face 13 18 17
+      face 14 15 19
+      face 14 19 18
+      face 15 12 16
+      face 15 16 19
+      face 16 17 21
+      face 16 21 20
+      face 17 18 22
+      face 17 22 21
+      face 18 19 23
+      face 18 23 22
+      face 19 16 20
+      face 19 20 23
+      face 20 21 25
+      face 20 25 24
+      face 21 22 26
+      face 21 26 25
+      face 22 23 27
+      face 22 27 26
+      face 23 20 24
+      face 23 24 27
+      repeatRadial 12 axis z
+    }
+    mesh rim {
+      parent rotor at 0 0 0 color #95acbd gloss 0.19
+      vertex 1.375 0 -0.298
+      vertex 1.419 0 -0.298
+      vertex 1.419 0 -0.585
+      vertex 1.375 0 -0.585
+      vertex 1.36977 0.11984 -0.298
+      vertex 1.4136 0.12367 -0.298
+      vertex 1.4136 0.12367 -0.585
+      vertex 1.36977 0.11984 -0.585
+      vertex 1.35411 0.23877 -0.298
+      vertex 1.39744 0.24641 -0.298
+      vertex 1.39744 0.24641 -0.585
+      vertex 1.35411 0.23877 -0.585
+      vertex 1.32815 0.35588 -0.298
+      vertex 1.37065 0.36726 -0.298
+      vertex 1.37065 0.36726 -0.585
+      vertex 1.32815 0.35588 -0.585
+      vertex 1.29208 0.47028 -0.298
+      vertex 1.33342 0.48533 -0.298
+      vertex 1.33342 0.48533 -0.585
+      vertex 1.29208 0.47028 -0.585
+      vertex 1.24617 0.5811 -0.298
+      vertex 1.28605 0.5997 -0.298
+      vertex 1.28605 0.5997 -0.585
+      vertex 1.24617 0.5811 -0.585
+      vertex 1.19078 0.6875 -0.298
+      vertex 1.22889 0.7095 -0.298
+      vertex 1.22889 0.7095 -0.585
+      vertex 1.19078 0.6875 -0.585
+      face 0 1 5
+      face 0 5 4
+      face 1 2 6
+      face 1 6 5
+      face 2 3 7
+      face 2 7 6
+      face 3 0 4
+      face 3 4 7
+      face 4 5 9
+      face 4 9 8
+      face 5 6 10
+      face 5 10 9
+      face 6 7 11
+      face 6 11 10
+      face 7 4 8
+      face 7 8 11
+      face 8 9 13
+      face 8 13 12
+      face 9 10 14
+      face 9 14 13
+      face 10 11 15
+      face 10 15 14
+      face 11 8 12
+      face 11 12 15
+      face 12 13 17
+      face 12 17 16
+      face 13 14 18
+      face 13 18 17
+      face 14 15 19
+      face 14 19 18
+      face 15 12 16
+      face 15 16 19
+      face 16 17 21
+      face 16 21 20
+      face 17 18 22
+      face 17 22 21
+      face 18 19 23
+      face 18 23 22
+      face 19 16 20
+      face 19 20 23
+      face 20 21 25
+      face 20 25 24
+      face 21 22 26
+      face 21 26 25
+      face 22 23 27
+      face 22 27 26
+      face 23 20 24
+      face 23 24 27
+      repeatRadial 12 axis z
+    }
+    mesh rimLip {
+      parent rotor at 0 0 0 color #a7bdcf gloss 0.19
+      vertex 1.273 0 -0.268
+      vertex 1.335 0 -0.268
+      vertex 1.335 0 -0.281
+      vertex 1.273 0 -0.281
+      vertex 1.26816 0.11095 -0.268
+      vertex 1.32992 0.11635 -0.268
+      vertex 1.32992 0.11635 -0.281
+      vertex 1.26816 0.11095 -0.281
+      vertex 1.25366 0.22105 -0.268
+      vertex 1.31472 0.23182 -0.268
+      vertex 1.31472 0.23182 -0.281
+      vertex 1.25366 0.22105 -0.281
+      vertex 1.22962 0.32948 -0.268
+      vertex 1.28951 0.34552 -0.268
+      vertex 1.28951 0.34552 -0.281
+      vertex 1.22962 0.32948 -0.281
+      vertex 1.19623 0.43539 -0.268
+      vertex 1.25449 0.4566 -0.268
+      vertex 1.25449 0.4566 -0.281
+      vertex 1.19623 0.43539 -0.281
+      vertex 1.15373 0.53799 -0.268
+      vertex 1.20992 0.5642 -0.268
+      vertex 1.20992 0.5642 -0.281
+      vertex 1.15373 0.53799 -0.281
+      vertex 1.10245 0.6365 -0.268
+      vertex 1.15614 0.6675 -0.268
+      vertex 1.15614 0.6675 -0.281
+      vertex 1.10245 0.6365 -0.281
+      face 0 1 5
+      face 0 5 4
+      face 1 2 6
+      face 1 6 5
+      face 2 3 7
+      face 2 7 6
+      face 3 0 4
+      face 3 4 7
+      face 4 5 9
+      face 4 9 8
+      face 5 6 10
+      face 5 10 9
+      face 6 7 11
+      face 6 11 10
+      face 7 4 8
+      face 7 8 11
+      face 8 9 13
+      face 8 13 12
+      face 9 10 14
+      face 9 14 13
+      face 10 11 15
+      face 10 15 14
+      face 11 8 12
+      face 11 12 15
+      face 12 13 17
+      face 12 17 16
+      face 13 14 18
+      face 13 18 17
+      face 14 15 19
+      face 14 19 18
+      face 15 12 16
+      face 15 16 19
+      face 16 17 21
+      face 16 21 20
+      face 17 18 22
+      face 17 22 21
+      face 18 19 23
+      face 18 23 22
+      face 19 16 20
+      face 19 20 23
+      face 20 21 25
+      face 20 25 24
+      face 21 22 26
+      face 21 26 25
+      face 22 23 27
+      face 22 27 26
+      face 23 20 24
+      face 23 24 27
+      repeatRadial 12 axis z
+    }
+    mesh spokes {
+      parent rotor at 0 0 0 color #526d81 gloss 0.19
+      vertex 0.45117 -0.05061 -0.323
+      vertex 1.18656 -0.13309 -0.323
+      vertex 1.18656 -0.13309 -0.532
+      vertex 0.45117 -0.05061 -0.532
+      vertex 0.45369 -0.0169 -0.323
+      vertex 1.19317 -0.04445 -0.323
+      vertex 1.19317 -0.04445 -0.532
+      vertex 0.45369 -0.0169 -0.532
+      vertex 0.45369 0.0169 -0.323
+      vertex 1.19317 0.04445 -0.323
+      vertex 1.19317 0.04445 -0.532
+      vertex 0.45369 0.0169 -0.532
+      vertex 0.45117 0.05061 -0.323
+      vertex 1.18656 0.13309 -0.323
+      vertex 1.18656 0.13309 -0.532
+      vertex 0.45117 0.05061 -0.532
+      face 0 1 5
+      face 0 5 4
+      face 1 2 6
+      face 1 6 5
+      face 2 3 7
+      face 2 7 6
+      face 3 0 4
+      face 3 4 7
+      face 4 5 9
+      face 4 9 8
+      face 5 6 10
+      face 5 10 9
+      face 6 7 11
+      face 6 11 10
+      face 7 4 8
+      face 7 8 11
+      face 8 9 13
+      face 8 13 12
+      face 9 10 14
+      face 9 14 13
+      face 10 11 15
+      face 10 15 14
+      face 11 8 12
+      face 11 12 15
+      face 0 2 1
+      face 0 3 2
+      face 12 13 14
+      face 12 14 15
+      repeatRadial 6 axis z
+    }
+    mesh balance {
+      parent rotor at 0 0 0 color #3c576d gloss 0.19
+      vertex -0.30111 -0.33442 -0.2
+      vertex -0.77552 -0.8613 -0.2
+      vertex -0.77552 -0.8613 -0.295
+      vertex -0.30111 -0.33442 -0.295
+      vertex -0.2645 -0.36406 -0.2
+      vertex -0.68124 -0.93765 -0.2
+      vertex -0.68124 -0.93765 -0.295
+      vertex -0.2645 -0.36406 -0.295
+      vertex -0.225 -0.38971 -0.2
+      vertex -0.5795 -1.00372 -0.2
+      vertex -0.5795 -1.00372 -0.295
+      vertex -0.225 -0.38971 -0.295
+      vertex -0.18303 -0.4111 -0.2
+      vertex -0.47141 -1.0588 -0.2
+      vertex -0.47141 -1.0588 -0.295
+      vertex -0.18303 -0.4111 -0.295
+      vertex -0.13906 -0.42798 -0.2
+      vertex -0.35815 -1.10227 -0.2
+      vertex -0.35815 -1.10227 -0.295
+      vertex -0.13906 -0.42798 -0.295
+      vertex -0.09356 -0.44017 -0.2
+      vertex -0.24097 -1.13367 -0.2
+      vertex -0.24097 -1.13367 -0.295
+      vertex -0.09356 -0.44017 -0.295
+      vertex -0.04704 -0.44753 -0.2
+      vertex -0.12115 -1.15265 -0.2
+      vertex -0.12115 -1.15265 -0.295
+      vertex -0.04704 -0.44753 -0.295
+      vertex 0 -0.45 -0.2
+      vertex 0 -1.159 -0.2
+      vertex 0 -1.159 -0.295
+      vertex 0 -0.45 -0.295
+      vertex 0.04704 -0.44753 -0.2
+      vertex 0.12115 -1.15265 -0.2
+      vertex 0.12115 -1.15265 -0.295
+      vertex 0.04704 -0.44753 -0.295
+      vertex 0.09356 -0.44017 -0.2
+      vertex 0.24097 -1.13367 -0.2
+      vertex 0.24097 -1.13367 -0.295
+      vertex 0.09356 -0.44017 -0.295
+      vertex 0.13906 -0.42798 -0.2
+      vertex 0.35815 -1.10227 -0.2
+      vertex 0.35815 -1.10227 -0.295
+      vertex 0.13906 -0.42798 -0.295
+      vertex 0.18303 -0.4111 -0.2
+      vertex 0.47141 -1.0588 -0.2
+      vertex 0.47141 -1.0588 -0.295
+      vertex 0.18303 -0.4111 -0.295
+      vertex 0.225 -0.38971 -0.2
+      vertex 0.5795 -1.00372 -0.2
+      vertex 0.5795 -1.00372 -0.295
+      vertex 0.225 -0.38971 -0.295
+      vertex 0.2645 -0.36406 -0.2
+      vertex 0.68124 -0.93765 -0.2
+      vertex 0.68124 -0.93765 -0.295
+      vertex 0.2645 -0.36406 -0.295
+      vertex 0.30111 -0.33442 -0.2
+      vertex 0.77552 -0.8613 -0.2
+      vertex 0.77552 -0.8613 -0.295
+      vertex 0.30111 -0.33442 -0.295
+      face 0 1 5
+      face 0 5 4
+      face 1 2 6
+      face 1 6 5
+      face 2 3 7
+      face 2 7 6
+      face 3 0 4
+      face 3 4 7
+      face 4 5 9
+      face 4 9 8
+      face 5 6 10
+      face 5 10 9
+      face 6 7 11
+      face 6 11 10
+      face 7 4 8
+      face 7 8 11
+      face 8 9 13
+      face 8 13 12
+      face 9 10 14
+      face 9 14 13
+      face 10 11 15
+      face 10 15 14
+      face 11 8 12
+      face 11 12 15
+      face 12 13 17
+      face 12 17 16
+      face 13 14 18
+      face 13 18 17
+      face 14 15 19
+      face 14 19 18
+      face 15 12 16
+      face 15 16 19
+      face 16 17 21
+      face 16 21 20
+      face 17 18 22
+      face 17 22 21
+      face 18 19 23
+      face 18 23 22
+      face 19 16 20
+      face 19 20 23
+      face 20 21 25
+      face 20 25 24
+      face 21 22 26
+      face 21 26 25
+      face 22 23 27
+      face 22 27 26
+      face 23 20 24
+      face 23 24 27
+      face 24 25 29
+      face 24 29 28
+      face 25 26 30
+      face 25 30 29
+      face 26 27 31
+      face 26 31 30
+      face 27 24 28
+      face 27 28 31
+      face 28 29 33
+      face 28 33 32
+      face 29 30 34
+      face 29 34 33
+      face 30 31 35
+      face 30 35 34
+      face 31 28 32
+      face 31 32 35
+      face 32 33 37
+      face 32 37 36
+      face 33 34 38
+      face 33 38 37
+      face 34 35 39
+      face 34 39 38
+      face 35 32 36
+      face 35 36 39
+      face 36 37 41
+      face 36 41 40
+      face 37 38 42
+      face 37 42 41
+      face 38 39 43
+      face 38 43 42
+      face 39 36 40
+      face 39 40 43
+      face 40 41 45
+      face 40 45 44
+      face 41 42 46
+      face 41 46 45
+      face 42 43 47
+      face 42 47 46
+      face 43 40 44
+      face 43 44 47
+      face 44 45 49
+      face 44 49 48
+      face 45 46 50
+      face 45 50 49
+      face 46 47 51
+      face 46 51 50
+      face 47 44 48
+      face 47 48 51
+      face 48 49 53
+      face 48 53 52
+      face 49 50 54
+      face 49 54 53
+      face 50 51 55
+      face 50 55 54
+      face 51 48 52
+      face 51 52 55
+      face 52 53 57
+      face 52 57 56
+      face 53 54 58
+      face 53 58 57
+      face 54 55 59
+      face 54 59 58
+      face 55 52 56
+      face 55 56 59
+      face 0 2 1
+      face 0 3 2
+      face 56 57 58
+      face 56 58 59
+    }
+    # The crank pin travels on a circle of radius 1.
+    cylinder cheek { parent rotor at 0 0 -0.032 rotate 90 0 0 radius 0.384 height 0.262 color #ca551c }
+    box crank { parent rotor at 0 0.54 -0.032 size 0.42 0.92 0.258 bevel 0.025 color #e87727 }
+    cylinder crankEnd { parent rotor at 0 1 -0.04 rotate 90 0 0 radius 0.262 height 0.244 color #d26921 }
+    cylinder spindle { parent rotor at 0 0 0.093 rotate 90 0 0 radius 0.25 height 0.06 color #bccfdd }
+    cylinder spindleFace { parent rotor at 0 0 0.128 rotate 90 0 0 radius 0.19 height 0.02 color #253e52 }
+    cylinder spindleInner { parent rotor at 0 0 0.145 rotate 90 0 0 radius 0.116 height 0.019 color #708799 }
+    # The connecting rod points along local +Y. Its two pin centres are 3 units apart.
+    box shank { parent rod at 0 1.503 0 size 0.294 2.796 0.123 bevel 0.024 color #2d465d }
+    box web { parent rod at 0 1.49 0.061 size 0.217 2.65 0.041 bevel 0.018 color #adc2d2 }
+    box channel { parent rod at 0 1.48 0.082 size 0.109 2.289 0.014 bevel 0.006 color #71899f }
+    cylinder smallEnd { parent rod at 0 3 0 rotate 90 0 0 radius 0.213 height 0.175 color #233a51 }
+    cylinder bigEnd { parent rod at 0 0 0 rotate 90 0 0 radius 0.331 height 0.195 color #2b4156 }
+    cylinder bushing { parent rod at 0 0 0.099 rotate 90 0 0 radius 0.287 height 0.037 color #b5c8d6 }
+    cylinder bearing { parent rod at 0 0 0.123 rotate 90 0 0 radius 0.233 height 0.026 color #31485d }
+    cylinder pin { parent rotor at 0 1 0.244 rotate 90 0 0 radius 0.178 height 0.328 color #ee8232 gloss 0.18 }
+    cylinder pinCap { parent rotor at 0 1 0.42 rotate 90 0 0 radius 0.098 height 0.026 color #ffc087 }
+    camera main { projection orthographic
+      key 0 eye 10 6.8 16.58 target 0 1.8 0 fov 19.4
+      key 24 eye 10 6.8 16.58 target 0 1.8 0 fov 19.4
+      key 63 eye 7 5.3 18.4 target 0 1.8 0 fov 19.4
+      key 110 eye 1.2 2.4 19.95 target 0 1.8 0 fov 19.4
+      key 144 eye 0 1.8 20 target 0 1.8 0 fov 19.4
+      key 720 eye 0 1.8 20 target 0 1.8 0 fov 19.4
+    }
+  }
+  interaction {
+    control button jump0 object hit0 label "크랭크" end
+    on go0 control jump0 click { experiment reset 0 }
+    control button jump1 object hit1 label "90°" end
+    on go1 control jump1 click { experiment reset 180 }
+    control button jump2 object hit2 label "180°" end
+    on go2 control jump2 click { experiment reset 360 }
+    control button jump3 object hit3 label "270°" end
+    on go3 control jump3 click { experiment reset 540 }
+  }
+  slide lesson "90° 돌리면 피스톤은 절반만 내려갈까?" {
+    direction size 1200 1000 {
+      event begin "Chapters" pivot 0 contact 0 release 1 speed 1
+      step say0 question lead on begin offset 0 text "이 피스톤은 위에서 아래까지 60 mm를 움직인다."
+      step say1 measurement lead on begin offset 86 text "크랭크 반지름은 30 mm, 연결봉 길이는 90 mm이다."
+      step say2 measurement lead on begin offset 180 text "핀은 30 mm, 피스톤은 35.1 mm 내려갔다."
+      step say3 measurement lead on begin offset 232 text "연결봉이 기울어 두 핀의 높이 차가 줄어든다."
+      step say4 measurement lead on begin offset 360 text "반 바퀴 돌면 핀과 피스톤이 모두 60 mm 내려간다."
+      step say5 measurement lead on begin offset 440 text "올라올 때는 어느 쪽이 먼저 절반을 지날까?"
+      step say6 measurement lead on begin offset 540 text "270°에서도 피스톤은 중간보다 5.1 mm 아래에 있다."
+      step say7 conclusion lead on begin offset 644 text "한 바퀴 돌면 핀과 피스톤이 출발점으로 돌아온다."
+    }
+    scene {
+      canvas #ffffff size 1200 1000
+      palette "alida-style" "alida-style" { paper-source #ffffff paper #ffffff ink #152637 guide #acbdce outline #556b7f frame #265d9b orange #cd551b }
+      text name question at 54 30 size 1092 78 { fill transparent stroke transparent 0 solid content "90° 돌리면 피스톤은 절반만 내려갈까?" font "Pretendard" 53 #152637 center font-weight 600 valign middle text-padding 0 }
+      instance name engineview of world-view at 15 122 { world "engine" width 534 height 616 renderStyle "lit" }
+      @calc {
+        precision 5
+        # Turn by hand through four quarter turns. Hold at each measurement.
+        def clip(x) = max(0,min(1,x))
+        def ease(u) = u*u*(3-2*u)
+        def quarter(lo,hi) = ease(clip((frame-lo)/(hi-lo)))
+        publish degrees = 90*(quarter(12,173)+quarter(263,350)+quarter(413,528)+quarter(584,704))
+        theta = degrees*pi/180
+        R = 1
+        L = 3
+        def armX(a) = R*sin(a)
+        def armY(a) = R*cos(a)
+        def rise(a) = sqrt(L*L-armX(a)*armX(a))
+        def sliderY(a) = armY(a)+rise(a)
+        pinX = armX(theta)
+        pinY = armY(theta)
+        wristY = sliderY(theta)
+        tilt = atan2(pinX,rise(theta))*180/pi
+        publish distanceDown = (R+L-wristY)*30
+        publish separation = rise(theta)*30
+        publish extra = 30*L-separation
+        drive "engine" "rotor" rotateZ = -degrees
+        drive "engine" "rod" x = pinX
+        drive "engine" "rod" y = pinY
+        drive "engine" "rod" rotateZ = tilt
+        drive "engine" "piston" y = wristY
+        # Both distances are measured downward from their own top positions.
+        def axis(d) = 616+504*d/360
+        def below(mm) = 222+4.5*mm
+        def pinAt(d) = (axis(d),below(30*(R-armY(d*pi/180))))
+        def pistonAt(d) = (axis(d),below(30*(R+L-sliderY(d*pi/180))))
+        for i in range(5) {
+          line name guide[i] from (axis(90*i),222) to (axis(90*i),492) { stroke #d6e0e8 1.8 solid }
+        }
+        line name upper from (616,222) to (1120,222) { stroke #9dafc0 2 solid }
+        line name half from (616,357) to (1120,357) { stroke #91a5b8 2 solid stroke-dash 7 6 }
+        line name lower from (616,492) to (1120,492) { stroke #9dafc0 2 solid }
+        line name needle from (axis(degrees),222) to (axis(degrees),492) { stroke #60788c 2.5 solid }
+        polyline name pistonPath points [pistonAt(min(degrees,3*i)) for i in range(121)] { fill transparent stroke #265d9b 6 solid }
+        polyline name pinPath points [pinAt(min(degrees,3*i)) for i in range(121)] { fill transparent stroke #cf591b 4 solid }
+        circle name wristPoint center pistonAt(degrees) radius 10 { fill #265d9b stroke #ffffff 2 solid }
+        circle name pinPoint center pinAt(degrees) radius 7.5 { fill #cf591b stroke #ffffff 2 solid }
+        line name legendBlue from (607,162) to (658,162) { stroke #265d9b 6 solid }
+        circle name keyBlue center (632,162) radius 8 { fill #265d9b stroke transparent 0 solid }
+        line name legendOrange from (856,162) to (907,162) { stroke #cf591b 4 solid }
+        circle name keyOrange center (881,162) radius 7 { fill #cf591b stroke transparent 0 solid }
+        # On the 90-degree hold, relate the rod's vertical span to the gap between the curves.
+        top = 232+distanceDown*3
+        bottom = top+3*separation
+        line name levelPin from (402,bottom) to (468,bottom) { group measure stroke #40576d 2 solid }
+        line name levelWrist from (398,top) to (468,top) { group measure stroke #40576d 2 solid }
+        line name span from (455,top) to (455,bottom) { group measure stroke #40576d 2.3 solid }
+        polygon name upperTip points [(455,top),(449,top+16),(461,top+16)] { group measure fill #40576d stroke transparent 0 solid }
+        polygon name lowerTip points [(455,bottom),(449,bottom-16),(461,bottom-16)] { group measure fill #40576d stroke transparent 0 solid }
+        y1 = below(30)
+        y2 = below(30+extra)
+        polyline name bracket points [(759,y1),(788,y1),(788,y2),(759,y2)] { group measure fill transparent stroke #40576d 3 solid }
+        polyline name guideGap points [(788,(y1+y2)/2),(808,(y1+y2)/2),(848,313)] { group measure fill transparent stroke #40576d 2.5 solid }
+        # The ruler follows the front view. Zero is the initial wrist pin height.
+        line name ruler from (126,232) to (126,412) { group front stroke #7b91a5 2.5 solid }
+        for i in range(3) {
+          line name graduation[i] from (116,232+i*90) to (140,232+i*90) { group front stroke #7b91a5 3 solid }
+        }
+        polygon name cursor points [(130,232+distanceDown*3),(165,224+distanceDown*3),(165,240+distanceDown*3)] { group front fill #265d9b stroke transparent 0 solid }
+      }
+      text name measured at 391 279 size 143 54 { group measure fill transparent stroke transparent 0 solid content "{@separation:1} mm" font "Pretendard" 31 #183c61 center font-weight 600 valign middle text-padding 0 }
+      text name difference at 831 261 size 247 56 { group measure fill #ffffff stroke transparent 0 solid content "{@extra:1} mm 차이" font "Pretendard" 35 #183c61 center font-weight 600 valign middle text-padding 0 }
+      text name labelPiston at 667 130 size 151 64 { fill transparent stroke transparent 0 solid content "피스톤" font "Pretendard" 36 #265d9b center font-weight 600 valign middle text-padding 0 }
+      text name labelPin at 911 130 size 206 64 { fill transparent stroke transparent 0 solid content "크랭크 핀" font "Pretendard" 36 #c4531b center font-weight 600 valign middle text-padding 0 }
+      text name x0 at 565 504 size 102 52 { fill transparent stroke transparent 0 solid content "0°" font "Pretendard" 32 #465f77 center font-weight 500 valign middle text-padding 0 }
+      text name x1 at 691 504 size 102 52 { fill transparent stroke transparent 0 solid content "90°" font "Pretendard" 32 #465f77 center font-weight 500 valign middle text-padding 0 }
+      text name x2 at 817 504 size 102 52 { fill transparent stroke transparent 0 solid content "180°" font "Pretendard" 32 #465f77 center font-weight 500 valign middle text-padding 0 }
+      text name x3 at 943 504 size 102 52 { fill transparent stroke transparent 0 solid content "270°" font "Pretendard" 32 #465f77 center font-weight 500 valign middle text-padding 0 }
+      text name x4 at 1069 504 size 102 52 { fill transparent stroke transparent 0 solid content "360°" font "Pretendard" 32 #465f77 center font-weight 500 valign middle text-padding 0 }
+      text name y0 at 486 196 size 117 52 { fill transparent stroke transparent 0 solid content "0 mm" font "Pretendard" 30 #465f77 center font-weight 500 valign middle text-padding 0 }
+      text name y1 at 486 331 size 117 52 { fill transparent stroke transparent 0 solid content "30 mm" font "Pretendard" 30 #465f77 center font-weight 500 valign middle text-padding 0 }
+      text name y2 at 486 466 size 117 52 { fill transparent stroke transparent 0 solid content "60 mm" font "Pretendard" 30 #465f77 center font-weight 500 valign middle text-padding 0 }
+      text name angleTitle at 511 582 size 280 59 { fill transparent stroke transparent 0 solid content "크랭크 회전각" font "Pretendard" 35 #183c61 center font-weight 500 valign middle text-padding 0 }
+      text name distanceTitle at 807 582 size 348 59 { fill transparent stroke transparent 0 solid content "피스톤이 내려간 거리" font "Pretendard" 35 #183c61 center font-weight 500 valign middle text-padding 0 }
+      text name angle at 511 645 size 280 77 { fill transparent stroke transparent 0 solid content "{@degrees:0}°" font "Pretendard" 53 #152637 center font-weight 600 valign middle text-padding 0 }
+      text name travel at 811 645 size 340 77 { fill transparent stroke transparent 0 solid content "{@distanceDown:1} mm" font "Pretendard" 53 #265d9b center font-weight 600 valign middle text-padding 0 }
+      text name tick0 at 27 206 size 91 51 { group front fill transparent stroke transparent 0 solid content "0" font "Pretendard" 29 #465f77 center font-weight 500 valign middle text-padding 0 }
+      text name tick1 at 27 296 size 91 51 { group front fill transparent stroke transparent 0 solid content "30" font "Pretendard" 29 #465f77 center font-weight 500 valign middle text-padding 0 }
+      text name tick2 at 27 386 size 91 51 { group front fill transparent stroke transparent 0 solid content "60" font "Pretendard" 29 #465f77 center font-weight 500 valign middle text-padding 0 }
+      text name unit at 24 149 size 100 53 { group front fill transparent stroke transparent 0 solid content "mm" font "Pretendard" 28 #465f77 center font-weight 500 valign middle text-padding 0 }
+      rect name rule at 58 761 size 1084 2 { fill #cfd8df stroke transparent 0 solid }
+      text name lead at 22 782 size 1156 80 { fill transparent stroke transparent 0 solid content "이 피스톤은 위에서 아래까지 60 mm를 움직인다." font "Pretendard" 39 #152637 center font-weight 500 valign middle text-padding 0 }
+      rect name hit0 at 60 887 size 270 90 { fill transparent stroke transparent 0 solid }
+      text name chapter0 at 60 884 size 270 76 { fill transparent stroke transparent 0 solid content "크랭크" font "Pretendard" 36 #152f51 center font-weight 500 valign middle text-padding 0 }
+      rect name hit1 at 330 887 size 270 90 { fill transparent stroke transparent 0 solid }
+      text name chapter1 at 330 884 size 270 76 { fill transparent stroke transparent 0 solid content "90°" font "Pretendard" 36 #152f51 center font-weight 500 valign middle text-padding 0 }
+      rect name hit2 at 600 887 size 270 90 { fill transparent stroke transparent 0 solid }
+      text name chapter2 at 600 884 size 270 76 { fill transparent stroke transparent 0 solid content "180°" font "Pretendard" 36 #152f51 center font-weight 500 valign middle text-padding 0 }
+      rect name hit3 at 870 887 size 270 90 { fill transparent stroke transparent 0 solid }
+      text name chapter3 at 870 884 size 270 76 { fill transparent stroke transparent 0 solid content "270°" font "Pretendard" 36 #152f51 center font-weight 500 valign middle text-padding 0 }
+      rect name marker at 145 962 size 100 6 { fill #cd551b stroke transparent 0 solid radius 3 }
+    }
+    animate {
+      @fps 30 @range 0f 720f
+      animate front.alpha 0 -> 1 from 139f to 151f ease linear
+      animate measure.alpha 0 -> 1 from 173f to 180f ease linear
+      animate measure.alpha 1 -> 0 from 256f to 263f ease linear
+      animate marker.x 145 -> 415 from 179f to 180f ease linear
+      animate marker.x 415 -> 685 from 359f to 360f ease linear
+      animate marker.x 685 -> 955 from 539f to 540f ease linear
+    }
+  }
+}

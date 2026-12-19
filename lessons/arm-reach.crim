@@ -1,0 +1,158 @@
+crim 0.1
+deck "로봇 팔은 몇 가지 자세로 닿을까?" {
+  world reach {
+    unit cm
+    subject fixed
+    light -0.45 0.65 1
+    # Two possible poses of the same arm in the XY plane.
+    cylinder fixed { at 0 0 -1.5 rotate 90 0 0 radius 3.1 height 3.4 color #294156 }
+    cylinder mount { at 0 0 0.3 rotate 90 0 0 radius 2.65 height 1.45 color #9eb5c4 }
+    cylinder flange { at 0 0 1 rotate 90 0 0 radius 2.15 height 0.6 color #3c536b }
+    pivot up { at 0 0 1 }
+    box upFirst { parent up at 7.5 0 0 size 15 2.42 1.36 bevel 0.38 color #285d96 gloss 0.28 }
+    box upRail { parent up at 7.5 0 0.68 size 9 0.62 0.06 bevel 0.03 color #8db9da }
+    cylinder upMotor { parent up at 15 0 0 rotate 90 0 0 radius 1.95 height 3.1 color #223b52 }
+    pivot upJoint { parent up at 15 0 1.45 }
+    box upLast { parent upJoint at 7.5 0 0 size 15 2.16 1.2 bevel 0.31 color #285d96 gloss 0.28 }
+    box upInset { parent upJoint at 7.5 0 0.6 size 8.3 0.5 0.07 bevel 0.03 color #8db9da }
+    cylinder upBearing { parent upJoint at 0 0 0.45 rotate 90 0 0 radius 1.74 height 0.91 color #bdd0da }
+    cylinder upRing { parent upJoint at 0 0 0.93 rotate 90 0 0 radius 1.26 height 0.15 color #294156 }
+    cylinder upAxis { parent upJoint at 0 0 1.07 rotate 90 0 0 radius 0.58 height 0.22 color #d1e4e9 }
+    pivot upTip { parent upJoint at 15 0 0 }
+    cylinder upWrist { parent upTip rotate 90 0 0 radius 1.6 height 1.7 color #203954 }
+    cylinder upSocket { parent upTip at 0 0 0.91 rotate 90 0 0 radius 1.24 height 0.24 color #d5e1e8 }
+    pivot down { at 0 0 -1.2 }
+    box downFirst { parent down at 7.5 0 0 size 15 2.42 1.36 bevel 0.38 color #68869c gloss 0.28 }
+    box downRail { parent down at 7.5 0 0.68 size 9 0.62 0.06 bevel 0.03 color #c2d6df }
+    cylinder downMotor { parent down at 15 0 0 rotate 90 0 0 radius 1.95 height 3.1 color #223b52 }
+    pivot downJoint { parent down at 15 0 1.45 }
+    box downLast { parent downJoint at 7.5 0 0 size 15 2.16 1.2 bevel 0.31 color #68869c gloss 0.28 }
+    box downInset { parent downJoint at 7.5 0 0.6 size 8.3 0.5 0.07 bevel 0.03 color #c2d6df }
+    cylinder downBearing { parent downJoint at 0 0 0.45 rotate 90 0 0 radius 1.74 height 0.91 color #bdd0da }
+    cylinder downRing { parent downJoint at 0 0 0.93 rotate 90 0 0 radius 1.26 height 0.15 color #294156 }
+    cylinder downAxis { parent downJoint at 0 0 1.07 rotate 90 0 0 radius 0.58 height 0.22 color #d1e4e9 }
+    pivot downTip { parent downJoint at 15 0 0 }
+    cylinder downWrist { parent downTip rotate 90 0 0 radius 1.6 height 1.7 color #203954 }
+    cylinder downSocket { parent downTip at 0 0 0.91 rotate 90 0 0 radius 1.24 height 0.24 color #d5e1e8 }
+    cylinder hub { at 0 0 1.59 rotate 90 0 0 radius 1.7 height 1.35 color #d6e1e4 }
+    cylinder shaft { at 0 0 2.4 rotate 90 0 0 radius 0.88 height 0.5 color #314b61 }
+    cylinder goal { rotate 90 0 0 radius 0.89 height 0.28 color #f06b21 emissive 0.28 }
+    camera main { projection orthographic
+      key 0 eye 41 24 93.788 target 14 0 1 fov 17.8
+      key 118 eye 14 0 101 target 14 0 1 fov 17.8
+      key 536 eye 14 0 101 target 14 0 1 fov 17.8
+      key 650 eye 15 0 101 target 15 0 1 fov 18.4
+    }
+  }
+  interaction {
+    state number reachSetting 17 range 17 35 end
+    control slider reachControl object handleArea label "거리 (cm)" state reachSetting range 17 35 step 1 end
+    bind reachControl value state reachSetting
+    on reachChange control reachControl change { set reachSetting event-value }
+    control button jump0 object hit0 label "두 마디" end
+    on go0 control jump0 click { set reachSetting 17 experiment reset 0 }
+    control button jump1 object hit1 label "두 자세" end
+    on go1 control jump1 click { set reachSetting 17 experiment reset 180 }
+    control button jump2 object hit2 label "한 자세" end
+    on go2 control jump2 click { set reachSetting 17 experiment reset 360 }
+    control button jump3 object hit3 label "한계 너머" end
+    on go3 control jump3 click { set reachSetting 17 experiment reset 540 }
+  }
+  slide lesson "로봇 팔은 몇 가지 자세로 닿을까?" {
+    direction size 1200 1000 {
+      event begin "Chapters" pivot 0 contact 0 release 1 speed 1
+      step say0 question lead on begin offset 0 text "길이가 각각 15 cm인 두 마디를 이어 보자."
+      step say1 measurement lead on begin offset 85 text "팔꿈치는 어깨와 목표에서 각각 15 cm 떨어져 있다."
+      step say2 measurement lead on begin offset 180 text "두 원이 만나는 곳에 팔꿈치를 놓으면 된다."
+      step say3 measurement lead on begin offset 256 text "팔꿈치를 아래로 굽혀도 손끝은 같은 점에 닿는다."
+      step say4 measurement lead on begin offset 360 text "목표를 멀리 옮기면 두 교점이 가까워진다."
+      step say5 measurement lead on begin offset 469 text "30 cm에서는 팔을 쭉 펴야만 닿는다."
+      step say6 measurement lead on begin offset 540 text "목표를 5 cm만 더 멀리 옮겨 보자."
+      step say7 conclusion lead on begin offset 639 text "두 원이 만나지 않으면 손끝이 목표에 닿지 않는다."
+    }
+    scene {
+      canvas #ffffff size 1200 1000
+      palette "alida-style" "alida-style" { paper-source #ffffff paper #ffffff ink #152637 guide #acbdce outline #556b7f frame #265d9b orange #cd551b }
+      text name question at 54 30 size 1092 78 { fill transparent stroke transparent 0 solid content "로봇 팔은 몇 가지 자세로 닿을까?" font "Pretendard" 53 #152637 center font-weight 600 valign middle text-padding 0 }
+      instance name side of world-view at 35 186 { world "reach" width 536 height 382 renderStyle "lit" }
+      rect name handleArea at 215 661 size 770 86 { fill transparent stroke transparent 0 solid }
+      @calc {
+        precision 4
+        def smooth(u) = u*u*(3-2*u)
+        def move(lo,hi) = smooth(min(1,max(0,(frame-lo)/(hi-lo))))
+        L = 15
+        # The first detent follows the lesson. Other positions set a distance in cm.
+        setting = slider(reachControl,17)
+        manual = min(1,max(0,setting-17))
+        demo = 18 + 6*move(9,108) - 5*move(202,263) + 5*move(271,345) + 6*move(367,464) + 5*move(551,633)
+        # Use the displayed resolution at the singular pose.
+        distanceNow = demo + manual*(setting-demo)
+        publish gap = 30+(distanceNow-30)*min(1,floor(abs(distanceNow-30)*20))
+        # The two circles have radius L. The elbow lies above or below the midpoint.
+        half = min(L,gap/2)
+        h = sqrt(max(0,L*L-half*half))
+        a = degrees(atan2(h,half))
+        two = min(1,ceil(max(0,2*L-gap)))
+        far = min(1,ceil(max(0,gap-2*L)))
+        publish solutions = 1+two-far
+        both = max(manual,min(1,max(0,frame-184)))*two
+        drive "reach" "up" rotateZ = a
+        drive "reach" "upJoint" rotateZ = -2*a
+        drive "reach" "down" visible = both
+        drive "reach" "down" rotateZ = -a
+        drive "reach" "downJoint" rotateZ = 2*a
+        drive "reach" "goal" at = (cm(gap),cm(0),cm(3.75))
+        # The right drawing uses one scale for both circles and all four links.
+        k = 8.35
+        A = (738,378)
+        B = A+(k*gap,0)
+        P = A+k*(half,-h)
+        Q = A+k*(half,h)
+        C = A+(k*2*half,0)
+        circles = max(manual,move(52,128))
+        line name distance from A to B { stroke #acbdce 2 solid stroke-dash 7 7 }
+        circle name leftOrbit center A radius k*L opacity circles { fill transparent stroke #4e81b3 3 solid stroke-dash 8 7 }
+        circle name rightOrbit center B radius k*L opacity circles { fill transparent stroke #cd6930 3 solid stroke-dash 8 7 }
+        polyline name alternate points [A,Q,C] opacity both { fill transparent stroke #7390a3 6 solid }
+        polyline name actual points [A,P,C] { fill transparent stroke #255889 6 solid }
+        circle name elbowB center Q radius 9 opacity both { fill #ffffff stroke #567990 5 solid }
+        circle name elbowA center P radius 9 opacity 1-far { fill #ffffff stroke #255889 5 solid }
+        circle name base center A radius 9 { fill #193854 stroke #ffffff 2 solid }
+        circle name limit center C radius 8 opacity far { fill #255889 stroke #ffffff 2 solid }
+        circle name target center B radius 10 { fill #d55c1f stroke #ffffff 2 solid }
+        text name labelBase center A+(-57,0) size (100,50) { fill transparent stroke transparent 0 solid content "어깨" font "Pretendard" 29 #233d55 center font-weight 500 valign middle text-padding 0 }
+        text name labelGoal center B+(57,0) size (100,50) { fill transparent stroke transparent 0 solid content "목표" font "Pretendard" 29 #bd4e19 center font-weight 500 valign middle text-padding 0 }
+        text name count center (878,612) size (510,66) opacity max(manual,move(162,180)) { fill transparent stroke transparent 0 solid content "가능한 자세   {@solutions:0}개" font "Pretendard" 42 #245a91 center font-weight 600 valign middle text-padding 0 }
+        text name lengths center (878,612) size (510,66) opacity (1-manual)*(1-move(145,162)) { fill transparent stroke transparent 0 solid content "한 마디   15 cm" font "Pretendard" 42 #245a91 center font-weight 600 valign middle text-padding 0 }
+        line name track from (230,704) to (970,704) { stroke #b3c5d5 5 solid stroke-cap round }
+        line name limitTick from (764.44,693) to (764.44,715) { stroke #597589 4 solid }
+        circle name knob center (230+740*(setting-17)/18,704) radius 15 { fill #245a91 stroke #ffffff 2 solid }
+        text name lead center (600,822) size (1156,80) opacity 1-manual { fill transparent stroke transparent 0 solid content "길이가 각각 15 cm인 두 마디를 이어 보자." font "Pretendard" 39 #152637 center font-weight 500 valign middle text-padding 0 }
+        text name many center (600,822) size (1156,80) opacity manual*two { fill transparent stroke transparent 0 solid content "두 원이 만나서 팔꿈치를 놓을 곳이 두 곳이다." font "Pretendard" 39 #152637 center font-weight 500 valign middle text-padding 0 }
+        text name one center (600,822) size (1156,80) opacity manual*(1-two-far) { fill transparent stroke transparent 0 solid content "두 원이 한 점에서 만난다. 팔을 쭉 펴야 닿는다." font "Pretendard" 39 #152637 center font-weight 500 valign middle text-padding 0 }
+        text name none center (600,822) size (1156,80) opacity manual*far { fill transparent stroke transparent 0 solid content "팔을 쭉 펴도 닿지 않는다. 거리를 줄여 보자." font "Pretendard" 39 #152637 center font-weight 500 valign middle text-padding 0 }
+      }
+      text name nameLeft at 52.5 119 size 495 62 { fill transparent stroke transparent 0 solid content "로봇 팔" font "Pretendard" 38 #152637 center font-weight 600 valign middle text-padding 0 }
+      text name nameRight at 613.5 119 size 525 62 { fill transparent stroke transparent 0 solid content "팔꿈치의 위치" font "Pretendard" 38 #152637 center font-weight 600 valign middle text-padding 0 }
+      text name reach at 30 581 size 544 62 { fill transparent stroke transparent 0 solid content "목표까지   {@gap:1} cm" font "Pretendard" 42 #bc4e1b center font-weight 600 valign middle text-padding 0 }
+      text name auto at 84 673 size 132 62 { fill transparent stroke transparent 0 solid content "자동" font "Pretendard" 32 #39516a center font-weight 500 valign middle text-padding 0 }
+      text name maxLabel at 978 673 size 170 62 { fill transparent stroke transparent 0 solid content "35 cm" font "Pretendard" 32 #39516a center font-weight 500 valign middle text-padding 0 }
+      rect name rule at 58 761 size 1084 2 { fill #cfd8df stroke transparent 0 solid }
+      rect name hit0 at 60 887 size 270 90 { fill transparent stroke transparent 0 solid }
+      text name chapter0 at 60 884 size 270 76 { fill transparent stroke transparent 0 solid content "두 마디" font "Pretendard" 36 #152f51 center font-weight 500 valign middle text-padding 0 }
+      rect name hit1 at 330 887 size 270 90 { fill transparent stroke transparent 0 solid }
+      text name chapter1 at 330 884 size 270 76 { fill transparent stroke transparent 0 solid content "두 자세" font "Pretendard" 36 #152f51 center font-weight 500 valign middle text-padding 0 }
+      rect name hit2 at 600 887 size 270 90 { fill transparent stroke transparent 0 solid }
+      text name chapter2 at 600 884 size 270 76 { fill transparent stroke transparent 0 solid content "한 자세" font "Pretendard" 36 #152f51 center font-weight 500 valign middle text-padding 0 }
+      rect name hit3 at 870 887 size 270 90 { fill transparent stroke transparent 0 solid }
+      text name chapter3 at 870 884 size 270 76 { fill transparent stroke transparent 0 solid content "한계 너머" font "Pretendard" 36 #152f51 center font-weight 500 valign middle text-padding 0 }
+      rect name marker at 145 962 size 100 6 { fill #cd551b stroke transparent 0 solid radius 3 }
+    }
+    animate {
+      @fps 30 @range 0f 720f
+      animate marker.x 145 -> 415 from 179f to 180f ease linear
+      animate marker.x 415 -> 685 from 359f to 360f ease linear
+      animate marker.x 685 -> 955 from 539f to 540f ease linear
+    }
+  }
+}
