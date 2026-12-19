@@ -1,0 +1,110 @@
+crim 0.1
+# 5.2절 Noise propagation 애니메이션 (2026-12-19, .crim 원본). IMU 측정값이 하나 들어올 때마다 preintegrated 노이즈의 공분산 Σ_ik가 커진다.
+# 색 이름표: 연파랑 = IMU 측정값과 preintegrated 측정값(Δp̃_ik), 살구 = 노이즈와 불확실성(δφ, δv, δp, Σ), 남색 = 키프레임.
+# 키프레임 i와 j 사이의 IMU 측정값은 10개(k = i … j−1). s = 0 … 10은 지금까지 적분한 측정값 수이고 u = s / 10.
+# 예시용 곡선: σ_φ ∝ √u, σ_v ∝ u^1.5, σ_p ∝ u^2.5 (자이로 노이즈가 회전 → 속도 → 위치로 적분되며 쌓일 때의 지수).
+#   타원의 긴 반지름(경로에 수직) = 3 + 44 u^2.5 px, 짧은 반지름 = 3 + 12 u^2.5 px.
+#   블록 진하기: δφδφ = 0.30 √u, δvδv = 0.60 u^1.5, δpδp = 0.95 u^2.5, 비대각 블록 = 0.5 √(두 대각 블록의 곱).
+# 실제 값은 Σ_ij = A Σ_{i,j−1} Aᵀ + B Σ_η Bᵀ (6.1절)로 계산하며 시작은 Σ_ii = 0 이다.
+deck "cov-growth" {
+  slide figure "Noise propagation: the preintegrated covariance grows with every IMU sample" {
+    scene {
+      canvas #ffffff size 760 380
+      @calc {
+        precision 2
+        def clamp(x) = min(max(x, 0), 1)
+        s = 10 * clamp((frame - 20) / 230)
+        u = s / 10
+        publish n = floor(s + 0.001)
+        rect name cardT at (14, 14) size (732, 64) { fill #ffffff stroke #dbdbdb 1.2 solid radius 2 }
+        rect name cardL at (14, 88) size (404, 278) { fill #ffffff stroke #dbdbdb 1.2 solid radius 2 }
+        rect name cardR at (430, 88) size (316, 278) { fill #ffffff stroke #dbdbdb 1.2 solid radius 2 }
+        # 위: 키프레임 i … j 사이의 시간축
+        TX = 120
+        TW = 52
+        TY = 52
+        line name axis from (TX, TY) to (TX + 10 * TW, TY) { stroke #c2c2c2 2 solid }
+        line name done from (TX, TY) to (TX + TW * s + 0.01, TY) { stroke #1f6fd1 4 solid stroke-cap round }
+        for k in range(1, 10) {
+          line name tickBg[k] from (TX + TW * k, TY - 7) to (TX + TW * k, TY + 7) { stroke #b9c6dc 1.6 solid }
+          line name tick[k] from (TX + TW * k, TY - 7) to (TX + TW * k, TY + 7) opacity clamp((s - k) * 6) { stroke #1f6fd1 2.2 solid }
+        }
+        circle name cur center (TX + TW * s, TY) radius 5 { fill #ffffff stroke #1f6fd1 2.2 solid }
+        circle name kfI center (TX, TY) radius 6 { fill #0b2a5b stroke #ffffff 1.4 solid }
+        circle name kfJ center (TX + 10 * TW, TY) radius 6 { fill #0b2a5b stroke #ffffff 1.4 solid }
+        # 왼쪽: frame i에서 본 preintegrated 위치 경로와 불확실성 타원
+        O = (62, 326)
+        def P(q) = O + (300 * q, -52 * q - 118 * q * q)
+        def ang(q) = degrees(atan2(-52 - 236 * q, 300))
+        def rmaj(q) = 3 + 44 * q ** 2.5
+        def rmin(q) = 3 + 12 * q ** 2.5
+        arrow name axX from O to O + (46, 0) { stroke #9a9a9a 1.3 solid head arrow }
+        arrow name axY from O to O + (0, -46) { stroke #9a9a9a 1.3 solid head arrow }
+        polyline name rest points [P(i / 40) for i in range(41)] { fill transparent stroke #c8d4e8 1.4 solid stroke-dash 4 3 }
+        for m in range(4) {
+          ellipse name ghost[m] center P(0.2 * (m + 1)) size (2 * rmin(0.2 * (m + 1)), 2 * rmaj(0.2 * (m + 1))) rotate ang(0.2 * (m + 1)) opacity 0.55 * clamp((s - 2 * (m + 1)) * 4) { fill #fadecb fill-opacity 0.45 stroke #c55a11 1 solid stroke-dash 3 3 }
+        }
+        ellipse name ell center P(u) size (2 * rmin(u), 2 * rmaj(u)) rotate ang(u) opacity clamp(s * 4) { fill #fadecb fill-opacity 0.8 stroke #c55a11 1.6 solid }
+        polyline name path points [P(min(i / 40, u)) for i in range(41)] { fill transparent stroke #1f6fd1 2.4 solid }
+        for k in range(11) {
+          circle name smp[k] center P(k / 10) radius 2.6 opacity clamp((s - k) * 6 + 1) { fill #1f6fd1 stroke #ffffff 0.8 solid }
+        }
+        circle name orig center O radius 5 { fill #0b2a5b stroke #ffffff 1.2 solid }
+        circle name head center P(u) radius 4.4 { fill #1f6fd1 stroke #ffffff 1.2 solid }
+        # 범례
+        line name lgP from (238, 334) to (262, 334) { stroke #1f6fd1 2.4 solid }
+        ellipse name lgE center (250, 352) size (22, 11) { fill #fadecb stroke #c55a11 1.4 solid }
+        # 오른쪽: 9×9 공분산을 3×3 블록으로
+        GX = 522
+        GY = 152
+        C = 56
+        oF = 0.30 * u ** 0.5
+        oV = 0.60 * u ** 1.5
+        oP = 0.95 * u ** 2.5
+        D = [oF, oV, oP]
+        for r in range(3) {
+          for c in range(3) {
+            rect name bg[3 * r + c] at (GX + C * c, GY + C * r) size (C, C) { fill #ffffff stroke #9a9a9a 1 solid }
+          }
+        }
+        rect name d0 at (GX + 1, GY + 1) size (C - 2, C - 2) opacity oF { fill #c55a11 stroke transparent 0 solid }
+        rect name d1 at (GX + C + 1, GY + C + 1) size (C - 2, C - 2) opacity oV { fill #c55a11 stroke transparent 0 solid }
+        rect name d2 at (GX + 2 * C + 1, GY + 2 * C + 1) size (C - 2, C - 2) opacity oP { fill #c55a11 stroke transparent 0 solid }
+        oFV = 0.5 * sqrt(oF * oV)
+        oFP = 0.5 * sqrt(oF * oP)
+        oVP = 0.5 * sqrt(oV * oP)
+        rect name o01 at (GX + C + 1, GY + 1) size (C - 2, C - 2) opacity oFV { fill #c55a11 stroke transparent 0 solid }
+        rect name o10 at (GX + 1, GY + C + 1) size (C - 2, C - 2) opacity oFV { fill #c55a11 stroke transparent 0 solid }
+        rect name o02 at (GX + 2 * C + 1, GY + 1) size (C - 2, C - 2) opacity oFP { fill #c55a11 stroke transparent 0 solid }
+        rect name o20 at (GX + 1, GY + 2 * C + 1) size (C - 2, C - 2) opacity oFP { fill #c55a11 stroke transparent 0 solid }
+        rect name o12 at (GX + 2 * C + 1, GY + C + 1) size (C - 2, C - 2) opacity oVP { fill #c55a11 stroke transparent 0 solid }
+        rect name o21 at (GX + C + 1, GY + 2 * C + 1) size (C - 2, C - 2) opacity oVP { fill #c55a11 stroke transparent 0 solid }
+        rect name frame9 at (GX, GY) size (3 * C, 3 * C) { fill transparent stroke #0c0c0c 1.4 solid }
+      }
+      text name tI at 28 26 size 84 18 { stroke transparent 0 solid fill transparent text-padding 0 content "키프레임 \\(i\\)" font "Pretendard" 12 #0b2a5b left valign middle math auto font-weight 500 }
+      text name tJ at 652 26 size 84 18 { stroke transparent 0 solid fill transparent text-padding 0 content "키프레임 \\(j\\)" font "Pretendard" 12 #0b2a5b right valign middle math auto font-weight 500 }
+      text name tImu at 250 22 size 260 18 { stroke transparent 0 solid fill transparent text-padding 0 content "IMU 측정값 \\(\\tilde{\\boldsymbol\\omega}_k,\\ \\tilde{\\mathbf a}_k\\) 10개" font "Pretendard" 12 #1f6fd1 center valign middle math auto }
+      text name tL at 28 98 size 300 22 { stroke transparent 0 solid fill transparent text-padding 0 content "Preintegrated 위치 (frame \\(i\\) 기준)" font "Pretendard" 13 #0c0c0c left valign middle math auto font-weight 500 }
+      text name tR at 444 98 size 290 22 { stroke transparent 0 solid fill transparent text-padding 0 content "Preintegrated 노이즈의 공분산" font "Pretendard" 13 #0c0c0c left valign middle font-weight 500 }
+      text name frI at 28 336 size 30 16 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\{i\\}\\)" font "Pretendard" 12 #0b2a5b left valign middle math auto }
+      text name lgPt at 270 325 size 140 18 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\Delta\\tilde{\\mathbf p}_{ik}\\)" font "Pretendard" 12 #1f6fd1 left valign middle math auto }
+      text name lgEt at 270 343 size 140 18 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\delta\\mathbf p_{ik}\\) (1σ 타원)" font "Pretendard" 12 #c55a11 left valign middle math auto }
+      text name c0 at 522 130 size 56 18 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\delta\\boldsymbol\\phi\\)" font "Pretendard" 12 #c55a11 center valign middle math auto }
+      text name c1 at 578 130 size 56 18 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\delta\\mathbf v\\)" font "Pretendard" 12 #c55a11 center valign middle math auto }
+      text name c2 at 634 130 size 56 18 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\delta\\mathbf p\\)" font "Pretendard" 12 #c55a11 center valign middle math auto }
+      text name r0 at 486 171 size 30 18 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\delta\\boldsymbol\\phi\\)" font "Pretendard" 12 #c55a11 right valign middle math auto }
+      text name r1 at 486 227 size 30 18 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\delta\\mathbf v\\)" font "Pretendard" 12 #c55a11 right valign middle math auto }
+      text name r2 at 486 283 size 30 18 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\delta\\mathbf p\\)" font "Pretendard" 12 #c55a11 right valign middle math auto }
+      text name sigIK at 444 332 size 170 22 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\boldsymbol\\Sigma_{ik}\\in\\mathbb R^{9\\times 9}\\)" font "Pretendard" 13 #c55a11 left valign middle math auto }
+      text name sigIJ at 444 332 size 170 22 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\boldsymbol\\Sigma_{ij}\\in\\mathbb R^{9\\times 9}\\)" font "Pretendard" 13 #c55a11 left valign middle math auto font-weight 500 }
+      text name cnt at 620 332 size 114 22 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(k = i\\) + {@n:0}" font "Pretendard" 13 #0c0c0c right valign middle math auto font-weight 500 }
+    }
+    animate {
+      @fps 30
+      @range 0f 310f
+      animate sigIJ.opacity 0 -> 0 from 0f to 1f ease out
+      animate sigIJ.opacity 0 -> 1 from 250f to 262f ease out
+      animate sigIK.opacity 1 -> 0 from 250f to 262f ease out
+    }
+  }
+}

@@ -1,0 +1,115 @@
+crim 0.1
+# 5절 Preintegrated increment in frame i 실험 (2026-12-19, .crim 원본, 슬라이더 2개). 2차원 평면 장난감 예제, y가 위쪽.
+# 색 이름표: preintegrated 측정값 Δp̃_ik 파랑 / 상태(p_i, p_j, v_i 항, world 궤적 p_k)와 IMU 상자 남색 / 중력 항 회색.
+# 왼쪽({i} 좌표계): Δt = 0.05 s 간격 10구간(Δt_ij = 0.5 s), 가속도계 값 (ã_k − b^a) = (ax_k, 11.31) m/s², ax = [14, 12, 9, 6, 3, 0, −3, −6, −9, −12].
+#   Δv_ik = Σ a_mΔt,  Δp_ik = Σ (Δv_imΔt + ½a_mΔt²)  (구간 안의 회전은 뺐다, ΔR_ik = I). 슬라이더와 무관하게 고정이다.
+# 오른쪽(world): p_i = (0, 0), g = (0, −9.81), v_i = (v, 0).  p_k = v_iΔt_ik + ½gΔt_ik² + R(θ_i)Δp_ik.
+#   화살표: v_iΔt_ij(남색) → ½gΔt_ij²(회색) → R_iΔp_ij(파랑)의 끝이 p_j다. 파란 꺾은선은 왼쪽 그림을 θ_i만큼 돌린 것이다.
+# 슬라이더: θ_i −60…60° (1° 간격, 처음 0°), v_i 0…3.0 m/s (0.05 간격, 처음 1.5). 축척은 두 카드 모두 100 px/m.
+deck "Preintegrated increment in frame i" {
+  interaction {
+    experience single
+    state number th 0 range -60 60 end
+    state number vi 1.5 range 0 3 end
+    control slider kth object hit1 label "키프레임 i의 회전각" state th range -60 60 step 1 end
+    control slider kv object hit2 label "키프레임 i의 속도" state vi range 0 3 step 0.05 end
+    control button reset object home label "초기화" end
+    bind kth value state th
+    bind kv value state vi
+    on m1 control kth change { set th event-value }
+    on m2 control kv change { set vi event-value }
+    on restore control reset click { set th 0 set vi 1.5 }
+  }
+  slide figure "Preintegrated increment in frame i" {
+    scene {
+      canvas #ffffff size 760 416
+      @calc {
+        precision 2
+        publish thd = slider(kth, 0)
+        publish vv = slider(kv, 1.5)
+        th = radians(thd)
+        dt = 0.05
+        g = (0, -9.81)
+        ax = [14, 12, 9, 6, 3, 0, -3, -6, -9, -12]
+        a = [(ax[k], 11.31) for k in range(10)]
+        dva = [dt * a[k] for k in range(10)]
+        cva = cumsum(dva)
+        dv = concat([(0, 0)], cva)
+        dpa = [dt * dv[k] + 0.5 * dt ** 2 * a[k] for k in range(10)]
+        cpa = cumsum(dpa)
+        dp = concat([(0, 0)], cpa)
+        s = 100
+        def D(q) = s * (q.x, -q.y)
+        rect name lcard at (14, 14) size (276, 286) { fill #ffffff stroke #dbdbdb 1.2 solid radius 2 }
+        rect name rcard at (302, 14) size (444, 286) { fill #ffffff stroke #dbdbdb 1.2 solid radius 2 }
+
+        # 왼쪽: {i} 좌표계에서 본 Δp_ik (고정)
+        OL = (100, 256)
+        LP = [OL + D(dp[k]) for k in range(11)]
+        rect name boxL center OL size (34, 20) { fill #eef1f6 stroke #0b2a5b 1.4 solid radius 3 }
+        polyline name polyL points LP { fill transparent stroke #1f6fd1 2.2 solid }
+        for k in range(9) {
+          circle name ldot[k] center LP[k + 1] radius 2.6 { fill #1f6fd1 stroke #ffffff 0.8 solid }
+        }
+        circle name lend center LP[10] radius 4.5 { fill #1f6fd1 stroke #ffffff 1 solid }
+
+        # 오른쪽: world
+        PI = (400, 116)
+        vw = (vv, 0)
+        A = PI + D(0.5 * vw)
+        G = A + D(0.125 * g)
+        RP = [G + D(rotate(dp[k], th)) for k in range(11)]
+        PJ = RP[10]
+        TR = [PI + D(dt * k * vw + 0.5 * (dt * k) ** 2 * g + rotate(dp[k], th)) for k in range(11)]
+        publish pjx = (PJ.x - PI.x) / s
+        publish pjy = (PI.y - PJ.y) / s
+        rect name boxR center PI size (34, 20) rotate -thd { fill #eef1f6 stroke #0b2a5b 1.4 solid radius 3 }
+        polyline name polyR points RP { fill transparent stroke #7fa8e3 1.4 solid }
+        for k in range(9) {
+          circle name rdot[k] center RP[k + 1] radius 2 { fill #7fa8e3 stroke transparent 0 solid }
+        }
+        polyline name traj points TR { fill transparent stroke #0b2a5b 1.6 solid stroke-dash 5 3 }
+        arrow name cv from PI to PI + (max(vv, 0.04) * 50, 0) opacity min(1, vv * 10) { stroke #0b2a5b 2 solid head arrow }
+        arrow name cg from A to G { stroke #7a7a7a 2 solid head arrow }
+        arrow name cp from G to edge(PJ, G, 5) { stroke #1f6fd1 2.2 solid head arrow }
+        circle name dpi center PI radius 4.5 { fill #0b2a5b stroke #ffffff 1 solid }
+        circle name dpj center PJ radius 4.5 { fill #0b2a5b stroke #ffffff 1 solid }
+        text name tpj center PJ + (0, -16) size (26, 18) { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf p_j\\)" font "Pretendard" 13 #0b2a5b center valign middle math auto }
+
+        # 범례 표식
+        arrow name lg0 from (316, 62) to (338, 62) { stroke #0b2a5b 2 solid head arrow }
+        arrow name lg1 from (408, 62) to (430, 62) { stroke #7a7a7a 2 solid head arrow }
+        arrow name lg2 from (510, 62) to (532, 62) { stroke #1f6fd1 2.2 solid head arrow }
+        line name lg3 from (616, 62) to (638, 62) { stroke #0b2a5b 1.6 solid stroke-dash 5 3 }
+
+        # 슬라이더
+        line name rail1 from (190, 338) to (500, 338) { stroke #c2c2c2 4 solid stroke-cap round }
+        line name rail2 from (190, 378) to (500, 378) { stroke #c2c2c2 4 solid stroke-cap round }
+        circle name knob1 center (190 + 310 * (thd + 60) / 120, 338) radius 8 { fill #0b2a5b stroke #ffffff 1.5 solid }
+        circle name knob2 center (190 + 310 * vv / 3, 378) radius 8 { fill #0b2a5b stroke #ffffff 1.5 solid }
+      }
+      rect name hit1 at 190 324 size 310 28 { fill transparent stroke transparent 0 solid }
+      rect name hit2 at 190 364 size 310 28 { fill transparent stroke transparent 0 solid }
+      rect name home at 668 345 size 76 26 { radius 5 fill #ffffff stroke #9a9a9a 1.2 solid }
+      text name homeLabel at 668 345 size 76 26 { stroke transparent 0 solid fill transparent text-padding 0 content "초기화" font "Pretendard" 12 #0c0c0c center valign middle }
+      text name lt at 26 22 size 256 22 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\{i\\}\\) 좌표계 : \\(\\Delta\\tilde{\\mathbf p}_{ik}\\) (고정)" font "Pretendard" 13 #0c0c0c left valign middle math auto font-weight 500 }
+      text name lt2 at 26 46 size 256 18 { stroke transparent 0 solid fill transparent text-padding 0 content "IMU 측정값만으로 한 번 계산" font "Pretendard" 12 #1f6fd1 left valign middle }
+      text name rt at 314 22 size 424 22 { stroke transparent 0 solid fill transparent text-padding 0 content "world : \\(\\mathbf p_k=\\mathbf p_i+\\mathbf v_i\\Delta t_{ik}+\\tfrac12\\mathbf g\\Delta t_{ik}^2+\\mathbf R_i\\Delta\\tilde{\\mathbf p}_{ik}\\)" font "Pretendard" 13 #0c0c0c left valign middle math auto font-weight 500 }
+      text name tl0 at 344 52 size 58 20 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf v_i\\Delta t_{ij}\\)" font "Pretendard" 12 #0b2a5b left valign middle math auto }
+      text name tl1 at 436 52 size 66 20 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\tfrac12\\mathbf g\\Delta t_{ij}^2\\)" font "Pretendard" 12 #7a7a7a left valign middle math auto }
+      text name tl2 at 538 52 size 70 20 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf R_i\\Delta\\tilde{\\mathbf p}_{ij}\\)" font "Pretendard" 12 #1f6fd1 left valign middle math auto }
+      text name tl3 at 644 52 size 90 20 { stroke transparent 0 solid fill transparent text-padding 0 content "궤적 \\(\\mathbf p_k\\)" font "Pretendard" 12 #0b2a5b left valign middle math auto }
+      text name tpiL at 48 264 size 30 18 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\{i\\}\\)" font "Pretendard" 13 #0b2a5b right valign middle math auto }
+      text name tendL at 190 100 size 60 20 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\Delta\\tilde{\\mathbf p}_{ij}\\)" font "Pretendard" 13 #1f6fd1 left valign middle math auto }
+      text name tpiR at 350 107 size 26 18 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf p_i\\)" font "Pretendard" 13 #0b2a5b center valign middle math auto }
+      text name s1 at 26 328 size 150 20 { stroke transparent 0 solid fill transparent text-padding 0 content "회전각 \\(\\theta_i\\) = {@thd:0}°" font "Pretendard" 13 #0c0c0c left valign middle math auto }
+      text name s2 at 26 368 size 156 20 { stroke transparent 0 solid fill transparent text-padding 0 content "속도 \\(\\mathbf v_i\\) = ({@vv:2}, 0) m/s" font "Pretendard" 13 #0c0c0c left valign middle math auto }
+      text name out at 516 328 size 144 20 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf p_i\\) = (0, 0) m" font "Pretendard" 12 #3b3838 left valign middle math auto }
+      text name out2 at 516 368 size 150 20 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf p_j\\) = ({@pjx:2}, {@pjy:2}) m" font "Pretendard" 13 #0b2a5b left valign middle math auto }
+    }
+    animate {
+      @fps 30
+      @range 0f 30f
+    }
+  }
+}

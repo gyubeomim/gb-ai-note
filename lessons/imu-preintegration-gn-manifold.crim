@@ -1,0 +1,95 @@
+crim 0.1
+# 2.3절 Gauss-Newton method on manifold (2026-12-19, .crim 원본, 애니메이션 336프레임 @30fps = 11.2초).
+# Lift → solve → retract 세 단계를 세 번 반복한다. 색 이름표: tangent space 초록, 최적 증분 δx* 노랑, 상태 x 남색, residual 빨강.
+# 예제(실제 계산): 매니폴드 M은 반지름 1인 원, 비용은 f(x) = 1/2 |x - t|², t는 원 안쪽 0.9 지점(각도 60°)의 점이다.
+#   x에서 접선 방향 d로 lift 하면 x + δx d, Gauss-Newton 해는 δx* = d·(t - x) = 0.9 sin(θ - 60°),
+#   retraction은 호 길이만큼 원을 따라 가는 R_x(δx) (각도 θ - δx).
+#   θ: 130° → 81.5° → 62.6° → 60.3° (최소점 x*는 60°),  f: 0.597 → 0.068 → 0.006 → 0.005.
+# 화면에서는 반지름 200 px, 중심 (300, 348). 반복 n의 시작 프레임 a = 14 + 88n:
+#   lift a~a+14, solve a+18~a+40, retract a+46~a+70, 정리 a+70~a+82. 278프레임부터 마지막 정지 화면.
+deck "gn-manifold" {
+  slide figure "Lift, solve, retract" {
+    scene {
+      canvas #ffffff size 760 330
+      @calc {
+        precision 2
+        C = (300, 348)
+        r = 200
+        K = 0.9
+        TS = radians(60)
+        def ramp(a, b) = 0.5 - 0.5 * cos(pi * min(max((frame - a) / (b - a), 0), 1))
+        def A(th) = C + r * (cos(th), 0 - sin(th))
+        def D(th) = (sin(th), cos(th))
+        p0 = radians(70)
+        p1 = p0 - K * sin(p0)
+        p2 = p1 - K * sin(p1)
+        p3 = p2 - K * sin(p2)
+        ps = [p0, p1, p2, p3]
+        m0 = ramp(60, 84)
+        m1 = ramp(148, 172)
+        m2 = ramp(236, 260)
+        ph = p0 + (p1 - p0) * m0 + (p2 - p1) * m1 + (p3 - p2) * m2
+        X = A(TS + ph)
+        T = C + K * r * (cos(TS), 0 - sin(TS))
+        publish it = 1 + min(1, floor(frame / 102)) + min(1, floor(frame / 190))
+        publish f = 0.5 * (1 + K * K - 2 * K * cos(ph))
+        rect name cardL at (14, 14) size (492, 302) { fill #ffffff stroke #dbdbdb 1.2 solid radius 2 }
+        rect name cardR at (518, 14) size (228, 302) { fill #ffffff stroke #dbdbdb 1.2 solid radius 2 }
+        polyline name arc points [A(radians(158 - 132 * i / 66)) for i in range(67)] { fill transparent stroke #0b2a5b 1.8 solid }
+        # 최소점 x*와 목표점 t
+        circle name xstar center A(TS) radius 7 { fill #ffffff stroke #7a7a7a 1.4 solid }
+        line name res from X to T { stroke #c00000 1.2 solid stroke-dash 3 3 }
+        circle name tdot center T radius 3.4 { fill #c00000 stroke #ffffff 1 solid }
+        for n in range(3) {
+          a = 14 + 88 * n
+          th = TS + ps[n]
+          th1 = TS + ps[n + 1]
+          len = K * r * sin(ps[n])
+          q = ramp(a + 18, a + 40)
+          m = ramp(a + 46, a + 70)
+          out = 1 - ramp(a + 70, a + 82)
+          tip = A(th) + len * D(th)
+          line name tan[n] from A(th) - 24 * D(th) to A(th) + (len + 14) * D(th) opacity ramp(a, a + 14) * out { stroke #2e9a4a 1.6 solid }
+          line name ret[n] from tip to lerp(tip, A(th1), m) opacity min(1, 30 * m) * out { stroke #0b2a5b 1.3 solid stroke-dash 4 3 }
+          arrow name dx[n] from A(th) to A(th) + max(q, 0.02) * len * D(th) opacity min(1, 30 * q) * out { stroke #bf9000 2.6 solid head arrow }
+        }
+        for n in range(3) {
+          circle name gh[n] center A(TS + ps[n]) radius 4 opacity ramp(88 * n - 8, 88 * n - 2) { fill #ffffff stroke #0b2a5b 1.2 solid }
+        }
+        circle name cur center X radius 6 { fill #0b2a5b stroke #ffffff 1.4 solid }
+        # 오른쪽: 단계 표시
+        l0 = ramp(14, 18) - ramp(30, 34) + ramp(102, 106) - ramp(118, 122) + ramp(190, 194) - ramp(206, 210)
+        l1 = ramp(30, 34) - ramp(58, 62) + ramp(118, 122) - ramp(146, 150) + ramp(206, 210) - ramp(234, 238)
+        l2 = ramp(58, 62) - ramp(86, 92) + ramp(146, 150) - ramp(174, 180) + ramp(234, 238) - ramp(262, 268)
+        rect name chip0 at (532, 62) size (200, 40) { fill #ffffff stroke #dbdbdb 1.2 solid radius 3 }
+        rect name chip1 at (532, 110) size (200, 40) { fill #ffffff stroke #dbdbdb 1.2 solid radius 3 }
+        rect name chip2 at (532, 158) size (200, 40) { fill #ffffff stroke #dbdbdb 1.2 solid radius 3 }
+        polygon name lit0 points [(532, 62), (732, 62), (732, 102), (532, 102)] opacity l0 { fill #d4e0cc stroke #2e9a4a 1.4 solid }
+        polygon name lit1 points [(532, 110), (732, 110), (732, 150), (532, 150)] opacity l1 { fill #fff2a8 stroke #bf9000 1.4 solid }
+        polygon name lit2 points [(532, 158), (732, 158), (732, 198), (532, 198)] opacity l2 { fill #dae3f3 stroke #0b2a5b 1.4 solid }
+      }
+      text name mLab at 462 275 size 30 20 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathcal M\\)" font "Pretendard" 15 #0b2a5b center valign middle math auto }
+      text name x0Lab at 136 171 size 26 20 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(x_0\\)" font "Pretendard" 14 #0b2a5b center valign middle math auto }
+      text name xsLab at 414 173 size 26 20 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(x^\\star\\)" font "Pretendard" 14 #3b3838 left valign middle math auto }
+      text name tLab at 372 197 size 16 18 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf t\\)" font "Pretendard" 13 #c00000 center valign middle math auto }
+      text name tanLab at 326 63 size 170 20 { stroke transparent 0 solid fill transparent text-padding 0 content "tangent space, \\(\\delta x\\in\\mathbb R^n\\)" font "Pretendard" 13 #2e9a4a left valign middle math auto font-weight 500 }
+      text name dxLab at 186 125 size 40 22 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\bbox[#fff2a8,2px]{\\delta x^\\star}\\)" font "Pretendard" 14 #0c0c0c center valign middle math auto }
+      text name itLab at 532 28 size 200 22 { stroke transparent 0 solid fill transparent text-padding 0 content "iteration {@it:0}" font "Pretendard" 14 #0c0c0c left valign middle font-weight 600 }
+      text name c0 at 544 62 size 180 40 { stroke transparent 0 solid fill transparent text-padding 0 content "① lift  \\(f(\\mathcal R_x(\\delta x))\\)" font "Pretendard" 13 #0c0c0c left valign middle math auto font-weight 500 }
+      text name c1 at 544 110 size 180 40 { stroke transparent 0 solid fill transparent text-padding 0 content "② solve  \\(\\delta x^\\star\\)" font "Pretendard" 13 #0c0c0c left valign middle math auto font-weight 500 }
+      text name c2 at 544 158 size 180 40 { stroke transparent 0 solid fill transparent text-padding 0 content "③ retract  \\(x\\leftarrow\\mathcal R_x(\\delta x^\\star)\\)" font "Pretendard" 13 #0c0c0c left valign middle math auto font-weight 500 }
+      text name fLab at 532 214 size 200 22 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(f(x)=\\) {@f:3}" font "Pretendard" 14 #c00000 left valign middle math auto }
+      text name fDef at 532 240 size 204 22 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(f(x)=\\tfrac12\\lVert x-\\mathbf t\\rVert^2,\\ x\\in\\mathcal M\\)" font "Pretendard" 12 #3b3838 left valign middle math auto }
+      text name done at 532 274 size 200 22 { stroke transparent 0 solid fill transparent text-padding 0 content "수렴: \\(x\\approx x^\\star\\)" font "Pretendard" 13 #2e9a4a left valign middle math auto font-weight 600 }
+    }
+    animate {
+      @fps 30
+      @range 0f 336f
+      animate tanLab.opacity 0 -> 1 from 14f to 28f ease out
+      animate dxLab.opacity 0 -> 1 from 34f to 48f ease out
+      animate done.opacity 0 -> 1 from 280f to 292f ease out
+      animate tanLab.opacity 1 -> 0 from 84f to 96f ease in
+      animate dxLab.opacity 1 -> 0 from 84f to 96f ease in
+    }
+  }
+}

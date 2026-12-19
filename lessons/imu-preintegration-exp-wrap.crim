@@ -1,0 +1,84 @@
+crim 0.1
+# 2.1.1절 Exp는 전사(surjective)지만 단사가 아니다 (2026-12-19, .crim 원본, 슬라이더). SO(2)로 줄여서 본다.
+# 색 이름표: 감긴 각도 φ 남색, Log가 돌려주는 값과 구간 (-π, π) 초록.
+# 계산: k = round(φ / 2π), Log(Exp(φ)) = φ - 2πk. 초기값 φ = 2.00 → Log = 2.00, k = 0. 예: φ = 5.00 → Log = -1.28, k = 1.
+# 수직선에는 같은 회전을 내는 점 Log(Exp(φ)) + 2πm (m = -1, 0, 1)을 모두 표시한다(구간 [-3π, 3π] 안에 항상 세 개).
+deck "Exp wraps around" {
+  interaction {
+    experience single
+    state number ang 2 range -9.42 9.42 end
+    control slider kphi object hit label "회전 각도 φ" state ang range -9.42 9.42 step 0.01 end
+    control button reset object home label "초기화" end
+    bind kphi value state ang
+    on m1 control kphi change { set ang event-value }
+    on restore control reset click { set ang 2 }
+  }
+  slide figure "Exp is surjective" {
+    scene {
+      canvas #ffffff size 760 392
+      @calc {
+        precision 3
+        publish phi = slider(kphi, 2)
+        publish k = round(phi / tau)
+        publish w = phi - tau * k
+        def X(a) = 380 + 320 * a / (3 * pi)
+        rect name cardT at (14, 14) size (732, 136) { fill #ffffff stroke #dbdbdb 1.2 solid radius 2 }
+        rect name cardL at (14, 162) size (356, 172) { fill #ffffff stroke #dbdbdb 1.2 solid radius 2 }
+        rect name cardR at (382, 162) size (364, 172) { fill #ffffff stroke #dbdbdb 1.2 solid radius 2 }
+        # 수직선
+        rect name band at (X(0 - pi), 86) size (X(pi) - X(0 - pi), 28) { fill #d4e0cc stroke transparent 0 solid }
+        line name axis from (48, 100) to (712, 100) { stroke #7a7a7a 1.3 solid }
+        for j in range(7) {
+          line name tick[j] from (X((j - 3) * pi), 94) to (X((j - 3) * pi), 106) { stroke #7a7a7a 1.3 solid }
+        }
+        for s in range(2) {
+          a0 = w + tau * (s - 1)
+          polyline name hop[s] points [(X(a0 + tau * i / 20), 91 - 88 * (i / 20) * (1 - i / 20)) for i in range(21)] { fill transparent stroke #9a9a9a 1.1 solid stroke-dash 3 3 }
+        }
+        circle name eqL center (X(w - tau), 100) radius 6 { fill #ffffff stroke #7a7a7a 1.5 solid }
+        circle name eqR center (X(w + tau), 100) radius 6 { fill #ffffff stroke #7a7a7a 1.5 solid }
+        circle name eqW center (X(w), 100) radius 7.5 { fill #ffffff stroke #2e9a4a 2.2 solid }
+        circle name cur center (X(phi), 100) radius 4.6 { fill #0b2a5b stroke #ffffff 1 solid }
+        # 원: 실제 회전
+        Cc = (112, 262)
+        line name ref from Cc to Cc + (64, 0) { stroke #c2c2c2 1.2 solid stroke-dash 3 3 }
+        circle name unit center Cc radius 50 { fill transparent stroke #d0d0d0 1.3 solid }
+        polyline name spiral points [Cc + (16 + 30 * abs(phi) * i / 60 / (3 * pi)) * (cos(phi * i / 60), 0 - sin(phi * i / 60)) for i in range(61)] { fill transparent stroke #0b2a5b 1.4 solid }
+        polyline name warc points [Cc + 57 * (cos(w * i / 30), 0 - sin(w * i / 30)) for i in range(31)] { fill transparent stroke #2e9a4a 2.6 solid }
+        arrow name bx from Cc to Cc + 50 * (cos(phi), 0 - sin(phi)) { stroke #0b2a5b 2.2 solid head arrow }
+        arrow name by from Cc to Cc + 34 * (0 - sin(phi), 0 - cos(phi)) { stroke #0b2a5b 1.3 solid head arrow }
+        circle name cdot center Cc radius 3 { fill #0c0c0c stroke transparent 0 solid }
+        line name lg0 from (206, 240) to (230, 240) { stroke #0b2a5b 1.4 solid }
+        line name lg1 from (206, 268) to (230, 268) { stroke #2e9a4a 2.6 solid }
+        # 슬라이더
+        line name rail from (220, 362) to (640, 362) { stroke #c2c2c2 4 solid stroke-cap round }
+        circle name knob center (220 + 420 * (phi + 9.42) / 18.84, 362) radius 8 { fill #0b2a5b stroke #ffffff 1.5 solid }
+      }
+      rect name hit at 220 348 size 420 28 { fill transparent stroke transparent 0 solid }
+      rect name home at 668 349 size 76 26 { radius 5 fill #ffffff stroke #9a9a9a 1.2 solid }
+      text name homeLabel at 668 349 size 76 26 { stroke transparent 0 solid fill transparent text-padding 0 content "초기화" font "Pretendard" 12 #0c0c0c center valign middle }
+      text name tT at 28 24 size 200 20 { stroke transparent 0 solid fill transparent text-padding 0 content "tangent space: \\(\\phi\\in\\mathbb R\\)" font "Pretendard" 13 #3b3838 left valign middle math auto font-weight 500 }
+      text name tBand at 250 26 size 260 20 { stroke transparent 0 solid fill transparent text-padding 0 content "Log가 돌려주는 구간 \\(\\lVert\\phi\\rVert<\\pi\\)" font "Pretendard" 13 #2e9a4a center valign middle math auto font-weight 500 }
+      text name n0 at 40 118 size 40 18 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(-3\\pi\\)" font "Pretendard" 12 #3b3838 center valign middle math auto }
+      text name n1 at 146.7 118 size 40 18 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(-2\\pi\\)" font "Pretendard" 12 #3b3838 center valign middle math auto }
+      text name n2 at 253.3 118 size 40 18 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(-\\pi\\)" font "Pretendard" 12 #3b3838 center valign middle math auto }
+      text name n3 at 360 118 size 40 18 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(0\\)" font "Pretendard" 12 #3b3838 center valign middle math auto }
+      text name n4 at 466.7 118 size 40 18 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\pi\\)" font "Pretendard" 12 #3b3838 center valign middle math auto }
+      text name n5 at 573.3 118 size 40 18 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(2\\pi\\)" font "Pretendard" 12 #3b3838 center valign middle math auto }
+      text name n6 at 680 118 size 40 18 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(3\\pi\\)" font "Pretendard" 12 #3b3838 center valign middle math auto }
+      text name tL at 28 170 size 200 20 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathrm{Exp}(\\phi)\\): 실제 회전" font "Pretendard" 13 #3b3838 left valign middle math auto font-weight 500 }
+      text name lgt0 at 238 230 size 124 20 { stroke transparent 0 solid fill transparent text-padding 0 content "감긴 각도 \\(\\phi\\)" font "Pretendard" 12 #0b2a5b left valign middle math auto }
+      text name lgt1 at 238 258 size 124 20 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathrm{Log}(\\mathrm{Exp}(\\phi))\\)" font "Pretendard" 12 #2e9a4a left valign middle math auto }
+      text name r0 at 400 178 size 330 24 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\phi=\\) {@phi:2} rad" font "Pretendard" 14 #0b2a5b left valign middle math auto }
+      text name r1 at 400 210 size 330 24 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathrm{Log}(\\mathrm{Exp}(\\phi))=\\) {@w:2} rad" font "Pretendard" 14 #2e9a4a left valign middle math auto }
+      text name r2 at 400 242 size 330 24 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(k=\\) {@k:0}  (\\(2\\pi\\)를 감은 횟수)" font "Pretendard" 14 #0c0c0c left valign middle math auto }
+      text name r3 at 400 278 size 330 20 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\phi=\\mathrm{Log}(\\mathrm{Exp}(\\phi))+2\\pi k\\)" font "Pretendard" 13 #3b3838 left valign middle math auto }
+      text name r4 at 400 302 size 330 20 { stroke transparent 0 solid fill transparent text-padding 0 content "수직선의 세 점은 모두 같은 회전을 만든다" font "Pretendard" 12 #3b3838 left valign middle }
+      text name sl at 28 351 size 184 22 { stroke transparent 0 solid fill transparent text-padding 0 content "회전 각도 \\(\\phi\\) = {@phi:2} rad" font "Pretendard" 13 #0c0c0c left valign middle math auto }
+    }
+    animate {
+      @fps 30
+      @range 0f 30f
+    }
+  }
+}

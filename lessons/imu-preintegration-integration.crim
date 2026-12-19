@@ -1,0 +1,111 @@
+crim 0.1
+# 4절 Kinematic integration of IMU samples (2026-12-19, .crim 원본, 애니메이션 0–345f, 30 fps, 11.5초).
+# 색 이름표: 상태(위치 점, IMU 좌표축, v_kΔt) 남색 / 중력 항 회색 / IMU 측정값으로 만든 항 파랑 / 지금 계산 중인 식 노랑.
+# 2차원 평면 장난감 예제(y가 위). 샘플 6개, Δt = 0.2 s, g = (0, −9.81), θ_i = −10°, v_i = (0.5, 1.0).
+# 자이로 (ω̃_k − b^g) = [−0.6, −0.4, 0.8, 1.4, 1.2, 0.4] rad/s, 가속도계 (ã_k − b^a) = ab 목록(IMU 좌표계, m/s²).
+# @calc가 매 샘플마다 아래 식을 그대로 계산한다(노이즈 항은 뺐다). 축척 280 px/m.
+#   θ_{k+1} = θ_k + ω_kΔt,  v_{k+1} = v_k + gΔt + R_k a_kΔt,  p_{k+1} = p_k + v_kΔt + ½gΔt² + ½R_k a_kΔt²
+# 한 샘플(46f): ① 0–12f 파란 축이 θ_k → θ_{k+1}로 회전, ② 12–22f 속도 식, ③ 22–38f 화살표 세 개가 차례로 자람, 38f에 새 점.
+deck "integration" {
+  slide figure "Integrating IMU samples one at a time" {
+    scene {
+      canvas #ffffff size 760 360
+      @calc {
+        precision 2
+        dt = 0.2
+        g = (0, -9.81)
+        th0 = radians(-10)
+        v0 = (0.5, 1.0)
+        om = [-0.6, -0.4, 0.8, 1.4, 1.2, 0.4]
+        ab = [(1.3, 7.1), (0.6, 6.8), (-1.9, 7.6), (-4.4, 10.6), (-1.6, 13.4), (1.9, 12.8)]
+        dth = [om[i] * dt for i in range(6)]
+        cth = cumsum(dth)
+        thr = [th0 + cth[i] for i in range(6)]
+        th = concat([th0], thr)
+        Ra = [rotate(ab[i], th[i]) for i in range(6)]
+        dvs = [dt * g + dt * Ra[i] for i in range(6)]
+        cv = cumsum(dvs)
+        vr = [v0 + cv[i] for i in range(6)]
+        v = concat([v0], vr)
+        a1 = [dt * v[i] for i in range(6)]
+        a2 = 0.5 * dt ** 2 * g
+        a3 = [0.5 * dt ** 2 * Ra[i] for i in range(6)]
+        dps = [a1[i] + a2 + a3[i] for i in range(6)]
+        cp = cumsum(dps)
+        O = (48, 150)
+        s = 280
+        def S(q) = O + s * (q.x, -q.y)
+        def D(q) = s * (q.x, -q.y)
+        pr = [S(cp[i]) for i in range(6)]
+        P = concat([O], pr)
+        def cl(x) = min(max(x, 0), 1)
+        def pulse(x, a, b) = cl((x - a + 1) / 2) * cl((b - x) / 2)
+        T0 = 15
+        SP = 46
+        um = (frame - T0) % SP
+        act = cl(frame - T0 + 1) * cl(T0 + 6 * SP - frame)
+        publish n = min(6, max(0, floor((frame - T0 - 38) / SP) + 1))
+
+        rect name lcard at (14, 14) size (448, 332) { fill #ffffff stroke #dbdbdb 1.2 solid radius 2 }
+        rect name rcard at (474, 14) size (272, 332) { fill #ffffff stroke #dbdbdb 1.2 solid radius 2 }
+        # 오른쪽: 식 세 줄
+        for r in range(3) {
+          rect name row[r] at (486, 58 + 76 * r) size (248, 66) { fill #ffffff stroke #dbdbdb 1.1 solid radius 4 }
+        }
+        rect name hl0 at (486, 58) size (248, 66) opacity act * pulse(um, 0, 12) { fill #fff2a8 stroke #a07800 1.2 solid radius 4 }
+        rect name hl1 at (486, 134) size (248, 66) opacity act * pulse(um, 12, 22) { fill #fff2a8 stroke #a07800 1.2 solid radius 4 }
+        rect name hl2 at (486, 210) size (248, 66) opacity act * pulse(um, 22, 40) { fill #fff2a8 stroke #a07800 1.2 solid radius 4 }
+
+        # 왼쪽: 궤적
+        line name fx0 from O to O + 18 * (cos(th0), -sin(th0)) { stroke #0b2a5b 1.3 solid }
+        line name fy0 from O to O + 13 * (-sin(th0), -cos(th0)) { stroke #0b2a5b 1.3 solid }
+        for k in range(6) {
+          u = frame - T0 - SP * k
+          A = P[k] + D(a1[k])
+          B = A + D(a2)
+          qn = cl((u - 22) / 6)
+          qg = cl((u - 28) / 5)
+          qb = cl((u - 33) / 5)
+          out = 1 - cl((u - 40) / 6)
+          ar = cl((u - 38) / 4)
+          tg = th[k] + (th[k + 1] - th[k]) * cl((u - 2) / 9)
+          go = cl(u / 3) * (1 - ar)
+          line name seg[k] from P[k] to P[k + 1] opacity ar { stroke #8a97ad 1.3 solid }
+          line name fx[k] from P[k + 1] to P[k + 1] + 18 * (cos(th[k + 1]), -sin(th[k + 1])) opacity ar { stroke #0b2a5b 1.3 solid }
+          line name fy[k] from P[k + 1] to P[k + 1] + 13 * (-sin(th[k + 1]), -cos(th[k + 1])) opacity ar { stroke #0b2a5b 1.3 solid }
+          line name gx[k] from P[k] to P[k] + 24 * (cos(tg), -sin(tg)) opacity go { stroke #1f6fd1 2 solid }
+          line name gy[k] from P[k] to P[k] + 17 * (-sin(tg), -cos(tg)) opacity go { stroke #1f6fd1 2 solid }
+          arrow name an[k] from P[k] to lerp(P[k], A, max(qn, 0.02)) opacity cl(qn * 6) * out { stroke #0b2a5b 2 solid head arrow }
+          arrow name ag[k] from A to lerp(A, B, max(qg, 0.02)) opacity cl(qg * 6) * out { stroke #7a7a7a 2 solid head arrow }
+          arrow name ac[k] from B to lerp(B, P[k + 1], max(qb, 0.02)) opacity cl(qb * 6) * out { stroke #1f6fd1 2.2 solid head arrow }
+          circle name dot[k] center P[k + 1] radius 4 opacity ar { fill #0b2a5b stroke #ffffff 1 solid }
+        }
+        circle name dot0 center O radius 4 { fill #0b2a5b stroke #ffffff 1 solid }
+        # 범례
+        line name lsep from (26, 296) to (450, 296) { stroke #e4e4e4 1 solid }
+        arrow name lg0 from (30, 320) to (54, 320) { stroke #0b2a5b 2 solid head arrow }
+        arrow name lg1 from (126, 320) to (150, 320) { stroke #7a7a7a 2 solid head arrow }
+        arrow name lg2 from (234, 320) to (258, 320) { stroke #1f6fd1 2.2 solid head arrow }
+        text name ki at O + (-26, 12) size (52, 18) { stroke transparent 0 solid fill transparent text-padding 0 content "\\(k=i\\)" font "Pretendard" 12 #0b2a5b center valign middle math auto }
+        text name kj at P[6] + (-30, -40) size (52, 18) { stroke transparent 0 solid fill transparent text-padding 0 content "\\(k=j\\)" font "Pretendard" 12 #0b2a5b center valign middle math auto }
+      }
+      text name lt at 26 22 size 420 22 { stroke transparent 0 solid fill transparent text-padding 0 content "IMU 샘플 6개 적분 (\\(\\Delta t\\) 고정)" font "Pretendard" 13 #0c0c0c left valign middle math auto font-weight 500 }
+      text name cnt at 486 22 size 248 24 { stroke transparent 0 solid fill transparent text-padding 0 content "적분한 샘플  {@n:0} / 6" font "Pretendard" 13 #0c0c0c left valign middle font-weight 500 }
+      text name r0a at 496 64 size 230 24 { stroke transparent 0 solid fill transparent text-padding 0 content "①  \\(\\mathbf R_{k+1}=\\mathbf R_k\\)" font "Pretendard" 13 #0c0c0c left valign middle math auto }
+      text name r0b at 496 92 size 230 24 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\cdot\\;{\\color{#1f6fd1}\\mathrm{Exp}((\\tilde{\\boldsymbol\\omega}_k-\\mathbf b^g)\\Delta t)}\\)" font "Pretendard" 12 #0c0c0c right valign middle math auto }
+      text name r1a at 496 140 size 230 24 { stroke transparent 0 solid fill transparent text-padding 0 content "②  \\(\\mathbf v_{k+1}=\\mathbf v_k\\)" font "Pretendard" 13 #0c0c0c left valign middle math auto }
+      text name r1b at 496 168 size 230 24 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(+\\;{\\color{#7a7a7a}\\mathbf g\\Delta t}+{\\color{#1f6fd1}\\mathbf R_k(\\tilde{\\mathbf a}_k-\\mathbf b^a)\\Delta t}\\)" font "Pretendard" 12 #0c0c0c right valign middle math auto }
+      text name r2a at 496 216 size 230 24 { stroke transparent 0 solid fill transparent text-padding 0 content "③  \\(\\mathbf p_{k+1}=\\mathbf p_k\\)" font "Pretendard" 13 #0c0c0c left valign middle math auto }
+      text name r2b at 486 244 size 240 24 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(+\\;{\\color{#0b2a5b}\\mathbf v_k\\Delta t}+{\\color{#7a7a7a}\\tfrac12\\mathbf g\\Delta t^2}+{\\color{#1f6fd1}\\tfrac12\\mathbf R_k(\\tilde{\\mathbf a}_k-\\mathbf b^a)\\Delta t^2}\\)" font "Pretendard" 12 #0c0c0c right valign middle math auto }
+      text name note at 486 296 size 248 38 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf R_i,\\mathbf v_i,\\mathbf p_i\\)에서 출발해 \\(j=i+6\\)까지" font "Pretendard" 12 #3b3838 left valign middle math auto }
+      text name lg0t at 60 310 size 60 20 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf v_k\\Delta t\\)" font "Pretendard" 12 #0b2a5b left valign middle math auto }
+      text name lg1t at 156 310 size 70 20 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\tfrac12\\mathbf g\\Delta t^2\\)" font "Pretendard" 12 #7a7a7a left valign middle math auto }
+      text name lg2t at 264 310 size 180 20 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\tfrac12\\mathbf R_k(\\tilde{\\mathbf a}_k-\\mathbf b^a)\\Delta t^2\\)" font "Pretendard" 12 #1f6fd1 left valign middle math auto }
+    }
+    animate {
+      @fps 30
+      @range 0f 345f
+      animate kj.opacity 0 -> 1 from 291f to 303f ease out
+    }
+  }
+}

@@ -1,0 +1,87 @@
+crim 0.1
+# 5절 Why preintegration (2026-12-19, .crim 원본, 애니메이션 0–345f, 30 fps, 11.5초).
+# 색 이름표: 상태 x_i, x_j와 world에서 적분한 궤적 남색 / preintegrated 측정값 파랑 / 다시 계산 빨강 / 아직 옛 R_i로 계산된 구간은 흐리게.
+# 장난감 예제: IMU 구간 8개. {i} 좌표계에서 본 증분 d_k는 길이 36 px, 방향 [−18, −28, −32, −24, −10, 4, 12, 8]°로 고정이다.
+#   왼쪽(직접 적분): p_{k+1} = p_k + R(θ_k) d_k 에서 θ_k는 그 구간을 마지막으로 적분할 때 쓴 R_i다. R_i가 바뀌면 8개를 순서대로 다시 계산한다.
+#   오른쪽(preintegration): Δp_ik = Σ d_k를 한 번만 계산하고 p_k = p_i + R(θ_i) Δp_ik 로 통째로 돌린다.
+# 중력, 초기 속도 항은 두 쪽에 똑같이 들어가므로 뺐다. R_i 갱신: 100–118f에 −15°, 200–218f에 +21°(처음 기준 +6°).
+# 적분 횟수: 처음 적분 8회(24–80f), 다시 적분 8회씩(122–178f, 222–278f). 왼쪽 8 → 16 → 24, 오른쪽 8 고정.
+deck "why-preint" {
+  slide figure "Direct integration versus preintegration" {
+    scene {
+      canvas #ffffff size 760 340
+      @calc {
+        precision 2
+        def cl(x) = min(max(x, 0), 1)
+        def sm(x) = cl(x) * cl(x) * (3 - 2 * cl(x))
+        def cnt(s) = min(8, max(0, floor((frame - s) / 8) + 1))
+        th1 = radians(-15)
+        th2 = radians(6)
+        ang = [-18, -28, -32, -24, -10, 4, 12, 8]
+        d = [polar(36, radians(ang[k])) for k in range(8)]
+        thI = th1 * sm((frame - 100) / 18) + (th2 - th1) * sm((frame - 200) / 18)
+        def ap(k) = cl((frame - 20 - 8 * k) / 5)
+        def r1(k) = sm((frame - 122 - 8 * k) / 4)
+        def r2(k) = sm((frame - 222 - 8 * k) / 4)
+        def fl(s, k) = cl((frame - s - 8 * k + 1) / 2) * (1 - cl((frame - s - 8 * k - 5) / 7))
+        XL = (58, 222)
+        XR = (430, 222)
+        eL = [ap(k) * rotate(d[k], th1 * r1(k) + (th2 - th1) * r2(k)) for k in range(8)]
+        cL = cumsum(eL)
+        qL = [XL + cL[k] for k in range(8)]
+        PL = concat([XL], qL)
+        eR = [ap(k) * rotate(d[k], thI) for k in range(8)]
+        cR = cumsum(eR)
+        qR = [XR + cR[k] for k in range(8)]
+        PR = concat([XR], qR)
+        publish nL = cnt(24) + cnt(122) + cnt(222)
+        publish nR = cnt(24)
+        publish nu = cl(frame - 99) + cl(frame - 199)
+        done = cl((frame - 82) / 6)
+
+        rect name lcard at (14, 14) size (360, 312) { fill #ffffff stroke #dbdbdb 1.2 solid radius 2 }
+        rect name rcard at (386, 14) size (360, 312) { fill #ffffff stroke #dbdbdb 1.2 solid radius 2 }
+        line name lsep from (26, 260) to (362, 260) { stroke #e4e4e4 1 solid }
+        line name rsep from (398, 260) to (734, 260) { stroke #e4e4e4 1 solid }
+        # 처음 R_i 방향(기준선)과 지금 R_i 좌표축
+        line name refL from XL to XL + (74, 0) { stroke #b0b0b0 1 solid stroke-dash 3 3 }
+        line name refR from XR to XR + (74, 0) { stroke #b0b0b0 1 solid stroke-dash 3 3 }
+        arrow name axL from XL to XL + rotate((40, 0), thI) { stroke #0b2a5b 1.6 solid head arrow }
+        arrow name ayL from XL to XL + rotate((0, -28), thI) { stroke #0b2a5b 1.6 solid head arrow }
+        arrow name axR from XR to XR + rotate((40, 0), thI) { stroke #0b2a5b 1.6 solid head arrow }
+        arrow name ayR from XR to XR + rotate((0, -28), thI) { stroke #0b2a5b 1.6 solid head arrow }
+        for k in range(8) {
+          st = cl((frame - 100) / 6) * (1 - r1(k)) + cl((frame - 200) / 6) * (1 - r2(k))
+          line name sL[k] from PL[k] to PL[k + 1] opacity cl(ap(k) * 8) * (1 - 0.74 * st) { stroke #0b2a5b 2.2 solid }
+          line name fL[k] from PL[k] to PL[k + 1] opacity fl(122, k) + fl(222, k) { stroke #c00000 4 solid stroke-cap round }
+          circle name kL[k] center PL[k + 1] radius 2.8 opacity cl(ap(k) * 8) * (1 - 0.74 * st) { fill #0b2a5b stroke #ffffff 0.8 solid }
+          line name sR[k] from PR[k] to PR[k + 1] opacity cl(ap(k) * 8) { stroke #1f6fd1 2.2 solid }
+          circle name kR[k] center PR[k + 1] radius 2.8 opacity cl(ap(k) * 8) { fill #1f6fd1 stroke #ffffff 0.8 solid }
+        }
+        circle name xiL center XL radius 5 { fill #0b2a5b stroke #ffffff 1 solid }
+        circle name xiR center XR radius 5 { fill #0b2a5b stroke #ffffff 1 solid }
+        circle name xjL center PL[8] radius 5 opacity done { fill #0b2a5b stroke #ffffff 1 solid }
+        circle name xjR center PR[8] radius 5 opacity done { fill #0b2a5b stroke #ffffff 1 solid }
+        text name tjL center PL[8] + (16, -14) size (28, 18) opacity done { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf x_j\\)" font "Pretendard" 13 #0b2a5b center valign middle math auto }
+        text name tjR center PR[8] + (16, -14) size (28, 18) opacity done { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf x_j\\)" font "Pretendard" 13 #0b2a5b center valign middle math auto }
+        # 범례 표식
+        line name lgL from (28, 278) to (48, 278) { stroke #c00000 4 solid stroke-cap round }
+        line name lgR from (400, 278) to (420, 278) { stroke #1f6fd1 2.2 solid }
+      }
+      text name lt at 26 22 size 340 22 { stroke transparent 0 solid fill transparent text-padding 0 content "직접 적분 : \\(\\mathbf R_i\\)가 바뀌면 다시 적분" font "Pretendard" 13 #0c0c0c left valign middle math auto font-weight 500 }
+      text name rt at 398 22 size 340 22 { stroke transparent 0 solid fill transparent text-padding 0 content "Preintegration : 한 번만 적분" font "Pretendard" 13 #0c0c0c left valign middle font-weight 500 }
+      text name tiL at 26 232 size 30 18 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf x_i\\)" font "Pretendard" 13 #0b2a5b center valign middle math auto }
+      text name tiR at 398 232 size 30 18 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf x_i\\)" font "Pretendard" 13 #0b2a5b center valign middle math auto }
+      text name lgLt at 56 269 size 300 18 { stroke transparent 0 solid fill transparent text-padding 0 content "새 \\(\\mathbf R_i\\)로 다시 계산한 구간" font "Pretendard" 12 #c00000 left valign middle math auto }
+      text name lgRt at 428 269 size 300 18 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf R_i\\Delta\\tilde{\\mathbf p}_{ik}\\) : \\(\\{i\\}\\) 좌표계 값을 회전만" font "Pretendard" 12 #1f6fd1 left valign middle math auto }
+      text name uL at 28 296 size 150 22 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf R_i\\) 갱신 {@nu:0}회" font "Pretendard" 13 #3b3838 left valign middle math auto }
+      text name uR at 400 296 size 150 22 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf R_i\\) 갱신 {@nu:0}회" font "Pretendard" 13 #3b3838 left valign middle math auto }
+      text name cL at 212 296 size 150 22 { stroke transparent 0 solid fill transparent text-padding 0 content "적분 횟수 {@nL:0}" font "Pretendard" 14 #c00000 right valign middle font-weight 600 }
+      text name cR at 584 296 size 150 22 { stroke transparent 0 solid fill transparent text-padding 0 content "적분 횟수 {@nR:0}" font "Pretendard" 14 #1f6fd1 right valign middle font-weight 600 }
+    }
+    animate {
+      @fps 30
+      @range 0f 345f
+    }
+  }
+}

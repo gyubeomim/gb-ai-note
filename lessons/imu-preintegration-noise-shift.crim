@@ -1,0 +1,69 @@
+crim 0.1
+# 5.1절 Moving the noise terms to the end (2026-12-19, .crim 원본, 애니메이션 0–315f, 30 fps, 10.5초).
+# 색 이름표: 측정값으로 만든 회전 E_k와 ΔR̃_ij 파랑 / 노이즈 n_k와 Exp(−δφ_ij) 살구 / 교환 규칙 노랑.
+# j = i + 3. ΔR_ij ≃ E_i n_i E_{i+1} n_{i+1} E_{i+2} n_{i+2},  E_k = Exp((ω̃_k − b^g_i)Δt),  n_k = Exp(−J_r^k η^gd_k Δt).
+# 규칙 Exp(φ)R = R Exp(Rᵀφ)로 노이즈를 오른쪽 끝으로 보낸다. 노이즈끼리의 순서는 바꾸지 않으려고 오른쪽 것부터 옮긴다.
+#   ① 40–76f  n_{i+1}이 E_{i+2}를 넘는다 → n'_{i+1} = Exp(−ΔR̃ᵀ_{i+2,j} J_r^{i+1} η^gd_{i+1} Δt),  ΔR̃_{i+2,j} = E_{i+2}
+#   ② 120–166f n_i가 E_{i+1}E_{i+2}를 넘는다 → n'_i = Exp(−ΔR̃ᵀ_{i+1,j} J_r^i η^gd_i Δt),  ΔR̃_{i+1,j} = E_{i+1}E_{i+2}
+#   n_{i+2}는 처음부터 맨 끝이다(ΔR̃_jj = I).
+#   ③ 213–238f 파랑 셋은 ΔR̃_ij로, 살구 셋은 Exp(−δφ_ij)로 묶인다.
+deck "noise-shift" {
+  slide figure "Moving the noise terms to the end" {
+    scene {
+      canvas #ffffff size 760 330
+      @calc {
+        precision 2
+        def cl(x) = min(max(x, 0), 1)
+        def sm(x) = cl(x) * cl(x) * (3 - 2 * cl(x))
+        def cx(s) = 140 + 96 * s
+        CY = 138
+        q1 = sm((frame - 40) / 36)
+        q2 = sm((frame - 120) / 46)
+        mo = sm((frame - 213) / 10)
+        mg = sm((frame - 224) / 14)
+        p1 = min(1, floor(q1 / 0.9))
+        p2 = min(1, floor(q2 / 0.9))
+        cEi = (cx(0), CY)
+        cNi = (cx(1 + 2 * q2), CY - 50 * sin(pi * q2))
+        cE1 = (cx(2 - q2), CY)
+        cN1 = (cx(3 + q1), CY - 50 * sin(pi * q1))
+        cE2 = (cx(4 - q1 - q2), CY)
+        cN2 = (cx(5), CY)
+        rect name card at (14, 14) size (732, 302) { fill #ffffff stroke #dbdbdb 1.2 solid radius 2 }
+        rect name rule at (486, 22) size (248, 28) { fill #fff2a8 stroke #a07800 1 solid radius 4 }
+        rect name bEi center cEi size (86, 44) opacity 1 - mo { fill #d0dcf0 stroke #1f6fd1 1.4 solid radius 4 }
+        rect name bE1 center cE1 size (86, 44) opacity 1 - mo { fill #d0dcf0 stroke #1f6fd1 1.4 solid radius 4 }
+        rect name bE2 center cE2 size (86, 44) opacity 1 - mo { fill #d0dcf0 stroke #1f6fd1 1.4 solid radius 4 }
+        rect name bN2 center cN2 size (86, 44) opacity 1 - mo { fill #fadecb stroke #c55a11 1.4 solid radius 4 }
+        rect name bN1 center cN1 size (86, 44) opacity 1 - mo { fill #fadecb stroke #c55a11 1.4 solid radius 4 }
+        rect name bNi center cNi size (86, 44) opacity 1 - mo { fill #fadecb stroke #c55a11 1.4 solid radius 4 }
+        text name tEi center cEi size (86, 44) opacity 1 - mo { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf E_i\\)" font "Pretendard" 14 #0c0c0c center valign middle math auto }
+        text name tE1 center cE1 size (86, 44) opacity 1 - mo { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf E_{i+1}\\)" font "Pretendard" 14 #0c0c0c center valign middle math auto }
+        text name tE2 center cE2 size (86, 44) opacity 1 - mo { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf E_{i+2}\\)" font "Pretendard" 14 #0c0c0c center valign middle math auto }
+        text name tN2 center cN2 size (86, 44) opacity 1 - mo { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf n_{i+2}\\)" font "Pretendard" 14 #0c0c0c center valign middle math auto }
+        text name tN1 center cN1 size (86, 44) opacity (1 - mo) * (1 - p1) { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf n_{i+1}\\)" font "Pretendard" 14 #0c0c0c center valign middle math auto }
+        text name tN1p center cN1 size (86, 44) opacity (1 - mo) * p1 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf n'_{i+1}\\)" font "Pretendard" 14 #0c0c0c center valign middle math auto }
+        text name tNi center cNi size (86, 44) opacity (1 - mo) * (1 - p2) { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf n_{i}\\)" font "Pretendard" 14 #0c0c0c center valign middle math auto }
+        text name tNip center cNi size (86, 44) opacity (1 - mo) * p2 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf n'_{i}\\)" font "Pretendard" 14 #0c0c0c center valign middle math auto }
+        rect name mE center (cx(1), CY) size (278, 44) opacity mg { fill #d0dcf0 stroke #1f6fd1 1.6 solid radius 4 }
+        rect name mN center (cx(4), CY) size (278, 44) opacity mg { fill #fadecb stroke #c55a11 1.6 solid radius 4 }
+        text name tmE center (cx(1), CY) size (278, 44) opacity mg { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\Delta\\tilde{\\mathbf R}_{ij}=\\mathbf E_i\\mathbf E_{i+1}\\mathbf E_{i+2}\\)" font "Pretendard" 14 #0c0c0c center valign middle math auto }
+        text name tmN center (cx(4), CY) size (278, 44) opacity mg { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathrm{Exp}(-\\delta\\boldsymbol\\phi_{ij})\\doteq\\mathbf n'_i\\,\\mathbf n'_{i+1}\\,\\mathbf n_{i+2}\\)" font "Pretendard" 14 #0c0c0c center valign middle math auto }
+        line name sep from (26, 262) to (734, 262) { stroke #e4e4e4 1 solid }
+      }
+      text name title at 26 24 size 440 24 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\Delta\\mathbf R_{ij}\\simeq\\mathbf E_i\\mathbf n_i\\,\\mathbf E_{i+1}\\mathbf n_{i+1}\\,\\mathbf E_{i+2}\\mathbf n_{i+2}\\)   (\\(j=i+3\\))" font "Pretendard" 13 #0c0c0c left valign middle math auto font-weight 500 }
+      text name ruleT at 490 24 size 240 24 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathrm{Exp}(\\boldsymbol\\phi)\\,\\mathbf R=\\mathbf R\\,\\mathrm{Exp}(\\mathbf R^{\\top}\\boldsymbol\\phi)\\)" font "Pretendard" 13 #0c0c0c center valign middle math auto }
+      text name row0 at 97 204 size 560 24 { stroke transparent 0 solid fill transparent text-padding 0 content "②  \\(\\mathbf n'_{i}=\\mathrm{Exp}(-\\Delta\\tilde{\\mathbf R}_{i+1,j}^{\\top}\\,\\mathbf J_r^{i}\\,\\boldsymbol\\eta^{gd}_{i}\\Delta t)\\),   \\(\\Delta\\tilde{\\mathbf R}_{i+1,j}=\\mathbf E_{i+1}\\mathbf E_{i+2}\\)" font "Pretendard" 13 #0c0c0c left valign middle math auto }
+      text name row1 at 97 178 size 560 24 { stroke transparent 0 solid fill transparent text-padding 0 content "①  \\(\\mathbf n'_{i+1}=\\mathrm{Exp}(-\\Delta\\tilde{\\mathbf R}_{i+2,j}^{\\top}\\,\\mathbf J_r^{i+1}\\boldsymbol\\eta^{gd}_{i+1}\\Delta t)\\),   \\(\\Delta\\tilde{\\mathbf R}_{i+2,j}=\\mathbf E_{i+2}\\)" font "Pretendard" 13 #0c0c0c left valign middle math auto }
+      text name row2 at 97 230 size 560 24 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf n_{i+2}\\) : 이미 맨 끝   (\\(\\Delta\\tilde{\\mathbf R}_{jj}=\\mathbf I\\))" font "Pretendard" 13 #0c0c0c left valign middle math auto }
+      text name legend at 26 272 size 708 28 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\bbox[#d0dcf0,2px]{\\mathbf E_k}=\\mathrm{Exp}((\\tilde{\\boldsymbol\\omega}_k-\\mathbf b^g_i)\\Delta t)\\),     \\(\\bbox[#fadecb,2px]{\\mathbf n_k}=\\mathrm{Exp}(-\\mathbf J_r^{k}\\,\\boldsymbol\\eta^{gd}_k\\Delta t)\\)" font "Pretendard" 13 #0c0c0c center valign middle math auto }
+    }
+    animate {
+      @fps 30
+      @range 0f 315f
+      animate row2.opacity 0 -> 1 from 14f to 26f ease out
+      animate row1.opacity 0 -> 1 from 76f to 90f ease out
+      animate row0.opacity 0 -> 1 from 166f to 180f ease out
+    }
+  }
+}
