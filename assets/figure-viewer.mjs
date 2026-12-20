@@ -54,6 +54,7 @@ function mountPlayback(dialog, source) {
   }
   document.addEventListener('keydown', onSpace);
   return {
+    toggle() { play.click(); },
     place(view, w, h) {
       const left = Math.max(0, (view.clientWidth - w) / 2);
       const top = Math.max(0, (view.clientHeight - h) / 2);
@@ -242,6 +243,7 @@ function openFigure(source, trigger) {
     picture.style.transform = 'translate(' + ((vw - w) / 2 + x) + 'px,' + ((vh - h) / 2 + y) + 'px)';
     if (flow) flow.style.transform = 'scale(' + scale + ')';
     picture.classList.toggle('can-pan', zoom > 1);
+    picture.classList.toggle('can-play', !!playback);
     fit.textContent = Math.round(zoom * 100) + '%';
     minus.disabled = zoom === 1;
     plus.disabled = zoom === maxZoom;
@@ -261,7 +263,25 @@ function openFigure(source, trigger) {
   fit.onclick = () => scaleAt(1);
   plus.onclick = () => scaleAt(zoom * 1.25);
   close.onclick = () => dialog.close();
+  // A click on an animated picture plays or pauses it, like Space. Wait out a
+  // double click, which zooms, and ignore the click that ends a pan or a pinch.
+  let tap, start, moved = false;
+  const down = new Set();
+  picture.addEventListener('pointerdown', e => {
+    down.add(e.pointerId);
+    if (down.size === 1) { start = e; moved = false; } else moved = true;
+  });
+  picture.addEventListener('pointermove', e => {
+    if (down.has(e.pointerId) && Math.hypot(e.clientX - start.clientX, e.clientY - start.clientY) > 6) moved = true;
+  });
+  for (const type of ['pointerup', 'pointercancel']) picture.addEventListener(type, e => down.delete(e.pointerId));
+  picture.addEventListener('click', e => {
+    clearTimeout(tap);
+    if (!playback || moved || e.detail > 1 || e.target.closest('[data-interaction-control]')) return;
+    tap = setTimeout(() => playback?.toggle(), 250);
+  });
   picture.ondblclick = e => {
+    clearTimeout(tap);
     if (!e.target.closest('[data-interaction-control]')) scaleAt(zoom > 1 ? 1 : 2, e);
   };
   dialog.addEventListener('wheel', e => {
@@ -326,6 +346,7 @@ function openFigure(source, trigger) {
     pending.observe(source.closest('figure'), {childList:true, subtree:true});
   }
   dialog.onclose = () => {
+    clearTimeout(tap);
     observer.disconnect();
     pending?.disconnect();
     media.stop();

@@ -124,6 +124,7 @@ dialog.gbn-viewer {
   position:absolute; top:0; left:0; overflow:hidden; border-radius:5px;
   background:#fff; cursor:zoom-in; color:var(--gbn-text);
 }
+.gbn-picture.can-play { cursor:pointer; }
 .gbn-picture.can-pan { cursor:grab; }
 .gbn-picture.can-pan:active { cursor:grabbing; }
 .gbn-picture > :is(img,canvas) { display:block; width:100%; height:100%; max-width:none; }
