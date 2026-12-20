@@ -149,6 +149,8 @@
     var selector = n && (n.tags || []).indexOf('crimate') >= 0
       ? 'figure img, figure video' : '[data-crimate-animation] img, [data-crimate-animation] video';
     var media = Array.from(document.querySelectorAll(selector)).filter(function (item) {
+      // A video that follows a Crimate player (data-follow) is driven by that player's controls.
+      if (item.hasAttribute('data-follow')) return false;
       return item.tagName === 'VIDEO' || /^data:image\/gif[;,]|\.gif(?:[?#]|$)/i.test(item.currentSrc || item.src);
     });
     if (media.length) import(new URL('assets/animation-media.mjs', root).href)

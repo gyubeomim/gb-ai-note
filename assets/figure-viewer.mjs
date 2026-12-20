@@ -3,6 +3,11 @@
 const clamp = (n, min, max) => Math.max(min, Math.min(n, max));
 
 function playbackFor(source) {
+  // A video that follows a Crimate player (data-follow) is driven by that player's controls.
+  if (source.matches('video[data-follow]')) {
+    const frame = document.querySelector('#' + CSS.escape(source.dataset.follow) + ' iframe');
+    try { return frame?.contentDocument?.querySelector('.animation-bar > div') || null; } catch { return null; }
+  }
   // The lesson canvas is inside its own document.
   if (source.matches('.stage > canvas')) {
     return source.ownerDocument.querySelector('.animation-bar > div');
