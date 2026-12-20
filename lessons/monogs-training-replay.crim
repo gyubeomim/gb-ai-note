@@ -1,0 +1,707 @@
+crim 0.1
+# 2절 학습 과정 재생 (gen.py가 생성, 2026-12-20). 데이터: TUM fr1/desk 단안 실행 기록(trace_run.py).
+# 궤적은 tracking이 끝난 시점의 추정 카메라 중심을 정답에 Sim(3)으로 한 번 정렬해 위에서(정답 궤적의 주성분 평면) 본 것이다.
+# 색 이름표: 키프레임·윈도우 연파랑(#2f528f/#d0dcf0, 포즈), 가우시안 수 살구 진한 색(#c55a11), tracking 반복 수 파랑.
+deck "Training replay" {
+  slide figure "Training replay" {
+    scene {
+      canvas #ffffff size 760 440
+      rect name pa at 8 8 size 416 424 { fill #ffffff stroke #dbdbdb 1.2 solid radius 2 }
+      rect name pb at 436 8 size 316 424 { fill #ffffff stroke #dbdbdb 1.2 solid radius 2 }
+      @calc {
+        polyline name gt points [(109.01, 179.02), (109.37, 180.86), (109.02, 182.36), (108.11, 183.11), (106.38, 183.56), (104.41, 183.97), (102.82, 184.7), (101.33, 186.24), (100.36, 188.71), (100.24, 191.36), (100.68, 194.83), (101.71, 198.37), (103.04, 201.28), (104.81, 204.85), (106.8, 208.6), (108.76, 212.2), (111.59, 216.98), (114.91, 222.14), (117.93, 226.65), (121.34, 231.62), (124.37, 236.22), (126.72, 239.83), (129.47, 243.65), (132.38, 247), (134.98, 249.5), (138.17, 251.87), (141.49, 253.57), (144.56, 254.52), (148.38, 255.21), (152.48, 255.59), (156.33, 255.72), (161, 255.67), (165.53, 255.38), (169.13, 255.12), (173.24, 254.88), (177.3, 254.6), (180.71, 254.46), (184.57, 254.66), (188.25, 255.45), (191.19, 256.67), (194.5, 258.72), (197.93, 261.43), (201.06, 264.21), (204.72, 267.73), (208.47, 271.22), (211.79, 274.14), (215.6, 277.48), (219.52, 280.32), (223.05, 282.41), (227.39, 284.62), (231.66, 286.47), (235.38, 287.71), (239.94, 288.62), (244.82, 288.74), (249.31, 288.03), (254.99, 286.37), (261.06, 284.03), (266.44, 281.8), (272.34, 279), (277.21, 275.87), (280.48, 273.04), (283.38, 269.49), (285.45, 265.33), (286.78, 261.73), (287.67, 257.9), (288.53, 254.53), (290.1, 252.46), (293.1, 250.41), (297.97, 248.55), (303.08, 246.86), (309.59, 244.98), (315.2, 243.01), (319.04, 241.7), (322.49, 240.96), (325.37, 240.94), (328.13, 241.46), (331.93, 241.91), (336.88, 241.6), (341.47, 240.95), (346.92, 239.75), (352.22, 237.88), (356.42, 235.73), (360.87, 233.02), (364.9, 230.09), (367.8, 227.4), (370.48, 224.31), (372.44, 221.18), (373.82, 218.72), (375.1, 215.65), (376.12, 212.53), (376.86, 209.99), (378, 207.01), (379.38, 204), (380.65, 201.14), (382.14, 197.53), (383.32, 193.57), (383.89, 190.07), (383.99, 186.09), (383.71, 182.48), (383.37, 179.29), (382.79, 175.86), (382.2, 173.01), (381.69, 170.77), (380.4, 167.93), (378.86, 165.71), (377.64, 164.72), (376.33, 164.7), (374.7, 165.5), (373.12, 166.74), (371.7, 168.84), (370.59, 171.67), (369.71, 174.51), (369.21, 177.68), (369.03, 180.7), (369.26, 182.83), (370.09, 184.88), (371.39, 186.38), (372.71, 187.53), (374.4, 188.84), (376.45, 190.23), (378.38, 191.75), (380.53, 193.93), (382.36, 196.65), (383.63, 199.52), (384.71, 203.41), (385, 208.15), (384.65, 212.79), (383.69, 218.25), (382.46, 223.53), (380.98, 228.62), (379.4, 232.78), (377.04, 237.28), (374.11, 241.38), (371.28, 244.55), (367.51, 248.06), (363.24, 251.62), (359.48, 254.78), (354.91, 258.42), (350.04, 262.12), (345.54, 265.12), (340.4, 268.51), (335.45, 271.69), (331.71, 274.28), (327.97, 277.26), (324.77, 280.1), (322.45, 282.54), (319.91, 285.31), (317.06, 287.75), (314.01, 289.75), (309.85, 292.28), (305.38, 294.94), (301.82, 297.59), (297.84, 300.75), (294.03, 302.9), (291.05, 303.53), (287.78, 303.01), (284.56, 301.07), (281.47, 298.53), (277.62, 294.81), (273.69, 290.67), (269.69, 286.93), (264.31, 282.81), (257.96, 279.25), (252.11, 276.7), (244.78, 274.58), (237.27, 273.4), (230.66, 273.06), (222.59, 273.17), (214.33, 273.55), (207.05, 273.88), (198.56, 274.12), (190.18, 274.3), (183.26, 274.49), (175.83, 275.02), (169.1, 276.19), (163.59, 278.04), (157.44, 280.64), (151.07, 283.28), (145.62, 284.91), (139.29, 286.49), (132.85, 287.01), (127.08, 286.61), (120.3, 285.45), (113.71, 284.11), (108.34, 283.03), (102.47, 281.74), (97.1, 280.65), (92.79, 279.52), (87.69, 278.17), (82.9, 276.66), (76.78, 274.65), (73.08, 273.64), (68.76, 272.54), (64.3, 271.45), (60.34, 270.56), (55.83, 269.22), (51.8, 267.27), (49.41, 264.91), (47.43, 261.53), (46.56, 257.24), (46.51, 253.01), (47.21, 247.71), (48.45, 241.89), (49.82, 236.81), (51.55, 230.76), (53.16, 224.6), (54.37, 219.19), (55.62, 213.25), (56.94, 207.9), (58.33, 204.02), (60.4, 200.49), (63, 197.85), (65.45, 196.05), (68.52, 194.43), (71.64, 193.12), (76.03, 191.54), (78.46, 190.46), (81.38, 188.9), (84.31, 187.14), (86.53, 185.32), (89.38, 183.01), (91.89, 180.8), (95.21, 177.89), (96.9, 176.21), (98.65, 174.27), (100.1, 172.45), (101.26, 171.16), (102.69, 170.21), (104.21, 170.1), (105.51, 170.73), (107.08, 172.27), (108.74, 174.64), (110.14, 177.23), (111.69, 180.72), (113.24, 184.52), (114.7, 187.86), (116.5, 191.75), (118.38, 195.74), (120.05, 199.03), (122.02, 202.55), (124.04, 205.6), (125.81, 207.88), (127.92, 210.27), (129.84, 212.41), (131.57, 214.25), (133.61, 216.45), (135.65, 218.57), (137.33, 220.14), (139.18, 221.81), (140.9, 223.2), (142.41, 224.32), (143.85, 225.5), (144.9, 226.56), (145.84, 227.52), (147.11, 229.31), (147.6, 230.55), (147.83, 231.58), (147.91, 232.24), (147.99, 232.95), (148.34, 233.73), (148.76, 234.49), (149.46, 235.4), (150.2, 236.25), (151.06, 236.95), (151.87, 237.65), (152.32, 238.19), (152.67, 238.35), (153.12, 238.27), (153.38, 237.97), (153.38, 237.62), (153.32, 236.96), (153.25, 236.16), (153.31, 235.48), (153.43, 234.73), (153.6, 234.06), (153.73, 233.62), (153.9, 233.3), (154.06, 233.08), (154.21, 232.98), (154.21, 232.98)] { fill transparent stroke #a6a6a6 1.2 solid stroke-dash 4 3 }
+        circle name win[0] center (106.8, 175.53) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[1] center (106.84, 180.1) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[2] center (101.44, 179.61) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[3] center (97.5, 182.35) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[4] center (95.92, 190.1) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[5] center (98.91, 201.41) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[6] center (105.02, 211.5) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[7] center (113.63, 223.56) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[8] center (121.1, 234.68) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[9] center (128.03, 245.75) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[10] center (136.06, 252.9) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[11] center (144.11, 254.03) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[12] center (152.46, 255.47) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[13] center (163.65, 259.07) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[14] center (173.78, 259.71) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[15] center (183.62, 257.04) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[16] center (192.18, 260.33) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[17] center (203.8, 264.43) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[18] center (210.63, 271.12) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[19] center (220.69, 279.24) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[20] center (231.05, 285.05) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[21] center (242.74, 287.36) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[22] center (251.39, 288.39) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[23] center (266.51, 286.16) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[24] center (276.15, 280.43) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[25] center (282.87, 274.99) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[26] center (287.63, 268.37) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[27] center (292.39, 264.13) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[28] center (294.98, 257.88) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[29] center (297.02, 250.89) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[30] center (306.48, 246.28) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[31] center (315.65, 243.83) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[32] center (320.06, 239.77) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[33] center (321.88, 240.09) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[34] center (327.93, 240.99) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[35] center (335.43, 240.68) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[36] center (341.82, 239.19) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[37] center (352.69, 236.49) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[38] center (359.74, 231.93) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[39] center (366, 226.27) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[40] center (369.52, 216.07) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[41] center (371.41, 210.45) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[42] center (375.21, 204.94) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[43] center (377.87, 195.42) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[44] center (378.13, 186.4) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[45] center (376.8, 180.76) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[46] center (372.01, 171.64) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[47] center (367.53, 175.18) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[48] center (366.01, 180.52) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[49] center (364.51, 184.99) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[50] center (365.99, 187.78) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[51] center (368.04, 191.38) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[52] center (371.53, 192.77) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[53] center (375.76, 194.1) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[54] center (377.92, 198.17) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[55] center (381.03, 203.45) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[56] center (380.71, 208.24) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[57] center (379.23, 215.17) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[58] center (377.77, 222.09) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[59] center (374.63, 229.56) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[60] center (370.84, 235.69) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[61] center (366.99, 240.99) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[62] center (361.43, 246.51) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[63] center (357.36, 249.22) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[64] center (352.45, 252.97) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[65] center (349.03, 257.01) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[66] center (341.88, 261.32) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[67] center (335.97, 266.05) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[68] center (329.84, 271.88) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[69] center (326.62, 276.15) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[70] center (324.59, 281.6) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[71] center (315.3, 287.48) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[72] center (307.76, 293.92) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[73] center (300.51, 297.52) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[74] center (290.95, 298.28) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[75] center (280.05, 292.95) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[76] center (272.69, 287.28) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[77] center (266.28, 281.81) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[78] center (255.48, 277.43) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[79] center (245.72, 276.98) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[80] center (230.96, 276.72) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[81] center (218.28, 277.77) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[82] center (205.1, 277.8) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[83] center (191.08, 278.24) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[84] center (179.43, 279.66) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[85] center (169.97, 283.13) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[86] center (160.91, 286.72) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[87] center (149.46, 288.1) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[88] center (134.78, 291.92) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[89] center (124.22, 290.98) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[90] center (110.98, 287.52) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[91] center (95.79, 285.2) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[92] center (80.96, 279.73) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[93] center (66.62, 275.13) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[94] center (54.73, 272.42) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[95] center (44.27, 261.46) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[96] center (43.98, 247.57) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[97] center (46.53, 232.23) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[98] center (50.68, 215.64) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[99] center (52.72, 206.63) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[100] center (55.82, 197.22) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[101] center (61.29, 192.37) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[102] center (67.78, 188.17) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[103] center (73.9, 183.28) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[104] center (81.17, 177.04) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[105] center (89.87, 171.21) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[106] center (95.4, 168.88) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[107] center (97.16, 165.83) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[108] center (100.55, 164.92) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[109] center (103.91, 166.83) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[110] center (107.31, 169.92) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[111] center (110.02, 174.19) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[112] center (111.12, 177.8) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[113] center (113.94, 183.17) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[114] center (116.65, 188.74) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[115] center (120.03, 193.92) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[116] center (122.98, 199.31) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[117] center (125.96, 204.4) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[118] center (129.62, 207.94) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[119] center (134.35, 212.64) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[120] center (138.15, 215.97) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[121] center (141.67, 219.8) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[122] center (145.14, 223.71) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[123] center (148.41, 227.39) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[124] center (149.58, 232.45) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[125] center (151.7, 236.21) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name win[126] center (155.53, 235.23) radius 6.5 { fill #d0dcf0 stroke transparent 0 solid }
+        circle name kf[0] center (106.8, 175.53) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[1] center (106.84, 180.1) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[2] center (101.44, 179.61) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[3] center (97.5, 182.35) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[4] center (95.92, 190.1) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[5] center (98.91, 201.41) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[6] center (105.02, 211.5) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[7] center (113.63, 223.56) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[8] center (121.1, 234.68) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[9] center (128.03, 245.75) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[10] center (136.06, 252.9) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[11] center (144.11, 254.03) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[12] center (152.46, 255.47) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[13] center (163.65, 259.07) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[14] center (173.78, 259.71) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[15] center (183.62, 257.04) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[16] center (192.18, 260.33) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[17] center (203.8, 264.43) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[18] center (210.63, 271.12) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[19] center (220.69, 279.24) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[20] center (231.05, 285.05) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[21] center (242.74, 287.36) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[22] center (251.39, 288.39) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[23] center (266.51, 286.16) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[24] center (276.15, 280.43) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[25] center (282.87, 274.99) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[26] center (287.63, 268.37) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[27] center (292.39, 264.13) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[28] center (294.98, 257.88) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[29] center (297.02, 250.89) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[30] center (306.48, 246.28) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[31] center (315.65, 243.83) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[32] center (320.06, 239.77) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[33] center (321.88, 240.09) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[34] center (327.93, 240.99) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[35] center (335.43, 240.68) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[36] center (341.82, 239.19) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[37] center (352.69, 236.49) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[38] center (359.74, 231.93) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[39] center (366, 226.27) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[40] center (369.52, 216.07) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[41] center (371.41, 210.45) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[42] center (375.21, 204.94) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[43] center (377.87, 195.42) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[44] center (378.13, 186.4) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[45] center (376.8, 180.76) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[46] center (372.01, 171.64) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[47] center (367.53, 175.18) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[48] center (366.01, 180.52) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[49] center (364.51, 184.99) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[50] center (365.99, 187.78) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[51] center (368.04, 191.38) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[52] center (371.53, 192.77) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[53] center (375.76, 194.1) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[54] center (377.92, 198.17) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[55] center (381.03, 203.45) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[56] center (380.71, 208.24) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[57] center (379.23, 215.17) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[58] center (377.77, 222.09) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[59] center (374.63, 229.56) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[60] center (370.84, 235.69) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[61] center (366.99, 240.99) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[62] center (361.43, 246.51) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[63] center (357.36, 249.22) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[64] center (352.45, 252.97) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[65] center (349.03, 257.01) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[66] center (341.88, 261.32) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[67] center (335.97, 266.05) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[68] center (329.84, 271.88) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[69] center (326.62, 276.15) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[70] center (324.59, 281.6) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[71] center (315.3, 287.48) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[72] center (307.76, 293.92) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[73] center (300.51, 297.52) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[74] center (290.95, 298.28) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[75] center (280.05, 292.95) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[76] center (272.69, 287.28) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[77] center (266.28, 281.81) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[78] center (255.48, 277.43) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[79] center (245.72, 276.98) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[80] center (230.96, 276.72) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[81] center (218.28, 277.77) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[82] center (205.1, 277.8) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[83] center (191.08, 278.24) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[84] center (179.43, 279.66) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[85] center (169.97, 283.13) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[86] center (160.91, 286.72) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[87] center (149.46, 288.1) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[88] center (134.78, 291.92) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[89] center (124.22, 290.98) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[90] center (110.98, 287.52) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[91] center (95.79, 285.2) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[92] center (80.96, 279.73) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[93] center (66.62, 275.13) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[94] center (54.73, 272.42) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[95] center (44.27, 261.46) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[96] center (43.98, 247.57) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[97] center (46.53, 232.23) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[98] center (50.68, 215.64) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[99] center (52.72, 206.63) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[100] center (55.82, 197.22) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[101] center (61.29, 192.37) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[102] center (67.78, 188.17) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[103] center (73.9, 183.28) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[104] center (81.17, 177.04) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[105] center (89.87, 171.21) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[106] center (95.4, 168.88) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[107] center (97.16, 165.83) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[108] center (100.55, 164.92) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[109] center (103.91, 166.83) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[110] center (107.31, 169.92) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[111] center (110.02, 174.19) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[112] center (111.12, 177.8) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[113] center (113.94, 183.17) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[114] center (116.65, 188.74) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[115] center (120.03, 193.92) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[116] center (122.98, 199.31) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[117] center (125.96, 204.4) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[118] center (129.62, 207.94) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[119] center (134.35, 212.64) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[120] center (138.15, 215.97) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[121] center (141.67, 219.8) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[122] center (145.14, 223.71) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[123] center (148.41, 227.39) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[124] center (149.58, 232.45) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[125] center (151.7, 236.21) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        circle name kf[126] center (155.53, 235.23) radius 3 { fill #ffffff stroke #2f528f 1.2 solid }
+        line name sbar from (30, 412) to (100.11, 412) { stroke #3b3838 1.4 solid }
+        line name gx from (470, 214) to (740, 214) { stroke #d0d0d0 1 solid }
+        line name gy from (470, 118) to (470, 214) { stroke #d0d0d0 1 solid }
+        line name ggrid[0] from (470, 166) to (740, 166) { stroke #ececec 1 solid }
+        line name ggrid[1] from (470, 118) to (740, 118) { stroke #ececec 1 solid }
+        line name ix from (470, 370) to (740, 370) { stroke #d0d0d0 1 solid }
+        line name iy from (470, 274) to (470, 370) { stroke #d0d0d0 1 solid }
+        line name igrid[0] from (470, 322) to (740, 322) { stroke #ececec 1 solid }
+        line name igrid[1] from (470, 274) to (740, 274) { stroke #ececec 1 solid }
+        polyline name gall points [(470, 142.52), (470.97, 142.52), (471.94, 142.52), (472.91, 175.69), (473.88, 178.77), (474.86, 179.98), (475.83, 178.33), (476.8, 178.33), (477.77, 178.24), (478.74, 178.33), (479.71, 178.33), (480.68, 177.88), (481.65, 177.88), (482.63, 186.65), (483.6, 186.65), (484.57, 186.65), (485.54, 185.36), (486.51, 185.36), (487.48, 203.67), (488.45, 203.71), (489.42, 199.52), (490.4, 200.54), (491.37, 200.73), (492.34, 199.99), (493.31, 200.02), (494.28, 195.72), (495.25, 196.81), (496.22, 196.96), (497.19, 193.55), (498.17, 198.16), (499.14, 194.78), (500.11, 195.16), (501.08, 190.75), (502.05, 191.93), (503.02, 188.01), (503.99, 196), (504.96, 196.05), (505.94, 191.58), (506.91, 192.41), (507.88, 188.68), (508.85, 189.86), (509.82, 190.1), (510.79, 186.18), (511.76, 187.34), (512.73, 183.52), (513.71, 184.61), (514.68, 184.83), (515.65, 181.63), (516.62, 194.04), (517.59, 185.33), (518.56, 189.34), (519.53, 189.54), (520.5, 186.47), (521.47, 186.87), (522.45, 191.36), (523.42, 191.37), (524.39, 191.37), (525.36, 187.87), (526.33, 179.42), (527.3, 184.82), (528.27, 180.67), (529.24, 181.82), (530.22, 178.78), (531.19, 171.11), (532.16, 176.36), (533.13, 173.5), (534.1, 190.44), (535.07, 190.49), (536.04, 186.83), (537.01, 178.34), (537.99, 183.69), (538.96, 179.73), (539.93, 188.88), (540.9, 184.56), (541.87, 180.7), (542.84, 181.68), (543.81, 173.08), (544.78, 179.31), (545.76, 187.4), (546.73, 178.7), (547.7, 183.9), (548.67, 180.42), (549.64, 181.22), (550.61, 177.76), (551.58, 185.72), (552.55, 181.67), (553.53, 182.44), (554.5, 182.56), (555.47, 182.64), (556.44, 173.97), (557.41, 179.67), (558.38, 184.29), (559.35, 180.98), (560.32, 181.28), (561.29, 177.7), (562.27, 178.54), (563.24, 178.66), (564.21, 175.18), (565.18, 182.74), (566.15, 174.03), (567.12, 179.56), (568.09, 171.06), (569.06, 176.88), (570.04, 177.16), (571.01, 177.39), (571.98, 177.43), (572.95, 180.96), (573.92, 181), (574.89, 181.01), (575.86, 176.78), (576.83, 177.8), (577.81, 174.08), (578.78, 175.11), (579.75, 179.4), (580.72, 179.46), (581.69, 176.22), (582.66, 177.05), (583.63, 168.37), (584.6, 174.85), (585.58, 179.65), (586.55, 179.67), (587.52, 170.94), (588.49, 177.5), (589.46, 168.82), (590.43, 175.67), (591.4, 173.57), (592.37, 174.52), (593.35, 175.09), (594.32, 173.09), (595.29, 170.87), (596.26, 171.39), (597.23, 175.39), (598.2, 166.67), (599.17, 173.14), (600.14, 170.54), (601.12, 168.39), (602.09, 166.19), (603.06, 173.85), (604.03, 170.51), (605, 167.67), (605.97, 159.13), (606.94, 165.1), (607.91, 162.07), (608.88, 172.62), (609.86, 169.38), (610.83, 160.79), (611.8, 166.26), (612.77, 162.67), (613.74, 163.52), (614.71, 174.2), (615.68, 174.25), (616.65, 169.79), (617.63, 170.35), (618.6, 166.98), (619.57, 167.35), (620.54, 167.43), (621.51, 176.31), (622.48, 172.4), (623.45, 173.05), (624.42, 173.2), (625.4, 169.57), (626.37, 165.91), (627.34, 175.04), (628.31, 170.64), (629.28, 170.94), (630.25, 166.02), (631.22, 162.25), (632.19, 163.32), (633.17, 173.26), (634.14, 164.58), (635.11, 168.91), (636.08, 164.82), (637.05, 160.69), (638.02, 161.76), (638.99, 171.65), (639.96, 162.96), (640.94, 167.49), (641.91, 163.69), (642.88, 155.68), (643.85, 161.21), (644.82, 161.57), (645.79, 158.73), (646.76, 155.59), (647.73, 156.32), (648.71, 153.06), (649.68, 153.67), (650.65, 153.81), (651.62, 168.68), (652.59, 169.14), (653.56, 169.33), (654.53, 166.17), (655.5, 166.84), (656.47, 167), (657.45, 164.43), (658.42, 170.33), (659.39, 161.61), (660.36, 167.85), (661.33, 168.07), (662.3, 168.11), (663.27, 165.05), (664.24, 168.92), (665.22, 168.94), (666.19, 165.65), (667.16, 166.24), (668.13, 157.52), (669.1, 162.23), (670.07, 162.59), (671.04, 168.04), (672.01, 163.25), (672.99, 163.93), (673.96, 155.38), (674.93, 159.95), (675.9, 151.55), (676.87, 166.67), (677.84, 161.98), (678.81, 162.58), (679.78, 153.95), (680.76, 158.72), (681.73, 159.1), (682.7, 159.16), (683.67, 161.29), (684.64, 161.95), (685.61, 153.3), (686.58, 158.53), (687.55, 155.47), (688.53, 156.21), (689.5, 147.6), (690.47, 164.51), (691.44, 161.08), (692.41, 161.61), (693.38, 158.59), (694.35, 150.02), (695.32, 155.76), (696.29, 162.88), (697.27, 159.18), (698.24, 150.56), (699.21, 156.51), (700.18, 153.7), (701.15, 145.14), (702.12, 169.41), (703.09, 165.85), (704.06, 157.68), (705.04, 163.37), (706.01, 160.63), (706.98, 160.92), (707.95, 169.37), (708.92, 160.66), (709.89, 166.47), (710.86, 157.92), (711.83, 164.07), (712.81, 164.24), (713.78, 161.5), (714.75, 168.57), (715.72, 168.6), (716.69, 164.88), (717.66, 165.5), (718.63, 165.58), (719.6, 165.63), (720.58, 156.92), (721.55, 162.67), (722.52, 166.96), (723.49, 166.99), (724.46, 158.27), (725.43, 163.96), (726.4, 164.11), (727.37, 164.2), (728.35, 164.23), (729.32, 164.24), (730.29, 164.25), (731.26, 164.28), (732.23, 166.12), (733.2, 166.13), (734.17, 166.13), (735.14, 157.41), (736.12, 162.21), (737.09, 162.61), (738.06, 162.74), (739.03, 162.8), (740, 162.83)] { fill transparent stroke #e2e2e2 1.2 solid }
+        polyline name iall points [(470, 274), (470.97, 301.84), (471.94, 301.84), (472.91, 292.24), (473.88, 274), (474.86, 282.64), (475.83, 303.76), (476.8, 285.52), (477.77, 300.88), (478.74, 280.72), (479.71, 285.52), (480.68, 298.96), (481.65, 281.68), (482.63, 284.56), (483.6, 297.04), (484.57, 274), (485.54, 274), (486.51, 274), (487.48, 274), (488.45, 281.68), (489.42, 282.64), (490.4, 274), (491.37, 295.12), (492.34, 299.92), (493.31, 274), (494.28, 275.92), (495.25, 274), (496.22, 274), (497.19, 274), (498.17, 274), (499.14, 274), (500.11, 283.6), (501.08, 274), (502.05, 284.56), (503.02, 274), (503.99, 274), (504.96, 318.16), (505.94, 274), (506.91, 304.72), (507.88, 274.96), (508.85, 284.56), (509.82, 307.6), (510.79, 274), (511.76, 274), (512.73, 284.56), (513.71, 288.4), (514.68, 287.44), (515.65, 274), (516.62, 274), (517.59, 284.56), (518.56, 286.48), (519.53, 274), (520.5, 274), (521.47, 274), (522.45, 274), (523.42, 274), (524.39, 274), (525.36, 274), (526.33, 274), (527.3, 274), (528.27, 290.32), (529.24, 274), (530.22, 274), (531.19, 274), (532.16, 274), (533.13, 274), (534.1, 274), (535.07, 281.68), (536.04, 274), (537.01, 274), (537.99, 274), (538.96, 292.24), (539.93, 274), (540.9, 274), (541.87, 274), (542.84, 274), (543.81, 274), (544.78, 286.48), (545.76, 274), (546.73, 282.64), (547.7, 274), (548.67, 274), (549.64, 274), (550.61, 274), (551.58, 274), (552.55, 274), (553.53, 289.36), (554.5, 299.92), (555.47, 277.84), (556.44, 274), (557.41, 274), (558.38, 274), (559.35, 274), (560.32, 296.08), (561.29, 298.96), (562.27, 297.04), (563.24, 295.12), (564.21, 283.6), (565.18, 295.12), (566.15, 296.08), (567.12, 280.72), (568.09, 309.52), (569.06, 304.72), (570.04, 305.68), (571.01, 302.8), (571.98, 290.32), (572.95, 293.2), (573.92, 301.84), (574.89, 301.84), (575.86, 292.24), (576.83, 287.44), (577.81, 274), (578.78, 274), (579.75, 293.2), (580.72, 274), (581.69, 293.2), (582.66, 274), (583.63, 274), (584.6, 274), (585.58, 274), (586.55, 274), (587.52, 274), (588.49, 274), (589.46, 274), (590.43, 274), (591.4, 274), (592.37, 274), (593.35, 274), (594.32, 274), (595.29, 274), (596.26, 274), (597.23, 292.24), (598.2, 274), (599.17, 274.96), (600.14, 297.04), (601.12, 274), (602.09, 287.44), (603.06, 274), (604.03, 274), (605, 274), (605.97, 274), (606.94, 284.56), (607.91, 274), (608.88, 274), (609.86, 274), (610.83, 274), (611.8, 278.8), (612.77, 274), (613.74, 274), (614.71, 274), (615.68, 274), (616.65, 277.84), (617.63, 274), (618.6, 274), (619.57, 274), (620.54, 280.72), (621.51, 274), (622.48, 274), (623.45, 293.2), (624.42, 274), (625.4, 274), (626.37, 274), (627.34, 274), (628.31, 274), (629.28, 274), (630.25, 274), (631.22, 274), (632.19, 274), (633.17, 274), (634.14, 274), (635.11, 274), (636.08, 274), (637.05, 274), (638.02, 274), (638.99, 274), (639.96, 274), (640.94, 283.6), (641.91, 274), (642.88, 281.68), (643.85, 287.44), (644.82, 274), (645.79, 274), (646.76, 274), (647.73, 274), (648.71, 274), (649.68, 274), (650.65, 274), (651.62, 274), (652.59, 296.08), (653.56, 293.2), (654.53, 292.24), (655.5, 289.36), (656.47, 287.44), (657.45, 280.72), (658.42, 289.36), (659.39, 274), (660.36, 294.16), (661.33, 274), (662.3, 274), (663.27, 293.2), (664.24, 288.4), (665.22, 274), (666.19, 285.52), (667.16, 274), (668.13, 283.6), (669.1, 274), (670.07, 274), (671.04, 274), (672.01, 274), (672.99, 274), (673.96, 274), (674.93, 274), (675.9, 274), (676.87, 274), (677.84, 274), (678.81, 277.84), (679.78, 298), (680.76, 274), (681.73, 274), (682.7, 274), (683.67, 283.6), (684.64, 299.92), (685.61, 316.24), (686.58, 274), (687.55, 274), (688.53, 276.88), (689.5, 282.64), (690.47, 274), (691.44, 274), (692.41, 274), (693.38, 274), (694.35, 274), (695.32, 274), (696.29, 274), (697.27, 274), (698.24, 274), (699.21, 274), (700.18, 274), (701.15, 274), (702.12, 274), (703.09, 274), (704.06, 274), (705.04, 274), (706.01, 275.92), (706.98, 274), (707.95, 274), (708.92, 304.72), (709.89, 290.32), (710.86, 305.68), (711.83, 293.2), (712.81, 286.48), (713.78, 278.8), (714.75, 274), (715.72, 308.56), (716.69, 297.04), (717.66, 306.64), (718.63, 298), (719.6, 306.64), (720.58, 296.08), (721.55, 298.96), (722.52, 287.44), (723.49, 286.48), (724.46, 288.4), (725.43, 277.84), (726.4, 299.92), (727.37, 305.68), (728.35, 354.64), (729.32, 316.24), (730.29, 330.64), (731.26, 298.96), (732.23, 309.52), (733.2, 292.24), (734.17, 309.52), (735.14, 336.4), (736.12, 320.08), (737.09, 321.04), (738.06, 324.88), (739.03, 320.08), (740, 317.2)] { fill transparent stroke #e2e2e2 1 solid }
+        line name lg1 from (226, 46) to (246, 46) { stroke #a6a6a6 1.2 solid stroke-dash 4 3 }
+        line name lg2 from (290, 46) to (310, 46) { stroke #0b2a5b 1.8 solid }
+      }
+      draw name trail at 0 0 size 1 1 { fill transparent stroke #0b2a5b 1.8 solid points 0 0, 1 1 }
+      draw name gtrace at 0 0 size 1 1 { fill transparent stroke #c55a11 1.6 solid points 0 0, 1 1 }
+      draw name itrace at 0 0 size 1 1 { fill transparent stroke #2f528f 1 solid points 0 0, 1 1 }
+      ellipse name cam at 0 0 size 11 11 { fill #c55a11 stroke #ffffff 1.5 solid }
+      rect name gcur at 0 118 size 1.2 96 { fill #8c8c8c stroke transparent 0 solid }
+      rect name icur at 0 274 size 1.2 96 { fill #8c8c8c stroke transparent 0 solid }
+      text name ta at 20 16 size 260 20 { stroke transparent 0 solid fill transparent text-padding 0 content "Top view (Sim(3) 정렬)" font "Pretendard" 13 #0c0c0c left valign middle font-weight 500 }
+      text name sbt at 30 392 size 80 16 { stroke transparent 0 solid fill transparent text-padding 0 content "0.5 m" font "Pretendard" 11 #3b3838 left valign middle }
+      text name tb at 448 16 size 290 20 { stroke transparent 0 solid fill transparent text-padding 0 content "Training state" font "Pretendard" 13 #0c0c0c left valign middle font-weight 500 }
+      text name lg1t at 250 38 size 60 16 { stroke transparent 0 solid fill transparent text-padding 0 content "정답" font "Pretendard" 11 #3b3838 left valign middle }
+      text name lg2t at 314 38 size 60 16 { stroke transparent 0 solid fill transparent text-padding 0 content "추정" font "Pretendard" 11 #3b3838 left valign middle }
+      ellipse name lg3 at 349 42 size 8 8 { fill #ffffff stroke #2f528f 1.2 solid }
+      text name lg3t at 360 38 size 60 16 { stroke transparent 0 solid fill transparent text-padding 0 content "키프레임" font "Pretendard" 11 #3b3838 left valign middle }
+      ellipse name lg4 at 224 62 size 13 13 { fill #d0dcf0 stroke transparent 0 solid }
+      text name lg4t at 242 60 size 120 16 { stroke transparent 0 solid fill transparent text-padding 0 content "윈도우 \\(\\mathcal W\\)" font "Pretendard" 11 #3b3838 left valign middle math auto }
+      ellipse name lg5 at 300 63 size 11 11 { fill #c55a11 stroke #ffffff 1.5 solid }
+      text name lg5t at 316 60 size 90 16 { stroke transparent 0 solid fill transparent text-padding 0 content "현재 카메라" font "Pretendard" 11 #3b3838 left valign middle }
+      text name rf at 448 44 size 70 18 { stroke transparent 0 solid fill transparent text-padding 0 content "프레임" font "Pretendard" 11.5 #3b3838 left valign middle }
+      text name rfv at 520 44 size 60 18 { stroke transparent 0 solid fill transparent text-padding 0 content "0" font "Pretendard" 12.5 #0c0c0c left valign middle font-weight 500 }
+      text name rk at 590 44 size 70 18 { stroke transparent 0 solid fill transparent text-padding 0 content "키프레임" font "Pretendard" 11.5 #3b3838 left valign middle }
+      text name rkv at 656 44 size 60 18 { stroke transparent 0 solid fill transparent text-padding 0 content "0" font "Pretendard" 12.5 #0c0c0c left valign middle font-weight 500 }
+      text name rg at 448 92 size 160 18 { stroke transparent 0 solid fill transparent text-padding 0 content "가우시안 수" font "Pretendard" 11.5 #c55a11 left valign middle font-weight 500 }
+      text name rgv at 630 92 size 110 18 { stroke transparent 0 solid fill transparent text-padding 0 content "0" font "Pretendard" 12.5 #0c0c0c right valign middle font-weight 500 }
+      text name ri at 448 248 size 200 18 { stroke transparent 0 solid fill transparent text-padding 0 content "Tracking iteration" font "Pretendard" 11.5 #2f528f left valign middle font-weight 500 }
+      text name riv at 630 248 size 110 18 { stroke transparent 0 solid fill transparent text-padding 0 content "0" font "Pretendard" 12.5 #0c0c0c right valign middle font-weight 500 }
+      text name gy1 at 438 110 size 30 16 { stroke transparent 0 solid fill transparent text-padding 0 content "50K" font "Pretendard" 10.5 #3b3838 right valign middle }
+      text name gy0 at 438 206 size 30 16 { stroke transparent 0 solid fill transparent text-padding 0 content "0" font "Pretendard" 10.5 #3b3838 right valign middle }
+      text name iy1 at 438 266 size 30 16 { stroke transparent 0 solid fill transparent text-padding 0 content "100" font "Pretendard" 10.5 #3b3838 right valign middle }
+      text name iy0 at 438 362 size 30 16 { stroke transparent 0 solid fill transparent text-padding 0 content "0" font "Pretendard" 10.5 #3b3838 right valign middle }
+      text name ix0 at 450 376 size 40 16 { stroke transparent 0 solid fill transparent text-padding 0 content "35" font "Pretendard" 10.5 #3b3838 center valign middle }
+      text name ix1 at 720 376 size 40 16 { stroke transparent 0 solid fill transparent text-padding 0 content "591" font "Pretendard" 10.5 #3b3838 center valign middle }
+      text name ixl at 565 376 size 80 16 { stroke transparent 0 solid fill transparent text-padding 0 content "프레임" font "Pretendard" 10.5 #3b3838 center valign middle }
+      text name note at 448 398 size 296 28 { stroke transparent 0 solid fill transparent text-padding 0 content "프레임 35에서 단안 초기화가 리셋된 뒤의 기록" font "Pretendard" 10.5 #3b3838 left valign middle }
+    }
+    animate {
+      @fps 30
+      @range 0f 602f
+      motion run from 0f to 556f {
+        samples csv "frame,x,y,gx,gy,ix,iy,n,it,fr,kf\n0,106.8,175.5,470.0,142.5,470.0,274.0,37231,100,35,1\n1,106.7,176.9,470.5,142.5,470.5,274.0,37231,100,36,1\n2,106.9,177.4,471.0,142.5,471.0,301.8,37231,71,37,1\n3,107.3,178.3,471.5,142.5,471.5,293.2,37231,80,38,1\n4,107.3,179.0,471.9,142.5,471.9,301.8,37231,71,39,1\n5,106.8,180.1,472.4,142.5,472.4,277.8,37231,96,40,2\n6,106.4,182.0,472.9,175.7,472.9,292.2,19954,81,41,2\n7,105.5,182.3,473.4,178.8,473.4,274.0,18347,100,42,2\n8,103.9,182.0,473.9,178.8,473.9,274.0,18347,100,43,2\n9,103.2,180.8,474.4,178.8,474.4,274.0,18347,100,44,2\n10,101.4,179.6,474.9,180.0,474.9,282.6,17719,91,45,3\n11,100.2,179.3,475.3,178.3,475.3,329.7,18576,42,46,3\n12,99.3,179.4,475.8,178.3,475.8,303.8,18576,69,47,3\n13,98.3,179.7,476.3,178.3,476.3,277.8,18576,96,48,3\n14,97.9,180.4,476.8,178.3,476.8,285.5,18576,88,49,3\n15,97.5,182.3,477.3,178.3,477.3,280.7,18576,93,50,4\n16,96.5,184.3,477.8,178.2,477.8,300.9,18623,72,51,4\n17,96.5,184.9,478.3,178.3,478.3,297.0,18576,76,52,4\n18,96.3,186.5,478.7,178.3,478.7,280.7,18576,93,53,4\n19,95.9,188.5,479.2,178.3,479.2,277.8,18576,96,54,4\n20,95.9,190.1,479.7,178.3,479.7,285.5,18576,88,55,5\n21,96.9,192.8,480.2,177.9,480.2,301.8,18812,71,56,5\n22,97.6,194.1,480.7,177.9,480.7,299.0,18812,74,57,5\n23,97.1,196.7,481.2,177.9,481.2,282.6,18812,91,58,5\n24,98.4,198.9,481.7,177.9,481.7,281.7,18812,92,59,5\n25,98.9,201.4,482.1,187.2,482.1,274.0,13964,100,60,6\n26,99.6,203.3,482.6,186.6,482.6,284.6,14245,89,61,6\n27,101.0,204.6,483.1,186.6,483.1,293.2,14245,80,62,6\n28,102.5,207.1,483.6,186.6,483.6,297.0,14245,76,63,6\n29,104.2,209.0,484.1,186.6,484.1,286.5,14245,87,64,6\n30,105.0,211.5,484.6,186.6,484.6,274.0,14245,100,65,7\n31,107.4,214.2,485.1,185.4,485.1,286.5,14919,87,66,7\n32,109.1,216.8,485.5,185.4,485.5,274.0,14919,100,67,7\n33,109.7,219.9,486.0,185.4,486.0,274.0,14919,100,68,7\n34,111.8,221.5,486.5,185.4,486.5,274.0,14919,100,69,7\n35,113.6,223.6,487.0,185.4,487.0,274.0,14919,100,70,8\n36,115.8,227.1,487.5,203.7,487.5,274.0,5378,100,71,8\n37,117.3,229.6,488.0,203.7,488.0,274.0,5366,100,72,8\n38,119.0,232.3,488.5,203.7,488.5,281.7,5360,92,73,8\n39,121.1,234.7,488.9,203.7,488.9,283.6,5358,90,74,9\n40,122.5,237.7,489.4,199.5,489.4,282.6,7543,91,75,9\n41,124.0,239.5,489.9,200.3,489.9,274.0,7132,100,76,9\n42,125.3,241.7,490.4,200.5,490.4,274.0,7009,100,77,9\n43,126.9,243.4,490.9,200.7,490.9,292.2,6944,81,78,9\n44,128.0,245.7,491.4,200.7,491.4,295.1,6911,78,79,10\n45,129.0,247.4,491.9,199.9,491.9,287.4,7323,86,80,10\n46,129.7,250.0,492.3,200.0,492.3,299.9,7295,73,81,10\n47,131.9,251.3,492.8,200.0,492.8,274.0,7282,100,82,10\n48,134.2,252.0,493.3,200.0,493.3,274.0,7280,100,83,10\n49,136.1,252.9,493.8,200.0,493.8,290.3,7279,83,84,11\n50,137.9,252.9,494.3,195.7,494.3,275.9,9523,98,85,11\n51,139.4,253.0,494.8,196.5,494.8,274.0,9104,100,86,11\n52,139.9,254.1,495.3,196.8,495.3,274.0,8955,100,87,11\n53,141.9,253.8,495.7,196.9,495.7,274.0,8899,100,88,11\n54,144.1,254.0,496.2,197.0,496.2,274.0,8875,100,89,12\n55,146.2,254.2,496.7,192.6,496.7,274.0,11120,100,90,12\n56,146.7,255.0,497.2,193.5,497.2,274.0,10652,100,91,12\n57,149.7,254.0,497.7,193.9,497.7,274.0,10487,100,92,12\n58,152.5,255.5,498.2,198.2,498.2,274.0,8249,100,93,13\n59,155.4,258.7,498.7,194.1,498.7,274.0,10373,100,94,13\n60,158.0,259.1,499.1,194.8,499.1,274.0,10011,100,95,13\n61,160.1,258.9,499.6,195.1,499.6,284.6,9859,89,96,13\n62,162.6,257.6,500.1,195.2,500.1,283.6,9810,90,97,13\n63,163.7,259.1,500.6,195.2,500.6,274.0,9792,100,98,14\n64,164.8,259.4,501.1,190.7,501.1,274.0,12111,100,99,14\n65,169.2,257.9,501.6,191.6,501.6,274.0,11661,100,100,14\n66,171.9,258.4,502.1,191.9,502.1,284.6,11494,89,101,14\n67,173.8,259.7,502.5,192.1,502.5,274.0,11408,100,102,15\n68,177.3,258.4,503.0,188.0,503.0,274.0,13534,100,103,15\n69,179.2,258.6,503.5,188.9,503.5,274.0,13063,100,104,15\n70,179.8,259.4,504.0,196.0,504.0,274.0,9375,100,105,15\n71,181.9,258.5,504.5,196.1,504.5,294.2,9348,79,106,15\n72,183.6,257.0,505.0,196.1,505.0,318.2,9348,54,107,16\n73,185.4,257.4,505.4,191.6,505.4,274.0,11675,100,108,16\n74,186.7,258.8,505.9,191.6,505.9,274.0,11675,100,109,16\n75,189.3,258.7,506.4,192.4,506.4,298.0,11243,75,110,16\n76,191.3,259.0,506.9,192.4,506.9,304.7,11243,68,111,16\n77,192.2,260.3,507.4,192.7,507.4,274.0,11092,100,112,17\n78,194.5,260.6,507.9,188.7,507.9,275.0,13186,99,113,17\n79,196.6,260.4,508.4,189.5,508.4,288.4,12737,85,114,17\n80,198.0,261.4,508.8,189.9,508.8,284.6,12571,89,115,17\n81,199.6,263.3,509.3,190.0,509.3,285.5,12487,88,116,17\n82,201.7,264.3,509.8,190.1,509.8,307.6,12447,65,117,17\n83,203.8,264.4,510.3,190.2,510.3,274.0,12420,100,118,18\n84,204.7,266.2,510.8,186.2,510.8,274.0,14489,100,119,18\n85,206.0,268.4,511.3,187.2,511.3,274.0,13956,100,120,18\n86,207.9,269.5,511.8,187.3,511.8,274.0,13883,100,121,18\n87,210.6,271.1,512.2,187.4,512.2,275.9,13843,98,122,19\n88,213.0,273.5,512.7,183.5,512.7,284.6,15874,89,123,19\n89,215.7,275.3,513.2,184.4,513.2,288.4,15441,85,124,19\n90,217.3,276.3,513.7,184.6,513.7,288.4,15307,85,125,19\n91,219.0,277.6,514.2,184.7,514.2,290.3,15239,83,126,19\n92,220.7,279.2,514.7,184.8,514.7,287.4,15195,86,127,20\n93,222.9,281.1,515.2,180.9,515.2,274.0,17255,100,128,20\n94,225.2,281.8,515.6,181.6,515.6,274.0,16858,100,129,20\n95,227.0,284.2,516.1,181.9,516.1,279.8,16729,94,130,20\n96,228.8,285.2,516.6,194.0,516.6,274.0,10395,100,131,20\n97,231.0,285.1,517.1,194.1,517.1,274.0,10388,100,132,21\n98,233.5,285.7,517.6,185.3,517.6,284.6,14930,89,133,21\n99,235.3,285.9,518.1,189.1,518.1,274.0,12964,100,134,21\n100,236.6,287.5,518.6,189.3,518.6,286.5,12842,87,135,21\n101,239.0,288.0,519.0,189.5,519.0,280.7,12775,93,136,21\n102,242.7,287.4,519.5,189.5,519.5,274.0,12741,100,137,22\n103,244.6,288.5,520.0,185.8,520.0,274.0,14678,100,138,22\n104,246.7,289.4,520.5,186.5,520.5,274.0,14338,100,139,22\n105,249.5,288.8,521.0,186.7,521.0,274.0,14216,100,140,22\n106,251.4,288.4,521.5,186.9,521.5,274.0,14132,100,141,23\n107,254.0,289.2,522.0,191.3,522.0,274.0,11806,100,142,23\n108,256.0,289.5,522.4,191.4,522.4,274.0,11793,100,143,23\n109,258.4,288.3,522.9,191.4,522.9,274.0,11789,100,144,23\n110,261.2,287.5,523.4,191.4,523.4,274.0,11786,100,145,23\n111,263.7,287.6,523.9,191.4,523.9,274.0,11785,100,146,23\n112,266.5,286.2,524.4,191.4,524.4,274.0,11784,100,147,24\n113,270.1,282.3,524.9,187.2,524.9,274.0,13965,100,148,24\n114,273.3,281.9,525.4,187.9,525.4,274.0,13608,100,149,24\n115,276.1,280.4,525.8,188.1,525.8,274.0,13466,100,150,25\n116,278.8,277.4,526.3,179.4,526.3,274.0,18010,100,151,25\n117,281.2,276.7,526.8,184.1,526.8,274.0,15576,100,152,25\n118,282.9,275.0,527.3,184.8,527.3,274.0,15199,100,153,26\n119,283.6,272.5,527.8,176.3,527.8,292.2,19615,81,154,26\n120,285.1,270.2,528.3,180.7,528.3,290.3,17357,83,155,26\n121,286.3,270.1,528.8,181.4,528.8,274.0,16957,100,156,26\n122,287.6,268.4,529.2,181.8,529.2,274.0,16761,100,157,27\n123,289.4,266.1,529.7,177.7,529.7,274.0,18905,100,158,27\n124,290.6,266.3,530.2,178.8,530.2,274.0,18346,100,159,27\n125,292.4,264.1,530.7,179.5,530.7,274.0,17956,100,160,28\n126,293.7,261.9,531.2,171.1,531.2,274.0,22339,100,161,28\n127,294.4,259.2,531.7,175.5,531.7,300.9,20036,72,162,28\n128,295.0,257.9,532.2,176.4,532.2,274.0,19603,100,163,29\n129,294.7,257.1,532.6,167.6,532.6,274.0,24147,100,164,29\n130,294.3,255.1,533.1,173.5,533.1,274.0,21094,100,165,29\n131,294.4,253.0,533.6,173.8,533.6,279.8,20925,94,166,29\n132,294.2,253.1,534.1,190.4,534.1,274.0,12270,100,167,29\n133,295.0,252.8,534.6,190.5,534.6,274.0,12254,100,168,29\n134,297.0,250.9,535.1,190.5,535.1,281.7,12247,92,169,30\n135,300.4,248.0,535.6,186.1,535.6,274.0,14527,100,170,30\n136,303.4,247.4,536.0,186.8,536.0,274.0,14151,100,171,30\n137,306.5,246.3,536.5,187.1,536.5,274.0,14031,100,172,31\n138,310.0,245.0,537.0,178.3,537.0,274.0,18575,100,173,31\n139,313.2,244.7,537.5,183.0,537.5,274.0,16153,100,174,31\n140,315.7,243.8,538.0,183.7,538.0,274.0,15785,100,175,32\n141,317.8,243.1,538.5,175.2,538.5,274.0,20196,100,176,32\n142,319.1,242.5,539.0,179.7,539.0,292.2,17851,81,177,32\n143,320.1,242.6,539.4,180.4,539.4,296.1,17521,77,178,32\n144,319.8,241.5,539.9,188.9,539.9,274.0,13082,100,179,32\n145,320.1,239.8,540.4,188.9,540.4,274.0,13066,100,180,33\n146,320.9,240.0,540.9,184.6,540.9,274.0,15334,100,181,33\n147,321.9,240.1,541.4,185.1,541.4,274.0,15034,100,182,34\n148,321.7,239.8,541.9,180.7,541.9,274.0,17344,100,183,34\n149,323.2,239.7,542.4,181.4,542.4,274.0,16972,100,184,34\n150,326.0,240.7,542.8,181.7,542.8,274.0,16832,100,185,34\n151,327.9,241.0,543.3,181.8,543.3,274.0,16770,100,186,35\n152,331.2,241.7,543.8,173.1,543.8,274.0,21315,100,187,35\n153,334.6,241.8,544.3,178.7,544.3,274.0,18410,100,188,35\n154,335.4,240.7,544.8,179.3,544.8,286.5,18069,87,189,36\n155,336.8,240.2,545.3,170.8,545.3,299.0,22492,74,190,36\n156,339.0,239.9,545.8,187.4,545.8,274.0,13855,100,191,36\n157,341.8,239.2,546.2,187.4,546.2,283.6,13841,90,192,37\n158,344.4,238.8,546.7,178.7,546.7,282.6,18386,91,193,37\n159,347.6,238.1,547.2,183.4,547.2,274.0,15962,100,194,37\n160,350.0,237.3,547.7,183.9,547.7,274.0,15677,100,195,37\n161,352.7,236.5,548.2,184.1,548.2,274.0,15593,100,196,38\n162,354.5,235.1,548.7,180.4,548.7,274.0,17490,100,197,38\n163,356.2,234.0,549.2,181.0,549.2,274.0,17184,100,198,38\n164,358.2,233.1,549.6,181.2,549.6,274.0,17074,100,199,38\n165,359.7,231.9,550.1,181.4,550.1,274.0,16985,100,200,39\n166,360.9,230.6,550.6,177.8,550.6,274.0,18876,100,201,39\n167,363.1,229.1,551.1,178.3,551.1,274.0,18571,100,202,39\n168,365.2,227.6,551.6,185.7,551.6,274.0,14729,100,203,39\n169,366.0,226.3,552.1,185.8,552.1,274.0,14706,100,204,40\n170,367.6,225.1,552.6,181.7,552.6,274.0,16841,100,205,40\n171,368.1,223.8,553.0,182.2,553.0,294.2,16538,79,206,40\n172,367.3,222.2,553.5,182.4,553.5,289.4,16436,84,207,40\n173,367.4,221.0,554.0,182.6,554.0,287.4,16374,86,208,40\n174,368.1,219.6,554.5,182.6,554.5,299.9,16374,73,209,40\n175,369.1,218.4,555.0,182.6,555.0,310.5,16347,62,210,40\n176,369.5,217.3,555.5,182.6,555.5,277.8,16333,96,211,40\n177,369.5,216.1,556.0,182.7,556.0,274.0,16316,100,212,41\n178,370.0,214.6,556.4,174.0,556.4,274.0,20851,100,213,41\n179,369.8,213.9,556.9,179.4,556.9,274.0,17998,100,214,41\n180,370.7,213.0,557.4,179.7,557.4,274.0,17879,100,215,41\n181,371.1,211.8,557.9,184.3,557.9,274.0,15483,100,216,41\n182,371.4,210.4,558.4,184.3,558.4,274.0,15476,100,217,42\n183,372.3,209.0,558.9,180.4,558.9,274.0,17523,100,218,42\n184,372.7,207.7,559.4,181.0,559.4,274.0,17197,100,219,42\n185,373.7,206.4,559.8,181.2,559.8,275.9,17087,98,220,42\n186,375.2,204.9,560.3,181.3,560.3,296.1,17041,77,221,43\n187,375.6,203.3,560.8,172.6,560.8,310.5,21585,62,222,43\n188,375.8,201.8,561.3,177.7,561.3,299.0,18906,74,223,43\n189,376.9,200.2,561.8,178.3,561.8,304.7,18587,68,224,43\n190,377.4,198.8,562.3,178.5,562.3,297.0,18468,76,225,43\n191,377.5,197.3,562.8,178.5,562.8,309.5,18468,63,226,43\n192,377.9,195.4,563.2,178.7,563.2,295.1,18404,78,227,44\n193,378.5,193.3,563.7,169.9,563.7,290.3,22948,83,228,44\n194,377.8,191.3,564.2,175.2,564.2,283.6,20219,90,229,44\n195,377.6,189.7,564.7,182.7,564.7,276.9,16290,97,230,44\n196,377.6,187.9,565.2,182.7,565.2,295.1,16283,78,231,44\n197,378.1,186.4,565.7,182.7,565.7,282.6,16277,91,232,45\n198,378.1,185.1,566.2,174.0,566.2,296.1,20820,77,233,45\n199,377.1,183.5,566.6,178.9,566.6,282.6,18272,91,234,45\n200,377.0,181.5,567.1,179.6,567.1,280.7,17935,93,235,45\n201,376.8,180.8,567.6,179.8,567.6,321.0,17821,51,236,46\n202,376.7,179.4,568.1,171.1,568.1,309.5,22365,63,237,46\n203,376.3,178.0,568.6,176.1,568.6,293.2,19719,80,238,46\n204,375.9,177.2,569.1,176.9,569.1,304.7,19335,68,239,46\n205,375.3,176.6,569.6,176.9,569.6,320.1,19335,52,240,46\n206,375.6,175.9,570.0,177.2,570.0,305.7,19186,67,241,46\n207,374.7,174.0,570.5,177.3,570.5,297.0,19102,76,242,46\n208,373.8,173.2,571.0,177.4,571.0,302.8,19069,70,243,46\n209,373.7,173.0,571.5,177.4,571.5,318.2,19069,54,244,46\n210,372.0,171.6,572.0,177.4,572.0,290.3,19047,83,245,47\n211,371.7,171.8,572.5,168.7,572.5,314.3,23572,58,246,47\n212,370.6,172.7,572.9,181.0,572.9,293.2,17206,80,247,47\n213,370.2,173.1,573.4,181.0,573.4,305.7,17191,67,248,47\n214,369.6,173.6,573.9,181.0,573.9,301.8,17185,71,249,47\n215,369.0,173.9,574.4,181.0,574.4,311.4,17185,61,250,47\n216,368.8,174.5,574.9,181.0,574.9,301.8,17181,71,251,47\n217,367.5,175.2,575.4,181.0,575.4,284.6,17180,89,252,48\n218,367.2,176.4,575.9,176.8,575.9,292.2,19385,81,253,48\n219,366.6,177.9,576.3,177.5,576.3,281.7,19001,92,254,48\n220,365.9,178.9,576.8,177.8,576.8,287.4,18856,86,255,48\n221,366.0,180.5,577.3,177.9,577.3,274.0,18787,100,256,49\n222,366.0,181.9,577.8,174.1,577.8,274.0,20792,100,257,49\n223,365.5,183.0,578.3,174.8,578.3,274.0,20411,100,258,49\n224,364.5,185.0,578.8,175.1,578.8,274.0,20256,100,259,50\n225,365.6,186.2,579.3,179.4,579.3,274.0,18023,100,260,50\n226,365.9,186.6,579.7,179.4,579.7,293.2,18023,80,261,50\n227,366.1,187.2,580.2,179.4,580.2,293.2,18001,80,262,50\n228,366.0,187.8,580.7,179.5,580.7,274.0,17988,100,263,51\n229,366.1,189.0,581.2,176.2,581.2,274.0,19677,100,264,51\n230,366.2,189.5,581.7,176.2,581.7,293.2,19677,80,265,51\n231,366.4,190.5,582.2,177.0,582.2,274.0,19295,100,266,51\n232,367.2,190.9,582.7,177.0,582.7,274.0,19247,100,267,51\n233,368.0,191.4,583.1,177.1,583.1,274.0,19222,100,268,52\n234,368.7,192.0,583.6,168.4,583.6,274.0,23765,100,269,52\n235,369.1,192.6,584.1,174.7,584.1,274.0,20482,100,270,52\n236,370.4,192.6,584.6,174.8,584.6,274.0,20391,100,271,52\n237,371.5,192.8,585.1,174.9,585.1,274.0,20349,100,272,53\n238,372.5,193.1,585.6,179.7,585.6,274.0,17890,100,273,53\n239,373.8,193.4,586.1,179.7,586.1,274.0,17885,100,274,53\n240,374.7,193.8,586.5,179.7,586.5,274.0,17882,100,275,53\n241,375.8,194.1,587.0,179.7,587.0,274.0,17882,100,276,54\n242,376.4,194.8,587.5,170.9,587.5,274.0,22425,100,277,54\n243,376.7,196.0,588.0,177.4,588.0,274.0,19077,100,278,54\n244,377.6,197.1,588.5,177.5,588.5,274.0,19011,100,279,54\n245,377.9,198.2,589.0,177.6,589.0,274.0,18984,100,280,55\n246,379.2,199.0,589.5,168.8,589.5,274.0,23529,100,281,55\n247,380.4,200.0,589.9,175.7,589.9,275.0,19964,99,282,55\n248,380.9,201.6,590.4,175.7,590.4,274.0,19964,100,283,55\n249,381.0,203.5,590.9,175.8,590.9,274.0,19908,100,284,56\n250,381.8,204.9,591.4,173.6,591.4,274.0,21058,100,285,56\n251,380.7,208.2,591.9,177.0,591.9,274.0,19294,100,286,57\n252,380.1,210.6,592.4,174.5,592.4,274.0,20565,100,287,57\n253,379.8,212.7,592.9,174.9,592.9,293.2,20367,80,288,57\n254,379.2,215.2,593.3,175.1,593.3,274.0,20264,100,289,58\n255,378.3,217.3,593.8,172.7,593.8,274.0,21512,100,290,58\n256,377.8,219.5,594.3,173.1,594.3,274.0,21305,100,291,58\n257,377.8,222.1,594.8,173.3,594.8,274.0,21204,100,292,59\n258,375.7,225.3,595.3,170.9,595.3,274.0,22463,100,293,59\n259,375.0,227.1,595.8,171.3,595.8,282.6,22264,91,294,59\n260,374.6,229.6,596.3,171.4,596.3,274.0,22194,100,295,60\n261,373.7,232.2,596.7,175.4,596.7,274.0,20107,100,296,60\n262,371.9,234.0,597.2,175.4,597.2,292.2,20107,81,297,60\n263,370.8,235.7,597.7,175.4,597.7,274.0,20106,100,298,61\n264,370.2,238.0,598.2,166.7,598.2,274.0,24650,100,299,61\n265,368.7,239.4,598.7,173.0,598.7,289.4,21333,84,300,61\n266,367.0,241.0,599.2,173.1,599.2,275.0,21280,99,301,62\n267,365.6,243.2,599.7,164.4,599.7,274.0,25824,100,302,62\n268,363.5,244.9,600.1,170.5,600.1,297.0,22633,76,303,62\n269,361.4,246.5,600.6,170.9,600.6,291.3,22451,82,304,63\n270,359.8,247.7,601.1,168.4,601.1,274.0,23755,100,305,63\n271,357.4,249.2,601.6,168.8,601.6,274.0,23549,100,306,64\n272,356.7,250.6,602.1,166.2,602.1,287.4,24900,86,307,64\n273,355.1,251.9,602.6,173.9,602.6,279.8,20910,94,308,64\n274,352.5,253.0,603.1,173.9,603.1,274.0,20910,100,309,65\n275,350.5,254.8,603.5,170.1,603.5,274.0,22839,100,310,65\n276,349.0,257.0,604.0,170.5,604.0,274.0,22653,100,311,66\n277,346.7,257.9,604.5,161.8,604.5,274.0,27197,100,312,66\n278,344.0,259.5,605.0,167.7,605.0,274.0,24130,100,313,66\n279,341.9,261.3,605.5,167.7,605.5,296.1,24130,77,314,67\n280,339.6,263.0,606.0,159.1,606.0,274.0,28578,100,315,67\n281,337.3,264.2,606.5,164.8,606.5,274.0,25649,100,316,67\n282,336.0,266.0,606.9,165.1,606.9,284.6,25468,89,317,68\n283,334.7,267.1,607.4,161.7,607.4,293.2,27232,80,318,68\n284,332.9,268.3,607.9,162.1,607.9,274.0,27047,100,319,68\n285,331.3,270.1,608.4,172.6,608.4,274.0,21556,100,320,68\n286,329.8,271.9,608.9,172.6,608.9,274.0,21552,100,321,69\n287,327.9,273.1,609.4,169.0,609.4,274.0,23448,100,322,69\n288,326.7,274.9,609.9,169.4,609.9,274.0,23241,100,323,69\n289,326.6,276.2,610.3,169.5,610.3,274.0,23169,100,324,70\n290,326.0,276.7,610.8,160.8,610.8,274.0,27713,100,325,70\n291,325.3,277.7,611.3,165.8,611.3,274.0,25121,100,326,70\n292,324.7,279.7,611.8,166.3,611.8,278.8,24863,95,327,70\n293,324.6,281.6,612.3,166.5,612.3,274.0,24748,100,328,71\n294,323.1,282.9,612.8,162.7,612.8,274.0,26733,100,329,71\n295,321.0,284.3,613.3,163.5,613.3,274.0,26293,100,330,71\n296,318.5,285.4,613.7,163.5,613.7,274.0,26293,100,331,71\n297,315.3,287.5,614.2,163.9,614.2,274.0,26116,100,332,72\n298,313.3,289.2,614.7,174.2,614.7,274.0,20727,100,333,72\n299,312.1,290.1,615.2,174.2,615.2,276.9,20707,97,334,72\n300,309.4,292.2,615.7,174.3,615.7,274.0,20703,100,335,72\n301,307.8,293.9,616.2,174.3,616.2,283.6,20701,90,336,73\n302,305.3,295.2,616.7,169.8,616.7,277.8,23026,96,337,73\n303,302.6,295.8,617.1,169.8,617.1,274.0,23026,100,338,73\n304,300.5,297.5,617.6,170.4,617.6,274.0,22733,100,339,74\n305,298.6,298.9,618.1,166.3,618.1,274.0,24832,100,340,74\n306,297.1,298.7,618.6,167.0,618.6,274.0,24489,100,341,74\n307,297.3,299.2,619.1,167.2,619.1,274.0,24359,100,342,74\n308,296.5,300.7,619.6,167.3,619.6,274.0,24297,100,343,74\n309,296.6,300.2,620.1,167.4,620.1,300.9,24275,72,344,74\n310,296.4,299.4,620.5,167.4,620.5,280.7,24256,93,345,74\n311,295.3,300.4,621.0,176.3,621.0,274.0,19628,100,346,74\n312,293.2,300.2,621.5,176.3,621.5,274.0,19628,100,347,74\n313,290.9,298.3,622.0,176.3,622.0,274.0,19624,100,348,75\n314,288.4,296.6,622.5,172.4,622.5,274.0,21668,100,349,75\n315,285.6,295.5,623.0,172.8,623.0,297.0,21433,76,350,75\n316,284.3,293.5,623.5,173.0,623.5,293.2,21329,80,351,75\n317,283.1,292.7,623.9,173.1,623.9,274.0,21280,100,352,75\n318,280.0,292.9,624.4,173.2,624.4,274.0,21248,100,353,76\n319,276.9,291.8,624.9,169.6,624.9,274.0,23142,100,354,76\n320,274.8,289.6,625.4,169.6,625.4,274.0,23142,100,355,76\n321,272.7,287.3,625.9,170.2,625.9,274.0,22792,100,356,77\n322,270.0,285.9,626.4,165.9,626.4,274.0,25045,100,357,77\n323,268.3,282.9,626.9,165.9,626.9,278.8,25045,95,358,77\n324,266.3,281.8,627.3,175.0,627.3,274.0,20294,100,359,78\n325,264.1,280.8,627.8,166.3,627.8,274.0,24839,100,360,78\n326,262.9,279.3,628.3,170.6,628.3,274.0,22583,100,361,78\n327,259.9,278.0,628.8,170.8,628.8,274.0,22483,100,362,78\n328,255.5,277.4,629.3,170.9,629.3,274.0,22425,100,363,79\n329,250.7,277.2,629.8,166.0,629.8,274.0,24988,100,364,79\n330,245.7,277.0,630.3,166.0,630.3,274.0,24988,100,365,80\n331,242.8,275.7,630.7,158.0,630.7,279.8,29148,94,366,80\n332,238.5,275.7,631.2,162.3,631.2,274.0,26953,100,367,80\n333,234.4,276.4,631.7,163.0,631.7,274.0,26555,100,368,80\n334,231.0,276.7,632.2,163.3,632.2,274.0,26397,100,369,81\n335,227.1,277.1,632.7,158.4,632.7,274.0,28953,100,370,81\n336,221.9,277.1,633.2,173.3,633.2,274.0,21218,100,371,81\n337,218.3,277.8,633.7,173.3,633.7,274.0,21194,100,372,82\n338,213.5,278.1,634.1,164.6,634.1,274.0,25739,100,373,82\n339,209.1,278.1,634.6,168.3,634.6,274.0,23804,100,374,82\n340,205.1,277.8,635.1,168.9,635.1,274.0,23483,100,375,83\n341,200.1,278.9,635.6,164.1,635.6,274.0,25964,100,376,83\n342,195.4,279.1,636.1,164.8,636.1,274.0,25612,100,377,83\n343,191.1,278.2,636.6,165.1,636.6,274.0,25450,100,378,84\n344,186.3,278.1,637.1,160.7,637.1,274.0,27766,100,379,84\n345,183.0,278.8,637.5,161.4,637.5,274.0,27390,100,380,84\n346,179.4,279.7,638.0,161.8,638.0,274.0,27210,100,381,85\n347,175.9,281.0,638.5,153.0,638.5,274.0,31755,100,382,85\n348,173.0,281.8,639.0,171.6,639.0,274.0,22059,100,383,85\n349,170.0,283.1,639.5,171.7,639.5,274.0,22040,100,384,86\n350,167.3,284.4,640.0,163.0,640.0,274.0,26585,100,385,86\n351,164.3,286.7,640.4,167.0,640.4,274.0,24498,100,386,86\n352,160.9,286.7,640.9,167.5,640.9,283.6,24224,90,387,87\n353,156.8,285.8,641.4,159.0,641.4,295.1,28667,78,388,87\n354,152.9,286.6,641.9,163.7,641.9,274.0,26205,100,389,87\n355,149.5,288.1,642.4,164.2,642.4,274.0,25929,100,390,88\n356,146.7,289.6,642.9,155.7,642.9,281.7,30377,92,391,88\n357,144.7,290.0,643.4,160.7,643.4,275.9,27771,98,392,88\n358,141.7,291.2,643.8,161.2,643.8,287.4,27497,86,393,88\n359,138.7,292.4,644.3,161.4,644.3,288.4,27370,85,394,88\n360,134.8,291.9,644.8,161.6,644.8,274.0,27307,100,395,89\n361,131.2,290.6,645.3,152.9,645.3,274.0,31817,100,396,89\n362,127.8,291.1,645.8,158.7,645.8,274.0,28786,100,397,89\n363,124.2,291.0,646.3,158.9,646.3,274.0,28694,100,398,90\n364,121.2,288.4,646.8,155.6,646.8,274.0,30424,100,399,90\n365,117.7,288.1,647.2,156.2,647.2,275.9,30082,98,400,90\n366,114.3,289.0,647.7,156.3,647.7,274.0,30041,100,401,90\n367,111.0,287.5,648.2,156.4,648.2,278.8,30015,95,402,91\n368,108.2,285.5,648.7,153.1,648.7,274.0,31741,100,403,91\n369,105.3,286.3,649.2,153.5,649.2,275.9,31507,98,404,91\n370,102.3,285.9,649.7,153.7,649.7,274.0,31420,100,405,91\n371,100.5,285.1,650.2,153.8,650.2,292.2,31379,81,406,91\n372,98.4,285.6,650.6,153.8,650.6,274.0,31348,100,407,91\n373,95.8,285.2,651.1,172.4,651.1,274.0,21662,100,408,92\n374,92.3,283.4,651.6,168.7,651.6,274.0,23603,100,409,92\n375,88.7,282.1,652.1,168.7,652.1,303.8,23603,69,410,92\n376,86.3,281.4,652.6,169.1,652.6,296.1,23367,77,411,92\n377,83.3,280.3,653.1,169.3,653.1,290.3,23268,83,412,92\n378,81.0,279.7,653.6,169.3,653.6,293.2,23268,80,413,93\n379,79.1,278.9,654.0,160.7,654.0,285.5,27769,88,414,93\n380,75.2,277.9,654.5,166.2,654.5,292.2,24912,81,415,93\n381,73.1,277.2,655.0,166.8,655.0,275.9,24560,98,416,93\n382,71.0,276.0,655.5,166.8,655.5,289.4,24560,84,417,93\n383,68.9,275.6,656.0,166.9,656.0,292.2,24508,81,418,93\n384,66.6,275.1,656.5,167.0,656.5,287.4,24481,86,419,94\n385,64.0,275.0,657.0,164.0,657.0,274.0,26055,100,420,94\n386,62.0,274.3,657.4,164.4,657.4,280.7,25818,93,421,94\n387,60.0,273.3,657.9,170.3,657.9,284.6,22759,89,422,94\n388,57.6,273.2,658.4,170.3,658.4,289.4,22747,84,423,94\n389,54.7,272.4,658.9,170.3,658.9,274.0,22742,100,424,95\n390,52.6,270.7,659.4,161.6,659.4,274.0,27286,100,425,95\n391,50.8,269.2,659.9,167.5,659.9,284.6,24223,89,426,95\n392,48.7,268.4,660.4,167.9,660.4,294.2,24036,79,427,95\n393,48.0,267.2,660.8,168.0,660.8,274.0,23939,100,428,95\n394,46.3,265.5,661.3,168.1,661.3,274.0,23924,100,429,95\n395,44.5,263.9,661.8,168.1,661.8,286.5,23911,87,430,95\n396,44.3,261.5,662.3,168.1,662.3,274.0,23899,100,431,96\n397,43.6,259.5,662.8,159.4,662.8,285.5,28438,88,432,96\n398,43.0,257.5,663.3,165.1,663.3,293.2,25494,80,433,96\n399,43.5,254.8,663.8,165.5,663.8,274.0,25251,100,434,96\n400,43.6,252.7,664.2,168.9,664.2,288.4,23477,85,435,96\n401,43.2,250.9,664.7,168.9,664.7,279.8,23472,94,436,96\n402,44.0,247.6,665.2,168.9,665.2,274.0,23468,100,437,97\n403,44.3,244.0,665.7,160.2,665.7,274.0,28013,100,438,97\n404,43.6,241.1,666.2,165.6,666.2,285.5,25183,88,439,97\n405,45.3,237.8,666.7,166.0,666.7,283.6,24983,90,440,97\n406,46.5,235.0,667.2,166.2,667.2,274.0,24875,100,441,97\n407,46.5,232.2,667.6,166.2,667.6,310.5,24875,62,442,98\n408,47.7,228.9,668.1,157.5,668.1,283.6,29419,90,443,98\n409,48.5,225.7,668.6,161.6,668.6,286.5,27298,87,444,98\n410,49.0,222.2,669.1,162.2,669.1,274.0,26963,100,445,98\n411,50.0,218.7,669.6,162.4,669.6,274.0,26850,100,446,98\n412,50.7,215.6,670.1,162.6,670.1,274.0,26776,100,447,99\n413,51.5,212.4,670.6,157.9,670.6,274.0,29212,100,448,99\n414,52.9,209.2,671.0,168.0,671.0,274.0,23939,100,449,99\n415,52.7,206.6,671.5,168.1,671.5,274.0,23931,100,450,100\n416,52.9,204.5,672.0,163.2,672.0,274.0,26434,100,451,100\n417,54.4,201.9,672.5,163.8,672.5,278.8,26163,95,452,100\n418,54.9,199.6,673.0,163.9,673.0,274.0,26076,100,453,100\n419,55.8,197.2,673.5,164.0,673.5,274.0,26019,100,454,101\n420,58.4,195.3,674.0,155.4,674.0,274.0,30533,100,455,101\n421,59.7,194.1,674.4,159.4,674.4,274.0,28454,100,456,101\n422,59.6,193.5,674.9,159.9,674.9,274.0,28153,100,457,101\n423,61.3,192.4,675.4,160.2,675.4,282.6,28040,91,458,102\n424,64.0,191.5,675.9,151.6,675.9,274.0,32526,100,459,102\n425,65.5,190.7,676.4,156.4,676.4,274.0,29981,100,460,102\n426,66.3,189.5,676.9,166.7,676.9,274.0,24651,100,461,102\n427,67.8,188.2,677.4,166.7,677.4,274.0,24642,100,462,103\n428,69.7,186.4,677.8,162.0,677.8,274.0,27096,100,463,103\n429,70.9,186.0,678.3,162.4,678.3,274.0,26880,100,464,103\n430,72.8,184.0,678.8,162.6,678.8,277.8,26782,96,465,103\n431,73.9,183.3,679.3,162.7,679.3,297.0,26733,76,466,104\n432,74.4,183.3,679.8,153.9,679.8,298.0,31278,75,467,104\n433,74.3,184.0,680.3,158.2,680.3,290.3,29073,83,468,104\n434,75.5,183.0,680.8,158.7,680.8,274.0,28794,100,469,104\n435,77.7,182.9,681.2,158.9,681.2,274.0,28687,100,470,104\n436,78.3,180.9,681.7,159.1,681.7,274.0,28594,100,471,104\n437,79.7,178.7,682.2,159.1,682.2,274.0,28578,100,472,104\n438,81.2,177.0,682.7,159.2,682.7,274.0,28563,100,473,105\n439,83.5,176.1,683.2,157.4,683.2,274.0,29467,100,474,105\n440,85.2,175.9,683.7,161.3,683.7,283.6,27451,90,475,105\n441,86.5,174.9,684.2,161.7,684.2,303.8,27214,69,476,105\n442,87.9,173.9,684.6,161.9,684.6,299.9,27111,73,477,105\n443,89.9,171.2,685.1,162.0,685.1,274.0,27072,100,478,106\n444,91.4,169.7,685.6,153.3,685.6,316.2,31616,56,479,106\n445,92.1,168.6,686.1,158.0,686.1,294.2,29149,79,480,106\n446,93.5,168.2,686.6,158.5,686.6,274.0,28893,100,481,106\n447,95.4,168.9,687.1,158.8,687.1,274.0,28770,100,482,107\n448,96.0,168.5,687.6,155.5,687.6,274.0,30486,100,483,107\n449,96.4,167.5,688.0,156.0,688.0,274.0,30206,100,484,107\n450,96.5,166.5,688.5,156.2,688.5,276.9,30101,97,485,107\n451,97.2,165.8,689.0,156.3,689.0,274.0,30041,100,486,108\n452,98.4,165.4,689.5,147.6,689.5,282.6,34585,91,487,108\n453,98.8,164.8,690.0,164.5,690.0,274.0,25787,100,488,108\n454,99.7,164.5,690.5,164.5,690.5,274.0,25778,100,489,108\n455,100.6,164.9,691.0,164.5,691.0,274.0,25768,100,490,109\n456,101.9,165.7,691.4,161.1,691.4,274.0,27561,100,491,109\n457,102.9,166.0,691.9,161.5,691.9,275.0,27346,99,492,109\n458,103.9,166.8,692.4,161.6,692.4,274.0,27284,100,493,110\n459,105.0,167.9,692.9,158.1,692.9,274.0,29108,100,494,110\n460,106.5,168.9,693.4,158.6,693.4,274.0,28858,100,495,110\n461,107.3,169.9,693.9,158.7,693.9,274.0,28779,100,496,111\n462,108.1,171.1,694.4,150.0,694.4,274.0,33323,100,497,111\n463,108.9,172.4,694.8,155.3,694.8,274.0,30561,100,498,111\n464,110.0,174.2,695.3,155.8,695.3,274.0,30334,100,499,112\n465,110.7,175.9,695.8,162.8,695.8,274.0,26641,100,500,112\n466,111.1,177.8,696.3,162.9,696.3,274.0,26625,100,501,113\n467,112.4,179.2,696.8,158.7,696.8,274.0,28784,100,502,113\n468,113.3,181.2,697.3,159.2,697.3,274.0,28552,100,503,113\n469,113.9,183.2,697.8,159.3,697.8,274.0,28499,100,504,114\n470,114.9,184.8,698.2,150.6,698.2,274.0,33044,100,505,114\n471,115.6,186.8,698.7,156.3,698.7,274.0,30035,100,506,114\n472,116.6,188.7,699.2,156.5,699.2,274.0,29943,100,507,115\n473,117.7,190.5,699.7,153.2,699.7,274.0,31679,100,508,115\n474,118.9,192.2,700.2,153.7,700.2,274.0,31404,100,509,115\n475,120.0,193.9,700.7,153.9,700.7,274.0,31319,100,510,116\n476,121.3,195.8,701.2,145.1,701.2,274.0,35864,100,511,116\n477,122.3,197.6,701.6,169.4,701.6,274.0,23229,100,512,116\n478,123.0,199.3,702.1,169.4,702.1,274.0,23225,100,513,117\n479,124.1,201.3,702.6,160.7,702.6,274.0,27761,100,514,117\n480,124.9,203.0,703.1,165.9,703.1,274.0,25077,100,515,117\n481,126.0,204.4,703.6,166.3,703.6,274.0,24858,100,516,118\n482,127.1,205.7,704.1,157.7,704.1,274.0,29333,100,517,118\n483,128.2,207.1,704.6,163.2,704.6,274.0,26441,100,518,118\n484,129.6,207.9,705.0,163.4,705.0,274.0,26369,100,519,119\n485,129.9,209.2,705.5,160.1,705.5,274.0,28086,100,520,119\n486,131.5,210.5,706.0,160.6,706.0,275.9,27798,98,521,119\n487,133.2,211.6,706.5,160.8,706.5,274.0,27691,100,522,119\n488,134.4,212.6,707.0,160.9,707.0,274.0,27644,100,523,120\n489,135.2,213.7,707.5,169.4,707.5,274.0,23251,100,524,120\n490,136.6,214.5,707.9,169.4,707.9,274.0,23243,100,525,120\n491,138.1,216.0,708.4,169.4,708.4,278.8,23237,95,526,121\n492,138.6,216.6,708.9,160.7,708.9,304.7,27782,68,527,121\n493,139.6,217.5,709.4,166.1,709.4,294.2,24965,79,528,121\n494,140.7,218.6,709.9,166.5,709.9,290.3,24756,83,529,121\n495,141.7,219.8,710.4,166.6,710.4,294.2,24662,79,530,122\n496,142.5,220.7,710.9,157.9,710.9,305.7,29207,67,531,122\n497,142.9,221.4,711.3,163.6,711.3,293.2,26249,80,532,122\n498,143.2,222.1,711.8,164.1,711.8,293.2,26006,80,533,122\n499,144.1,223.2,712.3,164.2,712.3,300.9,25917,72,534,122\n500,145.1,223.7,712.8,164.2,712.8,286.5,25917,87,535,123\n501,145.9,224.0,713.3,155.6,713.3,281.7,30420,92,536,123\n502,146.1,224.4,713.8,161.5,713.8,278.8,27342,95,537,123\n503,146.3,225.1,714.3,162.0,714.3,284.6,27075,89,538,123\n504,147.6,225.6,714.7,168.6,714.7,274.0,23660,100,539,123\n505,148.3,226.7,715.2,168.6,715.2,284.6,23655,89,540,123\n506,148.4,227.4,715.7,168.6,715.7,308.6,23646,64,541,124\n507,149.0,228.0,716.2,159.9,716.2,300.9,28191,72,542,124\n508,149.3,229.0,716.7,164.9,716.7,297.0,25583,76,543,124\n509,149.6,229.5,717.2,165.4,717.2,305.7,25338,67,544,124\n510,149.7,230.0,717.7,165.5,717.7,306.6,25258,66,545,124\n511,150.0,230.5,718.1,165.5,718.1,294.2,25258,79,546,124\n512,150.1,231.3,718.6,165.6,718.6,298.0,25218,75,547,124\n513,149.9,232.0,719.1,165.6,719.1,299.9,25200,73,548,124\n514,149.9,231.9,719.6,165.6,719.6,306.6,25191,66,549,124\n515,149.6,232.5,720.1,165.6,720.1,303.8,25184,69,550,125\n516,149.9,233.5,720.6,156.9,720.6,296.1,29729,77,551,125\n517,150.1,233.6,721.1,162.2,721.1,304.7,26980,68,552,125\n518,150.0,234.2,721.5,162.7,721.5,299.0,26735,74,553,125\n519,150.0,234.4,722.0,162.8,722.0,309.5,26650,63,554,125\n520,150.5,234.2,722.5,167.0,722.5,287.4,24502,86,555,125\n521,150.3,235.7,723.0,167.0,723.0,274.0,24488,100,556,125\n522,150.9,236.2,723.5,167.0,723.5,286.5,24484,87,557,125\n523,151.7,236.2,724.0,167.0,724.0,300.9,24484,72,558,126\n524,151.9,237.1,724.5,158.3,724.5,288.4,29028,85,559,126\n525,152.5,237.8,724.9,163.5,724.9,275.9,26289,98,560,126\n526,153.5,237.5,725.4,164.0,725.4,277.8,26062,96,561,126\n527,153.9,237.7,725.9,164.1,725.9,301.8,25983,71,562,126\n528,154.2,238.2,726.4,164.1,726.4,299.9,25983,73,563,126\n529,154.6,237.9,726.9,164.2,726.9,299.0,25949,74,564,126\n530,154.9,238.0,727.4,164.2,727.4,305.7,25936,67,565,126\n531,155.0,238.8,727.9,164.2,727.9,288.4,25923,85,566,126\n532,155.1,239.0,728.3,164.2,728.3,354.6,25923,16,567,126\n533,155.7,239.0,728.8,164.2,728.8,299.9,25917,73,568,126\n534,155.8,238.8,729.3,164.2,729.3,316.2,25917,56,569,126\n535,155.6,238.7,729.8,164.3,729.8,307.6,25910,65,570,126\n536,155.4,238.6,730.3,164.3,730.3,330.6,25910,41,571,126\n537,156.0,237.9,730.8,164.3,730.8,274.0,25902,100,572,126\n538,156.2,237.7,731.3,164.3,731.3,299.0,25897,74,573,126\n539,155.9,237.8,731.7,166.1,731.7,307.6,24940,65,574,126\n540,155.7,237.5,732.2,166.1,732.2,309.5,24940,63,575,126\n541,155.7,237.0,732.7,166.1,732.7,304.7,24937,68,576,126\n542,155.7,236.5,733.2,166.1,733.2,292.2,24932,81,577,126\n543,155.6,236.1,733.7,166.1,733.7,306.6,24932,66,578,126\n544,155.4,235.7,734.2,166.1,734.2,309.5,24931,63,579,126\n545,155.5,235.2,734.7,166.1,734.7,298.0,24930,75,580,127\n546,155.6,234.9,735.1,157.4,735.1,336.4,29474,35,581,127\n547,155.7,234.8,735.6,157.4,735.6,326.8,29474,45,582,127\n548,155.8,234.7,736.1,162.2,736.1,320.1,26976,52,583,127\n549,155.8,234.3,736.6,162.6,736.6,319.1,26766,53,584,127\n550,155.8,234.1,737.1,162.6,737.1,321.0,26766,51,585,127\n551,156.0,234.0,737.6,162.6,737.6,325.8,26766,46,586,127\n552,156.0,233.9,738.1,162.7,738.1,324.9,26699,47,587,127\n553,156.1,233.6,738.5,162.8,738.5,305.7,26665,67,588,127\n554,156.1,233.5,739.0,162.8,739.0,320.1,26665,52,589,127\n555,156.3,233.4,739.5,162.8,739.5,321.0,26650,51,590,127\n556,156.6,233.4,740.0,162.8,740.0,317.2,26650,55,591,127" condition "MonoGS TUM fr1/desk monocular run on 2026-12-20, one row per tracked frame"
+        trace trail x y
+        trace gtrace gx gy
+        trace itrace ix iy
+        follow cam.x x offset -5.5
+        follow cam.y y offset -5.5
+        follow gcur.x gx offset -0.6
+        follow icur.x ix offset -0.6
+        readout rfv fr digits 0
+        readout rkv kf digits 0
+        readout rgv n scale 0.001 digits 1 suffix "K"
+        readout riv it digits 0
+      }
+      animate kf_0.opacity 0 -> 1 from 0f to 1f ease linear
+      animate win_0.opacity 0 -> 1 from 0f to 1f ease linear
+      animate win_0.opacity 1 -> 0 from 475f to 476f ease linear
+      animate kf_1.opacity 0 -> 1 from 5f to 6f ease linear
+      animate win_1.opacity 0 -> 1 from 5f to 6f ease linear
+      animate win_1.opacity 1 -> 0 from 49f to 50f ease linear
+      animate kf_2.opacity 0 -> 1 from 10f to 11f ease linear
+      animate win_2.opacity 0 -> 1 from 10f to 11f ease linear
+      animate win_2.opacity 1 -> 0 from 39f to 40f ease linear
+      animate kf_3.opacity 0 -> 1 from 15f to 16f ease linear
+      animate win_3.opacity 0 -> 1 from 15f to 16f ease linear
+      animate win_3.opacity 1 -> 0 from 44f to 45f ease linear
+      animate kf_4.opacity 0 -> 1 from 20f to 21f ease linear
+      animate win_4.opacity 0 -> 1 from 20f to 21f ease linear
+      animate win_4.opacity 1 -> 0 from 72f to 73f ease linear
+      animate kf_5.opacity 0 -> 1 from 25f to 26f ease linear
+      animate win_5.opacity 0 -> 1 from 25f to 26f ease linear
+      animate win_5.opacity 1 -> 0 from 54f to 55f ease linear
+      animate kf_6.opacity 0 -> 1 from 30f to 31f ease linear
+      animate win_6.opacity 0 -> 1 from 30f to 31f ease linear
+      animate win_6.opacity 1 -> 0 from 140f to 141f ease linear
+      animate kf_7.opacity 0 -> 1 from 35f to 36f ease linear
+      animate win_7.opacity 0 -> 1 from 35f to 36f ease linear
+      animate win_7.opacity 1 -> 0 from 58f to 59f ease linear
+      animate kf_8.opacity 0 -> 1 from 39f to 40f ease linear
+      animate win_8.opacity 0 -> 1 from 39f to 40f ease linear
+      animate win_8.opacity 1 -> 0 from 87f to 88f ease linear
+      animate kf_9.opacity 0 -> 1 from 44f to 45f ease linear
+      animate win_9.opacity 0 -> 1 from 44f to 45f ease linear
+      animate win_9.opacity 1 -> 0 from 63f to 64f ease linear
+      animate kf_10.opacity 0 -> 1 from 49f to 50f ease linear
+      animate win_10.opacity 0 -> 1 from 49f to 50f ease linear
+      animate win_10.opacity 1 -> 0 from 112f to 113f ease linear
+      animate kf_11.opacity 0 -> 1 from 54f to 55f ease linear
+      animate win_11.opacity 0 -> 1 from 54f to 55f ease linear
+      animate win_11.opacity 1 -> 0 from 67f to 68f ease linear
+      animate kf_12.opacity 0 -> 1 from 58f to 59f ease linear
+      animate win_12.opacity 0 -> 1 from 58f to 59f ease linear
+      animate win_12.opacity 1 -> 0 from 77f to 78f ease linear
+      animate kf_13.opacity 0 -> 1 from 63f to 64f ease linear
+      animate win_13.opacity 0 -> 1 from 63f to 64f ease linear
+      animate win_13.opacity 1 -> 0 from 83f to 84f ease linear
+      animate kf_14.opacity 0 -> 1 from 67f to 68f ease linear
+      animate win_14.opacity 0 -> 1 from 67f to 68f ease linear
+      animate win_14.opacity 1 -> 0 from 134f to 135f ease linear
+      animate kf_15.opacity 0 -> 1 from 72f to 73f ease linear
+      animate win_15.opacity 0 -> 1 from 72f to 73f ease linear
+      animate win_15.opacity 1 -> 0 from 92f to 93f ease linear
+      animate kf_16.opacity 0 -> 1 from 77f to 78f ease linear
+      animate win_16.opacity 0 -> 1 from 77f to 78f ease linear
+      animate win_16.opacity 1 -> 0 from 102f to 103f ease linear
+      animate kf_17.opacity 0 -> 1 from 83f to 84f ease linear
+      animate win_17.opacity 0 -> 1 from 83f to 84f ease linear
+      animate win_17.opacity 1 -> 0 from 97f to 98f ease linear
+      animate kf_18.opacity 0 -> 1 from 87f to 88f ease linear
+      animate win_18.opacity 0 -> 1 from 87f to 88f ease linear
+      animate win_18.opacity 1 -> 0 from 221f to 222f ease linear
+      animate kf_19.opacity 0 -> 1 from 92f to 93f ease linear
+      animate win_19.opacity 0 -> 1 from 92f to 93f ease linear
+      animate win_19.opacity 1 -> 0 from 106f to 107f ease linear
+      animate kf_20.opacity 0 -> 1 from 97f to 98f ease linear
+      animate win_20.opacity 0 -> 1 from 97f to 98f ease linear
+      animate win_20.opacity 1 -> 0 from 118f to 119f ease linear
+      animate kf_21.opacity 0 -> 1 from 102f to 103f ease linear
+      animate win_21.opacity 0 -> 1 from 102f to 103f ease linear
+      animate win_21.opacity 1 -> 0 from 115f to 116f ease linear
+      animate kf_22.opacity 0 -> 1 from 106f to 107f ease linear
+      animate win_22.opacity 0 -> 1 from 106f to 107f ease linear
+      animate win_22.opacity 1 -> 0 from 367f to 368f ease linear
+      animate kf_23.opacity 0 -> 1 from 112f to 113f ease linear
+      animate win_23.opacity 0 -> 1 from 112f to 113f ease linear
+      animate win_23.opacity 1 -> 0 from 122f to 123f ease linear
+      animate kf_24.opacity 0 -> 1 from 115f to 116f ease linear
+      animate win_24.opacity 0 -> 1 from 115f to 116f ease linear
+      animate win_24.opacity 1 -> 0 from 125f to 126f ease linear
+      animate kf_25.opacity 0 -> 1 from 118f to 119f ease linear
+      animate win_25.opacity 0 -> 1 from 118f to 119f ease linear
+      animate win_25.opacity 1 -> 0 from 128f to 129f ease linear
+      animate kf_26.opacity 0 -> 1 from 122f to 123f ease linear
+      animate win_26.opacity 0 -> 1 from 122f to 123f ease linear
+      animate win_26.opacity 1 -> 0 from 157f to 158f ease linear
+      animate kf_27.opacity 0 -> 1 from 125f to 126f ease linear
+      animate win_27.opacity 0 -> 1 from 125f to 126f ease linear
+      animate win_27.opacity 1 -> 0 from 137f to 138f ease linear
+      animate kf_28.opacity 0 -> 1 from 128f to 129f ease linear
+      animate win_28.opacity 0 -> 1 from 128f to 129f ease linear
+      animate win_28.opacity 1 -> 0 from 145f to 146f ease linear
+      animate kf_29.opacity 0 -> 1 from 134f to 135f ease linear
+      animate win_29.opacity 0 -> 1 from 134f to 135f ease linear
+      animate win_29.opacity 1 -> 0 from 182f to 183f ease linear
+      animate kf_30.opacity 0 -> 1 from 137f to 138f ease linear
+      animate win_30.opacity 0 -> 1 from 137f to 138f ease linear
+      animate win_30.opacity 1 -> 0 from 147f to 148f ease linear
+      animate kf_31.opacity 0 -> 1 from 140f to 141f ease linear
+      animate win_31.opacity 0 -> 1 from 140f to 141f ease linear
+      animate win_31.opacity 1 -> 0 from 151f to 152f ease linear
+      animate kf_32.opacity 0 -> 1 from 145f to 146f ease linear
+      animate win_32.opacity 0 -> 1 from 145f to 146f ease linear
+      animate win_32.opacity 1 -> 0 from 154f to 155f ease linear
+      animate kf_33.opacity 0 -> 1 from 147f to 148f ease linear
+      animate win_33.opacity 0 -> 1 from 147f to 148f ease linear
+      animate win_33.opacity 1 -> 0 from 443f to 444f ease linear
+      animate kf_34.opacity 0 -> 1 from 151f to 152f ease linear
+      animate win_34.opacity 0 -> 1 from 151f to 152f ease linear
+      animate win_34.opacity 1 -> 0 from 161f to 162f ease linear
+      animate kf_35.opacity 0 -> 1 from 154f to 155f ease linear
+      animate win_35.opacity 0 -> 1 from 154f to 155f ease linear
+      animate win_35.opacity 1 -> 0 from 165f to 166f ease linear
+      animate kf_36.opacity 0 -> 1 from 157f to 158f ease linear
+      animate win_36.opacity 0 -> 1 from 157f to 158f ease linear
+      animate win_36.opacity 1 -> 0 from 169f to 170f ease linear
+      animate kf_37.opacity 0 -> 1 from 161f to 162f ease linear
+      animate win_37.opacity 0 -> 1 from 161f to 162f ease linear
+      animate win_37.opacity 1 -> 0 from 177f to 178f ease linear
+      animate kf_38.opacity 0 -> 1 from 165f to 166f ease linear
+      animate win_38.opacity 0 -> 1 from 165f to 166f ease linear
+      animate win_38.opacity 1 -> 0 from 186f to 187f ease linear
+      animate kf_39.opacity 0 -> 1 from 169f to 170f ease linear
+      animate win_39.opacity 0 -> 1 from 169f to 170f ease linear
+      animate win_39.opacity 1 -> 0 from 318f to 319f ease linear
+      animate kf_40.opacity 0 -> 1 from 177f to 178f ease linear
+      animate win_40.opacity 0 -> 1 from 177f to 178f ease linear
+      animate win_40.opacity 1 -> 0 from 192f to 193f ease linear
+      animate kf_41.opacity 0 -> 1 from 182f to 183f ease linear
+      animate win_41.opacity 0 -> 1 from 182f to 183f ease linear
+      animate win_41.opacity 1 -> 0 from 197f to 198f ease linear
+      animate kf_42.opacity 0 -> 1 from 186f to 187f ease linear
+      animate win_42.opacity 0 -> 1 from 186f to 187f ease linear
+      animate win_42.opacity 1 -> 0 from 201f to 202f ease linear
+      animate kf_43.opacity 0 -> 1 from 192f to 193f ease linear
+      animate win_43.opacity 0 -> 1 from 192f to 193f ease linear
+      animate win_43.opacity 1 -> 0 from 210f to 211f ease linear
+      animate kf_44.opacity 0 -> 1 from 197f to 198f ease linear
+      animate win_44.opacity 0 -> 1 from 197f to 198f ease linear
+      animate win_44.opacity 1 -> 0 from 217f to 218f ease linear
+      animate kf_45.opacity 0 -> 1 from 201f to 202f ease linear
+      animate win_45.opacity 0 -> 1 from 201f to 202f ease linear
+      animate win_45.opacity 1 -> 0 from 458f to 459f ease linear
+      animate kf_46.opacity 0 -> 1 from 210f to 211f ease linear
+      animate win_46.opacity 0 -> 1 from 210f to 211f ease linear
+      animate win_46.opacity 1 -> 0 from 224f to 225f ease linear
+      animate kf_47.opacity 0 -> 1 from 217f to 218f ease linear
+      animate win_47.opacity 0 -> 1 from 217f to 218f ease linear
+      animate win_47.opacity 1 -> 0 from 228f to 229f ease linear
+      animate kf_48.opacity 0 -> 1 from 221f to 222f ease linear
+      animate win_48.opacity 0 -> 1 from 221f to 222f ease linear
+      animate win_48.opacity 1 -> 0 from 233f to 234f ease linear
+      animate kf_49.opacity 0 -> 1 from 224f to 225f ease linear
+      animate win_49.opacity 0 -> 1 from 224f to 225f ease linear
+      animate win_49.opacity 1 -> 0 from 237f to 238f ease linear
+      animate kf_50.opacity 0 -> 1 from 228f to 229f ease linear
+      animate win_50.opacity 0 -> 1 from 228f to 229f ease linear
+      animate win_50.opacity 1 -> 0 from 241f to 242f ease linear
+      animate kf_51.opacity 0 -> 1 from 233f to 234f ease linear
+      animate win_51.opacity 0 -> 1 from 233f to 234f ease linear
+      animate win_51.opacity 1 -> 0 from 245f to 246f ease linear
+      animate kf_52.opacity 0 -> 1 from 237f to 238f ease linear
+      animate win_52.opacity 0 -> 1 from 237f to 238f ease linear
+      animate win_52.opacity 1 -> 0 from 249f to 250f ease linear
+      animate kf_53.opacity 0 -> 1 from 241f to 242f ease linear
+      animate win_53.opacity 0 -> 1 from 241f to 242f ease linear
+      animate win_53.opacity 1 -> 0 from 251f to 252f ease linear
+      animate kf_54.opacity 0 -> 1 from 245f to 246f ease linear
+      animate win_54.opacity 0 -> 1 from 245f to 246f ease linear
+      animate win_54.opacity 1 -> 0 from 254f to 255f ease linear
+      animate kf_55.opacity 0 -> 1 from 249f to 250f ease linear
+      animate win_55.opacity 0 -> 1 from 249f to 250f ease linear
+      animate win_55.opacity 1 -> 0 from 257f to 258f ease linear
+      animate kf_56.opacity 0 -> 1 from 251f to 252f ease linear
+      animate win_56.opacity 0 -> 1 from 251f to 252f ease linear
+      animate win_56.opacity 1 -> 0 from 260f to 261f ease linear
+      animate kf_57.opacity 0 -> 1 from 254f to 255f ease linear
+      animate win_57.opacity 0 -> 1 from 254f to 255f ease linear
+      animate win_57.opacity 1 -> 0 from 263f to 264f ease linear
+      animate kf_58.opacity 0 -> 1 from 257f to 258f ease linear
+      animate win_58.opacity 0 -> 1 from 257f to 258f ease linear
+      animate win_58.opacity 1 -> 0 from 266f to 267f ease linear
+      animate kf_59.opacity 0 -> 1 from 260f to 261f ease linear
+      animate win_59.opacity 0 -> 1 from 260f to 261f ease linear
+      animate win_59.opacity 1 -> 0 from 269f to 270f ease linear
+      animate kf_60.opacity 0 -> 1 from 263f to 264f ease linear
+      animate win_60.opacity 0 -> 1 from 263f to 264f ease linear
+      animate win_60.opacity 1 -> 0 from 271f to 272f ease linear
+      animate kf_61.opacity 0 -> 1 from 266f to 267f ease linear
+      animate win_61.opacity 0 -> 1 from 266f to 267f ease linear
+      animate win_61.opacity 1 -> 0 from 274f to 275f ease linear
+      animate kf_62.opacity 0 -> 1 from 269f to 270f ease linear
+      animate win_62.opacity 0 -> 1 from 269f to 270f ease linear
+      animate win_62.opacity 1 -> 0 from 276f to 277f ease linear
+      animate kf_63.opacity 0 -> 1 from 271f to 272f ease linear
+      animate win_63.opacity 0 -> 1 from 271f to 272f ease linear
+      animate win_63.opacity 1 -> 0 from 279f to 280f ease linear
+      animate kf_64.opacity 0 -> 1 from 274f to 275f ease linear
+      animate win_64.opacity 0 -> 1 from 274f to 275f ease linear
+      animate win_64.opacity 1 -> 0 from 282f to 283f ease linear
+      animate kf_65.opacity 0 -> 1 from 276f to 277f ease linear
+      animate win_65.opacity 0 -> 1 from 276f to 277f ease linear
+      animate win_65.opacity 1 -> 0 from 286f to 287f ease linear
+      animate kf_66.opacity 0 -> 1 from 279f to 280f ease linear
+      animate win_66.opacity 0 -> 1 from 279f to 280f ease linear
+      animate win_66.opacity 1 -> 0 from 289f to 290f ease linear
+      animate kf_67.opacity 0 -> 1 from 282f to 283f ease linear
+      animate win_67.opacity 0 -> 1 from 282f to 283f ease linear
+      animate win_67.opacity 1 -> 0 from 293f to 294f ease linear
+      animate kf_68.opacity 0 -> 1 from 286f to 287f ease linear
+      animate win_68.opacity 0 -> 1 from 286f to 287f ease linear
+      animate win_68.opacity 1 -> 0 from 297f to 298f ease linear
+      animate kf_69.opacity 0 -> 1 from 289f to 290f ease linear
+      animate win_69.opacity 0 -> 1 from 289f to 290f ease linear
+      animate win_69.opacity 1 -> 0 from 301f to 302f ease linear
+      animate kf_70.opacity 0 -> 1 from 293f to 294f ease linear
+      animate win_70.opacity 0 -> 1 from 293f to 294f ease linear
+      animate win_70.opacity 1 -> 0 from 304f to 305f ease linear
+      animate kf_71.opacity 0 -> 1 from 297f to 298f ease linear
+      animate win_71.opacity 0 -> 1 from 297f to 298f ease linear
+      animate win_71.opacity 1 -> 0 from 313f to 314f ease linear
+      animate kf_72.opacity 0 -> 1 from 301f to 302f ease linear
+      animate win_72.opacity 0 -> 1 from 301f to 302f ease linear
+      animate win_72.opacity 1 -> 0 from 349f to 350f ease linear
+      animate kf_73.opacity 0 -> 1 from 304f to 305f ease linear
+      animate win_73.opacity 0 -> 1 from 304f to 305f ease linear
+      animate win_73.opacity 1 -> 0 from 321f to 322f ease linear
+      animate kf_74.opacity 0 -> 1 from 313f to 314f ease linear
+      animate win_74.opacity 0 -> 1 from 313f to 314f ease linear
+      animate win_74.opacity 1 -> 0 from 324f to 325f ease linear
+      animate kf_75.opacity 0 -> 1 from 318f to 319f ease linear
+      animate win_75.opacity 0 -> 1 from 318f to 319f ease linear
+      animate win_75.opacity 1 -> 0 from 328f to 329f ease linear
+      animate kf_76.opacity 0 -> 1 from 321f to 322f ease linear
+      animate win_76.opacity 0 -> 1 from 321f to 322f ease linear
+      animate win_76.opacity 1 -> 0 from 330f to 331f ease linear
+      animate kf_77.opacity 0 -> 1 from 324f to 325f ease linear
+      animate win_77.opacity 0 -> 1 from 324f to 325f ease linear
+      animate win_77.opacity 1 -> 0 from 334f to 335f ease linear
+      animate kf_78.opacity 0 -> 1 from 328f to 329f ease linear
+      animate win_78.opacity 0 -> 1 from 328f to 329f ease linear
+      animate win_78.opacity 1 -> 0 from 337f to 338f ease linear
+      animate kf_79.opacity 0 -> 1 from 330f to 331f ease linear
+      animate win_79.opacity 0 -> 1 from 330f to 331f ease linear
+      animate win_79.opacity 1 -> 0 from 340f to 341f ease linear
+      animate kf_80.opacity 0 -> 1 from 334f to 335f ease linear
+      animate win_80.opacity 0 -> 1 from 334f to 335f ease linear
+      animate win_80.opacity 1 -> 0 from 343f to 344f ease linear
+      animate kf_81.opacity 0 -> 1 from 337f to 338f ease linear
+      animate win_81.opacity 0 -> 1 from 337f to 338f ease linear
+      animate win_81.opacity 1 -> 0 from 346f to 347f ease linear
+      animate kf_82.opacity 0 -> 1 from 340f to 341f ease linear
+      animate win_82.opacity 0 -> 1 from 340f to 341f ease linear
+      animate win_82.opacity 1 -> 0 from 407f to 408f ease linear
+      animate kf_83.opacity 0 -> 1 from 343f to 344f ease linear
+      animate win_83.opacity 0 -> 1 from 343f to 344f ease linear
+      animate win_83.opacity 1 -> 0 from 352f to 353f ease linear
+      animate kf_84.opacity 0 -> 1 from 346f to 347f ease linear
+      animate win_84.opacity 0 -> 1 from 346f to 347f ease linear
+      animate win_84.opacity 1 -> 0 from 355f to 356f ease linear
+      animate kf_85.opacity 0 -> 1 from 349f to 350f ease linear
+      animate win_85.opacity 0 -> 1 from 349f to 350f ease linear
+      animate win_85.opacity 1 -> 0 from 360f to 361f ease linear
+      animate kf_86.opacity 0 -> 1 from 352f to 353f ease linear
+      animate win_86.opacity 0 -> 1 from 352f to 353f ease linear
+      animate win_86.opacity 1 -> 0 from 363f to 364f ease linear
+      animate kf_87.opacity 0 -> 1 from 355f to 356f ease linear
+      animate win_87.opacity 0 -> 1 from 355f to 356f ease linear
+      animate kf_88.opacity 0 -> 1 from 360f to 361f ease linear
+      animate win_88.opacity 0 -> 1 from 360f to 361f ease linear
+      animate win_88.opacity 1 -> 0 from 373f to 374f ease linear
+      animate kf_89.opacity 0 -> 1 from 363f to 364f ease linear
+      animate win_89.opacity 0 -> 1 from 363f to 364f ease linear
+      animate win_89.opacity 1 -> 0 from 378f to 379f ease linear
+      animate kf_90.opacity 0 -> 1 from 367f to 368f ease linear
+      animate win_90.opacity 0 -> 1 from 367f to 368f ease linear
+      animate win_90.opacity 1 -> 0 from 384f to 385f ease linear
+      animate kf_91.opacity 0 -> 1 from 373f to 374f ease linear
+      animate win_91.opacity 0 -> 1 from 373f to 374f ease linear
+      animate win_91.opacity 1 -> 0 from 389f to 390f ease linear
+      animate kf_92.opacity 0 -> 1 from 378f to 379f ease linear
+      animate win_92.opacity 0 -> 1 from 378f to 379f ease linear
+      animate win_92.opacity 1 -> 0 from 396f to 397f ease linear
+      animate kf_93.opacity 0 -> 1 from 384f to 385f ease linear
+      animate win_93.opacity 0 -> 1 from 384f to 385f ease linear
+      animate win_93.opacity 1 -> 0 from 402f to 403f ease linear
+      animate kf_94.opacity 0 -> 1 from 389f to 390f ease linear
+      animate win_94.opacity 0 -> 1 from 389f to 390f ease linear
+      animate kf_95.opacity 0 -> 1 from 396f to 397f ease linear
+      animate win_95.opacity 0 -> 1 from 396f to 397f ease linear
+      animate win_95.opacity 1 -> 0 from 412f to 413f ease linear
+      animate kf_96.opacity 0 -> 1 from 402f to 403f ease linear
+      animate win_96.opacity 0 -> 1 from 402f to 403f ease linear
+      animate win_96.opacity 1 -> 0 from 415f to 416f ease linear
+      animate kf_97.opacity 0 -> 1 from 407f to 408f ease linear
+      animate win_97.opacity 0 -> 1 from 407f to 408f ease linear
+      animate win_97.opacity 1 -> 0 from 419f to 420f ease linear
+      animate kf_98.opacity 0 -> 1 from 412f to 413f ease linear
+      animate win_98.opacity 0 -> 1 from 412f to 413f ease linear
+      animate win_98.opacity 1 -> 0 from 423f to 424f ease linear
+      animate kf_99.opacity 0 -> 1 from 415f to 416f ease linear
+      animate win_99.opacity 0 -> 1 from 415f to 416f ease linear
+      animate win_99.opacity 1 -> 0 from 427f to 428f ease linear
+      animate kf_100.opacity 0 -> 1 from 419f to 420f ease linear
+      animate win_100.opacity 0 -> 1 from 419f to 420f ease linear
+      animate win_100.opacity 1 -> 0 from 431f to 432f ease linear
+      animate kf_101.opacity 0 -> 1 from 423f to 424f ease linear
+      animate win_101.opacity 0 -> 1 from 423f to 424f ease linear
+      animate win_101.opacity 1 -> 0 from 438f to 439f ease linear
+      animate kf_102.opacity 0 -> 1 from 427f to 428f ease linear
+      animate win_102.opacity 0 -> 1 from 427f to 428f ease linear
+      animate kf_103.opacity 0 -> 1 from 431f to 432f ease linear
+      animate win_103.opacity 0 -> 1 from 431f to 432f ease linear
+      animate win_103.opacity 1 -> 0 from 447f to 448f ease linear
+      animate kf_104.opacity 0 -> 1 from 438f to 439f ease linear
+      animate win_104.opacity 0 -> 1 from 438f to 439f ease linear
+      animate win_104.opacity 1 -> 0 from 451f to 452f ease linear
+      animate kf_105.opacity 0 -> 1 from 443f to 444f ease linear
+      animate win_105.opacity 0 -> 1 from 443f to 444f ease linear
+      animate win_105.opacity 1 -> 0 from 455f to 456f ease linear
+      animate kf_106.opacity 0 -> 1 from 447f to 448f ease linear
+      animate win_106.opacity 0 -> 1 from 447f to 448f ease linear
+      animate win_106.opacity 1 -> 0 from 464f to 465f ease linear
+      animate kf_107.opacity 0 -> 1 from 451f to 452f ease linear
+      animate win_107.opacity 0 -> 1 from 451f to 452f ease linear
+      animate win_107.opacity 1 -> 0 from 461f to 462f ease linear
+      animate kf_108.opacity 0 -> 1 from 455f to 456f ease linear
+      animate win_108.opacity 0 -> 1 from 455f to 456f ease linear
+      animate win_108.opacity 1 -> 0 from 466f to 467f ease linear
+      animate kf_109.opacity 0 -> 1 from 458f to 459f ease linear
+      animate win_109.opacity 0 -> 1 from 458f to 459f ease linear
+      animate win_109.opacity 1 -> 0 from 495f to 496f ease linear
+      animate kf_110.opacity 0 -> 1 from 461f to 462f ease linear
+      animate win_110.opacity 0 -> 1 from 461f to 462f ease linear
+      animate win_110.opacity 1 -> 0 from 469f to 470f ease linear
+      animate kf_111.opacity 0 -> 1 from 464f to 465f ease linear
+      animate win_111.opacity 0 -> 1 from 464f to 465f ease linear
+      animate win_111.opacity 1 -> 0 from 472f to 473f ease linear
+      animate kf_112.opacity 0 -> 1 from 466f to 467f ease linear
+      animate win_112.opacity 0 -> 1 from 466f to 467f ease linear
+      animate kf_113.opacity 0 -> 1 from 469f to 470f ease linear
+      animate win_113.opacity 0 -> 1 from 469f to 470f ease linear
+      animate win_113.opacity 1 -> 0 from 478f to 479f ease linear
+      animate kf_114.opacity 0 -> 1 from 472f to 473f ease linear
+      animate win_114.opacity 0 -> 1 from 472f to 473f ease linear
+      animate win_114.opacity 1 -> 0 from 481f to 482f ease linear
+      animate kf_115.opacity 0 -> 1 from 475f to 476f ease linear
+      animate win_115.opacity 0 -> 1 from 475f to 476f ease linear
+      animate win_115.opacity 1 -> 0 from 484f to 485f ease linear
+      animate kf_116.opacity 0 -> 1 from 478f to 479f ease linear
+      animate win_116.opacity 0 -> 1 from 478f to 479f ease linear
+      animate win_116.opacity 1 -> 0 from 488f to 489f ease linear
+      animate kf_117.opacity 0 -> 1 from 481f to 482f ease linear
+      animate win_117.opacity 0 -> 1 from 481f to 482f ease linear
+      animate win_117.opacity 1 -> 0 from 491f to 492f ease linear
+      animate kf_118.opacity 0 -> 1 from 484f to 485f ease linear
+      animate win_118.opacity 0 -> 1 from 484f to 485f ease linear
+      animate kf_119.opacity 0 -> 1 from 488f to 489f ease linear
+      animate win_119.opacity 0 -> 1 from 488f to 489f ease linear
+      animate win_119.opacity 1 -> 0 from 500f to 501f ease linear
+      animate kf_120.opacity 0 -> 1 from 491f to 492f ease linear
+      animate win_120.opacity 0 -> 1 from 491f to 492f ease linear
+      animate win_120.opacity 1 -> 0 from 506f to 507f ease linear
+      animate kf_121.opacity 0 -> 1 from 495f to 496f ease linear
+      animate win_121.opacity 0 -> 1 from 495f to 496f ease linear
+      animate win_121.opacity 1 -> 0 from 515f to 516f ease linear
+      animate kf_122.opacity 0 -> 1 from 500f to 501f ease linear
+      animate win_122.opacity 0 -> 1 from 500f to 501f ease linear
+      animate win_122.opacity 1 -> 0 from 523f to 524f ease linear
+      animate kf_123.opacity 0 -> 1 from 506f to 507f ease linear
+      animate win_123.opacity 0 -> 1 from 506f to 507f ease linear
+      animate win_123.opacity 1 -> 0 from 545f to 546f ease linear
+      animate kf_124.opacity 0 -> 1 from 515f to 516f ease linear
+      animate win_124.opacity 0 -> 1 from 515f to 516f ease linear
+      animate kf_125.opacity 0 -> 1 from 523f to 524f ease linear
+      animate win_125.opacity 0 -> 1 from 523f to 524f ease linear
+      animate kf_126.opacity 0 -> 1 from 545f to 546f ease linear
+      animate win_126.opacity 0 -> 1 from 545f to 546f ease linear
+    }
+  }
+}
