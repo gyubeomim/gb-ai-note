@@ -27,6 +27,12 @@ h2 { font-weight: 700 !important; }
 .eyebrow { color: var(--gbn-fg) !important; font-family: var(--gbn-sans) !important; font-weight: 700 !important; letter-spacing: 0 !important; }
 .lede { color: var(--gbn-text) !important; }
 
+/* Align the prose with the equation boxes in the shared KaTeX note layout. */
+main:has(> section > .eq > .katex-display) > :is(header, section) > p,
+main:has(> section > .eq > .katex-display) > section > :is(ul, ol) > li {
+  max-width: none;
+}
+
 /* 위쪽 사이트 머리글(assets/note.js가 넣는다) */
 .gbn-site { display: block !important; padding: 0 !important; gap: 0 !important; margin: 0 calc(50% - 50vw) 48px; border-bottom: 1px solid var(--gbn-line); background: var(--gbn-bg); font-family: var(--gbn-sans); }
 .gbn-site, .gbn-site * { box-sizing: border-box; }
