@@ -1,0 +1,64 @@
+crim 0.1
+# 3.4절 SVD의 기하학적 의미 (2026-12-21, 애니메이션 0–300f, 30 fps, 10초).
+# 주장: 2×2 행렬 A가 단위원을 타원으로 바꾸는 일은 회전(V^T) → 축 방향 늘이기(Σ) → 회전(U) 세 단계로 나뉜다.
+# 숫자(numpy.linalg.svd, U·V를 회전(det=+1)으로 맞춤): A=[[1.4,0.9],[0.2,0.8]] → σ1=1.781, σ2=0.528,
+#   V = R(39.5°), U = R(21.9°). v1=(cos39.5°, sin39.5°)는 σ1 u1로, v2는 σ2 u2로 간다.
+# 색 이름표: v1·σ1u1 살구 진한 색 #c55a11, v2·σ2u2 파랑 #1f6fd1, 원·타원 남색 #0b2a5b, 처음 단위원 회색 점선, 지금 단계 노랑 띠.
+# 단계: 0–30f 단위원, 30–80f V^T 회전, 80–100f 멈춤, 100–150f Σ 늘이기, 150–170f 멈춤, 170–220f U 회전, 220–300f 결과.
+deck "la-svd" {
+  slide figure "SVD as rotate, stretch, rotate" {
+    scene {
+      canvas #ffffff size 760 360
+      @calc {
+        precision 2
+        def cl(x) = min(max(x, 0), 1)
+        def sm(x) = cl(x) * cl(x) * (3 - 2 * cl(x))
+        p1 = sm((frame - 30) / 50)
+        p2 = sm((frame - 100) / 50)
+        p3 = sm((frame - 170) / 50)
+        aV = radians(39.5)
+        aU = radians(21.9)
+        d1 = 1 + (1.781 - 1) * p2
+        d2 = 1 + (0.528 - 1) * p2
+        C = (230, 190)
+        S = 70
+        def W1(v) = rotate(v, -aV * p1)
+        def W(v) = rotate((W1(v).x * d1, W1(v).y * d2), aU * p3)
+        def P(v) = C + S * (W(v).x, -W(v).y)
+        def Q(v) = C + S * (v.x, -v.y)
+        V1 = (cos(aV), sin(aV))
+        V2 = (-sin(aV), cos(aV))
+        rect name card at (14, 14) size (732, 332) { fill #ffffff stroke #dbdbdb 1.2 solid radius 2 }
+        line name ax from (70, 190) to (390, 190) { stroke #e4e4e4 1 solid }
+        line name ay from (230, 40) to (230, 330) { stroke #e4e4e4 1 solid }
+        polygon name unit points [Q((cos(2 * pi * k / 90), sin(2 * pi * k / 90))) for k in range(90)] { fill transparent stroke #b0b0b0 1 solid stroke-dash 4 3 }
+        polygon name shape points [P((cos(2 * pi * k / 90), sin(2 * pi * k / 90))) for k in range(90)] { fill #f3f5f9 stroke #0b2a5b 1.8 solid }
+        arrow name a1 from C to P(V1) { stroke #c55a11 2.2 solid head arrow }
+        arrow name a2 from C to P(V2) { stroke #1f6fd1 2.2 solid head arrow }
+        circle name c0 center C radius 2.5 { fill #262626 stroke transparent 0 solid }
+        done = cl((frame - 220) / 10)
+        text name l1a center P(V1) + 20 * unit(P(V1) - C) + (0, -12) size (40, 20) opacity 1 - done { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf v_1\\)" font "Pretendard" 13 #c55a11 center valign middle math auto }
+        text name l2a center P(V2) + 20 * unit(P(V2) - C) + (14, 0) size (40, 20) opacity 1 - done { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf v_2\\)" font "Pretendard" 13 #1f6fd1 center valign middle math auto }
+        text name l1b center P(V1) + 30 * unit(P(V1) - C) size (54, 20) opacity done { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\sigma_1\\mathbf u_1\\)" font "Pretendard" 13 #c55a11 center valign middle math auto }
+        text name l2b center P(V2) + 30 * unit(P(V2) - C) size (54, 20) opacity done { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\sigma_2\\mathbf u_2\\)" font "Pretendard" 13 #1f6fd1 center valign middle math auto }
+        # 오른쪽 단계 목록과 지금 단계 띠
+        line name sep from (420, 34) to (420, 326) { stroke #e4e4e4 1 solid }
+        def on(a, b) = cl((frame - a) / 4) * (1 - cl((frame - b) / 4))
+        rect name b1 at (436, 132) size (296, 36) opacity on(28, 92) { fill #fff2a8 stroke transparent 0 solid radius 2 }
+        rect name b2 at (436, 176) size (296, 36) opacity on(98, 162) { fill #fff2a8 stroke transparent 0 solid radius 2 }
+        rect name b3 at (436, 220) size (296, 36) opacity on(168, 400) { fill #fff2a8 stroke transparent 0 solid radius 2 }
+      }
+      text name tt at 30 24 size 380 22 { stroke transparent 0 solid fill transparent text-padding 0 content "단위원에 \\(\\mathbf A\\)를 곱하면" font "Pretendard" 13 #0c0c0c left valign middle font-weight 500 math auto }
+      text name ma at 436 30 size 296 56 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf A=\\begin{bmatrix}1.4&0.9\\\\0.2&0.8\\end{bmatrix}=\\mathbf U\\boldsymbol\\Sigma\\mathbf V^\\intercal\\)" font "Pretendard" 13 #0c0c0c center valign middle math auto }
+      text name sh at 436 100 size 296 20 { stroke transparent 0 solid fill transparent text-padding 0 content "오른쪽부터 차례로 적용" font "Pretendard" 12 #3b3838 left valign middle }
+      text name s1 at 446 136 size 280 28 { stroke transparent 0 solid fill transparent text-padding 0 content "① \\(\\mathbf V^\\intercal\\) : \\(-39.5^\\circ\\) 회전" font "Pretendard" 13 #0c0c0c left valign middle math auto }
+      text name s2 at 446 180 size 280 28 { stroke transparent 0 solid fill transparent text-padding 0 content "② \\(\\boldsymbol\\Sigma\\) : \\(\\sigma_1=1.78,\\ \\sigma_2=0.53\\) 늘이기" font "Pretendard" 13 #0c0c0c left valign middle math auto }
+      text name s3 at 446 224 size 280 28 { stroke transparent 0 solid fill transparent text-padding 0 content "③ \\(\\mathbf U\\) : \\(+21.9^\\circ\\) 회전" font "Pretendard" 13 #0c0c0c left valign middle math auto }
+      text name fin at 436 276 size 296 40 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf A\\mathbf v_1=\\sigma_1\\mathbf u_1,\\quad \\mathbf A\\mathbf v_2=\\sigma_2\\mathbf u_2\\)" font "Pretendard" 13 #3b3838 center valign middle math auto }
+    }
+    animate {
+      @fps 30
+      @range 0f 300f
+    }
+  }
+}

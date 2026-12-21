@@ -1,0 +1,131 @@
+crim 0.1
+# 6.5절 Bundle adjustment (fork C, 2026-12-21, .crim 원본, 애니메이션 0–320f, 30 fps; gen_ba.py로 생성).
+# 주장: BA는 카메라 포즈와 3D 점을 함께 움직여, 관측 픽셀(주황 점)과 다시 투영한 픽셀(속 빈 주황 원) 사이의 reprojection error(빨강)를 줄인다.
+# 위에서 본 2D 장면이라 각 카메라의 이미지는 선분(1D 픽셀 u)이다. 관측 u_ij는 참값 포즈·점으로 python에서 계산한 상수다(f = 46 px).
+# 추정값 = 참값 + (1 - q)*오프셋, q는 반복마다 1 - 0.4^k 꼴로 1에 다가간다(실제 Gauss-Newton 반복 결과가 아니라 수렴 모양을 보이는 예시).
+# 오른쪽 비용 막대와 숫자는 그 프레임의 추정값으로 12개 에러 제곱합을 실제로 계산한 값이다. 회색 원 = 최적화 대상(포즈, 점).
+deck "mvg-ba" {
+  slide figure "Bundle adjustment" {
+    scene {
+      canvas #ffffff size 760 340
+      @calc {
+        precision 2
+        rect name card at (14, 14) size (732, 312) { fill #ffffff stroke #dbdbdb 1.2 solid radius 2 }
+        def cl(x) = min(max(x, 0), 1)
+        def sm(x) = cl(x) * cl(x) * (3 - 2 * cl(x))
+        kk = min(floor((frame - 20) / 44), 5)
+        it = max(kk + sm((frame - 20 - 44 * kk) / 22), 0)
+        q = (1 - 0.4 ** it) / (1 - 0.4 ** 6)
+        publish k = max(kk + 1, 0) * cl(frame - 19) + 0
+        def uu(c, th, X) = 46 * dot(X - c, (cos(th), sin(th))) / dot(X - c, (sin(th), -cos(th)))
+        def pix(c, th, u) = c + 46 * (sin(th), -cos(th)) + u * (cos(th), sin(th))
+        c0 = (150, 272) + (1 - q) * (-22, 10)
+        t0 = radians(12 + (1 - q) * 11)
+        c1 = (300, 282) + (1 - q) * (18, -10)
+        t1 = radians(0 + (1 - q) * -9)
+        c2 = (450, 272) + (1 - q) * (20, 12)
+        t2 = radians(-14 + (1 - q) * 10)
+        X0 = (130, 92) + (1 - q) * (30, -20)
+        X1 = (250, 64) + (1 - q) * (-28, 24)
+        X2 = (370, 98) + (1 - q) * (26, 24)
+        X3 = (480, 70) + (1 - q) * (-30, -20)
+        cost = (-15.249 - uu(c0, t0, X0)) ** 2 + (11.194 - uu(c0, t0, X1)) ** 2 + (38.135 - uu(c0, t0, X2)) ** 2 + (48.522 - uu(c0, t0, X3)) ** 2 + (-41.158 - uu(c1, t1, X0)) ** 2 + (-10.550 - uu(c1, t1, X1)) ** 2 + (17.500 - uu(c1, t1, X2)) ** 2 + (39.057 - uu(c1, t1, X3)) ** 2 + (-48.716 - uu(c2, t2, X0)) ** 2 + (-26.426 - uu(c2, t2, X1)) ** 2 + (-8.685 - uu(c2, t2, X2)) ** 2 + (19.004 - uu(c2, t2, X3)) ** 2
+        cr = min(cost / 2200.286, 1)
+        publish cv = cost
+        circle name hc0 center c0 radius 13 { fill #e4e4e4 stroke transparent 0 solid }
+        circle name hc1 center c1 radius 13 { fill #e4e4e4 stroke transparent 0 solid }
+        circle name hc2 center c2 radius 13 { fill #e4e4e4 stroke transparent 0 solid }
+        circle name hp0 center X0 radius 13 { fill #e4e4e4 stroke transparent 0 solid }
+        circle name hp1 center X1 radius 13 { fill #e4e4e4 stroke transparent 0 solid }
+        circle name hp2 center X2 radius 13 { fill #e4e4e4 stroke transparent 0 solid }
+        circle name hp3 center X3 radius 13 { fill #e4e4e4 stroke transparent 0 solid }
+        line name ry00 from c0 to X0 { stroke #c9d3e6 0.9 solid stroke-dash 3 3 }
+        line name ry01 from c0 to X1 { stroke #c9d3e6 0.9 solid stroke-dash 3 3 }
+        line name ry02 from c0 to X2 { stroke #c9d3e6 0.9 solid stroke-dash 3 3 }
+        line name ry03 from c0 to X3 { stroke #c9d3e6 0.9 solid stroke-dash 3 3 }
+        line name ry10 from c1 to X0 { stroke #c9d3e6 0.9 solid stroke-dash 3 3 }
+        line name ry11 from c1 to X1 { stroke #c9d3e6 0.9 solid stroke-dash 3 3 }
+        line name ry12 from c1 to X2 { stroke #c9d3e6 0.9 solid stroke-dash 3 3 }
+        line name ry13 from c1 to X3 { stroke #c9d3e6 0.9 solid stroke-dash 3 3 }
+        line name ry20 from c2 to X0 { stroke #c9d3e6 0.9 solid stroke-dash 3 3 }
+        line name ry21 from c2 to X1 { stroke #c9d3e6 0.9 solid stroke-dash 3 3 }
+        line name ry22 from c2 to X2 { stroke #c9d3e6 0.9 solid stroke-dash 3 3 }
+        line name ry23 from c2 to X3 { stroke #c9d3e6 0.9 solid stroke-dash 3 3 }
+        line name fa0 from c0 to pix(c0, t0, -60) { stroke #a9a9a9 1 solid }
+        line name fb0 from c0 to pix(c0, t0, 60) { stroke #a9a9a9 1 solid }
+        line name im0 from pix(c0, t0, -60) to pix(c0, t0, 60) { stroke #3b4a66 2.4 solid }
+        line name er00 from pix(c0, t0, -15.249) to pix(c0, t0, uu(c0, t0, X0)) { stroke #c00000 3 solid stroke-cap round }
+        line name er01 from pix(c0, t0, 11.194) to pix(c0, t0, uu(c0, t0, X1)) { stroke #c00000 3 solid stroke-cap round }
+        line name er02 from pix(c0, t0, 38.135) to pix(c0, t0, uu(c0, t0, X2)) { stroke #c00000 3 solid stroke-cap round }
+        line name er03 from pix(c0, t0, 48.522) to pix(c0, t0, uu(c0, t0, X3)) { stroke #c00000 3 solid stroke-cap round }
+        circle name ob00 center pix(c0, t0, -15.249) radius 3 { fill #c55a11 stroke #ffffff 0.6 solid }
+        circle name rp00 center pix(c0, t0, uu(c0, t0, X0)) radius 2.6 { fill #ffffff stroke #c55a11 1.2 solid }
+        circle name ob01 center pix(c0, t0, 11.194) radius 3 { fill #c55a11 stroke #ffffff 0.6 solid }
+        circle name rp01 center pix(c0, t0, uu(c0, t0, X1)) radius 2.6 { fill #ffffff stroke #c55a11 1.2 solid }
+        circle name ob02 center pix(c0, t0, 38.135) radius 3 { fill #c55a11 stroke #ffffff 0.6 solid }
+        circle name rp02 center pix(c0, t0, uu(c0, t0, X2)) radius 2.6 { fill #ffffff stroke #c55a11 1.2 solid }
+        circle name ob03 center pix(c0, t0, 48.522) radius 3 { fill #c55a11 stroke #ffffff 0.6 solid }
+        circle name rp03 center pix(c0, t0, uu(c0, t0, X3)) radius 2.6 { fill #ffffff stroke #c55a11 1.2 solid }
+        circle name cc0 center c0 radius 4.5 { fill #262626 stroke #ffffff 1 solid }
+        line name fa1 from c1 to pix(c1, t1, -60) { stroke #a9a9a9 1 solid }
+        line name fb1 from c1 to pix(c1, t1, 60) { stroke #a9a9a9 1 solid }
+        line name im1 from pix(c1, t1, -60) to pix(c1, t1, 60) { stroke #3b4a66 2.4 solid }
+        line name er10 from pix(c1, t1, -41.158) to pix(c1, t1, uu(c1, t1, X0)) { stroke #c00000 3 solid stroke-cap round }
+        line name er11 from pix(c1, t1, -10.550) to pix(c1, t1, uu(c1, t1, X1)) { stroke #c00000 3 solid stroke-cap round }
+        line name er12 from pix(c1, t1, 17.500) to pix(c1, t1, uu(c1, t1, X2)) { stroke #c00000 3 solid stroke-cap round }
+        line name er13 from pix(c1, t1, 39.057) to pix(c1, t1, uu(c1, t1, X3)) { stroke #c00000 3 solid stroke-cap round }
+        circle name ob10 center pix(c1, t1, -41.158) radius 3 { fill #c55a11 stroke #ffffff 0.6 solid }
+        circle name rp10 center pix(c1, t1, uu(c1, t1, X0)) radius 2.6 { fill #ffffff stroke #c55a11 1.2 solid }
+        circle name ob11 center pix(c1, t1, -10.550) radius 3 { fill #c55a11 stroke #ffffff 0.6 solid }
+        circle name rp11 center pix(c1, t1, uu(c1, t1, X1)) radius 2.6 { fill #ffffff stroke #c55a11 1.2 solid }
+        circle name ob12 center pix(c1, t1, 17.500) radius 3 { fill #c55a11 stroke #ffffff 0.6 solid }
+        circle name rp12 center pix(c1, t1, uu(c1, t1, X2)) radius 2.6 { fill #ffffff stroke #c55a11 1.2 solid }
+        circle name ob13 center pix(c1, t1, 39.057) radius 3 { fill #c55a11 stroke #ffffff 0.6 solid }
+        circle name rp13 center pix(c1, t1, uu(c1, t1, X3)) radius 2.6 { fill #ffffff stroke #c55a11 1.2 solid }
+        circle name cc1 center c1 radius 4.5 { fill #262626 stroke #ffffff 1 solid }
+        line name fa2 from c2 to pix(c2, t2, -60) { stroke #a9a9a9 1 solid }
+        line name fb2 from c2 to pix(c2, t2, 60) { stroke #a9a9a9 1 solid }
+        line name im2 from pix(c2, t2, -60) to pix(c2, t2, 60) { stroke #3b4a66 2.4 solid }
+        line name er20 from pix(c2, t2, -48.716) to pix(c2, t2, uu(c2, t2, X0)) { stroke #c00000 3 solid stroke-cap round }
+        line name er21 from pix(c2, t2, -26.426) to pix(c2, t2, uu(c2, t2, X1)) { stroke #c00000 3 solid stroke-cap round }
+        line name er22 from pix(c2, t2, -8.685) to pix(c2, t2, uu(c2, t2, X2)) { stroke #c00000 3 solid stroke-cap round }
+        line name er23 from pix(c2, t2, 19.004) to pix(c2, t2, uu(c2, t2, X3)) { stroke #c00000 3 solid stroke-cap round }
+        circle name ob20 center pix(c2, t2, -48.716) radius 3 { fill #c55a11 stroke #ffffff 0.6 solid }
+        circle name rp20 center pix(c2, t2, uu(c2, t2, X0)) radius 2.6 { fill #ffffff stroke #c55a11 1.2 solid }
+        circle name ob21 center pix(c2, t2, -26.426) radius 3 { fill #c55a11 stroke #ffffff 0.6 solid }
+        circle name rp21 center pix(c2, t2, uu(c2, t2, X1)) radius 2.6 { fill #ffffff stroke #c55a11 1.2 solid }
+        circle name ob22 center pix(c2, t2, -8.685) radius 3 { fill #c55a11 stroke #ffffff 0.6 solid }
+        circle name rp22 center pix(c2, t2, uu(c2, t2, X2)) radius 2.6 { fill #ffffff stroke #c55a11 1.2 solid }
+        circle name ob23 center pix(c2, t2, 19.004) radius 3 { fill #c55a11 stroke #ffffff 0.6 solid }
+        circle name rp23 center pix(c2, t2, uu(c2, t2, X3)) radius 2.6 { fill #ffffff stroke #c55a11 1.2 solid }
+        circle name cc2 center c2 radius 4.5 { fill #262626 stroke #ffffff 1 solid }
+        circle name pp0 center X0 radius 5.5 { fill #0b2a5b stroke #ffffff 1 solid }
+        circle name pp1 center X1 radius 5.5 { fill #0b2a5b stroke #ffffff 1 solid }
+        circle name pp2 center X2 radius 5.5 { fill #0b2a5b stroke #ffffff 1 solid }
+        circle name pp3 center X3 radius 5.5 { fill #0b2a5b stroke #ffffff 1 solid }
+        line name sep from (566, 40) to (566, 300) { stroke #e4e4e4 1 solid }
+        rect name barbg at (584, 150) size (140, 14) { fill #f2f2f2 stroke #dbdbdb 1 solid radius 0 }
+        rect name bar at (584, 150) size (max(140 * cr, 0.5), 14) { fill #c00000 stroke transparent 0 solid radius 0 }
+        circle name lg0 center (40, 306) radius 7 { fill #e4e4e4 stroke transparent 0 solid }
+        circle name lg1 center (248, 306) radius 3 { fill #c55a11 stroke #ffffff 0.6 solid }
+        circle name lg2 center (346, 306) radius 2.6 { fill #ffffff stroke #c55a11 1.2 solid }
+        line name lg3 from (448, 306) to (464, 306) { stroke #c00000 3 solid stroke-cap round }
+      }
+      text name tTop at 30 22 size 300 18 { stroke transparent 0 solid fill transparent text-padding 0 content "top view (cameras and 3D points)" font "Pretendard" 11 #3b3838 left valign middle }
+      text name tIt at 584 52 size 150 22 { stroke transparent 0 solid fill transparent text-padding 0 content "iteration {@k:0}" font "Pretendard" 14 #0c0c0c left valign middle font-weight 500 }
+      text name tAlg at 584 78 size 150 18 { stroke transparent 0 solid fill transparent text-padding 0 content "Gauss-Newton / LM" font "Pretendard" 11 #3b3838 left valign middle }
+      text name tCost at 584 118 size 150 26 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\sum_{i,j}\\lVert\\mathbf e_{ij}\\rVert^2\\)" font "Pretendard" 13 #c00000 left valign middle math auto }
+      text name tCv at 584 170 size 150 18 { stroke transparent 0 solid fill transparent text-padding 0 content "{@cv:1} px²" font "Pretendard" 12 #c00000 left valign middle }
+      text name tEq at 584 210 size 150 26 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf e_{ij}=\\mathbf u_{ij}-\\pi(\\mathbf T_i,\\mathbf X_j)\\)" font "Pretendard" 12 #0c0c0c left valign middle math auto }
+      text name tVar at 584 246 size 150 18 { stroke transparent 0 solid fill transparent text-padding 0 content "variables : \\(\\mathbf T_i,\\ \\mathbf X_j\\)" font "Pretendard" 11 #3b3838 left valign middle math auto }
+      text name lt0 at 52 298 size 180 16 { stroke transparent 0 solid fill transparent text-padding 0 content "optimization variables" font "Pretendard" 11 #3b3838 left valign middle }
+      text name lt1 at 258 298 size 80 16 { stroke transparent 0 solid fill transparent text-padding 0 content "observed" font "Pretendard" 11 #3b3838 left valign middle }
+      text name lt2 at 356 298 size 86 16 { stroke transparent 0 solid fill transparent text-padding 0 content "reprojected" font "Pretendard" 11 #3b3838 left valign middle }
+      text name lt3 at 472 298 size 90 16 { stroke transparent 0 solid fill transparent text-padding 0 content "error" font "Pretendard" 11 #3b3838 left valign middle }
+    }
+    animate {
+      @fps 30
+      @range 0f 320f
+    }
+  }
+}

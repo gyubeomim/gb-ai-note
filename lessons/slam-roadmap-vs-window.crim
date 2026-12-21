@@ -1,0 +1,91 @@
+crim 0.1
+# 9.2절 Sliding window (fork D, 2026-12-21, 애니메이션 0–240f, 30 fps, 8초).
+# 키프레임 x_0 … x_9. 처음 윈도우는 x_0 … x_4 (N = 5). 30, 70, 110, 150, 190f에 새 키프레임이 들어오고,
+# 들어올 때마다 윈도우가 한 칸 오른쪽으로 가고 가장 오래된 키프레임이 marginalize되어 prior(회색 사각형)로 남는다.
+# 색 이름표: 윈도우(최적화 대상) 회색 영역 #e4e4e4, 윈도우 안 키프레임 남색 #0b2a5b, marginalize된 키프레임 흐린 회색, prior 회색 사각형 #7a7a7a, 새 키프레임 테두리 살구 진한 색 #c55a11.
+deck "vs-window" {
+  slide figure "Sliding window" {
+    scene {
+      canvas #ffffff size 760 276
+      @calc {
+        precision 2
+        rect name card at (14, 14) size (732, 248) { fill #ffffff stroke #dbdbdb 1.2 solid radius 2 }
+        def cl(x) = min(max(x, 0), 1)
+        def sm(x) = cl(x) * cl(x) * (3 - 2 * cl(x))
+        A = [30, 70, 110, 150, 190]
+        s = sm((frame - 30 - 10) / 14) + sm((frame - 70 - 10) / 14) + sm((frame - 110 - 10) / 14) + sm((frame - 150 - 10) / 14) + sm((frame - 190 - 10) / 14)
+        publish m = cl(frame - 30 - 17) + cl(frame - 70 - 17) + cl(frame - 110 - 17) + cl(frame - 150 - 17) + cl(frame - 190 - 17)
+        publish n = 5 + cl(frame - 30) + cl(frame - 70) + cl(frame - 110) + cl(frame - 150) + cl(frame - 190)
+        Y = 96
+        X = [(80 + 62 * k, Y) for k in range(10)]
+        W0 = (80 + 62 * s - 24, Y - 36)
+        rect name win at W0 size (296, 72) { fill #e4e4e4 stroke #b0b0b0 1.2 solid radius 4 }
+        text name twin center (80 + 62 * s + 124, Y - 50) size (220, 20) { stroke transparent 0 solid fill transparent text-padding 0 content "sliding window (N = 5)" font "Pretendard" 13 #3b3838 center valign middle font-weight 500 }
+        arrow name tax from (40, 156) to (730, 156) { stroke #b0b0b0 2 solid head arrow }
+        line name ea[0] from X[0] + (17, 0) to X[1] - (17, 0) opacity 1 * (1 - sm((frame - 30 - 10) / 14)) { stroke #0b2a5b 1.8 solid }
+        line name eg[0] from X[0] + (17, 0) to X[1] - (17, 0) opacity sm((frame - 30 - 10) / 14) { stroke #c8c8c8 1.4 solid stroke-dash 4 3 }
+        line name ea[1] from X[1] + (17, 0) to X[2] - (17, 0) opacity 1 * (1 - sm((frame - 70 - 10) / 14)) { stroke #0b2a5b 1.8 solid }
+        line name eg[1] from X[1] + (17, 0) to X[2] - (17, 0) opacity sm((frame - 70 - 10) / 14) { stroke #c8c8c8 1.4 solid stroke-dash 4 3 }
+        line name ea[2] from X[2] + (17, 0) to X[3] - (17, 0) opacity 1 * (1 - sm((frame - 110 - 10) / 14)) { stroke #0b2a5b 1.8 solid }
+        line name eg[2] from X[2] + (17, 0) to X[3] - (17, 0) opacity sm((frame - 110 - 10) / 14) { stroke #c8c8c8 1.4 solid stroke-dash 4 3 }
+        line name ea[3] from X[3] + (17, 0) to X[4] - (17, 0) opacity 1 * (1 - sm((frame - 150 - 10) / 14)) { stroke #0b2a5b 1.8 solid }
+        line name eg[3] from X[3] + (17, 0) to X[4] - (17, 0) opacity sm((frame - 150 - 10) / 14) { stroke #c8c8c8 1.4 solid stroke-dash 4 3 }
+        line name ea[4] from X[4] + (17, 0) to X[5] - (17, 0) opacity cl((frame - 30) / 8) * (1 - sm((frame - 190 - 10) / 14)) { stroke #0b2a5b 1.8 solid }
+        line name eg[4] from X[4] + (17, 0) to X[5] - (17, 0) opacity sm((frame - 190 - 10) / 14) { stroke #c8c8c8 1.4 solid stroke-dash 4 3 }
+        line name ea[5] from X[5] + (17, 0) to X[6] - (17, 0) opacity cl((frame - 70) / 8) * (1 - 0) { stroke #0b2a5b 1.8 solid }
+        line name ea[6] from X[6] + (17, 0) to X[7] - (17, 0) opacity cl((frame - 110) / 8) * (1 - 0) { stroke #0b2a5b 1.8 solid }
+        line name ea[7] from X[7] + (17, 0) to X[8] - (17, 0) opacity cl((frame - 150) / 8) * (1 - 0) { stroke #0b2a5b 1.8 solid }
+        line name ea[8] from X[8] + (17, 0) to X[9] - (17, 0) opacity cl((frame - 190) / 8) * (1 - 0) { stroke #0b2a5b 1.8 solid }
+        circle name na[0] center X[0] radius 16 opacity 1 * (1 - sm((frame - 30 - 10) / 14)) { fill #ffffff stroke #0b2a5b 2 solid }
+        circle name ng[0] center X[0] radius 16 opacity sm((frame - 30 - 10) / 14) { fill #f2f2f2 stroke #c8c8c8 1.4 solid }
+        text name tx[0] center X[0] size (30, 20) opacity 1 * (1 - 0.6 * sm((frame - 30 - 10) / 14)) { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf x_0\\)" font "Pretendard" 13 #0b2a5b center valign middle math auto }
+        circle name na[1] center X[1] radius 16 opacity 1 * (1 - sm((frame - 70 - 10) / 14)) { fill #ffffff stroke #0b2a5b 2 solid }
+        circle name ng[1] center X[1] radius 16 opacity sm((frame - 70 - 10) / 14) { fill #f2f2f2 stroke #c8c8c8 1.4 solid }
+        text name tx[1] center X[1] size (30, 20) opacity 1 * (1 - 0.6 * sm((frame - 70 - 10) / 14)) { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf x_1\\)" font "Pretendard" 13 #0b2a5b center valign middle math auto }
+        circle name na[2] center X[2] radius 16 opacity 1 * (1 - sm((frame - 110 - 10) / 14)) { fill #ffffff stroke #0b2a5b 2 solid }
+        circle name ng[2] center X[2] radius 16 opacity sm((frame - 110 - 10) / 14) { fill #f2f2f2 stroke #c8c8c8 1.4 solid }
+        text name tx[2] center X[2] size (30, 20) opacity 1 * (1 - 0.6 * sm((frame - 110 - 10) / 14)) { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf x_2\\)" font "Pretendard" 13 #0b2a5b center valign middle math auto }
+        circle name na[3] center X[3] radius 16 opacity 1 * (1 - sm((frame - 150 - 10) / 14)) { fill #ffffff stroke #0b2a5b 2 solid }
+        circle name ng[3] center X[3] radius 16 opacity sm((frame - 150 - 10) / 14) { fill #f2f2f2 stroke #c8c8c8 1.4 solid }
+        text name tx[3] center X[3] size (30, 20) opacity 1 * (1 - 0.6 * sm((frame - 150 - 10) / 14)) { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf x_3\\)" font "Pretendard" 13 #0b2a5b center valign middle math auto }
+        circle name na[4] center X[4] radius 16 opacity 1 * (1 - sm((frame - 190 - 10) / 14)) { fill #ffffff stroke #0b2a5b 2 solid }
+        circle name ng[4] center X[4] radius 16 opacity sm((frame - 190 - 10) / 14) { fill #f2f2f2 stroke #c8c8c8 1.4 solid }
+        text name tx[4] center X[4] size (30, 20) opacity 1 * (1 - 0.6 * sm((frame - 190 - 10) / 14)) { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf x_4\\)" font "Pretendard" 13 #0b2a5b center valign middle math auto }
+        circle name na[5] center X[5] radius 16 opacity cl((frame - 30) / 8) * (1 - 0) { fill #ffffff stroke #0b2a5b 2 solid }
+        circle name nn[5] center X[5] radius 20 opacity cl((frame - 30) / 8) * (1 - cl((frame - 30 - 40) / 6)) { fill transparent stroke #c55a11 2 solid }
+        text name tx[5] center X[5] size (30, 20) opacity cl((frame - 30) / 8) * (1 - 0.6 * 0) { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf x_5\\)" font "Pretendard" 13 #0b2a5b center valign middle math auto }
+        circle name na[6] center X[6] radius 16 opacity cl((frame - 70) / 8) * (1 - 0) { fill #ffffff stroke #0b2a5b 2 solid }
+        circle name nn[6] center X[6] radius 20 opacity cl((frame - 70) / 8) * (1 - cl((frame - 70 - 40) / 6)) { fill transparent stroke #c55a11 2 solid }
+        text name tx[6] center X[6] size (30, 20) opacity cl((frame - 70) / 8) * (1 - 0.6 * 0) { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf x_6\\)" font "Pretendard" 13 #0b2a5b center valign middle math auto }
+        circle name na[7] center X[7] radius 16 opacity cl((frame - 110) / 8) * (1 - 0) { fill #ffffff stroke #0b2a5b 2 solid }
+        circle name nn[7] center X[7] radius 20 opacity cl((frame - 110) / 8) * (1 - cl((frame - 110 - 40) / 6)) { fill transparent stroke #c55a11 2 solid }
+        text name tx[7] center X[7] size (30, 20) opacity cl((frame - 110) / 8) * (1 - 0.6 * 0) { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf x_7\\)" font "Pretendard" 13 #0b2a5b center valign middle math auto }
+        circle name na[8] center X[8] radius 16 opacity cl((frame - 150) / 8) * (1 - 0) { fill #ffffff stroke #0b2a5b 2 solid }
+        circle name nn[8] center X[8] radius 20 opacity cl((frame - 150) / 8) * (1 - cl((frame - 150 - 40) / 6)) { fill transparent stroke #c55a11 2 solid }
+        text name tx[8] center X[8] size (30, 20) opacity cl((frame - 150) / 8) * (1 - 0.6 * 0) { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf x_8\\)" font "Pretendard" 13 #0b2a5b center valign middle math auto }
+        circle name na[9] center X[9] radius 16 opacity cl((frame - 190) / 8) * (1 - 0) { fill #ffffff stroke #0b2a5b 2 solid }
+        circle name nn[9] center X[9] radius 20 opacity cl((frame - 190) / 8) * (1 - cl((frame - 190 - 40) / 6)) { fill transparent stroke #c55a11 2 solid }
+        text name tx[9] center X[9] size (30, 20) opacity cl((frame - 190) / 8) * (1 - 0.6 * 0) { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf x_9\\)" font "Pretendard" 13 #0b2a5b center valign middle math auto }
+        si = cl(frame - 30 - 17) + cl(frame - 70 - 17) + cl(frame - 110 - 17) + cl(frame - 150 - 17) + cl(frame - 190 - 17)
+        hat = cl((frame - 30 - 13) / 3) * (1 - cl((frame - 30 - 18) / 3)) + cl((frame - 70 - 13) / 3) * (1 - cl((frame - 70 - 18) / 3)) + cl((frame - 110 - 13) / 3) * (1 - cl((frame - 110 - 18) / 3)) + cl((frame - 150 - 13) / 3) * (1 - cl((frame - 150 - 18) / 3)) + cl((frame - 190 - 13) / 3) * (1 - cl((frame - 190 - 18) / 3))
+        PR = (80 + 62 * si - 36, Y)
+        rect name prior center PR size (16, 16) opacity cl(s * 3) * (1 - hat) { fill #7a7a7a stroke #4a4a4a 1.2 solid radius 2 }
+        text name tprior center PR + (-10, 24) size (40, 16) opacity cl(s * 3) * (1 - hat) { stroke transparent 0 solid fill transparent text-padding 0 content "prior" font "Pretendard" 11 #3b3838 right valign middle }
+        line name sep from (30, 184) to (730, 184) { stroke #e4e4e4 1 solid }
+        rect name lg0 center (44, 214) size (18, 14) { fill #e4e4e4 stroke #b0b0b0 1.2 solid radius 3 }
+        rect name lg1 center (278, 214) size (14, 14) { fill #7a7a7a stroke #4a4a4a 1.2 solid radius 2 }
+        circle name lg2 center (530, 214) radius 8 { fill #f2f2f2 stroke #c8c8c8 1.4 solid }
+      }
+      text name tl0 at 60 205 size 200 18 { stroke transparent 0 solid fill transparent text-padding 0 content "최적화 대상 (윈도우 안의 상태)" font "Pretendard" 12 #3b3838 left valign middle }
+      text name tl1 at 292 205 size 220 18 { stroke transparent 0 solid fill transparent text-padding 0 content "marginalization으로 남은 prior" font "Pretendard" 12 #3b3838 left valign middle }
+      text name tl2 at 546 205 size 180 18 { stroke transparent 0 solid fill transparent text-padding 0 content "marginalize된 키프레임" font "Pretendard" 12 #3b3838 left valign middle }
+      text name cnt0 at 40 232 size 300 20 { stroke transparent 0 solid fill transparent text-padding 0 content "들어온 키프레임 {@n:0}개 · 윈도우 안 5개" font "Pretendard" 13 #0c0c0c left valign middle font-weight 500 }
+      text name cnt1 at 420 232 size 300 20 { stroke transparent 0 solid fill transparent text-padding 0 content "marginalize한 키프레임 {@m:0}개" font "Pretendard" 13 #3b3838 right valign middle font-weight 500 }
+      text name ttime at 690 162 size 40 16 { stroke transparent 0 solid fill transparent text-padding 0 content "time" font "Pretendard" 11 #7f7f7f right valign middle }
+    }
+    animate {
+      @fps 30
+      @range 0f 240f
+    }
+  }
+}

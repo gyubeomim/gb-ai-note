@@ -1,0 +1,156 @@
+crim 0.1
+# 8.3절 Optical flow (fork C, 2026-12-21, .crim 원본, 애니메이션 0–240f, 30 fps; gen_flow.py로 생성).
+# 주장: optical flow는 같은 점의 밝기가 다음 프레임에서도 같다는 가정(brightness constancy)으로 픽셀의 이동 (u, v)를 구하고,
+#       KLT는 이를 keypoint 주변 작은 창에서 풀어 descriptor 없이 점을 프레임마다 따라간다.
+# 왼쪽(애니메이션): 노란 물체가 곡선을 따라 움직이며 35° 돈다. 주황 선은 꼭짓점 4개의 track, 파란 화살표는 12프레임 전(점선 윤곽) 위치에서 지금 위치까지의 이동이다.
+# 오른쪽(숫자 예제, python 계산): 밝기 I = 40 + 150 exp(-((x-1.5-s)^2 + (y-1.5-s)^2)/1.4), t에서 s=0, t+1에서 s=1. 모든 픽셀이 (1, 1) 옮겨 가 같은 값을 갖는다(예: 표시한 칸).
+# 색 이름표: 물체 노랑(컴퓨터 비전 영역 색), keypoint·track 주황 #c55a11, flow 파랑 #1f6fd1.
+deck "cv-optical-flow" {
+  slide figure "Optical flow and KLT tracking" {
+    scene {
+      canvas #ffffff size 760 340
+      @calc {
+        precision 2
+        rect name card at (14, 14) size (732, 312) { fill #ffffff stroke #dbdbdb 1.2 solid radius 2 }
+        rect name lp at (26, 26) size (414, 288) { fill #ffffff stroke #e4e4e4 1 solid radius 2 }
+        rect name rp at (452, 26) size (282, 288) { fill #ffffff stroke #e4e4e4 1 solid radius 2 }
+        def cl(x) = min(max(x, 0), 1)
+        def sp(f) = cl(f / 240)
+        def ctr(f) = (118 + 210 * sp(f), 214 - 86 * sin(pi * sp(f)))
+        def ang(f) = radians(35 * sp(f))
+        D = 12
+        gh = cl((frame - 12) / 6)
+        Cs = [(-26, -26), (26, -26), (26, 26), (-26, 26)]
+        polygon name ghost points [ctr(frame - D) + rotate(Cs[0], ang(frame - D)), ctr(frame - D) + rotate(Cs[1], ang(frame - D)), ctr(frame - D) + rotate(Cs[2], ang(frame - D)), ctr(frame - D) + rotate(Cs[3], ang(frame - D))] opacity gh { fill transparent stroke #9a9a9a 1.2 solid stroke-dash 4 3 }
+        polygon name obj points [ctr(frame) + rotate(Cs[0], ang(frame)), ctr(frame) + rotate(Cs[1], ang(frame)), ctr(frame) + rotate(Cs[2], ang(frame)), ctr(frame) + rotate(Cs[3], ang(frame))] { fill #fff2a8 stroke #a07800 1.4 solid }
+        circle name dotc center ctr(frame) + rotate((6, 4), ang(frame)) radius 9 { fill #e0c060 stroke transparent 0 solid }
+        for j, c in enumerate(Cs) {
+          polyline name tr[j] points [ctr(frame - 6 * k) + rotate(c, ang(frame - 6 * k)) for k in range(40)] { fill transparent stroke #c55a11 1.2 solid }
+          arrow name fl[j] from ctr(frame - D) + rotate(c, ang(frame - D)) to ctr(frame) + rotate(c, ang(frame)) opacity gh { stroke #1f6fd1 1.6 solid head arrow }
+          circle name kp[j] center ctr(frame) + rotate(c, ang(frame)) radius 3.4 { fill #c55a11 stroke #ffffff 0.8 solid }
+        }
+        line name lg1 from (40, 296) to (60, 296) { stroke #9a9a9a 1.2 solid stroke-dash 4 3 }
+        line name lg2 from (150, 296) to (170, 296) { stroke #c55a11 1.2 solid }
+        arrow name lg3 from (250, 296) to (270, 296) { stroke #1f6fd1 1.6 solid head arrow }
+        rect name g0_0_0 at (470, 78) size (20, 20) { fill #ffffbe stroke #ffffff 1 solid radius 0 }
+        rect name g0_1_0 at (490, 78) size (20, 20) { fill #fff4b0 stroke #ffffff 1 solid radius 0 }
+        rect name g0_2_0 at (510, 78) size (20, 20) { fill #fff4b0 stroke #ffffff 1 solid radius 0 }
+        rect name g0_3_0 at (530, 78) size (20, 20) { fill #ffffbe stroke #ffffff 1 solid radius 0 }
+        rect name g0_4_0 at (550, 78) size (20, 20) { fill #ffffc3 stroke #ffffff 1 solid radius 0 }
+        rect name g0_0_1 at (470, 98) size (20, 20) { fill #fff4b0 stroke #ffffff 1 solid radius 0 }
+        rect name g0_1_1 at (490, 98) size (20, 20) { fill #ffb874 stroke #ffffff 1 solid radius 0 }
+        rect name g0_2_1 at (510, 98) size (20, 20) { fill #ffb874 stroke #ffffff 1 solid radius 0 }
+        rect name g0_3_1 at (530, 98) size (20, 20) { fill #fff4b0 stroke #ffffff 1 solid radius 0 }
+        rect name g0_4_1 at (550, 98) size (20, 20) { fill #ffffc2 stroke #ffffff 1 solid radius 0 }
+        rect name g0_0_2 at (470, 118) size (20, 20) { fill #fff4b0 stroke #ffffff 1 solid radius 0 }
+        rect name g0_1_2 at (490, 118) size (20, 20) { fill #ffb874 stroke #ffffff 1 solid radius 0 }
+        rect name g0_2_2 at (510, 118) size (20, 20) { fill #ffb874 stroke #ffffff 1 solid radius 0 }
+        rect name g0_3_2 at (530, 118) size (20, 20) { fill #fff4b0 stroke #ffffff 1 solid radius 0 }
+        rect name g0_4_2 at (550, 118) size (20, 20) { fill #ffffc2 stroke #ffffff 1 solid radius 0 }
+        rect name g0_0_3 at (470, 138) size (20, 20) { fill #ffffbe stroke #ffffff 1 solid radius 0 }
+        rect name g0_1_3 at (490, 138) size (20, 20) { fill #fff4b0 stroke #ffffff 1 solid radius 0 }
+        rect name g0_2_3 at (510, 138) size (20, 20) { fill #fff4b0 stroke #ffffff 1 solid radius 0 }
+        rect name g0_3_3 at (530, 138) size (20, 20) { fill #ffffbe stroke #ffffff 1 solid radius 0 }
+        rect name g0_4_3 at (550, 138) size (20, 20) { fill #ffffc3 stroke #ffffff 1 solid radius 0 }
+        rect name g0_0_4 at (470, 158) size (20, 20) { fill #ffffc3 stroke #ffffff 1 solid radius 0 }
+        rect name g0_1_4 at (490, 158) size (20, 20) { fill #ffffc2 stroke #ffffff 1 solid radius 0 }
+        rect name g0_2_4 at (510, 158) size (20, 20) { fill #ffffc2 stroke #ffffff 1 solid radius 0 }
+        rect name g0_3_4 at (530, 158) size (20, 20) { fill #ffffc3 stroke #ffffff 1 solid radius 0 }
+        rect name g0_4_4 at (550, 158) size (20, 20) { fill #ffffc3 stroke #ffffff 1 solid radius 0 }
+        rect name g1_0_0 at (612, 78) size (20, 20) { fill #ffffc3 stroke #ffffff 1 solid radius 0 }
+        rect name g1_1_0 at (632, 78) size (20, 20) { fill #ffffc3 stroke #ffffff 1 solid radius 0 }
+        rect name g1_2_0 at (652, 78) size (20, 20) { fill #ffffc2 stroke #ffffff 1 solid radius 0 }
+        rect name g1_3_0 at (672, 78) size (20, 20) { fill #ffffc2 stroke #ffffff 1 solid radius 0 }
+        rect name g1_4_0 at (692, 78) size (20, 20) { fill #ffffc3 stroke #ffffff 1 solid radius 0 }
+        rect name g1_0_1 at (612, 98) size (20, 20) { fill #ffffc3 stroke #ffffff 1 solid radius 0 }
+        rect name g1_1_1 at (632, 98) size (20, 20) { fill #ffffbe stroke #ffffff 1 solid radius 0 }
+        rect name g1_2_1 at (652, 98) size (20, 20) { fill #fff4b0 stroke #ffffff 1 solid radius 0 }
+        rect name g1_3_1 at (672, 98) size (20, 20) { fill #fff4b0 stroke #ffffff 1 solid radius 0 }
+        rect name g1_4_1 at (692, 98) size (20, 20) { fill #ffffbe stroke #ffffff 1 solid radius 0 }
+        rect name g1_0_2 at (612, 118) size (20, 20) { fill #ffffc2 stroke #ffffff 1 solid radius 0 }
+        rect name g1_1_2 at (632, 118) size (20, 20) { fill #fff4b0 stroke #ffffff 1 solid radius 0 }
+        rect name g1_2_2 at (652, 118) size (20, 20) { fill #ffb874 stroke #ffffff 1 solid radius 0 }
+        rect name g1_3_2 at (672, 118) size (20, 20) { fill #ffb874 stroke #ffffff 1 solid radius 0 }
+        rect name g1_4_2 at (692, 118) size (20, 20) { fill #fff4b0 stroke #ffffff 1 solid radius 0 }
+        rect name g1_0_3 at (612, 138) size (20, 20) { fill #ffffc2 stroke #ffffff 1 solid radius 0 }
+        rect name g1_1_3 at (632, 138) size (20, 20) { fill #fff4b0 stroke #ffffff 1 solid radius 0 }
+        rect name g1_2_3 at (652, 138) size (20, 20) { fill #ffb874 stroke #ffffff 1 solid radius 0 }
+        rect name g1_3_3 at (672, 138) size (20, 20) { fill #ffb874 stroke #ffffff 1 solid radius 0 }
+        rect name g1_4_3 at (692, 138) size (20, 20) { fill #fff4b0 stroke #ffffff 1 solid radius 0 }
+        rect name g1_0_4 at (612, 158) size (20, 20) { fill #ffffc3 stroke #ffffff 1 solid radius 0 }
+        rect name g1_1_4 at (632, 158) size (20, 20) { fill #ffffbe stroke #ffffff 1 solid radius 0 }
+        rect name g1_2_4 at (652, 158) size (20, 20) { fill #fff4b0 stroke #ffffff 1 solid radius 0 }
+        rect name g1_3_4 at (672, 158) size (20, 20) { fill #fff4b0 stroke #ffffff 1 solid radius 0 }
+        rect name g1_4_4 at (692, 158) size (20, 20) { fill #ffffbe stroke #ffffff 1 solid radius 0 }
+        rect name h0 at (490, 98) size (20, 20) { fill transparent stroke #c55a11 2.2 solid radius 0 }
+        rect name h1 at (652, 118) size (20, 20) { fill transparent stroke #c55a11 2.2 solid radius 0 }
+        arrow name sh from (572, 128) to (608, 128) { stroke #1f6fd1 1.6 solid head arrow }
+      }
+      text name ltt at 40 32 size 380 20 { stroke transparent 0 solid fill transparent text-padding 0 content "KLT tracking : keypoints followed frame to frame" font "Pretendard" 12 #0c0c0c left valign middle font-weight 500 }
+      text name lg1t at 66 288 size 80 16 { stroke transparent 0 solid fill transparent text-padding 0 content "frame \\(t\\)" font "Pretendard" 11 #3b3838 left valign middle math auto }
+      text name lg2t at 176 288 size 70 16 { stroke transparent 0 solid fill transparent text-padding 0 content "track" font "Pretendard" 11 #3b3838 left valign middle }
+      text name lg3t at 276 288 size 150 16 { stroke transparent 0 solid fill transparent text-padding 0 content "flow \\((u,v)\\)" font "Pretendard" 11 #3b3838 left valign middle math auto }
+      text name gl0 at 470 48 size 120 22 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(I(x,y,t)\\)" font "Pretendard" 12 #0c0c0c left valign middle math auto }
+      text name v0_0_0 at 470 78 size 20 20 { stroke transparent 0 solid fill transparent text-padding 0 content "46" font "Pretendard" 9 #0c0c0c center valign middle }
+      text name v0_1_0 at 490 78 size 20 20 { stroke transparent 0 solid fill transparent text-padding 0 content "65" font "Pretendard" 9 #0c0c0c center valign middle }
+      text name v0_2_0 at 510 78 size 20 20 { stroke transparent 0 solid fill transparent text-padding 0 content "65" font "Pretendard" 9 #0c0c0c center valign middle }
+      text name v0_3_0 at 530 78 size 20 20 { stroke transparent 0 solid fill transparent text-padding 0 content "46" font "Pretendard" 9 #0c0c0c center valign middle }
+      text name v0_4_0 at 550 78 size 20 20 { stroke transparent 0 solid fill transparent text-padding 0 content "40" font "Pretendard" 9 #0c0c0c center valign middle }
+      text name v0_0_1 at 470 98 size 20 20 { stroke transparent 0 solid fill transparent text-padding 0 content "65" font "Pretendard" 9 #0c0c0c center valign middle }
+      text name v0_1_1 at 490 98 size 20 20 { stroke transparent 0 solid fill transparent text-padding 0 content "145" font "Pretendard" 9 #0c0c0c center valign middle }
+      text name v0_2_1 at 510 98 size 20 20 { stroke transparent 0 solid fill transparent text-padding 0 content "145" font "Pretendard" 9 #0c0c0c center valign middle }
+      text name v0_3_1 at 530 98 size 20 20 { stroke transparent 0 solid fill transparent text-padding 0 content "65" font "Pretendard" 9 #0c0c0c center valign middle }
+      text name v0_4_1 at 550 98 size 20 20 { stroke transparent 0 solid fill transparent text-padding 0 content "41" font "Pretendard" 9 #0c0c0c center valign middle }
+      text name v0_0_2 at 470 118 size 20 20 { stroke transparent 0 solid fill transparent text-padding 0 content "65" font "Pretendard" 9 #0c0c0c center valign middle }
+      text name v0_1_2 at 490 118 size 20 20 { stroke transparent 0 solid fill transparent text-padding 0 content "145" font "Pretendard" 9 #0c0c0c center valign middle }
+      text name v0_2_2 at 510 118 size 20 20 { stroke transparent 0 solid fill transparent text-padding 0 content "145" font "Pretendard" 9 #0c0c0c center valign middle }
+      text name v0_3_2 at 530 118 size 20 20 { stroke transparent 0 solid fill transparent text-padding 0 content "65" font "Pretendard" 9 #0c0c0c center valign middle }
+      text name v0_4_2 at 550 118 size 20 20 { stroke transparent 0 solid fill transparent text-padding 0 content "41" font "Pretendard" 9 #0c0c0c center valign middle }
+      text name v0_0_3 at 470 138 size 20 20 { stroke transparent 0 solid fill transparent text-padding 0 content "46" font "Pretendard" 9 #0c0c0c center valign middle }
+      text name v0_1_3 at 490 138 size 20 20 { stroke transparent 0 solid fill transparent text-padding 0 content "65" font "Pretendard" 9 #0c0c0c center valign middle }
+      text name v0_2_3 at 510 138 size 20 20 { stroke transparent 0 solid fill transparent text-padding 0 content "65" font "Pretendard" 9 #0c0c0c center valign middle }
+      text name v0_3_3 at 530 138 size 20 20 { stroke transparent 0 solid fill transparent text-padding 0 content "46" font "Pretendard" 9 #0c0c0c center valign middle }
+      text name v0_4_3 at 550 138 size 20 20 { stroke transparent 0 solid fill transparent text-padding 0 content "40" font "Pretendard" 9 #0c0c0c center valign middle }
+      text name v0_0_4 at 470 158 size 20 20 { stroke transparent 0 solid fill transparent text-padding 0 content "40" font "Pretendard" 9 #0c0c0c center valign middle }
+      text name v0_1_4 at 490 158 size 20 20 { stroke transparent 0 solid fill transparent text-padding 0 content "41" font "Pretendard" 9 #0c0c0c center valign middle }
+      text name v0_2_4 at 510 158 size 20 20 { stroke transparent 0 solid fill transparent text-padding 0 content "41" font "Pretendard" 9 #0c0c0c center valign middle }
+      text name v0_3_4 at 530 158 size 20 20 { stroke transparent 0 solid fill transparent text-padding 0 content "40" font "Pretendard" 9 #0c0c0c center valign middle }
+      text name v0_4_4 at 550 158 size 20 20 { stroke transparent 0 solid fill transparent text-padding 0 content "40" font "Pretendard" 9 #0c0c0c center valign middle }
+      text name gl1 at 612 48 size 120 22 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(I(x,y,t+1)\\)" font "Pretendard" 12 #0c0c0c left valign middle math auto }
+      text name v1_0_0 at 612 78 size 20 20 { stroke transparent 0 solid fill transparent text-padding 0 content "40" font "Pretendard" 9 #0c0c0c center valign middle }
+      text name v1_1_0 at 632 78 size 20 20 { stroke transparent 0 solid fill transparent text-padding 0 content "40" font "Pretendard" 9 #0c0c0c center valign middle }
+      text name v1_2_0 at 652 78 size 20 20 { stroke transparent 0 solid fill transparent text-padding 0 content "41" font "Pretendard" 9 #0c0c0c center valign middle }
+      text name v1_3_0 at 672 78 size 20 20 { stroke transparent 0 solid fill transparent text-padding 0 content "41" font "Pretendard" 9 #0c0c0c center valign middle }
+      text name v1_4_0 at 692 78 size 20 20 { stroke transparent 0 solid fill transparent text-padding 0 content "40" font "Pretendard" 9 #0c0c0c center valign middle }
+      text name v1_0_1 at 612 98 size 20 20 { stroke transparent 0 solid fill transparent text-padding 0 content "40" font "Pretendard" 9 #0c0c0c center valign middle }
+      text name v1_1_1 at 632 98 size 20 20 { stroke transparent 0 solid fill transparent text-padding 0 content "46" font "Pretendard" 9 #0c0c0c center valign middle }
+      text name v1_2_1 at 652 98 size 20 20 { stroke transparent 0 solid fill transparent text-padding 0 content "65" font "Pretendard" 9 #0c0c0c center valign middle }
+      text name v1_3_1 at 672 98 size 20 20 { stroke transparent 0 solid fill transparent text-padding 0 content "65" font "Pretendard" 9 #0c0c0c center valign middle }
+      text name v1_4_1 at 692 98 size 20 20 { stroke transparent 0 solid fill transparent text-padding 0 content "46" font "Pretendard" 9 #0c0c0c center valign middle }
+      text name v1_0_2 at 612 118 size 20 20 { stroke transparent 0 solid fill transparent text-padding 0 content "41" font "Pretendard" 9 #0c0c0c center valign middle }
+      text name v1_1_2 at 632 118 size 20 20 { stroke transparent 0 solid fill transparent text-padding 0 content "65" font "Pretendard" 9 #0c0c0c center valign middle }
+      text name v1_2_2 at 652 118 size 20 20 { stroke transparent 0 solid fill transparent text-padding 0 content "145" font "Pretendard" 9 #0c0c0c center valign middle }
+      text name v1_3_2 at 672 118 size 20 20 { stroke transparent 0 solid fill transparent text-padding 0 content "145" font "Pretendard" 9 #0c0c0c center valign middle }
+      text name v1_4_2 at 692 118 size 20 20 { stroke transparent 0 solid fill transparent text-padding 0 content "65" font "Pretendard" 9 #0c0c0c center valign middle }
+      text name v1_0_3 at 612 138 size 20 20 { stroke transparent 0 solid fill transparent text-padding 0 content "41" font "Pretendard" 9 #0c0c0c center valign middle }
+      text name v1_1_3 at 632 138 size 20 20 { stroke transparent 0 solid fill transparent text-padding 0 content "65" font "Pretendard" 9 #0c0c0c center valign middle }
+      text name v1_2_3 at 652 138 size 20 20 { stroke transparent 0 solid fill transparent text-padding 0 content "145" font "Pretendard" 9 #0c0c0c center valign middle }
+      text name v1_3_3 at 672 138 size 20 20 { stroke transparent 0 solid fill transparent text-padding 0 content "145" font "Pretendard" 9 #0c0c0c center valign middle }
+      text name v1_4_3 at 692 138 size 20 20 { stroke transparent 0 solid fill transparent text-padding 0 content "65" font "Pretendard" 9 #0c0c0c center valign middle }
+      text name v1_0_4 at 612 158 size 20 20 { stroke transparent 0 solid fill transparent text-padding 0 content "40" font "Pretendard" 9 #0c0c0c center valign middle }
+      text name v1_1_4 at 632 158 size 20 20 { stroke transparent 0 solid fill transparent text-padding 0 content "46" font "Pretendard" 9 #0c0c0c center valign middle }
+      text name v1_2_4 at 652 158 size 20 20 { stroke transparent 0 solid fill transparent text-padding 0 content "65" font "Pretendard" 9 #0c0c0c center valign middle }
+      text name v1_3_4 at 672 158 size 20 20 { stroke transparent 0 solid fill transparent text-padding 0 content "65" font "Pretendard" 9 #0c0c0c center valign middle }
+      text name v1_4_4 at 692 158 size 20 20 { stroke transparent 0 solid fill transparent text-padding 0 content "46" font "Pretendard" 9 #0c0c0c center valign middle }
+      text name shl at 566 104 size 50 18 { stroke transparent 0 solid fill transparent text-padding 0 content "\\((1,1)\\)" font "Pretendard" 11 #1f6fd1 center valign middle math auto }
+      text name bc at 466 196 size 262 26 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(I(x,y,t)=I(x+u,\\,y+v,\\,t+1)\\)" font "Pretendard" 13 #0c0c0c left valign middle math auto }
+      text name bcn at 466 222 size 262 16 { stroke transparent 0 solid fill transparent text-padding 0 content "brightness constancy" font "Pretendard" 11 #3b3838 left valign middle }
+      text name lin at 466 250 size 262 26 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(I_x u+I_y v+I_t=0\\)" font "Pretendard" 13 #0c0c0c left valign middle math auto }
+      text name linn at 466 276 size 262 30 { stroke transparent 0 solid fill transparent text-padding 0 content "1st-order Taylor; solved for \\((u,v)\\) in a small window" font "Pretendard" 11 #3b3838 left valign middle math auto }
+    }
+    animate {
+      @fps 30
+      @range 0f 240f
+    }
+  }
+}

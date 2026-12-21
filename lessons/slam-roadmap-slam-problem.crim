@@ -1,0 +1,114 @@
+crim 0.1
+# 1.2절 SLAM over time (2026-12-21, gen/intro.py가 생성, 애니메이션 0-306f, 30 fps).
+# 로봇이 10 스텝 움직이면서 반경 135 px 안의 landmark를 관측한다. 포즈와 landmark를 같이 추정하며 불확실성(타원)이 커진다.
+# 포즈 타원의 크기는 3 + 3.2 sqrt(k) px(오도메트리 누적을 나타내는 설명용 값), landmark 타원은 처음 관측한 포즈의 값 + 5 px.
+# 색 이름표(1절): 포즈 x_k 주황, landmark m_j 남색, 관측 z 파란 점선, 이동 u 회색 선.
+deck "slam-problem" {
+  slide figure "SLAM over time" {
+    scene {
+      canvas #ffffff size 760 360
+      @calc {
+        precision 2
+        def cl(x) = min(max(x, 0), 1)
+        def ap(s) = cl((frame - s) / 6)
+        def fl(s) = cl((frame - s) / 4) * (1 - 0.8 * cl((frame - s - 10) / 10))
+        publish kk = min(9, floor(frame / 24))
+        publish np = min(10, floor(frame / 24) + 1)
+        publish nl = cl(frame - 1) + cl(frame - 1) + cl(frame - 49) + cl(frame - 121) + cl(frame - 97) + cl(frame - 169) + cl(frame - 169)
+        rect name card at (14, 14) size (500, 332) { fill #ffffff stroke #dbdbdb 1.2 solid radius 2 }
+        rect name info at (526, 14) size (220, 332) { fill #ffffff stroke #dbdbdb 1.2 solid radius 2 }
+        line name ob_0_0 from edge((62, 210), (92, 118), 10) to edge((92, 118), (62, 210), 9) opacity fl(0) { stroke #5b7fce 1.1 solid stroke-dash 3 3 }
+        line name ob_0_1 from edge((62, 210), (150, 290), 10) to edge((150, 290), (62, 210), 9) opacity fl(0) { stroke #5b7fce 1.1 solid stroke-dash 3 3 }
+        line name ob_1_0 from edge((105.333, 182.649), (92, 118), 10) to edge((92, 118), (105.333, 182.649), 9) opacity fl(24) { stroke #5b7fce 1.1 solid stroke-dash 3 3 }
+        line name ob_1_1 from edge((105.333, 182.649), (150, 290), 10) to edge((150, 290), (105.333, 182.649), 9) opacity fl(24) { stroke #5b7fce 1.1 solid stroke-dash 3 3 }
+        line name ob_2_0 from edge((148.667, 159.646), (92, 118), 10) to edge((92, 118), (148.667, 159.646), 9) opacity fl(48) { stroke #5b7fce 1.1 solid stroke-dash 3 3 }
+        line name ob_2_1 from edge((148.667, 159.646), (150, 290), 10) to edge((150, 290), (148.667, 159.646), 9) opacity fl(48) { stroke #5b7fce 1.1 solid stroke-dash 3 3 }
+        line name ob_2_2 from edge((148.667, 159.646), (226, 92), 10) to edge((226, 92), (148.667, 159.646), 9) opacity fl(48) { stroke #5b7fce 1.1 solid stroke-dash 3 3 }
+        line name ob_3_0 from edge((192, 144.649), (92, 118), 10) to edge((92, 118), (192, 144.649), 9) opacity fl(72) { stroke #5b7fce 1.1 solid stroke-dash 3 3 }
+        line name ob_3_2 from edge((192, 144.649), (226, 92), 10) to edge((226, 92), (192, 144.649), 9) opacity fl(72) { stroke #5b7fce 1.1 solid stroke-dash 3 3 }
+        line name ob_4_2 from edge((235.333, 140.043), (226, 92), 10) to edge((226, 92), (235.333, 140.043), 9) opacity fl(96) { stroke #5b7fce 1.1 solid stroke-dash 3 3 }
+        line name ob_4_4 from edge((235.333, 140.043), (352, 96), 10) to edge((352, 96), (235.333, 140.043), 9) opacity fl(96) { stroke #5b7fce 1.1 solid stroke-dash 3 3 }
+        line name ob_5_2 from edge((278.667, 146.558), (226, 92), 10) to edge((226, 92), (278.667, 146.558), 9) opacity fl(120) { stroke #5b7fce 1.1 solid stroke-dash 3 3 }
+        line name ob_5_3 from edge((278.667, 146.558), (292, 278), 10) to edge((292, 278), (278.667, 146.558), 9) opacity fl(120) { stroke #5b7fce 1.1 solid stroke-dash 3 3 }
+        line name ob_5_4 from edge((278.667, 146.558), (352, 96), 10) to edge((352, 96), (278.667, 146.558), 9) opacity fl(120) { stroke #5b7fce 1.1 solid stroke-dash 3 3 }
+        line name ob_6_2 from edge((322, 163.161), (226, 92), 10) to edge((226, 92), (322, 163.161), 9) opacity fl(144) { stroke #5b7fce 1.1 solid stroke-dash 3 3 }
+        line name ob_6_3 from edge((322, 163.161), (292, 278), 10) to edge((292, 278), (322, 163.161), 9) opacity fl(144) { stroke #5b7fce 1.1 solid stroke-dash 3 3 }
+        line name ob_6_4 from edge((322, 163.161), (352, 96), 10) to edge((352, 96), (322, 163.161), 9) opacity fl(144) { stroke #5b7fce 1.1 solid stroke-dash 3 3 }
+        line name ob_7_3 from edge((365.333, 187.21), (292, 278), 10) to edge((292, 278), (365.333, 187.21), 9) opacity fl(168) { stroke #5b7fce 1.1 solid stroke-dash 3 3 }
+        line name ob_7_4 from edge((365.333, 187.21), (352, 96), 10) to edge((352, 96), (365.333, 187.21), 9) opacity fl(168) { stroke #5b7fce 1.1 solid stroke-dash 3 3 }
+        line name ob_7_5 from edge((365.333, 187.21), (420, 270), 10) to edge((420, 270), (365.333, 187.21), 9) opacity fl(168) { stroke #5b7fce 1.1 solid stroke-dash 3 3 }
+        line name ob_7_6 from edge((365.333, 187.21), (474, 150), 10) to edge((474, 150), (365.333, 187.21), 9) opacity fl(168) { stroke #5b7fce 1.1 solid stroke-dash 3 3 }
+        line name ob_8_3 from edge((408.667, 214.883), (292, 278), 10) to edge((292, 278), (408.667, 214.883), 9) opacity fl(192) { stroke #5b7fce 1.1 solid stroke-dash 3 3 }
+        line name ob_8_4 from edge((408.667, 214.883), (352, 96), 10) to edge((352, 96), (408.667, 214.883), 9) opacity fl(192) { stroke #5b7fce 1.1 solid stroke-dash 3 3 }
+        line name ob_8_5 from edge((408.667, 214.883), (420, 270), 10) to edge((420, 270), (408.667, 214.883), 9) opacity fl(192) { stroke #5b7fce 1.1 solid stroke-dash 3 3 }
+        line name ob_8_6 from edge((408.667, 214.883), (474, 150), 10) to edge((474, 150), (408.667, 214.883), 9) opacity fl(192) { stroke #5b7fce 1.1 solid stroke-dash 3 3 }
+        line name ob_9_5 from edge((452, 241.779), (420, 270), 10) to edge((420, 270), (452, 241.779), 9) opacity fl(216) { stroke #5b7fce 1.1 solid stroke-dash 3 3 }
+        line name ob_9_6 from edge((452, 241.779), (474, 150), 10) to edge((474, 150), (452, 241.779), 9) opacity fl(216) { stroke #5b7fce 1.1 solid stroke-dash 3 3 }
+        line name od_1 from edge((62, 210), (105.333, 182.649), 10) to edge((105.333, 182.649), (62, 210), 10) opacity ap(24) { stroke #bfbfbf 1.6 solid }
+        line name od_2 from edge((105.333, 182.649), (148.667, 159.646), 10) to edge((148.667, 159.646), (105.333, 182.649), 10) opacity ap(48) { stroke #bfbfbf 1.6 solid }
+        line name od_3 from edge((148.667, 159.646), (192, 144.649), 10) to edge((192, 144.649), (148.667, 159.646), 10) opacity ap(72) { stroke #bfbfbf 1.6 solid }
+        line name od_4 from edge((192, 144.649), (235.333, 140.043), 10) to edge((235.333, 140.043), (192, 144.649), 10) opacity ap(96) { stroke #bfbfbf 1.6 solid }
+        line name od_5 from edge((235.333, 140.043), (278.667, 146.558), 10) to edge((278.667, 146.558), (235.333, 140.043), 10) opacity ap(120) { stroke #bfbfbf 1.6 solid }
+        line name od_6 from edge((278.667, 146.558), (322, 163.161), 10) to edge((322, 163.161), (278.667, 146.558), 10) opacity ap(144) { stroke #bfbfbf 1.6 solid }
+        line name od_7 from edge((322, 163.161), (365.333, 187.21), 10) to edge((365.333, 187.21), (322, 163.161), 10) opacity ap(168) { stroke #bfbfbf 1.6 solid }
+        line name od_8 from edge((365.333, 187.21), (408.667, 214.883), 10) to edge((408.667, 214.883), (365.333, 187.21), 10) opacity ap(192) { stroke #bfbfbf 1.6 solid }
+        line name od_9 from edge((408.667, 214.883), (452, 241.779), 10) to edge((452, 241.779), (408.667, 214.883), 10) opacity ap(216) { stroke #bfbfbf 1.6 solid }
+        ellipse name le_0 center (92, 118) size (24, 24) opacity ap(0) { fill #dae3f3 stroke #0b2a5b 0.8 solid stroke-dash 3 2 }
+        polygon name lm_0 points [(92.00, 111.00), (93.85, 115.45), (98.66, 115.84), (95.00, 118.97), (96.11, 123.66), (92.00, 121.15), (87.89, 123.66), (89.00, 118.97), (85.34, 115.84), (90.15, 115.45)] opacity ap(0) { fill #0b2a5b stroke #ffffff 0.6 solid }
+        ellipse name le_1 center (150, 290) size (24, 24) opacity ap(0) { fill #dae3f3 stroke #0b2a5b 0.8 solid stroke-dash 3 2 }
+        polygon name lm_1 points [(150.00, 283.00), (151.85, 287.45), (156.66, 287.84), (153.00, 290.97), (154.11, 295.66), (150.00, 293.15), (145.89, 295.66), (147.00, 290.97), (143.34, 287.84), (148.15, 287.45)] opacity ap(0) { fill #0b2a5b stroke #ffffff 0.6 solid }
+        ellipse name le_2 center (226, 92) size (33.051, 33.051) opacity ap(48) { fill #dae3f3 stroke #0b2a5b 0.8 solid stroke-dash 3 2 }
+        polygon name lm_2 points [(226.00, 85.00), (227.85, 89.45), (232.66, 89.84), (229.00, 92.97), (230.11, 97.66), (226.00, 95.15), (221.89, 97.66), (223.00, 92.97), (219.34, 89.84), (224.15, 89.45)] opacity ap(48) { fill #0b2a5b stroke #ffffff 0.6 solid }
+        ellipse name le_3 center (292, 278) size (38.3108, 38.3108) opacity ap(120) { fill #dae3f3 stroke #0b2a5b 0.8 solid stroke-dash 3 2 }
+        polygon name lm_3 points [(292.00, 271.00), (293.85, 275.45), (298.66, 275.84), (295.00, 278.97), (296.11, 283.66), (292.00, 281.15), (287.89, 283.66), (289.00, 278.97), (285.34, 275.84), (290.15, 275.45)] opacity ap(120) { fill #0b2a5b stroke #ffffff 0.6 solid }
+        ellipse name le_4 center (352, 96) size (36.8, 36.8) opacity ap(96) { fill #dae3f3 stroke #0b2a5b 0.8 solid stroke-dash 3 2 }
+        polygon name lm_4 points [(352.00, 89.00), (353.85, 93.45), (358.66, 93.84), (355.00, 96.97), (356.11, 101.66), (352.00, 99.15), (347.89, 101.66), (349.00, 96.97), (345.34, 93.84), (350.15, 93.45)] opacity ap(96) { fill #0b2a5b stroke #ffffff 0.6 solid }
+        ellipse name le_5 center (420, 270) size (40.9328, 40.9328) opacity ap(168) { fill #dae3f3 stroke #0b2a5b 0.8 solid stroke-dash 3 2 }
+        polygon name lm_5 points [(420.00, 263.00), (421.85, 267.45), (426.66, 267.84), (423.00, 270.97), (424.11, 275.66), (420.00, 273.15), (415.89, 275.66), (417.00, 270.97), (413.34, 267.84), (418.15, 267.45)] opacity ap(168) { fill #0b2a5b stroke #ffffff 0.6 solid }
+        ellipse name le_6 center (474, 150) size (40.9328, 40.9328) opacity ap(168) { fill #dae3f3 stroke #0b2a5b 0.8 solid stroke-dash 3 2 }
+        polygon name lm_6 points [(474.00, 143.00), (475.85, 147.45), (480.66, 147.84), (477.00, 150.97), (478.11, 155.66), (474.00, 153.15), (469.89, 155.66), (471.00, 150.97), (467.34, 147.84), (472.15, 147.45)] opacity ap(168) { fill #0b2a5b stroke #ffffff 0.6 solid }
+        ellipse name pe_0 center (62, 210) size (17.8, 14.2) rotate -33.0 opacity ap(0) { fill #fbe2d3 stroke #c55a11 0.8 solid stroke-dash 3 2 }
+        polygon name ps_0 points [(70.31, 204.61), (60.05, 219.13), (52.87, 208.05)] opacity ap(0) { fill #c55a11 stroke #ffffff 0.8 solid }
+        ellipse name pe_1 center (105.333, 182.649) size (26.12, 18.68) rotate -30.8 opacity ap(24) { fill #fbe2d3 stroke #c55a11 0.8 solid stroke-dash 3 2 }
+        polygon name ps_1 points [(113.83, 177.57), (103.05, 191.70), (96.28, 180.36)] opacity ap(24) { fill #c55a11 stroke #ffffff 0.8 solid }
+        ellipse name pe_2 center (148.667, 159.646) size (29.5663, 20.5357) rotate -24.2 opacity ap(48) { fill #fbe2d3 stroke #c55a11 0.8 solid stroke-dash 3 2 }
+        polygon name ps_2 points [(157.69, 155.58), (145.36, 168.37), (139.94, 156.34)] opacity ap(48) { fill #c55a11 stroke #ffffff 0.8 solid }
+        ellipse name pe_3 center (192, 144.649) size (32.2107, 21.9596) rotate -13.1 opacity ap(72) { fill #fbe2d3 stroke #c55a11 0.8 solid stroke-dash 3 2 }
+        polygon name ps_3 points [(201.64, 142.41), (187.07, 152.57), (184.08, 139.71)] opacity ap(72) { fill #c55a11 stroke #ffffff 0.8 solid }
+        ellipse name pe_4 center (235.333, 140.043) size (34.44, 23.16) rotate 1.3 opacity ap(96) { fill #fbe2d3 stroke #c55a11 0.8 solid stroke-dash 3 2 }
+        polygon name ps_4 points [(245.23, 140.27), (228.59, 146.49), (228.88, 133.30)] opacity ap(96) { fill #c55a11 stroke #ffffff 0.8 solid }
+        ellipse name pe_5 center (278.667, 146.558) size (36.4041, 24.2176) rotate 15.3 opacity ap(120) { fill #fbe2d3 stroke #c55a11 0.8 solid stroke-dash 3 2 }
+        polygon name ps_5 points [(288.21, 149.18), (270.56, 151.18), (274.05, 138.45)] opacity ap(120) { fill #c55a11 stroke #ffffff 0.8 solid }
+        ellipse name pe_6 center (322, 163.161) size (38.1798, 25.1737) rotate 25.7 opacity ap(144) { fill #fbe2d3 stroke #c55a11 0.8 solid stroke-dash 3 2 }
+        polygon name ps_6 points [(330.92, 167.46), (313.19, 166.24), (318.92, 154.35)] opacity ap(144) { fill #c55a11 stroke #ffffff 0.8 solid }
+        ellipse name pe_7 center (365.333, 187.21) size (39.8127, 26.053) rotate 31.5 opacity ap(168) { fill #fbe2d3 stroke #c55a11 0.8 solid stroke-dash 3 2 }
+        polygon name ps_7 points [(373.77, 192.38), (356.26, 189.39), (363.16, 178.13)] opacity ap(168) { fill #c55a11 stroke #ffffff 0.8 solid }
+        ellipse name pe_8 center (408.667, 214.883) size (41.3325, 26.8714) rotate 32.9 opacity ap(192) { fill #fbe2d3 stroke #c55a11 0.8 solid stroke-dash 3 2 }
+        polygon name ps_8 points [(416.98, 220.26), (399.54, 216.84), (406.71, 205.76)] opacity ap(192) { fill #c55a11 stroke #ffffff 0.8 solid }
+        ellipse name pe_9 center (452, 241.779) size (42.76, 27.64) rotate 30.0 opacity ap(216) { fill #fbe2d3 stroke #c55a11 0.8 solid stroke-dash 3 2 }
+        polygon name ps_9 points [(460.57, 246.73), (442.98, 244.19), (449.59, 232.76)] opacity ap(216) { fill #c55a11 stroke #ffffff 0.8 solid }
+        polygon name lg_pose points [(557.00, 148.00), (542.00, 154.00), (542.00, 142.00)] { fill #c55a11 stroke #ffffff 0.8 solid }
+        polygon name lg_lm points [(548.00, 167.00), (549.85, 171.45), (554.66, 171.84), (551.00, 174.97), (552.11, 179.66), (548.00, 177.15), (543.89, 179.66), (545.00, 174.97), (541.34, 171.84), (546.15, 171.45)] { fill #0b2a5b stroke #ffffff 0.6 solid }
+        line name lg_ob from (540, 200) to (558, 200) { stroke #5b7fce 1.1 solid stroke-dash 3 3 }
+        line name lg_od from (540, 222) to (558, 222) { stroke #bfbfbf 1.6 solid }
+        ellipse name lg_el center (549, 246) size (20, 12) { fill #fbe2d3 stroke #c55a11 0.8 solid stroke-dash 3 2 }
+        line name isep from (538, 272) to (734, 272) { stroke #e4e4e4 1 solid }
+      }
+      text name it at 538 24 size 196 22 { stroke transparent 0 solid fill transparent text-padding 0 content "SLAM" font "Pretendard" 14 #0c0c0c left valign middle font-weight 600 }
+      text name iform at 532 52 size 208 28 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(p(\\mathbf x_{0:k},\\mathbf m\\mid \\mathbf z_{1:k},\\mathbf u_{1:k})\\)" font "Pretendard" 13 #0c0c0c center valign middle math auto }
+      text name ik at 538 92 size 196 20 { stroke transparent 0 solid fill transparent text-padding 0 content "시간 스텝 \\(k\\) = {@kk:0}" font "Pretendard" 13 #0c0c0c left valign middle math auto }
+      text name lg1 at 566 139 size 170 18 { stroke transparent 0 solid fill transparent text-padding 0 content "포즈 \\(\\mathbf x_k\\) : {@np:0}개" font "Pretendard" 12 #c55a11 left valign middle math auto }
+      text name lg2 at 566 165 size 170 18 { stroke transparent 0 solid fill transparent text-padding 0 content "landmark \\(\\mathbf m_j\\) : {@nl:0}개" font "Pretendard" 12 #0b2a5b left valign middle math auto }
+      text name lg3 at 566 191 size 170 18 { stroke transparent 0 solid fill transparent text-padding 0 content "관측 \\(\\mathbf z\\)" font "Pretendard" 12 #3b3838 left valign middle math auto }
+      text name lg4 at 566 213 size 170 18 { stroke transparent 0 solid fill transparent text-padding 0 content "이동 (control) \\(\\mathbf u\\)" font "Pretendard" 12 #3b3838 left valign middle math auto }
+      text name lg5 at 566 237 size 170 18 { stroke transparent 0 solid fill transparent text-padding 0 content "불확실성 (공분산)" font "Pretendard" 12 #3b3838 left valign middle }
+      text name n1 at 538 282 size 196 18 { stroke transparent 0 solid fill transparent text-padding 0 content "포즈 불확실성 : 시간에 따라 증가" font "Pretendard" 11 #3b3838 left valign middle }
+      text name n2 at 538 302 size 196 18 { stroke transparent 0 solid fill transparent text-padding 0 content "landmark : 관측한 포즈의 불확실성 상속" font "Pretendard" 11 #3b3838 left valign middle }
+      text name n3 at 538 322 size 196 18 { stroke transparent 0 solid fill transparent text-padding 0 content "→ back-end 최적화, loop closure (9절)" font "Pretendard" 11 #3b3838 left valign middle }
+    }
+    animate {
+      @fps 30
+      @range 0f 306f
+    }
+  }
+}

@@ -1,0 +1,80 @@
+crim 0.1
+# 9.5절 Loop closure (fork D, 2026-12-21, 애니메이션 0–300f, 30 fps, 10초).
+# 참값 궤적(회색 점선)은 닫힌 곡선이고, 추정 궤적(남색)은 heading 오차가 0→−0.45 rad로 쌓이고 거리 4%가 더 긴 dead reckoning이다(python 계산).
+# 끝점 위치 오차 39.3 px. 0–150f 주행, 155–195f 장소 인식(BoW 점수는 DBoW2의 L1 점수 1 − ½‖v1/‖v1‖₁ − v2/‖v2‖₁‖₁ = 0.92),
+# 200–275f 보정이 끝점에서 시작점 쪽으로 퍼진다(보정 후 = 참값으로 그렸다. 실제로는 루프 제약과 오도메트리 제약을 함께 맞춘 결과다).
+# 색 이름표: 추정 궤적·키프레임 남색, 불확실성 원 연초록 #e2f0d9 / #2e9a4a, 루프 제약 빨강 #c00000 → 맞으면 초록, 참값 회색 점선.
+deck "vs-loop" {
+  slide figure "Loop closure" {
+    scene {
+      canvas #ffffff size 760 360
+      @calc {
+        precision 2
+        rect name card at (14, 14) size (732, 332) { fill #ffffff stroke #dbdbdb 1.2 solid radius 2 }
+        def cl(x) = min(max(x, 0), 1)
+        def sm(x) = cl(x) * cl(x) * (3 - 2 * cl(x))
+        T = [(250.00, 270.00), (297.65, 269.70), (319.55, 268.82), (336.49, 267.33), (350.60, 265.25), (362.70, 262.55), (373.18, 259.22), (382.29, 255.24), (390.14, 250.57), (396.85, 245.16), (402.45, 238.94), (406.99, 231.75), (410.51, 223.37), (413.01, 213.31), (414.50, 200.30), (415.00, 172.00), (414.50, 143.70), (413.01, 130.69), (410.51, 120.63), (406.99, 112.25), (402.45, 105.06), (396.85, 98.84), (390.14, 93.43), (382.29, 88.76), (373.18, 84.78), (362.70, 81.45), (350.60, 78.75), (336.49, 76.67), (319.55, 75.18), (297.65, 74.30), (250.00, 74.00), (202.35, 74.30), (180.45, 75.18), (163.51, 76.67), (149.40, 78.75), (137.30, 81.45), (126.82, 84.78), (117.71, 88.76), (109.86, 93.43), (103.15, 98.84), (97.55, 105.06), (93.01, 112.25), (89.49, 120.63), (86.99, 130.69), (85.50, 143.70), (85.00, 172.00), (85.50, 200.30), (86.99, 213.31), (89.49, 223.37), (93.01, 231.75), (97.55, 238.94), (103.15, 245.16), (109.86, 250.57), (117.71, 255.24), (126.82, 259.22), (137.30, 262.55), (149.40, 265.25), (163.51, 267.33), (180.45, 268.82), (202.35, 269.70), (250.00, 270.00)]
+        E = [(250.00, 270.00), (299.55, 269.32), (322.32, 268.06), (339.89, 266.12), (354.49, 263.51), (366.96, 260.23), (377.70, 256.28), (386.94, 251.65), (394.80, 246.32), (401.38, 240.24), (406.70, 233.34), (410.80, 225.50), (413.65, 216.50), (415.22, 205.83), (415.35, 192.21), (412.56, 162.91), (408.52, 133.75), (405.26, 120.52), (401.28, 110.51), (396.42, 102.40), (390.63, 95.72), (383.86, 90.23), (376.06, 85.83), (367.18, 82.45), (357.12, 80.08), (345.76, 78.71), (332.88, 78.39), (318.07, 79.22), (300.52, 81.38), (278.07, 85.39), (229.70, 96.15), (181.55, 107.87), (159.64, 114.18), (142.94, 119.99), (129.29, 125.79), (117.87, 131.77), (108.28, 138.01), (100.31, 144.59), (93.83, 151.54), (88.78, 158.94), (85.12, 166.85), (82.88, 175.40), (82.11, 184.82), (82.96, 195.56), (85.87, 208.87), (95.13, 236.81), (105.57, 264.34), (111.70, 276.50), (117.82, 285.37), (124.36, 292.19), (131.50, 297.42), (139.32, 301.25), (147.90, 303.80), (157.32, 305.11), (167.65, 305.19), (179.03, 303.99), (191.66, 301.42), (205.91, 297.31), (222.54, 291.29), (243.52, 282.37), (288.28, 261.09)]
+        W = [sm((frame - 200 - (60 - k) * 0.88) / 22) for k in range(61)]
+        Q = [E[k] + W[k] * (T[k] - E[k]) for k in range(61)]
+        polyline name truth points T { fill transparent stroke #c8c8c8 1.4 solid stroke-dash 4 4 }
+        for j in range(10) {
+          k = 6 * j + 6
+          r = 3 + 20 * k / 60 * (1 - W[k]) + W[k] * (3 + 8 * sin(pi * k / 60))
+          circle name unc[j] center Q[k] radius r opacity cl((frame - 2.5 * k) / 3) { fill #e2f0d9 stroke #2e9a4a 0.8 solid fill-opacity 0.55 }
+        }
+        polyline name estpath points Q { fill transparent stroke #0b2a5b 2.2 solid stroke-join round }
+        for j in range(10) {
+          k = 6 * j + 6
+          circle name kf[j] center Q[k] radius 3.6 opacity cl((frame - 2.5 * k) / 3) { fill #0b2a5b stroke #ffffff 0.8 solid }
+        }
+        for k in range(60) {
+          circle name rob[k] center Q[k + 1] radius 6 opacity cl((frame - 2.5 * k) / 2.5) * (1 - cl((frame - 2.5 * k - 2.5) / 2.5)) { fill #ffffff stroke #0b2a5b 2.4 solid }
+        }
+        circle name robEnd center Q[60] radius 6 opacity cl((frame - 150) / 2) { fill #ffffff stroke #0b2a5b 2.4 solid }
+        circle name start center Q[0] radius 5 { fill #0b2a5b stroke #ffffff 1 solid }
+        lp = cl((frame - 160) / 10)
+        ok = cl((frame - 276) / 6)
+        line name loopR from Q[60] to Q[0] opacity lp * (1 - ok) { stroke #c00000 2 solid stroke-dash 5 3 }
+        text name tloop center E[60] + (10, 22) size (96, 18) opacity lp * (1 - cl((frame - 200) / 8)) { stroke transparent 0 solid fill transparent text-padding 0 content "loop 제약" font "Pretendard" 12 #c00000 center valign middle }
+        text name tstart center T[0] + (0, -16) size (60, 16) { stroke transparent 0 solid fill transparent text-padding 0 content "start" font "Pretendard" 11 #3b3838 center valign middle }
+        text name ttrue center (250, 46) size (150, 16) { stroke transparent 0 solid fill transparent text-padding 0 content "true trajectory" font "Pretendard" 11 #9a9a9a center valign middle }
+        bo = cl((frame - 155) / 10)
+        rect name bpanel at (476, 64) size (252, 172) opacity bo { fill #ffffff stroke #dbdbdb 1.2 solid radius 2 }
+        text name tbt center (602, 80) size (240, 18) opacity bo { stroke transparent 0 solid fill transparent text-padding 0 content "place recognition (Bag of Words)" font "Pretendard" 13 #0c0c0c center valign middle font-weight 500 }
+        text name tbh[0] center (542, 104) size (110, 16) opacity bo { stroke transparent 0 solid fill transparent text-padding 0 content "current frame" font "Pretendard" 11 #3b3838 center valign middle }
+        line name bax[0] from (494, 192) to (590, 192) opacity bo { stroke #9a9a9a 1 solid }
+        rect name bar[0] at (498, 144) size (11, 48) opacity bo { fill #fff2a8 stroke #a07800 0.8 solid }
+        rect name bar[1] at (513, 176) size (11, 16) opacity bo { fill #fff2a8 stroke #a07800 0.8 solid }
+        rect name bar[2] at (528, 128) size (11, 64) opacity bo { fill #fff2a8 stroke #a07800 0.8 solid }
+        rect name bar[3] at (543, 160) size (11, 32) opacity bo { fill #fff2a8 stroke #a07800 0.8 solid }
+        rect name bar[5] at (573, 144) size (11, 48) opacity bo { fill #fff2a8 stroke #a07800 0.8 solid }
+        text name tbh[1] center (662, 104) size (110, 16) opacity bo { stroke transparent 0 solid fill transparent text-padding 0 content "keyframe 0" font "Pretendard" 11 #3b3838 center valign middle }
+        line name bax[1] from (614, 192) to (710, 192) opacity bo { stroke #9a9a9a 1 solid }
+        rect name bar[6] at (618, 144) size (11, 48) opacity bo { fill #fff2a8 stroke #a07800 0.8 solid }
+        rect name bar[7] at (633, 176) size (11, 16) opacity bo { fill #fff2a8 stroke #a07800 0.8 solid }
+        rect name bar[8] at (648, 144) size (11, 48) opacity bo { fill #fff2a8 stroke #a07800 0.8 solid }
+        rect name bar[9] at (663, 160) size (11, 32) opacity bo { fill #fff2a8 stroke #a07800 0.8 solid }
+        rect name bar[10] at (678, 176) size (11, 16) opacity bo { fill #fff2a8 stroke #a07800 0.8 solid }
+        rect name bar[11] at (693, 144) size (11, 48) opacity bo { fill #fff2a8 stroke #a07800 0.8 solid }
+        text name tbw center (602, 206) size (230, 16) opacity bo { stroke transparent 0 solid fill transparent text-padding 0 content "visual word 히스토그램" font "Pretendard" 11 #3b3838 center valign middle }
+        text name tsc center (602, 224) size (230, 18) opacity bo { stroke transparent 0 solid fill transparent text-padding 0 content "similarity = 0.92 → loop 후보" font "Pretendard" 12 #c00000 center valign middle }
+        text name step[0] center (602, 262) size (252, 18) opacity 1 - cl((frame - 150) / 6) { stroke transparent 0 solid fill transparent text-padding 0 content "① 주행할수록 오차가 쌓인다 (drift)" font "Pretendard" 13 #0c0c0c center valign middle font-weight 500 }
+        text name step[1] center (602, 262) size (252, 18) opacity cl((frame - 152) / 6) * (1 - cl((frame - 196) / 6)) { stroke transparent 0 solid fill transparent text-padding 0 content "② 같은 장소를 다시 인식한다" font "Pretendard" 13 #0c0c0c center valign middle font-weight 500 }
+        text name step[2] center (602, 262) size (252, 18) opacity cl((frame - 198) / 6) { stroke transparent 0 solid fill transparent text-padding 0 content "③ loop 제약으로 궤적 전체를 보정한다" font "Pretendard" 13 #0c0c0c center valign middle font-weight 500 }
+        publish err = sqrt(dot(Q[60] - T[60], Q[60] - T[60])) * 0.05
+        line name sep from (476, 284) to (728, 284) { stroke #e4e4e4 1 solid }
+        circle name lgk center (486, 306) radius 3.6 { fill #0b2a5b stroke #ffffff 0.8 solid }
+        circle name lgu center (486, 328) radius 7 { fill #e2f0d9 stroke #2e9a4a 0.8 solid fill-opacity 0.55 }
+        text name terr center (190, 327) size (300, 18) opacity cl((frame - 150) / 6) { stroke transparent 0 solid fill transparent text-padding 0 content "끝점 위치 오차 {@err:2} m (1 px = 5 cm)" font "Pretendard" 13 #0b2a5b left valign middle font-weight 500 }
+      }
+      text name tlk at 498 297 size 230 18 { stroke transparent 0 solid fill transparent text-padding 0 content "키프레임 (추정 궤적)" font "Pretendard" 12 #3b3838 left valign middle }
+      text name tlu at 498 319 size 230 18 { stroke transparent 0 solid fill transparent text-padding 0 content "불확실성 (공분산)" font "Pretendard" 12 #3b3838 left valign middle }
+    }
+    animate {
+      @fps 30
+      @range 0f 300f
+      animate estpath.strokeProgress 0 -> 1 from 0f to 150f ease linear
+    }
+  }
+}

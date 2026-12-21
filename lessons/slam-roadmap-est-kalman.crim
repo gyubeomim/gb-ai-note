@@ -1,0 +1,107 @@
+crim 0.1
+# 4.3절 Kalman filter 숫자 예제 (2026-12-21, .crim 원본, 애니메이션 0–360f, 30 fps, 12초).
+# 주장: 1차원 칼만 필터는 Prediction에서 평균을 u만큼 옮기고 분산을 Q만큼 키우며, Update에서 측정과의 사이로 평균을 옮기고 분산을 줄인다.
+# 색 이름표: 추정 결과 belief 연초록 진한 짝 #2e9a4a, Prediction(예측 belief) 파랑 #1f6fd1, 측정 z 살구 진한 색 #c55a11, 이전 belief 회색 점선.
+# 숫자(python으로 계산): 사전 mu=1.0, P=0.25 / u=2.0, Q=0.36(=0.6²), R=0.25(=0.5²) / z1=3.6, z2=5.2
+#   step 1: mu-=3.00, P-=0.61, K=0.709, mu=3.426, P=0.177
+#   step 2: mu-=5.426, P-=0.537, K=0.683, mu=5.272, P=0.171
+# 프레임: 예측1 30–80, 측정1 90–110, 업데이트1 115–165, 측정1 사라짐 175–195, 예측2 200–250, 측정2 260–280, 업데이트2 285–335.
+deck "est-kalman" {
+  slide figure "One-dimensional Kalman filter" {
+    scene {
+      canvas #ffffff size 760 360
+      @calc {
+        precision 2
+        def cl(x) = min(max(x, 0), 1)
+        def sm(x) = cl(x) * cl(x) * (3 - 2 * cl(x))
+        m0 = 1.0
+        s0 = 0.5
+        m1p = 3.0
+        s1p = 0.781
+        m1 = 3.4256
+        s1 = 0.4211
+        m2p = 5.4256
+        s2p = 0.733
+        m2 = 5.2716
+        s2 = 0.4131
+        a1 = sm((frame - 30) / 50)
+        b1 = sm((frame - 115) / 50)
+        a2 = sm((frame - 200) / 50)
+        b2 = sm((frame - 285) / 50)
+        mu = m0 + (m1p - m0) * a1 + (m1 - m1p) * b1 + (m2p - m1) * a2 + (m2 - m2p) * b2
+        sg = s0 + (s1p - s0) * a1 + (s1 - s1p) * b1 + (s2p - s1) * a2 + (s2 - s2p) * b2
+        blue = a1 * (1 - b1) + a2 * (1 - b2)
+        sw = cl((frame - 196) / 2)
+        z = 3.6 + 1.6 * sw
+        mo = cl((frame - 90) / 20) * (1 - cl((frame - 175) / 20)) + cl((frame - 260) / 20)
+        # 좌표: x[m] → 64 + 56 x, 밀도 1 → 150 px, 기준선 y = 300
+        def X(v) = 64 + 56 * v
+        def bell(m, s, k) = (X(m - 2.8 * s + 5.6 * s * k / 80), 300 - 150 * exp(-0.5 * ((-2.8 + 5.6 * k / 80) ** 2)) / (2.5066 * s))
+        rect name card at (14, 14) size (732, 332) { fill #ffffff stroke #dbdbdb 1.2 solid radius 2 }
+        rect name side at (510, 26) size (224, 308) { fill #f7f8fa stroke transparent 0 solid radius 2 }
+        line name ax from (30, 300) to (500, 300) { stroke #9a9a9a 1.2 solid }
+        for k in range(8) {
+          line name tick[k] from (X(k), 300) to (X(k), 305) { stroke #7f7f7f 1 solid }
+        }
+        # 지난 belief 흔적
+        polyline name tr0 points [bell(m0, s0, k) for k in range(81)] opacity 0.9 * cl((frame - 30) / 10) { fill transparent stroke #9a9a9a 1.2 solid stroke-dash 3 3 }
+        polyline name tr1 points [bell(m1, s1, k) for k in range(81)] opacity 0.9 * cl((frame - 200) / 10) { fill transparent stroke #9a9a9a 1.2 solid stroke-dash 3 3 }
+        # 측정 z
+        polygon name zf points [bell(z, 0.5, k) for k in range(81)] opacity 0.55 * mo { fill #fbe2d3 stroke transparent 0 solid }
+        polyline name zc points [bell(z, 0.5, k) for k in range(81)] opacity mo { fill transparent stroke #c55a11 1.6 solid stroke-dash 5 3 }
+        line name zl from (X(z), 300) to (X(z), 300 - 150 / (2.5066 * 0.5)) opacity mo { stroke #c55a11 1 solid stroke-dash 2 3 }
+        # 현재 belief (초록: 추정 결과, 파랑: 예측)
+        polygon name bf points [bell(mu, sg, k) for k in range(81)] opacity 0.6 * (1 - blue) { fill #e2f0d9 stroke transparent 0 solid }
+        polygon name pf points [bell(mu, sg, k) for k in range(81)] opacity 0.6 * blue { fill #dae3f3 stroke transparent 0 solid }
+        polyline name bc points [bell(mu, sg, k) for k in range(81)] opacity 1 - blue { fill transparent stroke #2e9a4a 2.2 solid }
+        polyline name pc points [bell(mu, sg, k) for k in range(81)] opacity blue { fill transparent stroke #1f6fd1 2.2 solid }
+        line name ml from (X(mu), 300) to (X(mu), 300 - 150 / (2.5066 * sg)) { stroke #0c0c0c 1 solid stroke-dash 3 3 }
+        # u 화살표 (예측 동안)
+        arrow name ua from (X(m0), 112) to (X(m1p), 112) opacity cl((frame - 28) / 6) * (1 - cl((frame - 110) / 10)) { stroke #1f6fd1 1.6 solid head arrow }
+        arrow name ub from (X(m1), 112) to (X(m2p), 112) opacity cl((frame - 198) / 6) * (1 - cl((frame - 280) / 10)) { stroke #1f6fd1 1.6 solid head arrow }
+        uo = cl((frame - 28) / 6) * (1 - cl((frame - 110) / 10)) + cl((frame - 198) / 6) * (1 - cl((frame - 280) / 10))
+        text name tu0 center (176 + 135.8 * sw, 98) size (30, 18) opacity uo { stroke transparent 0 solid fill transparent text-padding 0 content "\\(u\\)" font "Pretendard" 13 #1f6fd1 center valign middle math auto }
+        line name lgl1 from (40, 67) to (56, 67) { stroke #2e9a4a 2.2 solid }
+        line name lgl2 from (196, 67) to (212, 67) { stroke #1f6fd1 2.2 solid }
+        line name lgl3 from (330, 67) to (346, 67) { stroke #c55a11 1.6 solid stroke-dash 5 3 }
+        publish st = 1 + sw
+        publish mp = m1p + (m2p - m1p) * sw
+        publish pp = 0.61 + (0.5373 - 0.61) * sw
+        publish kk = 0.7093 + (0.6825 - 0.7093) * sw
+        publish mm = m1 + (m2 - m1) * sw
+        publish pm = 0.1773 + (0.1706 - 0.1773) * sw
+        publish zz = z
+        vp = cl((frame - 75) / 10) * (1 - cl((frame - 188) / 8)) + cl((frame - 245) / 10)
+        vu = cl((frame - 160) / 10) * (1 - cl((frame - 188) / 8)) + cl((frame - 330) / 10)
+        vz = cl((frame - 100) / 10) * (1 - cl((frame - 188) / 8)) + cl((frame - 270) / 10)
+        rect name pchip at (520, 64) size (204, 24) { fill #dae3f3 stroke transparent 0 solid radius 2 }
+        rect name uchip at (520, 168) size (204, 24) { fill #fbe2d3 stroke transparent 0 solid radius 2 }
+        text name vpre at (526, 120) size (200, 20) opacity vp { stroke transparent 0 solid fill transparent text-padding 0 content "→ \\(\\mu^-\\) = {@mp:2}, \\(P^-\\) = {@pp:2}" font "Pretendard" 12 #1f6fd1 left valign middle math auto }
+        text name vz at (526, 142) size (200, 20) opacity vz { stroke transparent 0 solid fill transparent text-padding 0 content "측정 \\(z\\) = {@zz:1}" font "Pretendard" 12 #c55a11 left valign middle math auto }
+        text name vk at (526, 274) size (200, 20) opacity vu { stroke transparent 0 solid fill transparent text-padding 0 content "→ \\(K\\) = {@kk:2}" font "Pretendard" 13 #0c0c0c left valign middle math auto font-weight 500 }
+        text name vu at (526, 298) size (200, 20) opacity vu { stroke transparent 0 solid fill transparent text-padding 0 content "→ \\(\\mu\\) = {@mm:2}, \\(P\\) = {@pm:2}" font "Pretendard" 12 #2e9a4a left valign middle math auto }
+        text name zt center (X(z), 319) size (40, 18) opacity mo { stroke transparent 0 solid fill transparent text-padding 0 content "\\(z\\)" font "Pretendard" 13 #c55a11 center valign middle math auto }
+      }
+      text name tstep at 520 34 size 204 22 { stroke transparent 0 solid fill transparent text-padding 0 content "Step {@st:0}" font "Pretendard" 14 #0c0c0c left valign middle font-weight 500 }
+      text name tp at 526 66 size 200 20 { stroke transparent 0 solid fill transparent text-padding 0 content "Prediction" font "Pretendard" 13 #1f6fd1 left valign middle font-weight 500 }
+      text name ep at 526 94 size 200 22 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mu^-=\\mu+u,\\ \\ P^-=P+Q\\)" font "Pretendard" 13 #0c0c0c left valign middle math auto }
+      text name tu at 526 170 size 200 20 { stroke transparent 0 solid fill transparent text-padding 0 content "Update" font "Pretendard" 13 #c55a11 left valign middle font-weight 500 }
+      text name eu1 at 526 198 size 200 22 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(K=P^-/(P^-+R)\\)" font "Pretendard" 13 #0c0c0c left valign middle math auto }
+      text name eu2 at 526 222 size 200 22 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mu=\\mu^-+K(z-\\mu^-)\\)" font "Pretendard" 13 #0c0c0c left valign middle math auto }
+      text name eu3 at 526 246 size 200 22 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(P=(1-K)P^-\\)" font "Pretendard" 13 #0c0c0c left valign middle math auto }
+      text name tpar at 30 30 size 460 20 { stroke transparent 0 solid fill transparent text-padding 0 content "사전 \\(\\mu=1.0,\\ P=0.25\\)  ·  이동 \\(u=2.0,\\ Q=0.6^2\\)  ·  측정 노이즈 \\(R=0.5^2\\)" font "Pretendard" 12 #3b3838 left valign middle math auto }
+      text name x0 at 54 308 size 20 16 { stroke transparent 0 solid fill transparent text-padding 0 content "0" font "Pretendard" 11 #7f7f7f center valign middle }
+      text name x2 at 166 308 size 20 16 { stroke transparent 0 solid fill transparent text-padding 0 content "2" font "Pretendard" 11 #7f7f7f center valign middle }
+      text name x4 at 278 308 size 20 16 { stroke transparent 0 solid fill transparent text-padding 0 content "4" font "Pretendard" 11 #7f7f7f center valign middle }
+      text name x6 at 390 308 size 20 16 { stroke transparent 0 solid fill transparent text-padding 0 content "6" font "Pretendard" 11 #7f7f7f center valign middle }
+      text name xm at 470 318 size 30 16 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(x\\) [m]" font "Pretendard" 11 #7f7f7f right valign middle math auto }
+      text name lg1 at 60 58 size 150 18 { stroke transparent 0 solid fill transparent text-padding 0 content "추정 결과 \\(\\mathrm{bel}\\)" font "Pretendard" 12 #2e9a4a left valign middle math auto }
+      text name lg2 at 216 58 size 150 18 { stroke transparent 0 solid fill transparent text-padding 0 content "예측 \\(\\overline{\\mathrm{bel}}\\)" font "Pretendard" 12 #1f6fd1 left valign middle math auto }
+      text name lg3 at 350 58 size 160 18 { stroke transparent 0 solid fill transparent text-padding 0 content "측정 \\(p(z\\mid x)\\)" font "Pretendard" 12 #c55a11 left valign middle math auto }
+    }
+    animate {
+      @fps 30
+      @range 0f 360f
+    }
+  }
+}

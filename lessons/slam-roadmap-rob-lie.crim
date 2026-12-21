@@ -1,0 +1,75 @@
+crim 0.1
+# 5.3절 Lie theory: SO(3) manifold와 tangent space (2026-12-21, .crim 원본, 애니메이션 0–240f, 30 fps, 8초).
+# 주장: 회전 행렬들은 곡면(manifold) 위에 있어서 더하면 곡면을 벗어나고, 접평면(so(3)) 위의 3차원 벡터 δ를 Exp로 곡면에 감아 올려야 회전으로 남는다.
+# 색 이름표: manifold SO(3) 회색 구, 접평면 so(3) 연파랑 #dae3f3(테두리 #1f6fd1), 증분 δ 살구 진한 색 #c55a11,
+#   Exp 결과 R Exp(δ) 초록 #2e9a4a, 단순 덧셈 R + ΔR 빨강 #c00000, 현재 회전 R 남색 #0b2a5b.
+# 그림 구성: 구의 북극을 R로 둔 단면 개념도(구 = SO(3)의 비유, 실제 SO(3)는 3차원 곡면). 증분 길이 L = 0.8 rad, 방향 φ = -40°.
+#   Exp 점은 북극에서 같은 방향으로 대원 호 길이 L만큼 간 점 (sin L cos φ, sin L sin φ, cos L).
+# 투영: 방위각 30°, 고도 22°의 직교 투영, 구 중심 (236, 200), 반지름 104 px.
+deck "rob-lie" {
+  slide figure "Tangent space and exponential map" {
+    scene {
+      canvas #ffffff size 760 340
+      @calc {
+        precision 2
+        def cl(x) = min(max(x, 0), 1)
+        def sm(x) = cl(x) * cl(x) * (3 - 2 * cl(x))
+        C0 = (236, 200)
+        r = 104
+        ca = cos(radians(30))
+        sa = sin(radians(30))
+        ce = cos(radians(22))
+        se = sin(radians(22))
+        def S(x, y, z) = C0 + r * (x * ca - y * sa, -(z * ce + (x * sa + y * ca) * se))
+        ph = radians(-40)
+        cp = cos(ph)
+        sp = sin(ph)
+        L = 0.8 * sm((frame - 20) / 60)
+        G = 0.8 * sm((frame - 95) / 50)
+        rect name card at (14, 14) size (732, 312) { fill #ffffff stroke #dbdbdb 1.2 solid radius 2 }
+        # 구 (SO(3)의 비유)
+        circle name sph center C0 radius r { fill #f4f4f4 stroke #9a9a9a 1.4 solid }
+        polyline name eqf points [S(cos(radians(6 * k)), sin(radians(6 * k)), 0) for k in range(31)] { fill transparent stroke #d8d8d8 1 solid stroke-dash 3 3 }
+        polyline name eqb points [S(cos(radians(180 + 6 * k)), sin(radians(180 + 6 * k)), 0) for k in range(31)] { fill transparent stroke #c8c8c8 1 solid }
+        polyline name mer points [S(sin(radians(6 * k - 90)) * cos(radians(-60)), sin(radians(6 * k - 90)) * sin(radians(-60)), cos(radians(6 * k - 90))) for k in range(31)] { fill transparent stroke #c8c8c8 1 solid }
+        # 접평면 so(3)
+        a = 0.82
+        polygon name tp points [S(-a, -a, 1), S(a, -a, 1), S(a, a, 1), S(-a, a, 1)] { fill #dae3f3 fill-opacity 0.75 stroke #1f6fd1 1.2 solid }
+        # δ (접평면 위)
+        Rp = S(0, 0, 1)
+        Dt = S(L * cp, L * sp, 1)
+        arrow name dl from Rp to Dt opacity cl((frame - 20) / 4) { stroke #c55a11 2.4 solid head arrow }
+        # Exp: 대원 호
+        polyline name geo points [S(sin(G * k / 40) * cp, sin(G * k / 40) * sp, cos(G * k / 40)) for k in range(41)] opacity cl((frame - 95) / 4) { fill transparent stroke #2e9a4a 2.4 solid }
+        E = S(sin(0.8) * cp, sin(0.8) * sp, cos(0.8))
+        D8 = S(0.8 * cp, 0.8 * sp, 1)
+        ep = cl((frame - 145) / 12)
+        np = cl((frame - 170) / 12)
+        line name wrap from D8 to E opacity ep { stroke #808080 1 solid stroke-dash 3 3 }
+        circle name ept center E radius 6 opacity ep { fill #2e9a4a stroke #ffffff 1.2 solid }
+        circle name add center D8 radius 6 opacity np { fill #ffffff stroke #c00000 2 solid }
+        line name x1 from D8 + (-4, -4) to D8 + (4, 4) opacity np { stroke #c00000 1.6 solid }
+        line name x2 from D8 + (-4, 4) to D8 + (4, -4) opacity np { stroke #c00000 1.6 solid }
+        circle name rpt center Rp radius 5.5 { fill #0b2a5b stroke #ffffff 1.2 solid }
+        text name tE center E + (52, 16) size (110, 22) opacity ep { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf R\\operatorname{Exp}(\\boldsymbol\\delta)\\)" font "Pretendard" 13 #2e9a4a center valign middle math auto }
+        text name tA center D8 + (52, -14) size (86, 22) opacity np { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf R+\\Delta\\mathbf R\\)" font "Pretendard" 13 #c00000 center valign middle math auto }
+        text name tD center (Rp + Dt) / 2 + (-4, -14) size (24, 20) opacity cl((frame - 40) / 10) { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\boldsymbol\\delta\\)" font "Pretendard" 14 #c55a11 center valign middle math auto }
+      }
+      text name tR at 150 78 size 70 20 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf R\\)" font "Pretendard" 14 #0b2a5b right valign middle math auto }
+      text name tso at 40 104 size 110 20 { stroke transparent 0 solid fill transparent text-padding 0 content "so(3) : 접평면" font "Pretendard" 12 #1f6fd1 left valign middle }
+      text name tSO at 52 296 size 160 20 { stroke transparent 0 solid fill transparent text-padding 0 content "SO(3) : manifold (곡면)" font "Pretendard" 12 #3b3838 left valign middle }
+      text name h1 at 470 40 size 260 22 { stroke transparent 0 solid fill transparent text-padding 0 content "회전 업데이트" font "Pretendard" 13 #0c0c0c left valign middle font-weight 500 }
+      text name f1 at 470 72 size 260 26 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf R\\oplus\\boldsymbol\\delta=\\mathbf R\\,\\bbox[#e2f0d9,2px]{\\operatorname{Exp}(\\boldsymbol\\delta)}\\)" font "Pretendard" 14 #0c0c0c left valign middle math auto }
+      text name f2 at 470 104 size 260 22 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\boldsymbol\\delta\\in\\mathbb R^3\\) : 접평면 위의 증분 (3개)" font "Pretendard" 12 #c55a11 left valign middle math auto }
+      text name f3 at 470 130 size 260 22 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\operatorname{Exp}(\\boldsymbol\\delta)=\\exp([\\boldsymbol\\delta]_\\times)\\in SO(3)\\)" font "Pretendard" 12 #2e9a4a left valign middle math auto }
+      text name f4 at 470 164 size 260 22 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf R+\\Delta\\mathbf R\\) : \\((\\mathbf R+\\Delta\\mathbf R)^\\top(\\mathbf R+\\Delta\\mathbf R)\\neq\\mathbf I\\)" font "Pretendard" 12 #c00000 left valign middle math auto }
+      text name h2 at 470 214 size 260 22 { stroke transparent 0 solid fill transparent text-padding 0 content "포즈 업데이트" font "Pretendard" 13 #0c0c0c left valign middle font-weight 500 }
+      text name f5 at 470 246 size 260 26 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf T\\oplus\\boldsymbol\\xi=\\mathbf T\\,\\operatorname{Exp}(\\boldsymbol\\xi)\\)" font "Pretendard" 14 #0c0c0c left valign middle math auto }
+      text name f6 at 470 278 size 260 22 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\boldsymbol\\xi\\in\\mathbb R^6\\) : se(3) 증분 (회전 3 + 이동 3)" font "Pretendard" 12 #3b3838 left valign middle math auto }
+    }
+    animate {
+      @fps 30
+      @range 0f 240f
+    }
+  }
+}
