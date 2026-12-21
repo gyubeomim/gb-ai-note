@@ -1,0 +1,424 @@
+crim 0.1
+# 3.2절 3) Gravity refinement 보강 (gen_figs.py가 생성, 2026-12-21).
+# EuRoC V1_01_easy를 2 s 구간으로 나눠(1 s 간격) VINS-Mono 초기화(solveGyroscopeBias → LinearAlignment → RefineGravity)를 다시 실행했다. SfM 대신 정답 포즈를 스케일만 지워 사용.
+# 왼쪽: 추정한 중력 방향을 월드 좌표계로 옮겨 정답 중력(−z)에서 벗어난 각도를 x, y 성분으로 찍은 것. 빨강 b_a = 0(VINS-Mono 그대로), 초록 정답 b_a를 preintegration에 넣은 것.
+# 점선 원: 반지름 ‖b_a‖/‖g‖ (rad → deg). 오른쪽: 같은 구간들의 스케일 오차.
+deck "Initialization errors over the whole sequence" {
+  slide figure "Initialization errors over the whole sequence" {
+    scene {
+      canvas #ffffff size 760 378
+      @calc {
+        line name hx from (60.0, 204.0) to (296.0, 204.0) { stroke #e4e4e4 1 solid }
+        line name hy from (178.0, 322.0) to (178.0, 86.0) { stroke #e4e4e4 1 solid }
+        rect name frame at (60.0, 86.0) size (236.0, 236.0) { fill transparent stroke #0c0c0c 1.1 solid }
+        circle name ring center (178.0, 204.0) radius 82.78 { fill transparent stroke #0c0c0c 1.2 solid stroke-dash 4 3 }
+        circle name z0 center (169.5, 134.8) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z1 center (262.9, 174.9) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z2 center (257.1, 194.5) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z3 center (253.8, 207.5) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z4 center (243.8, 211.8) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z5 center (248.0, 229.4) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z6 center (254.0, 232.3) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z7 center (232.9, 236.6) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z8 center (242.0, 236.6) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z9 center (242.7, 208.6) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z10 center (234.7, 177.1) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z11 center (225.7, 158.7) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z12 center (208.7, 141.8) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z13 center (187.3, 125.6) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z14 center (155.9, 132.8) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z15 center (134.1, 131.2) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z16 center (98.2, 160.1) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z17 center (91.4, 168.6) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z18 center (93.4, 179.9) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z19 center (91.7, 178.5) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z20 center (100.0, 177.9) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z21 center (101.3, 163.3) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z22 center (107.0, 144.2) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z23 center (127.4, 124.0) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z24 center (137.0, 121.5) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z25 center (151.3, 105.3) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z26 center (158.5, 111.7) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z27 center (182.0, 119.1) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z28 center (203.3, 129.3) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z29 center (253.2, 204.2) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z30 center (251.9, 229.1) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z31 center (230.6, 244.2) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z32 center (245.5, 270.9) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z33 center (244.9, 285.3) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z34 center (236.7, 278.2) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z35 center (229.5, 278.7) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z36 center (226.9, 278.4) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z37 center (230.3, 275.7) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z38 center (237.9, 263.2) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z39 center (249.7, 260.4) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z40 center (254.4, 238.9) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z41 center (261.1, 227.0) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z42 center (260.2, 217.3) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z43 center (259.9, 206.4) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z44 center (266.2, 196.5) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z45 center (261.0, 140.9) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z46 center (257.3, 129.7) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z47 center (245.4, 125.6) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z48 center (235.6, 119.3) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z49 center (228.2, 118.5) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z50 center (210.5, 127.9) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z51 center (192.7, 115.2) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z52 center (175.5, 122.7) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z53 center (157.9, 125.5) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z54 center (136.1, 127.8) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z55 center (122.9, 140.3) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z56 center (118.9, 150.2) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z57 center (110.2, 150.4) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z58 center (103.9, 155.1) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z59 center (95.2, 162.0) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z60 center (92.8, 175.7) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z61 center (87.5, 183.6) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z62 center (103.9, 184.8) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z63 center (99.6, 181.4) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z64 center (114.3, 166.8) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z65 center (133.3, 148.4) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z66 center (168.7, 136.4) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z67 center (215.4, 120.4) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z68 center (207.3, 118.9) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z69 center (251.3, 149.4) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z70 center (246.2, 167.7) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z71 center (246.9, 165.9) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z72 center (242.1, 163.7) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z73 center (209.4, 130.9) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z74 center (198.0, 133.1) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z75 center (166.7, 129.4) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z76 center (88.1, 200.2) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z77 center (92.3, 203.1) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z78 center (89.1, 201.7) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z79 center (90.1, 176.3) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z80 center (108.5, 168.7) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z81 center (110.9, 153.6) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z82 center (141.1, 139.1) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z83 center (213.5, 129.2) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z84 center (222.8, 144.4) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z85 center (215.5, 137.3) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z86 center (212.6, 133.4) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z87 center (213.3, 135.1) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z88 center (211.3, 131.5) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name z89 center (215.0, 131.2) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g0 center (189.6, 214.1) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g1 center (178.7, 194.7) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g2 center (175.8, 200.2) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g3 center (171.0, 207.3) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g4 center (166.9, 194.2) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g5 center (174.3, 192.1) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g6 center (184.5, 190.9) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g7 center (173.6, 193.3) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g8 center (174.5, 193.1) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g9 center (164.8, 196.8) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g10 center (159.1, 206.7) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g11 center (169.2, 215.6) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g12 center (175.3, 216.4) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g13 center (179.6, 207.2) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g14 center (177.1, 209.0) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g15 center (176.8, 200.8) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g16 center (164.4, 208.2) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g17 center (169.3, 197.6) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g18 center (175.5, 192.6) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g19 center (174.7, 187.4) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g20 center (178.6, 187.0) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g21 center (169.3, 205.5) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g22 center (153.9, 207.8) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g23 center (165.9, 200.8) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g24 center (172.0, 196.5) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g25 center (172.8, 185.4) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g26 center (177.1, 189.7) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g27 center (177.9, 202.1) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g28 center (174.6, 205.7) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g29 center (171.5, 203.9) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g30 center (175.1, 201.7) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g31 center (175.3, 202.1) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g32 center (190.4, 209.9) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g33 center (196.8, 219.7) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g34 center (187.9, 210.9) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g35 center (181.6, 217.1) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g36 center (178.5, 213.3) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g37 center (181.4, 207.9) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g38 center (181.9, 204.1) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g39 center (176.5, 212.3) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g40 center (174.3, 212.8) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g41 center (177.8, 212.8) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g42 center (181.2, 208.4) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g43 center (177.2, 208.5) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g44 center (183.9, 206.6) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g45 center (194.3, 193.5) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g46 center (202.5, 190.0) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g47 center (198.8, 194.4) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g48 center (187.4, 192.6) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g49 center (193.2, 195.3) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g50 center (184.4, 203.1) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g51 center (174.1, 199.3) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g52 center (183.4, 195.7) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g53 center (186.3, 202.9) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g54 center (177.3, 201.0) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g55 center (176.2, 204.0) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g56 center (179.5, 205.1) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g57 center (172.1, 206.5) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g58 center (171.9, 203.6) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g59 center (170.9, 201.7) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g60 center (172.0, 197.1) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g61 center (172.1, 195.8) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g62 center (185.3, 193.2) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g63 center (185.6, 193.2) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g64 center (186.6, 203.3) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g65 center (177.4, 217.4) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g66 center (173.8, 220.7) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g67 center (176.9, 194.3) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g68 center (176.6, 198.7) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g69 center (169.6, 187.0) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g70 center (167.9, 193.7) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g71 center (169.6, 194.0) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g72 center (168.7, 195.0) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g73 center (167.2, 201.9) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g74 center (164.9, 206.9) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g75 center (169.3, 215.6) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g76 center (170.7, 182.0) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g77 center (173.1, 187.5) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g78 center (165.4, 193.3) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g79 center (168.2, 201.9) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g80 center (181.1, 206.4) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g81 center (180.7, 202.7) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g82 center (184.1, 208.6) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g83 center (161.7, 197.3) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g84 center (162.6, 200.2) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g85 center (173.7, 207.4) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g86 center (175.2, 208.1) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g87 center (179.0, 210.0) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g88 center (179.5, 207.1) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name g89 center (182.1, 206.6) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.8 }
+        circle name sz center (257.1, 194.5) radius 6.5 { fill transparent stroke #c00000 1.4 solid }
+        circle name sg center (175.8, 200.2) radius 6.5 { fill transparent stroke #2e9a4a 1.4 solid }
+        circle name o center (178.0, 204.0) radius 3 { fill #0c0c0c stroke transparent 0 solid }
+        line name tx0 from (75.4, 322.0) to (75.4, 326.0) { stroke #0c0c0c 1 solid }
+        line name ty0 from (60.0, 306.6) to (56.0, 306.6) { stroke #0c0c0c 1 solid }
+        line name tx1 from (126.7, 322.0) to (126.7, 326.0) { stroke #0c0c0c 1 solid }
+        line name ty1 from (60.0, 255.3) to (56.0, 255.3) { stroke #0c0c0c 1 solid }
+        line name tx2 from (178.0, 322.0) to (178.0, 326.0) { stroke #0c0c0c 1 solid }
+        line name ty2 from (60.0, 204.0) to (56.0, 204.0) { stroke #0c0c0c 1 solid }
+        line name tx3 from (229.3, 322.0) to (229.3, 326.0) { stroke #0c0c0c 1 solid }
+        line name ty3 from (60.0, 152.7) to (56.0, 152.7) { stroke #0c0c0c 1 solid }
+        line name tx4 from (280.6, 322.0) to (280.6, 326.0) { stroke #0c0c0c 1 solid }
+        line name ty4 from (60.0, 101.4) to (56.0, 101.4) { stroke #0c0c0c 1 solid }
+        line name sx from (420, 322) to (720, 322) { stroke #0c0c0c 1.1 solid }
+        line name stx0 from (420.0, 322) to (420.0, 326) { stroke #0c0c0c 1 solid }
+        line name stx1 from (513.8, 322) to (513.8, 326) { stroke #0c0c0c 1 solid }
+        line name stx2 from (607.5, 322) to (607.5, 326) { stroke #0c0c0c 1 solid }
+        line name stx3 from (701.2, 322) to (701.2, 326) { stroke #0c0c0c 1 solid }
+        circle name a0 center (556.8, 169.2) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a1 center (567.8, 173.2) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a2 center (522.3, 187.8) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a3 center (511.5, 182.1) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a4 center (645.4, 169.4) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a5 center (432.3, 178.3) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a6 center (539.9, 179.5) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a7 center (707.2, 171.2) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a8 center (518.2, 186.1) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a9 center (520.8, 170.0) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a10 center (480.8, 177.2) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a11 center (467.6, 180.4) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a12 center (426.5, 178.2) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a13 center (457.4, 182.3) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a14 center (489.2, 186.2) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a15 center (442.1, 191.9) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a16 center (439.4, 174.4) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a17 center (560.6, 183.9) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a18 center (477.4, 185.1) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a19 center (605.8, 174.6) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a20 center (445.1, 167.0) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a21 center (439.3, 192.3) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a22 center (580.4, 174.8) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a23 center (524.3, 175.2) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a24 center (505.6, 190.2) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a25 center (435.4, 182.2) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a26 center (479.3, 179.3) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a27 center (433.5, 187.1) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a28 center (433.3, 167.8) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a29 center (429.7, 185.4) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a30 center (481.0, 176.7) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a31 center (566.4, 169.4) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a32 center (458.9, 184.2) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a33 center (457.9, 191.2) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a34 center (420.0, 172.4) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a35 center (528.5, 183.4) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a36 center (506.3, 174.8) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a37 center (420.7, 186.3) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a38 center (435.4, 185.8) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a39 center (659.3, 172.7) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a40 center (638.3, 188.6) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a41 center (533.5, 184.1) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a42 center (497.7, 184.8) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a43 center (427.7, 188.3) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a44 center (432.1, 178.1) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a45 center (477.9, 186.7) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a46 center (442.1, 189.8) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a47 center (443.9, 169.7) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a48 center (595.6, 189.1) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a49 center (616.3, 177.2) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a50 center (537.2, 179.5) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a51 center (645.7, 170.8) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a52 center (526.9, 185.2) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a53 center (428.9, 174.6) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a54 center (426.9, 189.6) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a55 center (457.6, 174.2) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a56 center (516.3, 181.6) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a57 center (453.0, 177.4) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a58 center (518.8, 182.9) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a59 center (535.9, 172.1) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a60 center (450.0, 171.7) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a61 center (576.0, 186.4) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a62 center (531.4, 186.6) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a63 center (574.4, 181.7) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a64 center (438.0, 190.9) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a65 center (466.9, 172.4) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a66 center (491.8, 189.1) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a67 center (680.7, 171.4) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a68 center (555.8, 192.1) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a69 center (586.6, 183.2) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a70 center (431.1, 182.8) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a71 center (428.0, 192.2) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a72 center (503.7, 187.5) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a73 center (591.4, 187.5) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a74 center (548.1, 168.4) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a75 center (435.1, 176.6) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a76 center (429.0, 169.2) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a77 center (438.8, 172.0) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a78 center (526.7, 172.6) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a79 center (503.1, 189.3) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a80 center (510.1, 170.3) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a81 center (543.0, 174.7) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a82 center (546.5, 179.8) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a83 center (645.4, 189.1) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a84 center (473.1, 192.1) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a85 center (437.2, 185.4) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a86 center (479.4, 172.6) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a87 center (425.7, 181.2) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a88 center (482.5, 185.4) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name a89 center (486.7, 168.3) radius 2.6 { fill #c00000 stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b0 center (461.3, 266.7) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b1 center (425.2, 258.6) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b2 center (423.8, 264.3) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b3 center (436.8, 266.4) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b4 center (528.4, 266.4) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b5 center (437.3, 262.6) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b6 center (461.5, 263.4) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b7 center (500.5, 254.2) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b8 center (428.8, 261.9) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b9 center (443.0, 252.3) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b10 center (465.8, 261.5) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b11 center (427.1, 262.9) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b12 center (430.3, 269.1) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b13 center (433.4, 259.2) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b14 center (445.9, 249.5) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b15 center (440.3, 262.7) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b16 center (473.2, 254.3) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b17 center (535.7, 268.3) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b18 center (453.6, 259.1) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b19 center (513.6, 258.9) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b20 center (463.8, 272.6) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b21 center (428.9, 259.2) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b22 center (474.6, 258.1) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b23 center (428.1, 258.0) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b24 center (490.2, 261.5) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b25 center (443.7, 251.4) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b26 center (421.7, 263.2) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b27 center (498.5, 273.0) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b28 center (435.7, 263.6) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b29 center (421.9, 268.3) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b30 center (431.3, 273.6) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b31 center (464.2, 270.9) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b32 center (464.1, 268.3) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b33 center (478.2, 270.1) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b34 center (423.7, 270.3) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b35 center (461.2, 255.6) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b36 center (421.8, 261.5) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b37 center (441.4, 257.9) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b38 center (445.9, 255.8) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b39 center (494.1, 263.9) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b40 center (511.5, 257.3) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b41 center (465.7, 265.1) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b42 center (476.2, 264.1) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b43 center (437.6, 251.7) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b44 center (449.9, 260.5) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b45 center (454.5, 259.1) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b46 center (457.9, 267.4) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b47 center (448.1, 251.3) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b48 center (436.4, 253.4) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b49 center (567.1, 262.3) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b50 center (481.3, 259.5) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b51 center (482.8, 266.3) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b52 center (446.9, 257.7) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b53 center (429.8, 254.1) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b54 center (437.9, 273.2) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b55 center (422.7, 255.3) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b56 center (427.4, 252.8) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b57 center (425.9, 256.3) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b58 center (421.7, 257.8) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b59 center (433.9, 254.9) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b60 center (458.4, 262.9) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b61 center (533.1, 273.4) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b62 center (432.2, 252.3) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b63 center (443.2, 259.8) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b64 center (459.7, 266.4) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b65 center (434.7, 272.0) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b66 center (435.5, 275.0) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b67 center (465.1, 252.7) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b68 center (452.4, 263.0) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b69 center (430.7, 271.9) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b70 center (427.2, 250.4) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b71 center (431.7, 264.3) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b72 center (433.1, 253.5) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b73 center (444.5, 269.0) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b74 center (435.9, 273.4) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b75 center (510.7, 263.0) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b76 center (472.0, 249.2) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b77 center (421.9, 250.7) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b78 center (424.7, 259.8) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b79 center (486.3, 271.0) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b80 center (450.7, 255.2) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b81 center (459.1, 266.4) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b82 center (463.7, 259.5) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b83 center (497.0, 255.9) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b84 center (421.9, 267.3) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b85 center (451.2, 257.0) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b86 center (455.0, 258.7) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b87 center (430.4, 268.9) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b88 center (426.7, 261.9) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        circle name b89 center (428.2, 269.4) radius 2.6 { fill #2e9a4a stroke transparent 0 solid fill-opacity 0.75 }
+        line name m0 from (490.5, 161) to (490.5, 199) { stroke #0c0c0c 2 solid }
+        line name m1 from (445.2, 243) to (445.2, 281) { stroke #0c0c0c 2 solid }
+      }
+      text name title at 24.0 12.0 size 700.0 26.0 { stroke transparent 0 solid fill transparent text-padding 0 content "Initialization errors over the whole sequence" font "Georgia, Times New Roman, serif" 18 #0c0c0c left valign middle }
+      text name sub at 24 40 size 720 18 { stroke transparent 0 solid fill transparent text-padding 0 content "EuRoC V1_01_easy, 2 s 구간 90개에서 VINS-Mono 초기화를 다시 실행 (IMU 변화량 0.25 이상인 구간, 6–141 s)" font "Pretendard" 12 #3b3838 left valign middle }
+      text name lt at 60 64 size 236 16 { stroke transparent 0 solid fill transparent text-padding 0 content "중력 방향 오차 (정답 중력 둘레의 접평면)" font "Pretendard" 12 #0c0c0c left valign middle font-weight 500 }
+      text name xl at 212 302 size 80 14 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(x\\) [deg]" font "Pretendard" 10.5 #3b3838 right valign middle math auto }
+      text name yl at 66 92 size 60 14 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(y\\) [deg]" font "Pretendard" 10.5 #3b3838 left valign middle math auto }
+      text name rl at 190 92 size 102 16 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\|\\mathbf b_a\\| / \\|\\mathbf g\\| = 3.2°\\)" font "Pretendard" 11 #0c0c0c left valign middle math auto }
+      text name rt at 420 112 size 320 16 { stroke transparent 0 solid fill transparent text-padding 0 content "스케일 오차 \\(|\\hat s / s - 1|\\)" font "Pretendard" 12 #0c0c0c left valign middle math auto font-weight 500 }
+      text name r0 at 420 142 size 300 16 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf b_a = \\mathbf 0\\) (VINS-Mono) : 중앙값 7.5%" font "Pretendard" 11.5 #c00000 left valign middle math auto }
+      text name r1 at 420 224 size 300 16 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf b_a\\) = 정답 : 중앙값 2.7%" font "Pretendard" 11.5 #2e9a4a left valign middle math auto }
+      text name sxl at 726 315 size 30 14 { stroke transparent 0 solid fill transparent text-padding 0 content "[%]" font "Pretendard" 10.5 #3b3838 left valign middle }
+      text name lg0 at 60 352 size 330 16 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf b_a = \\mathbf 0\\) : 중앙값 3.26°   ·   정답 \\(\\mathbf b_a\\) : 0.39°" font "Pretendard" 11.5 #0c0c0c left valign middle math auto }
+      text name lg1 at 420 352 size 330 16 { stroke transparent 0 solid fill transparent text-padding 0 content "○ 표시 : 본문의 12–14 s 구간" font "Pretendard" 11 #3b3838 left valign middle }
+      text name txl0 at 59.39 328 size 32 14 { stroke transparent 0 solid fill transparent text-padding 0 content "-4" font "Pretendard" 10.5 #3b3838 center valign middle }
+      text name tyl0 at 24 299.61 size 30 14 { stroke transparent 0 solid fill transparent text-padding 0 content "-4" font "Pretendard" 10.5 #3b3838 right valign middle }
+      text name txl1 at 110.7 328 size 32 14 { stroke transparent 0 solid fill transparent text-padding 0 content "-2" font "Pretendard" 10.5 #3b3838 center valign middle }
+      text name tyl1 at 24 248.3 size 30 14 { stroke transparent 0 solid fill transparent text-padding 0 content "-2" font "Pretendard" 10.5 #3b3838 right valign middle }
+      text name txl2 at 162 328 size 32 14 { stroke transparent 0 solid fill transparent text-padding 0 content "0" font "Pretendard" 10.5 #3b3838 center valign middle }
+      text name tyl2 at 24 197 size 30 14 { stroke transparent 0 solid fill transparent text-padding 0 content "0" font "Pretendard" 10.5 #3b3838 right valign middle }
+      text name txl3 at 213.3 328 size 32 14 { stroke transparent 0 solid fill transparent text-padding 0 content "2" font "Pretendard" 10.5 #3b3838 center valign middle }
+      text name tyl3 at 24 145.7 size 30 14 { stroke transparent 0 solid fill transparent text-padding 0 content "2" font "Pretendard" 10.5 #3b3838 right valign middle }
+      text name txl4 at 264.61 328 size 32 14 { stroke transparent 0 solid fill transparent text-padding 0 content "4" font "Pretendard" 10.5 #3b3838 center valign middle }
+      text name tyl4 at 24 94.39 size 30 14 { stroke transparent 0 solid fill transparent text-padding 0 content "4" font "Pretendard" 10.5 #3b3838 right valign middle }
+      text name sxt0 at 404 328 size 32 14 { stroke transparent 0 solid fill transparent text-padding 0 content "0" font "Pretendard" 10.5 #3b3838 center valign middle }
+      text name sxt1 at 497.75 328 size 32 14 { stroke transparent 0 solid fill transparent text-padding 0 content "10" font "Pretendard" 10.5 #3b3838 center valign middle }
+      text name sxt2 at 591.5 328 size 32 14 { stroke transparent 0 solid fill transparent text-padding 0 content "20" font "Pretendard" 10.5 #3b3838 center valign middle }
+      text name sxt3 at 685.25 328 size 32 14 { stroke transparent 0 solid fill transparent text-padding 0 content "30" font "Pretendard" 10.5 #3b3838 center valign middle }
+    }
+  }
+}

@@ -1,0 +1,122 @@
+crim 0.1
+# 2.4절 보강 (gen_figs.py가 생성, 2026-12-21). EuRoC V1_01_easy 119.00–119.50 s의 IMU 측정값 100개로 preintegration 공분산을 전파한다.
+# 파랑: VINS-Mono integration_base.h 그대로(F, V 행렬, noise = diag(acc_n², gyr_n², …), acc_n 0.08, gyr_n 0.004, euroc_config.yaml).
+# 회색 점선: 데이터시트 noise density(σ_a 2.0e-3, σ_g 1.6968e-4)를 연속 시간 값으로 보고 Σ_η/Δt로 전파한 값(imu-preintegration 글 6.1절).
+# 3축을 합친 표준편차 √trace. t_{k+1}에서의 비 = 위치 1.99, 속도 1.98, 회전 1.18.
+deck "Covariance of one preintegration" {
+  slide figure "Covariance of one preintegration" {
+    scene {
+      canvas #ffffff size 760 338
+      @calc {
+        def cl(x, a, b) = min(max(x, a), b)
+        s = cl((frame - 15) / 2, 0, 100)
+        publish kk = floor(s)
+        publish tt = floor(s) * 0.005
+        line name a0x from (76.0, 258.0) to (252.0, 258.0) { stroke #0c0c0c 1.1 solid }
+        line name a0y from (76.0, 108.0) to (76.0, 258.0) { stroke #0c0c0c 1.1 solid }
+        line name a0g0 from (76.0, 258.0) to (252.0, 258.0) { stroke #eeeeee 1 solid }
+        line name a0g1 from (76.0, 211.1) to (252.0, 211.1) { stroke #eeeeee 1 solid }
+        line name a0g2 from (76.0, 164.2) to (252.0, 164.2) { stroke #eeeeee 1 solid }
+        line name a0g3 from (76.0, 117.4) to (252.0, 117.4) { stroke #eeeeee 1 solid }
+        line name a0tx0 from (76.0, 258.0) to (76.0, 262.0) { stroke #0c0c0c 1 solid }
+        line name a0tx1 from (164.0, 258.0) to (164.0, 262.0) { stroke #0c0c0c 1 solid }
+        line name a0tx2 from (252.0, 258.0) to (252.0, 262.0) { stroke #0c0c0c 1 solid }
+        line name a1x from (312.0, 258.0) to (488.0, 258.0) { stroke #0c0c0c 1.1 solid }
+        line name a1y from (312.0, 108.0) to (312.0, 258.0) { stroke #0c0c0c 1.1 solid }
+        line name a1g0 from (312.0, 258.0) to (488.0, 258.0) { stroke #eeeeee 1 solid }
+        line name a1g1 from (312.0, 208.0) to (488.0, 208.0) { stroke #eeeeee 1 solid }
+        line name a1g2 from (312.0, 158.0) to (488.0, 158.0) { stroke #eeeeee 1 solid }
+        line name a1g3 from (312.0, 108.0) to (488.0, 108.0) { stroke #eeeeee 1 solid }
+        line name a1tx0 from (312.0, 258.0) to (312.0, 262.0) { stroke #0c0c0c 1 solid }
+        line name a1tx1 from (400.0, 258.0) to (400.0, 262.0) { stroke #0c0c0c 1 solid }
+        line name a1tx2 from (488.0, 258.0) to (488.0, 262.0) { stroke #0c0c0c 1 solid }
+        line name a2x from (548.0, 258.0) to (724.0, 258.0) { stroke #0c0c0c 1.1 solid }
+        line name a2y from (548.0, 108.0) to (548.0, 258.0) { stroke #0c0c0c 1.1 solid }
+        line name a2g0 from (548.0, 258.0) to (724.0, 258.0) { stroke #eeeeee 1 solid }
+        line name a2g1 from (548.0, 211.1) to (724.0, 211.1) { stroke #eeeeee 1 solid }
+        line name a2g2 from (548.0, 164.2) to (724.0, 164.2) { stroke #eeeeee 1 solid }
+        line name a2g3 from (548.0, 117.4) to (724.0, 117.4) { stroke #eeeeee 1 solid }
+        line name a2tx0 from (548.0, 258.0) to (548.0, 262.0) { stroke #0c0c0c 1 solid }
+        line name a2tx1 from (636.0, 258.0) to (636.0, 262.0) { stroke #0c0c0c 1 solid }
+        line name a2tx2 from (724.0, 258.0) to (724.0, 262.0) { stroke #0c0c0c 1 solid }
+      }
+      draw name sh0 at 0 0 size 1 1 { fill transparent stroke #8c8c8c 1.6 solid stroke-dash 5 4 points 0 0, 1 1 }
+      draw name vn0 at 0 0 size 1 1 { fill transparent stroke #1f6fd1 2.2 solid points 0 0, 1 1 }
+      ellipse name dh0 at 73.0 255.0 size 6.0 6.0 { fill #8c8c8c stroke #ffffff 1 solid }
+      ellipse name dv0 at 72.6 254.6 size 6.8 6.8 { fill #1f6fd1 stroke #ffffff 1 solid }
+      text name ti0 at 68 80 size 190 20 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\delta\\boldsymbol\\alpha\\)  [mm]" font "Pretendard" 14 #0c0c0c left valign middle math auto }
+      text name a0xl0 at 50 265 size 52 14 { stroke transparent 0 solid fill transparent text-padding 0 content "0" font "Pretendard" 10.5 #3b3838 center valign middle }
+      text name a0xl1 at 138 265 size 52 14 { stroke transparent 0 solid fill transparent text-padding 0 content "0.25" font "Pretendard" 10.5 #3b3838 center valign middle }
+      text name a0xl2 at 226 265 size 52 14 { stroke transparent 0 solid fill transparent text-padding 0 content "0.5" font "Pretendard" 10.5 #3b3838 center valign middle }
+      text name a0yl0 at 30 251 size 40 14 { stroke transparent 0 solid fill transparent text-padding 0 content "0.0" font "Pretendard" 10.5 #3b3838 right valign middle }
+      text name a0yl1 at 30 204.12 size 40 14 { stroke transparent 0 solid fill transparent text-padding 0 content "0.5" font "Pretendard" 10.5 #3b3838 right valign middle }
+      text name a0yl2 at 30 157.25 size 40 14 { stroke transparent 0 solid fill transparent text-padding 0 content "1.0" font "Pretendard" 10.5 #3b3838 right valign middle }
+      text name a0yl3 at 30 110.38 size 40 14 { stroke transparent 0 solid fill transparent text-padding 0 content "1.5" font "Pretendard" 10.5 #3b3838 right valign middle }
+      text name xl0 at 76 280 size 176 14 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(t - t_{b_k}\\)  [s]" font "Pretendard" 10.5 #3b3838 center valign middle math auto }
+      text name ra0 at 188 99.06 size 64 16 opacity 0 { stroke transparent 0 solid fill transparent text-padding 0 content "×1.99" font "Pretendard" 13 #1f6fd1 right valign middle font-weight 600 }
+      draw name sh1 at 0 0 size 1 1 { fill transparent stroke #8c8c8c 1.6 solid stroke-dash 5 4 points 0 0, 1 1 }
+      draw name vn1 at 0 0 size 1 1 { fill transparent stroke #1f6fd1 2.2 solid points 0 0, 1 1 }
+      ellipse name dh1 at 309.0 255.0 size 6.0 6.0 { fill #8c8c8c stroke #ffffff 1 solid }
+      ellipse name dv1 at 308.6 254.6 size 6.8 6.8 { fill #1f6fd1 stroke #ffffff 1 solid }
+      text name ti1 at 304 80 size 190 20 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\delta\\boldsymbol\\beta\\)  [mm/s]" font "Pretendard" 14 #0c0c0c left valign middle math auto }
+      text name a1xl0 at 286 265 size 52 14 { stroke transparent 0 solid fill transparent text-padding 0 content "0" font "Pretendard" 10.5 #3b3838 center valign middle }
+      text name a1xl1 at 374 265 size 52 14 { stroke transparent 0 solid fill transparent text-padding 0 content "0.25" font "Pretendard" 10.5 #3b3838 center valign middle }
+      text name a1xl2 at 462 265 size 52 14 { stroke transparent 0 solid fill transparent text-padding 0 content "0.5" font "Pretendard" 10.5 #3b3838 center valign middle }
+      text name a1yl0 at 266 251 size 40 14 { stroke transparent 0 solid fill transparent text-padding 0 content "0" font "Pretendard" 10.5 #3b3838 right valign middle }
+      text name a1yl1 at 266 201 size 40 14 { stroke transparent 0 solid fill transparent text-padding 0 content "2" font "Pretendard" 10.5 #3b3838 right valign middle }
+      text name a1yl2 at 266 151 size 40 14 { stroke transparent 0 solid fill transparent text-padding 0 content "4" font "Pretendard" 10.5 #3b3838 right valign middle }
+      text name a1yl3 at 266 101 size 40 14 { stroke transparent 0 solid fill transparent text-padding 0 content "6" font "Pretendard" 10.5 #3b3838 right valign middle }
+      text name xl1 at 312 280 size 176 14 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(t - t_{b_k}\\)  [s]" font "Pretendard" 10.5 #3b3838 center valign middle math auto }
+      text name ra1 at 424 108.75 size 64 16 opacity 0 { stroke transparent 0 solid fill transparent text-padding 0 content "×1.98" font "Pretendard" 13 #1f6fd1 right valign middle font-weight 600 }
+      draw name sh2 at 0 0 size 1 1 { fill transparent stroke #8c8c8c 1.6 solid stroke-dash 5 4 points 0 0, 1 1 }
+      draw name vn2 at 0 0 size 1 1 { fill transparent stroke #1f6fd1 2.2 solid points 0 0, 1 1 }
+      ellipse name dh2 at 545.0 255.0 size 6.0 6.0 { fill #8c8c8c stroke #ffffff 1 solid }
+      ellipse name dv2 at 544.6 254.6 size 6.8 6.8 { fill #1f6fd1 stroke #ffffff 1 solid }
+      text name ti2 at 540 80 size 190 20 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\delta\\boldsymbol\\theta\\)  [deg]" font "Pretendard" 14 #0c0c0c left valign middle math auto }
+      text name a2xl0 at 522 265 size 52 14 { stroke transparent 0 solid fill transparent text-padding 0 content "0" font "Pretendard" 10.5 #3b3838 center valign middle }
+      text name a2xl1 at 610 265 size 52 14 { stroke transparent 0 solid fill transparent text-padding 0 content "0.25" font "Pretendard" 10.5 #3b3838 center valign middle }
+      text name a2xl2 at 698 265 size 52 14 { stroke transparent 0 solid fill transparent text-padding 0 content "0.5" font "Pretendard" 10.5 #3b3838 center valign middle }
+      text name a2yl0 at 502 251 size 40 14 { stroke transparent 0 solid fill transparent text-padding 0 content "0.000" font "Pretendard" 10.5 #3b3838 right valign middle }
+      text name a2yl1 at 502 204.12 size 40 14 { stroke transparent 0 solid fill transparent text-padding 0 content "0.005" font "Pretendard" 10.5 #3b3838 right valign middle }
+      text name a2yl2 at 502 157.25 size 40 14 { stroke transparent 0 solid fill transparent text-padding 0 content "0.010" font "Pretendard" 10.5 #3b3838 right valign middle }
+      text name a2yl3 at 502 110.38 size 40 14 { stroke transparent 0 solid fill transparent text-padding 0 content "0.015" font "Pretendard" 10.5 #3b3838 right valign middle }
+      text name xl2 at 548 280 size 176 14 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(t - t_{b_k}\\)  [s]" font "Pretendard" 10.5 #3b3838 center valign middle math auto }
+      text name ra2 at 660 100.41 size 64 16 opacity 0 { stroke transparent 0 solid fill transparent text-padding 0 content "×1.18" font "Pretendard" 13 #1f6fd1 right valign middle font-weight 600 }
+      text name title at 24.0 12.0 size 560.0 26.0 { stroke transparent 0 solid fill transparent text-padding 0 content "Covariance of one preintegration with real IMU samples" font "Georgia, Times New Roman, serif" 18 #0c0c0c left valign middle }
+      text name sub at 24 40 size 600 18 { stroke transparent 0 solid fill transparent text-padding 0 content "EuRoC V1_01_easy, 키프레임 \\(b_k\\)부터 \\(b_{k+1}\\)까지 IMU 측정값 100개 (200 Hz, 0.5 s), 3축을 합친 표준편차" font "Pretendard" 12 #3b3838 left valign middle math auto }
+      text name rd at 560 14 size 180 18 { stroke transparent 0 solid fill transparent text-padding 0 content "샘플 {@kk:0} / 100,  {@tt:3} s" font "Pretendard" 12 #0c0c0c right valign middle }
+      line name lg1 from 40 318 to 68 318 { stroke #1f6fd1 2.2 solid }
+      text name lg1t at 74 309 size 330 18 { stroke transparent 0 solid fill transparent text-padding 0 content "VINS-Mono 설정 : \\(\\sigma\\) = 0.08, 0.004 (IMU 샘플 하나의 표준편차)" font "Pretendard" 12 #0c0c0c left valign middle math auto }
+      line name lg2 from 420 318 to 448 318 { stroke #8c8c8c 1.6 solid stroke-dash 5 4 }
+      text name lg2t at 454 309 size 300 18 { stroke transparent 0 solid fill transparent text-padding 0 content "데이터시트 noise density : 2.0×10⁻³, 1.7×10⁻⁴" font "Pretendard" 12 #3b3838 left valign middle }
+    }
+    animate {
+      @fps 30
+      @range 0f 275f
+      motion run from 0f to 215f {
+        samples csv "frame,h0x,h0y,v0x,v0y,h1x,h1y,v1x,v1y,h2x,h2y,v2x,v2y\n0,76.00,258.00,76.00,258.00,312.00,258.00,312.00,258.00,548.00,258.00,548.00,258.00\n15,76.00,258.00,76.00,258.00,312.00,258.00,312.00,258.00,548.00,258.00,548.00,258.00\n17,77.76,257.91,77.76,257.91,313.76,251.88,313.76,245.75,549.76,246.83,549.76,244.85\n19,79.52,257.81,79.52,257.62,315.52,249.35,315.52,240.68,551.52,242.21,551.52,239.39\n21,81.28,257.62,81.28,257.34,317.28,247.40,317.28,236.78,553.28,238.67,553.28,235.21\n23,83.04,257.44,83.04,256.97,319.04,245.75,319.04,233.50,555.04,235.68,555.04,231.68\n25,84.80,257.25,84.80,256.50,320.80,244.30,320.80,230.62,556.80,233.04,556.80,228.58\n27,86.56,257.06,86.56,256.03,322.56,243.00,322.56,228.00,558.56,230.65,558.56,225.77\n29,88.32,256.78,88.32,255.56,324.32,241.80,324.32,225.60,560.32,228.47,560.32,223.19\n31,90.08,256.50,90.08,255.00,326.08,240.68,326.08,223.35,562.08,226.43,562.08,220.78\n33,91.84,256.22,91.84,254.44,327.84,239.62,327.84,221.25,563.84,224.51,563.84,218.53\n35,93.60,255.94,93.60,253.78,329.60,238.62,329.60,219.28,565.60,222.70,565.60,216.39\n37,95.36,255.56,95.36,253.12,331.36,237.68,331.36,217.38,567.36,220.98,567.36,214.36\n39,97.12,255.28,97.12,252.47,333.12,236.78,333.12,215.57,569.12,219.33,569.12,212.42\n41,98.88,254.91,98.88,251.81,334.88,235.93,334.88,213.82,570.88,217.75,570.88,210.56\n43,100.64,254.53,100.64,251.06,336.64,235.07,336.64,212.18,572.64,216.23,572.64,208.77\n45,102.40,254.16,102.40,250.31,338.40,234.28,338.40,210.55,574.40,214.76,574.40,207.04\n47,104.16,253.78,104.16,249.56,340.16,233.50,340.16,209.00,576.16,213.35,576.16,205.37\n49,105.92,253.31,105.92,248.72,341.92,232.75,341.92,207.50,577.92,211.98,577.92,203.75\n51,107.68,252.94,107.68,247.88,343.68,232.00,343.68,206.03,579.68,210.64,579.68,202.18\n53,109.44,252.47,109.44,247.03,345.44,231.30,345.44,204.60,581.44,209.34,581.44,200.64\n55,111.20,252.09,111.20,246.19,347.20,230.60,347.20,203.20,583.20,208.08,583.20,199.15\n57,112.96,251.62,112.96,245.25,348.96,229.93,348.96,201.85,584.96,206.85,584.96,197.70\n59,114.72,251.16,114.72,244.31,350.72,229.25,350.72,200.53,586.72,205.64,586.72,196.28\n61,116.48,250.69,116.48,243.38,352.48,228.60,352.48,199.25,588.48,204.47,588.48,194.90\n63,118.24,250.22,118.24,242.44,354.24,227.97,354.24,197.98,590.24,203.32,590.24,193.54\n65,120.00,249.75,120.00,241.41,356.00,227.35,356.00,196.72,592.00,202.19,592.00,192.22\n67,121.76,249.19,121.76,240.47,357.76,226.72,357.76,195.52,593.76,201.08,593.76,190.91\n69,123.52,248.72,123.52,239.44,359.52,226.12,359.52,194.33,595.52,200.00,595.52,189.63\n71,125.28,248.16,125.28,238.31,361.28,225.55,361.28,193.15,597.28,198.93,597.28,188.37\n73,127.04,247.69,127.04,237.28,363.04,224.97,363.04,192.00,599.04,197.89,599.04,187.14\n75,128.80,247.12,128.80,236.25,364.80,224.40,364.80,190.88,600.80,196.86,600.80,185.93\n77,130.56,246.56,130.56,235.12,366.56,223.85,366.56,189.77,602.56,195.85,602.56,184.74\n79,132.32,246.00,132.32,234.00,368.32,223.30,368.32,188.68,604.32,194.85,604.32,183.57\n81,134.08,245.44,134.08,232.88,370.08,222.75,370.08,187.60,606.08,193.88,606.08,182.42\n83,135.84,244.88,135.84,231.75,371.84,222.22,371.84,186.53,607.84,192.91,607.84,181.28\n85,137.60,244.22,137.60,230.53,373.60,221.68,373.60,185.48,609.60,191.96,609.60,180.16\n87,139.36,243.66,139.36,229.31,375.36,221.18,375.36,184.45,611.36,191.03,611.36,179.05\n89,141.12,243.09,141.12,228.19,377.12,220.65,377.12,183.43,613.12,190.10,613.12,177.97\n91,142.88,242.44,142.88,226.97,378.88,220.15,378.88,182.43,614.88,189.19,614.88,176.89\n93,144.64,241.88,144.64,225.66,380.64,219.65,380.64,181.43,616.64,188.29,616.64,175.83\n95,146.40,241.22,146.40,224.44,382.40,219.15,382.40,180.45,618.40,187.40,618.40,174.78\n97,148.16,240.56,148.16,223.22,384.16,218.68,384.16,179.50,620.16,186.53,620.16,173.75\n99,149.92,239.91,149.92,221.91,385.92,218.18,385.92,178.53,621.92,185.65,621.92,172.72\n101,151.68,239.25,151.68,220.59,387.68,217.70,387.68,177.60,623.68,184.80,623.68,171.71\n103,153.44,238.59,153.44,219.28,389.44,217.22,389.44,176.65,625.44,183.96,625.44,170.72\n105,155.20,237.94,155.20,217.97,391.20,216.78,391.20,175.73,627.20,183.12,627.20,169.73\n107,156.96,237.28,156.96,216.66,392.96,216.30,392.96,174.82,628.96,182.29,628.96,168.76\n109,158.72,236.62,158.72,215.25,394.72,215.85,394.72,173.93,630.72,181.47,630.72,167.79\n111,160.48,235.88,160.48,213.84,396.48,215.40,396.48,173.03,632.48,180.67,632.48,166.84\n113,162.24,235.22,162.24,212.53,398.24,214.95,398.24,172.12,634.24,179.86,634.24,165.89\n115,164.00,234.47,164.00,211.12,400.00,214.50,400.00,171.25,636.00,179.07,636.00,164.96\n117,165.76,233.81,165.76,209.72,401.76,214.05,401.76,170.40,637.76,178.28,637.76,164.03\n119,167.52,233.06,167.52,208.22,403.52,213.62,403.52,169.53,639.52,177.51,639.52,163.12\n121,169.28,232.41,169.28,206.81,405.28,213.20,405.28,168.68,641.28,176.74,641.28,162.21\n123,171.04,231.66,171.04,205.31,407.04,212.77,407.04,167.82,643.04,175.97,643.04,161.31\n125,172.80,230.91,172.80,203.91,408.80,212.35,408.80,167.00,644.80,175.22,644.80,160.42\n127,174.56,230.16,174.56,202.41,410.56,211.93,410.56,166.18,646.56,174.47,646.56,159.53\n129,176.32,229.41,176.32,200.91,412.32,211.50,412.32,165.35,648.32,173.72,648.32,158.66\n131,178.08,228.66,178.08,199.41,414.08,211.07,414.08,164.52,650.08,172.99,650.08,157.79\n133,179.84,227.91,179.84,197.81,415.84,210.68,415.84,163.73,651.84,172.26,651.84,156.93\n135,181.60,227.06,181.60,196.31,417.60,210.25,417.60,162.93,653.60,171.53,653.60,156.07\n137,183.36,226.31,183.36,194.81,419.36,209.85,419.36,162.12,655.36,170.81,655.36,155.23\n139,185.12,225.56,185.12,193.22,421.12,209.45,421.12,161.32,657.12,170.10,657.12,154.39\n141,186.88,224.72,186.88,191.62,422.88,209.05,422.88,160.55,658.88,169.40,658.88,153.56\n143,188.64,223.97,188.64,190.03,424.64,208.65,424.64,159.77,660.64,168.69,660.64,152.74\n145,190.40,223.12,190.40,188.44,426.40,208.25,426.40,159.00,662.40,168.00,662.40,151.91\n147,192.16,222.38,192.16,186.84,428.16,207.88,428.16,158.23,664.16,167.32,664.16,151.11\n149,193.92,221.53,193.92,185.16,429.92,207.47,429.92,157.47,665.92,166.63,665.92,150.29\n151,195.68,220.69,195.68,183.56,431.68,207.10,431.68,156.70,667.68,165.95,667.68,149.49\n153,197.44,219.84,197.44,181.88,433.44,206.70,433.44,155.95,669.44,165.27,669.44,148.70\n155,199.20,219.00,199.20,180.28,435.20,206.32,435.20,155.23,671.20,164.61,671.20,147.91\n157,200.96,218.16,200.96,178.59,436.96,205.95,436.96,154.47,672.96,163.94,672.96,147.12\n159,202.72,217.31,202.72,176.91,438.72,205.57,438.72,153.75,674.72,163.28,674.72,146.34\n161,204.48,216.47,204.48,175.22,440.48,205.18,440.48,153.00,676.48,162.63,676.48,145.57\n163,206.24,215.62,206.24,173.44,442.24,204.80,442.24,152.28,678.24,161.97,678.24,144.81\n165,208.00,214.78,208.00,171.75,444.00,204.43,444.00,151.55,680.00,161.32,680.00,144.05\n167,209.76,213.84,209.76,169.97,445.76,204.07,445.76,150.85,681.76,160.69,681.76,143.29\n169,211.52,213.00,211.52,168.28,447.52,203.70,447.52,150.12,683.52,160.05,683.52,142.54\n171,213.28,212.06,213.28,166.50,449.28,203.32,449.28,149.43,685.28,159.41,685.28,141.79\n173,215.04,211.22,215.04,164.72,451.04,202.98,451.04,148.70,687.04,158.78,687.04,141.05\n175,216.80,210.28,216.80,162.94,452.80,202.60,452.80,148.00,688.80,158.16,688.80,140.31\n177,218.56,209.44,218.56,161.16,454.56,202.25,454.56,147.32,690.56,157.54,690.56,139.57\n179,220.32,208.50,220.32,159.38,456.32,201.88,456.32,146.62,692.32,156.92,692.32,138.84\n181,222.08,207.56,222.08,157.50,458.08,201.52,458.08,145.93,694.08,156.30,694.08,138.12\n183,223.84,206.72,223.84,155.72,459.84,201.18,459.84,145.25,695.84,155.69,695.84,137.40\n185,225.60,205.78,225.60,153.84,461.60,200.82,461.60,144.57,697.60,155.08,697.60,136.69\n187,227.36,204.84,227.36,152.06,463.36,200.45,463.36,143.90,699.36,154.48,699.36,135.97\n189,229.12,203.91,229.12,150.19,465.12,200.12,465.12,143.23,701.12,153.88,701.12,135.26\n191,230.88,202.97,230.88,148.31,466.88,199.75,466.88,142.55,702.88,153.28,702.88,134.56\n193,232.64,201.94,232.64,146.44,468.64,199.43,468.64,141.88,704.64,152.69,704.64,133.87\n195,234.40,201.00,234.40,144.56,470.40,199.07,470.40,141.23,706.40,152.10,706.40,133.17\n197,236.16,200.06,236.16,142.59,472.16,198.72,472.16,140.55,708.16,151.52,708.16,132.48\n199,237.92,199.12,237.92,140.72,473.92,198.38,473.92,139.90,709.92,150.93,709.92,131.78\n201,239.68,198.09,239.68,138.75,475.68,198.05,475.68,139.25,711.68,150.35,711.68,131.10\n203,241.44,197.16,241.44,136.88,477.44,197.70,477.44,138.60,713.44,149.77,713.44,130.43\n205,243.20,196.12,243.20,134.91,479.20,197.35,479.20,137.95,715.20,149.20,715.20,129.75\n207,244.96,195.19,244.96,132.94,480.96,197.03,480.96,137.30,716.96,148.63,716.96,129.07\n209,246.72,194.16,246.72,130.97,482.72,196.68,482.72,136.65,718.72,148.06,718.72,128.40\n211,248.48,193.22,248.48,129.00,484.48,196.35,484.48,136.03,720.48,147.50,720.48,127.73\n213,250.24,192.19,250.24,127.03,486.24,196.03,486.24,135.40,722.24,146.93,722.24,127.08\n215,252.00,191.16,252.00,125.06,488.00,195.68,488.00,134.75,724.00,146.37,724.00,126.41" condition "EuRoC V1_01_easy 119.00-119.50 s, VINS-Mono mid-point covariance vs datasheet density"
+        trace sh0 h0x h0y
+        trace vn0 v0x v0y
+        follow dh0.x h0x offset -3
+        follow dh0.y h0y offset -3
+        follow dv0.x v0x offset -3.4
+        follow dv0.y v0y offset -3.4
+        trace sh1 h1x h1y
+        trace vn1 v1x v1y
+        follow dh1.x h1x offset -3
+        follow dh1.y h1y offset -3
+        follow dv1.x v1x offset -3.4
+        follow dv1.y v1y offset -3.4
+        trace sh2 h2x h2y
+        trace vn2 v2x v2y
+        follow dh2.x h2x offset -3
+        follow dh2.y h2y offset -3
+        follow dv2.x v2x offset -3.4
+        follow dv2.y v2y offset -3.4
+      }
+      animate ra0.opacity 0 -> 1 from 219f to 231f ease out
+      animate ra1.opacity 0 -> 1 from 219f to 231f ease out
+      animate ra2.opacity 0 -> 1 from 219f to 231f ease out
+    }
+  }
+}
