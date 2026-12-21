@@ -1,123 +1,122 @@
 crim 0.1
-# 5.3절 Incorporating bias updates 실험 (2026-12-19, .crim 원본, 슬라이더). bias가 δb만큼 바뀌었을 때 다시 적분한 결과와 1차 보정 결과를 비교한다.
-# 색 이름표: 회색 점선 = 기존 bias b̄로 적분한 경로, 연파랑 = bias를 바꿔 다시 적분한 경로와 그 끝점, 노랑 = 1차 보정(자코비안 × δb)으로 얻은 끝점, 빨강 = 두 끝점의 차이(오차).
-# 평면 예제: 구간 길이 T = 1.0 s, 자이로 측정값 ω̃ = 1.2 rad/s(일정), 가속도 측정값 ã = (1.0, 0.4) m/s²(body frame, 일정), 기존 bias b̄ = 0.
-#   w = ω̃ − δb^g, a = ã − (δb^a, 0) 일 때 Δv(t) = ∫₀ᵗ R(wτ) a dτ, Δp(t) = ∫₀ᵗ Δv(τ) dτ 의 닫힌 해:
-#   Δp_x(t) = [a_x (1 − cos wt)/w + a_y (sin wt/w − t)] / w,  Δp_y(t) = [a_x (t − sin wt/w) + a_y (1 − cos wt)/w] / w.
-# 1차 보정: Δp̄_ij + (∂Δp̄/∂b^g) δb^g + (∂Δp̄/∂b^a) δb^a. 자코비안은 b̄에서 계산한다(∂/∂b^g 는 중앙차분 h = 0.001, ∂/∂b^a 는 a에 대해 선형이라 정확).
-#   Δp̄_ij = (0.368, 0.363) m, ∂Δp̄/∂b^g = (0.144, −0.096), ∂Δp̄/∂b^a = (−0.443, −0.186).
-# 초기값 δb^g = 0.30, δb^a = 0.20 에서 재적분 (0.316, 0.302), 1차 보정 (0.323, 0.297), 오차 0.008 m. 양 끝(0.60, −0.50)에서 오차 0.058 m. 축척 520 px/m.
-deck "First-order bias update" {
-  interaction {
-    experience single
-    state number dgs 0.3 range -0.6 0.6 end
-    state number das 0.2 range -0.5 0.5 end
-    control slider kg object hit1 label "자이로 bias 변화량" state dgs range -0.6 0.6 step 0.01 end
-    control slider ka object hit2 label "가속도 bias 변화량" state das range -0.5 0.5 step 0.01 end
-    control button reset object home label "초기화" end
-    bind kg value state dgs
-    bind ka value state das
-    on m1 control kg change { set dgs event-value }
-    on m2 control ka change { set das event-value }
-    on restore control reset click { set dgs 0.3 set das 0.2 }
-  }
-  slide figure "First-order bias update vs re-integration" {
+# 5.3절 bias 1차 보정 (gen_figs.py가 생성, 2026-12-21). EuRoC V1_01_easy 구간을 b̄ = 0으로 한 번 적분해 두고,
+# bias가 δb = s·b_i(b_i = 정답 bias)만큼 바뀌었을 때 (imu11)의 1차 보정 결과(노랑)와 다시 적분한 결과(파랑)를 비교한다. s = 0 → 4, 0.25 간격 사이는 겹쳐 바꾼다.
+# 왼쪽: {i} 좌표계 Δp̃_ik를 가로 y_i, 세로 x_i로 그린 것(252 px/m, 가속도 bias의 영향이 y_i에 몰려 있어서 이 평면을 골랐다). 오른쪽 곡선: 두 끝점의 거리(mm). 확대 상자: 다시 적분한 끝점을 원점으로 3 px/mm.
+deck "First-order bias update vs re-integration (real data)" {
+  slide figure "First-order bias update vs re-integration (real data)" {
     scene {
-      canvas #ffffff size 760 360
+      canvas #ffffff size 760 418
       @calc {
-        precision 3
-        O = (56, 322)
-        SC = 520
-        T = 1
-        W0 = 1.2
-        A0 = 1
-        AY = 0.4
-        H = 0.001
-        publish dg = slider(kg, 0.3)
-        publish da = slider(ka, 0.2)
-        def PX(w, ax, t) = (ax * (1 - cos(w * t)) / w + AY * (sin(w * t) / w - t)) / w
-        def PY(w, ax, t) = (ax * (t - sin(w * t) / w) + AY * (1 - cos(w * t)) / w) / w
-        def scr(x, y) = O + SC * (x, -y)
-        w = W0 - dg
-        ax = A0 - da
-        # 기존 bias에서의 값과 자코비안
-        bx = PX(W0, A0, T)
-        by = PY(W0, A0, T)
-        jgx = -(PX(W0 + H, A0, T) - PX(W0 - H, A0, T)) / (2 * H)
-        jgy = -(PY(W0 + H, A0, T) - PY(W0 - H, A0, T)) / (2 * H)
-        jax = -(PX(W0, A0 + 1, T) - PX(W0, A0, T))
-        jay = -(PY(W0, A0 + 1, T) - PY(W0, A0, T))
-        # 다시 적분한 값과 1차 보정 값
-        publish rx = PX(w, ax, T)
-        publish ry = PY(w, ax, T)
-        publish fx = bx + jgx * dg + jax * da
-        publish fy = by + jgy * dg + jay * da
-        publish err = sqrt((rx - fx) ** 2 + (ry - fy) ** 2)
-        PB = scr(bx, by)
-        PR = scr(rx, ry)
-        PF = scr(fx, fy)
-        rect name cardL at (14, 14) size (422, 332) { fill #ffffff stroke #dbdbdb 1.2 solid radius 2 }
-        rect name cardR at (448, 14) size (298, 332) { fill #ffffff stroke #dbdbdb 1.2 solid radius 2 }
-        # 축과 눈금 (0.2 m 간격)
-        for k in range(1, 4) {
-          line name gx[k] from scr(0.2 * k, 0) to scr(0.2 * k, 0.52) { stroke #ececec 1 solid }
-          line name tx[k] from scr(0.2 * k, 0) to scr(0.2 * k, 0) + (0, 5) { stroke #7a7a7a 1.2 solid }
-        }
-        for k in range(1, 3) {
-          line name gy[k] from scr(0, 0.2 * k) to scr(0.7, 0.2 * k) { stroke #ececec 1 solid }
-          line name ty[k] from scr(0, 0.2 * k) to scr(0, 0.2 * k) - (5, 0) { stroke #7a7a7a 1.2 solid }
-        }
-        arrow name axX from O to scr(0.72, 0) { stroke #7a7a7a 1.4 solid head arrow }
-        arrow name axY from O to scr(0, 0.57) { stroke #7a7a7a 1.4 solid head arrow }
-        # 경로
-        polyline name old points [scr(PX(W0, A0, T * i / 40), PY(W0, A0, T * i / 40)) for i in range(41)] { fill transparent stroke #7a7a7a 1.8 solid stroke-dash 5 4 }
-        polyline name new points [scr(PX(w, ax, T * i / 40), PY(w, ax, T * i / 40)) for i in range(41)] { fill transparent stroke #1f6fd1 2.6 solid }
-        line name corr from PB to PF { stroke #a07800 1.8 solid stroke-dash 3 3 }
-        line name gap from PR to PF { stroke #c00000 3 solid stroke-cap round }
-        circle name oldEnd center PB radius 3.6 { fill #7a7a7a stroke #ffffff 1.2 solid }
-        circle name first center PF radius 5.5 { fill #fff2a8 stroke #a07800 2 solid }
-        circle name newEnd center PR radius 3.6 { fill #1f6fd1 stroke #ffffff 1.2 solid }
-        circle name orig center O radius 4.5 { fill #0b2a5b stroke #ffffff 1.2 solid }
-        # 범례
-        line name lg1 from (462, 38) to (488, 38) { stroke #7a7a7a 1.8 solid stroke-dash 5 4 }
-        line name lg2 from (462, 60) to (488, 60) { stroke #1f6fd1 2.6 solid }
-        circle name lg3 center (475, 82) radius 5.5 { fill #fff2a8 stroke #a07800 2 solid }
-        line name lg4 from (462, 104) to (488, 104) { stroke #c00000 3 solid stroke-cap round }
-        line name rule1 from (462, 122) to (732, 122) { stroke #e4e4e4 1.2 solid }
-        line name rule2 from (462, 204) to (732, 204) { stroke #e4e4e4 1.2 solid }
-        # 슬라이더
-        line name rail1 from (472, 250) to (722, 250) { stroke #c2c2c2 4 solid stroke-cap round }
-        line name rail2 from (472, 302) to (722, 302) { stroke #c2c2c2 4 solid stroke-cap round }
-        line name mid1 from (597, 243) to (597, 257) { stroke #9a9a9a 1.2 solid }
-        line name mid2 from (597, 295) to (597, 309) { stroke #9a9a9a 1.2 solid }
-        circle name knob1 center (472 + 250 * (dg + 0.6) / 1.2, 250) radius 8 { fill #2e9a4a stroke #ffffff 1.5 solid }
-        circle name knob2 center (472 + 250 * (da + 0.5) / 1.0, 302) radius 8 { fill #2e9a4a stroke #ffffff 1.5 solid }
+        def cl(x, a, b) = min(max(x, a), b)
+        u = 16 * cl((frame - 15) / 240, 0, 1)
+        rect name cL at (14, 14) size (444, 390) { fill #ffffff stroke #dbdbdb 1.2 solid radius 2 }
+        rect name cR at (470, 14) size (276, 390) { fill #ffffff stroke #dbdbdb 1.2 solid radius 2 }
+        polyline name p0 points [(212.1, 368.4), (212.1, 368.0), (212.1, 366.6), (212.0, 364.4), (211.9, 361.1), (211.8, 356.9), (211.7, 351.8), (211.6, 345.7), (211.5, 338.8), (211.4, 330.9), (211.3, 322.1), (211.1, 312.4), (211.0, 301.9), (210.9, 290.6), (210.8, 278.4), (210.7, 265.4), (210.6, 251.5), (210.4, 236.8), (210.3, 221.2), (210.2, 204.8), (210.1, 187.4), (210.1, 169.2), (210.0, 150.2), (210.0, 130.3), (210.0, 109.5), (210.0, 87.9)] { fill transparent stroke #9a9a9a 1.4 solid stroke-dash 5 4 }
+        polyline name pre0 points [(212.1, 368.4), (212.1, 368.0), (212.1, 366.6), (212.0, 364.4), (211.9, 361.1), (211.8, 356.9), (211.7, 351.8), (211.6, 345.7), (211.5, 338.8), (211.4, 330.9), (211.3, 322.1), (211.1, 312.4), (211.0, 301.9), (210.9, 290.6), (210.8, 278.4), (210.7, 265.4), (210.6, 251.5), (210.4, 236.8), (210.3, 221.2), (210.2, 204.8), (210.1, 187.4), (210.1, 169.2), (210.0, 150.2), (210.0, 130.3), (210.0, 109.5), (210.0, 87.9)] opacity cl(1 - abs(u - 0), 0, 1) { fill transparent stroke #1f6fd1 2.4 solid }
+        polyline name pre1 points [(212.1, 368.4), (212.1, 368.0), (212.0, 366.6), (211.9, 364.4), (211.8, 361.1), (211.6, 356.9), (211.5, 351.8), (211.2, 345.7), (211.0, 338.8), (210.8, 330.9), (210.5, 322.0), (210.2, 312.4), (209.9, 301.9), (209.6, 290.5), (209.3, 278.3), (209.0, 265.3), (208.6, 251.4), (208.2, 236.7), (207.8, 221.2), (207.3, 204.7), (206.9, 187.4), (206.5, 169.1), (206.1, 150.1), (205.7, 130.2), (205.3, 109.4), (204.9, 87.8)] opacity cl(1 - abs(u - 1), 0, 1) { fill transparent stroke #1f6fd1 2.4 solid }
+        polyline name pre2 points [(212.1, 368.4), (212.1, 368.0), (212.0, 366.6), (211.9, 364.4), (211.7, 361.1), (211.5, 356.9), (211.2, 351.8), (210.9, 345.7), (210.5, 338.7), (210.2, 330.8), (209.8, 322.0), (209.3, 312.4), (208.8, 301.9), (208.3, 290.5), (207.8, 278.3), (207.2, 265.3), (206.6, 251.4), (205.9, 236.7), (205.2, 221.1), (204.5, 204.7), (203.8, 187.3), (203.0, 169.1), (202.2, 150.0), (201.4, 130.1), (200.6, 109.3), (199.7, 87.7)] opacity cl(1 - abs(u - 2), 0, 1) { fill transparent stroke #1f6fd1 2.4 solid }
+        polyline name pre3 points [(212.1, 368.4), (212.1, 368.0), (212.0, 366.6), (211.8, 364.4), (211.6, 361.1), (211.3, 356.9), (210.9, 351.8), (210.5, 345.7), (210.1, 338.7), (209.6, 330.8), (209.0, 322.0), (208.4, 312.4), (207.8, 301.8), (207.1, 290.5), (206.3, 278.3), (205.5, 265.2), (204.6, 251.4), (203.7, 236.6), (202.7, 221.1), (201.6, 204.6), (200.6, 187.3), (199.5, 169.0), (198.3, 150.0), (197.1, 130.0), (195.9, 109.3), (194.6, 87.6)] opacity cl(1 - abs(u - 3), 0, 1) { fill transparent stroke #1f6fd1 2.4 solid }
+        polyline name pre4 points [(212.1, 368.4), (212.1, 368.0), (212.0, 366.6), (211.8, 364.4), (211.5, 361.1), (211.1, 356.9), (210.7, 351.8), (210.2, 345.7), (209.6, 338.7), (209.0, 330.8), (208.3, 322.0), (207.5, 312.3), (206.7, 301.8), (205.8, 290.4), (204.8, 278.3), (203.8, 265.2), (202.6, 251.3), (201.4, 236.6), (200.1, 221.0), (198.8, 204.6), (197.4, 187.2), (195.9, 169.0), (194.4, 149.9), (192.8, 130.0), (191.2, 109.2), (189.4, 87.6)] opacity cl(1 - abs(u - 4), 0, 1) { fill transparent stroke #1f6fd1 2.4 solid }
+        polyline name pre5 points [(212.1, 368.4), (212.1, 368.0), (211.9, 366.6), (211.7, 364.3), (211.4, 361.1), (210.9, 356.9), (210.4, 351.7), (209.8, 345.7), (209.1, 338.7), (208.4, 330.8), (207.5, 322.0), (206.6, 312.3), (205.6, 301.8), (204.5, 290.4), (203.3, 278.2), (202.0, 265.2), (200.6, 251.3), (199.2, 236.6), (197.6, 221.0), (195.9, 204.6), (194.2, 187.2), (192.4, 169.0), (190.5, 149.9), (188.5, 130.0), (186.5, 109.2), (184.3, 87.6)] opacity cl(1 - abs(u - 5), 0, 1) { fill transparent stroke #1f6fd1 2.4 solid }
+        polyline name pre6 points [(212.1, 368.4), (212.1, 368.0), (211.9, 366.6), (211.6, 364.3), (211.2, 361.1), (210.8, 356.9), (210.2, 351.7), (209.5, 345.7), (208.7, 338.7), (207.8, 330.8), (206.8, 322.0), (205.7, 312.3), (204.5, 301.8), (203.2, 290.4), (201.8, 278.2), (200.3, 265.2), (198.7, 251.3), (196.9, 236.6), (195.0, 221.0), (193.1, 204.6), (191.0, 187.2), (188.9, 169.0), (186.6, 149.9), (184.2, 130.0), (181.8, 109.3), (179.2, 87.6)] opacity cl(1 - abs(u - 6), 0, 1) { fill transparent stroke #1f6fd1 2.4 solid }
+        polyline name pre7 points [(212.1, 368.4), (212.1, 368.0), (211.9, 366.6), (211.6, 364.3), (211.1, 361.1), (210.6, 356.9), (209.9, 351.7), (209.1, 345.7), (208.2, 338.7), (207.2, 330.8), (206.0, 322.0), (204.8, 312.3), (203.4, 301.8), (201.9, 290.4), (200.3, 278.2), (198.5, 265.2), (196.7, 251.3), (194.6, 236.6), (192.5, 221.0), (190.2, 204.6), (187.8, 187.2), (185.3, 169.0), (182.7, 149.9), (179.9, 130.0), (177.1, 109.3), (174.0, 87.7)] opacity cl(1 - abs(u - 7), 0, 1) { fill transparent stroke #1f6fd1 2.4 solid }
+        polyline name pre8 points [(212.1, 368.4), (212.1, 368.0), (211.8, 366.6), (211.5, 364.3), (211.0, 361.1), (210.4, 356.9), (209.6, 351.7), (208.7, 345.7), (207.7, 338.7), (206.6, 330.8), (205.3, 322.0), (203.9, 312.3), (202.3, 301.8), (200.6, 290.4), (198.8, 278.2), (196.8, 265.2), (194.7, 251.3), (192.4, 236.6), (189.9, 221.0), (187.3, 204.6), (184.6, 187.2), (181.8, 169.0), (178.8, 150.0), (175.7, 130.1), (172.4, 109.4), (168.9, 87.8)] opacity cl(1 - abs(u - 8), 0, 1) { fill transparent stroke #1f6fd1 2.4 solid }
+        polyline name pre9 points [(212.1, 368.4), (212.1, 368.0), (211.8, 366.6), (211.4, 364.3), (210.9, 361.1), (210.2, 356.9), (209.4, 351.7), (208.4, 345.7), (207.3, 338.7), (206.0, 330.8), (204.5, 322.0), (203.0, 312.3), (201.2, 301.8), (199.3, 290.4), (197.3, 278.2), (195.1, 265.2), (192.7, 251.3), (190.1, 236.6), (187.4, 221.1), (184.5, 204.6), (181.5, 187.3), (178.3, 169.1), (174.9, 150.1), (171.4, 130.2), (167.7, 109.5), (163.8, 87.9)] opacity cl(1 - abs(u - 9), 0, 1) { fill transparent stroke #1f6fd1 2.4 solid }
+        polyline name pre10 points [(212.1, 368.4), (212.1, 368.0), (211.8, 366.6), (211.4, 364.3), (210.8, 361.1), (210.0, 356.9), (209.1, 351.7), (208.0, 345.7), (206.8, 338.7), (205.4, 330.8), (203.8, 321.9), (202.1, 312.3), (200.1, 301.8), (198.1, 290.4), (195.8, 278.2), (193.3, 265.2), (190.7, 251.3), (187.9, 236.6), (184.8, 221.1), (181.6, 204.7), (178.3, 187.4), (174.7, 169.2), (171.0, 150.2), (167.1, 130.3), (162.9, 109.6), (158.6, 88.1)] opacity cl(1 - abs(u - 10), 0, 1) { fill transparent stroke #1f6fd1 2.4 solid }
+        polyline name pre11 points [(212.1, 368.4), (212.1, 368.0), (211.8, 366.6), (211.3, 364.3), (210.7, 361.1), (209.9, 356.9), (208.9, 351.7), (207.7, 345.7), (206.3, 338.7), (204.8, 330.8), (203.1, 321.9), (201.1, 312.3), (199.1, 301.8), (196.8, 290.4), (194.3, 278.2), (191.6, 265.2), (188.7, 251.4), (185.6, 236.7), (182.3, 221.1), (178.8, 204.7), (175.1, 187.4), (171.2, 169.3), (167.1, 150.3), (162.8, 130.4), (158.2, 109.8), (153.5, 88.3)] opacity cl(1 - abs(u - 11), 0, 1) { fill transparent stroke #1f6fd1 2.4 solid }
+        polyline name pre12 points [(212.1, 368.4), (212.0, 368.0), (211.7, 366.6), (211.3, 364.3), (210.6, 361.1), (209.7, 356.9), (208.6, 351.7), (207.3, 345.7), (205.8, 338.7), (204.2, 330.8), (202.3, 321.9), (200.2, 312.3), (198.0, 301.8), (195.5, 290.4), (192.8, 278.2), (189.9, 265.2), (186.7, 251.4), (183.4, 236.7), (179.8, 221.2), (175.9, 204.8), (171.9, 187.5), (167.7, 169.4), (163.2, 150.4), (158.5, 130.6), (153.5, 110.0), (148.4, 88.5)] opacity cl(1 - abs(u - 12), 0, 1) { fill transparent stroke #1f6fd1 2.4 solid }
+        polyline name pre13 points [(212.1, 368.4), (212.0, 368.0), (211.7, 366.6), (211.2, 364.3), (210.5, 361.1), (209.5, 356.9), (208.3, 351.7), (207.0, 345.7), (205.4, 338.7), (203.6, 330.8), (201.6, 321.9), (199.3, 312.3), (196.9, 301.8), (194.2, 290.4), (191.3, 278.3), (188.1, 265.3), (184.7, 251.4), (181.1, 236.8), (177.2, 221.3), (173.1, 204.9), (168.7, 187.6), (164.1, 169.5), (159.3, 150.6), (154.2, 130.8), (148.8, 110.2), (143.2, 88.7)] opacity cl(1 - abs(u - 13), 0, 1) { fill transparent stroke #1f6fd1 2.4 solid }
+        polyline name pre14 points [(212.1, 368.4), (212.0, 368.0), (211.7, 366.6), (211.1, 364.3), (210.3, 361.1), (209.3, 356.9), (208.1, 351.7), (206.6, 345.7), (204.9, 338.7), (203.0, 330.8), (200.8, 321.9), (198.4, 312.3), (195.8, 301.8), (192.9, 290.4), (189.8, 278.3), (186.4, 265.3), (182.8, 251.5), (178.9, 236.8), (174.7, 221.3), (170.2, 205.0), (165.5, 187.7), (160.6, 169.6), (155.4, 150.7), (149.9, 131.0), (144.2, 110.4), (138.1, 89.0)] opacity cl(1 - abs(u - 14), 0, 1) { fill transparent stroke #1f6fd1 2.4 solid }
+        polyline name pre15 points [(212.1, 368.4), (212.0, 368.0), (211.7, 366.6), (211.1, 364.3), (210.2, 361.1), (209.1, 356.9), (207.8, 351.7), (206.2, 345.7), (204.4, 338.7), (202.4, 330.8), (200.1, 322.0), (197.5, 312.3), (194.7, 301.8), (191.6, 290.5), (188.3, 278.3), (184.7, 265.3), (180.8, 251.5), (176.6, 236.9), (172.1, 221.4), (167.4, 205.1), (162.4, 187.9), (157.1, 169.8), (151.5, 150.9), (145.6, 131.2), (139.5, 110.7), (133.0, 89.3)] opacity cl(1 - abs(u - 15), 0, 1) { fill transparent stroke #1f6fd1 2.4 solid }
+        polyline name pre16 points [(212.1, 368.4), (212.0, 368.0), (211.6, 366.6), (211.0, 364.3), (210.1, 361.1), (209.0, 356.9), (207.6, 351.7), (205.9, 345.7), (204.0, 338.7), (201.8, 330.8), (199.3, 322.0), (196.6, 312.3), (193.6, 301.8), (190.3, 290.5), (186.8, 278.4), (182.9, 265.4), (178.8, 251.6), (174.3, 237.0), (169.6, 221.5), (164.5, 205.2), (159.2, 188.0), (153.5, 170.0), (147.6, 151.1), (141.3, 131.4), (134.8, 111.0), (127.9, 89.6)] opacity cl(1 - abs(u - 16), 0, 1) { fill transparent stroke #1f6fd1 2.4 solid }
+        line name ex from (540.0, 300.0) to (726.0, 300.0) { stroke #bdbdbd 1 solid }
+        line name ey from (540.0, 142.0) to (540.0, 300.0) { stroke #bdbdbd 1 solid }
+        line name eg[0] from (540.0, 260.5) to (726.0, 260.5) { stroke #efefef 1 solid }
+        line name eg[1] from (540.0, 221.0) to (726.0, 221.0) { stroke #efefef 1 solid }
+        line name eg[2] from (540.0, 181.5) to (726.0, 181.5) { stroke #efefef 1 solid }
+        line name eg[3] from (540.0, 142.0) to (726.0, 142.0) { stroke #efefef 1 solid }
+        line name etx[0] from (540.0, 300.0) to (540.0, 304.0) { stroke #bdbdbd 1 solid }
+        line name etx[1] from (586.5, 300.0) to (586.5, 304.0) { stroke #bdbdbd 1 solid }
+        line name etx[2] from (633.0, 300.0) to (633.0, 304.0) { stroke #bdbdbd 1 solid }
+        line name etx[3] from (679.5, 300.0) to (679.5, 304.0) { stroke #bdbdbd 1 solid }
+        line name etx[4] from (726.0, 300.0) to (726.0, 304.0) { stroke #bdbdbd 1 solid }
+        polyline name eall points [(540.0, 300.0), (551.6, 299.4), (563.2, 297.7), (574.9, 294.7), (586.5, 290.6), (598.1, 285.3), (609.8, 278.9), (621.4, 271.2), (633.0, 262.4), (644.6, 252.4), (656.2, 241.3), (667.9, 228.9), (679.5, 215.4), (691.1, 200.8), (702.8, 184.9), (714.4, 167.9), (726.0, 149.7)] { fill transparent stroke #f3d6d6 1.2 solid }
+        line name s1 from (586.5, 300.0) to (586.5, 142.0) { stroke #2e9a4a 1.2 solid stroke-dash 3 3 }
       }
-      rect name hit1 at 472 236 size 250 28 { fill transparent stroke transparent 0 solid }
-      rect name hit2 at 472 288 size 250 28 { fill transparent stroke transparent 0 solid }
-      rect name home at 660 212 size 72 22 { radius 5 fill #ffffff stroke #9a9a9a 1.2 solid }
-      text name homeLabel at 660 212 size 72 22 { stroke transparent 0 solid fill transparent text-padding 0 content "초기화" font "Pretendard" 12 #0c0c0c center valign middle }
-      text name tt at 72 20 size 300 22 { stroke transparent 0 solid fill transparent text-padding 0 content "Preintegrated 위치 (frame \\(i\\) 기준)" font "Pretendard" 13 #0c0c0c left valign middle math auto font-weight 500 }
-      text name xa at 398 326 size 34 16 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(x\\) [m]" font "Pretendard" 11 #3b3838 right valign middle math auto }
-      text name ya at 20 46 size 34 16 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(y\\) [m]" font "Pretendard" 11 #3b3838 left valign middle math auto }
-      text name x2 at 140 328 size 40 16 { stroke transparent 0 solid fill transparent text-padding 0 content "0.2" font "Pretendard" 11 #3b3838 center valign middle }
-      text name x4 at 244 328 size 40 16 { stroke transparent 0 solid fill transparent text-padding 0 content "0.4" font "Pretendard" 11 #3b3838 center valign middle }
-      text name x6 at 348 328 size 40 16 { stroke transparent 0 solid fill transparent text-padding 0 content "0.6" font "Pretendard" 11 #3b3838 center valign middle }
-      text name y2 at 20 210 size 28 16 { stroke transparent 0 solid fill transparent text-padding 0 content "0.2" font "Pretendard" 11 #3b3838 right valign middle }
-      text name y4 at 20 106 size 28 16 { stroke transparent 0 solid fill transparent text-padding 0 content "0.4" font "Pretendard" 11 #3b3838 right valign middle }
-      text name l1 at 498 28 size 240 20 { stroke transparent 0 solid fill transparent text-padding 0 content "기존 bias \\(\\bar{\\mathbf b}\\) 로 적분한 경로" font "Pretendard" 12 #3b3838 left valign middle math auto }
-      text name l2 at 498 50 size 240 20 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\bar{\\mathbf b}+\\delta\\mathbf b\\) 로 다시 적분한 경로" font "Pretendard" 12 #1f6fd1 left valign middle math auto }
-      text name l3 at 498 72 size 240 20 { stroke transparent 0 solid fill transparent text-padding 0 content "1차 보정 (재적분 없음)" font "Pretendard" 12 #a07800 left valign middle }
-      text name l4 at 498 94 size 240 20 { stroke transparent 0 solid fill transparent text-padding 0 content "두 결과의 차이" font "Pretendard" 12 #c00000 left valign middle }
-      text name ro1 at 462 130 size 270 22 { stroke transparent 0 solid fill transparent text-padding 0 content "재적분 \\(\\Delta\\tilde{\\mathbf p}_{ij}\\) = ({@rx:3}, {@ry:3}) m" font "Pretendard" 12 #1f6fd1 left valign middle math auto }
-      text name ro2 at 462 153 size 270 22 { stroke transparent 0 solid fill transparent text-padding 0 content "1차 보정 = ({@fx:3}, {@fy:3}) m" font "Pretendard" 12 #a07800 left valign middle }
-      text name ro3 at 462 176 size 270 22 { stroke transparent 0 solid fill transparent text-padding 0 content "오차 = {@err:3} m" font "Pretendard" 13 #c00000 left valign middle font-weight 500 }
-      text name s1 at 462 213 size 190 20 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\delta b^g\\) = {@dg:2} rad/s" font "Pretendard" 12 #2e9a4a left valign middle math auto }
-      text name s2 at 462 268 size 190 20 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\delta b^a_x\\) = {@da:2} m/s²" font "Pretendard" 12 #2e9a4a left valign middle math auto }
+      ellipse name orig at 207.1 363.4 size 10.0 10.0 { fill #0b2a5b stroke #ffffff 1.2 solid }
+      ellipse name rend at 205.0 82.9 size 10.0 10.0 { fill #1f6fd1 stroke #ffffff 1.2 solid }
+      diamond name fend at 204.0 81.9 size 12 12 { fill #fff2a8 stroke #b38f00 1.2 solid }
+      rect name zbox at 297 226 size 150 116 { fill #ffffff stroke #dbdbdb 1 solid radius 2 }
+      line name zx from 302 300 to 442 300 { stroke #efefef 1 solid }
+      line name zy from 372 244 to 372 338 { stroke #efefef 1 solid }
+      rect name err at 372 299.2 size 0.5 1.6 { fill #c00000 stroke transparent 0 solid }
+      ellipse name zre at 367.5 295.5 size 9.0 9.0 { fill #1f6fd1 stroke #ffffff 1.2 solid }
+      diamond name zfo at 366.0 294.0 size 12 12 { fill #fff2a8 stroke #b38f00 1.2 solid }
+      line name zsb from 304 322 to 319.0 322 { stroke #3b3838 1.2 solid }
+      line name lg0 from 28 50 to 48 50 { stroke #9a9a9a 1.4 solid stroke-dash 5 4 }
+      line name lg1 from 150 50 to 170 50 { stroke #1f6fd1 2.4 solid }
+      diamond name lg2 at 304 44 size 12 12 { fill #fff2a8 stroke #b38f00 1.2 solid }
+      draw name el at 0 0 size 1 1 { fill transparent stroke #c00000 2 solid points 0 0, 1 1 }
+      ellipse name ed at 536.4 296.4 size 7.2 7.2 { fill #c00000 stroke #ffffff 1 solid }
+      arrow name axY from 40 392 to 76 392 { stroke #9a9a9a 1.3 solid head arrow }
+      arrow name axX from 40 392 to 40 356 { stroke #9a9a9a 1.3 solid head arrow }
+      text name axYt at 80 384 size 30 16 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(y_i\\)" font "Pretendard" 11 #3b3838 left valign middle math auto }
+      text name axXt at 46 346 size 30 16 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(x_i\\)" font "Pretendard" 11 #3b3838 left valign middle math auto }
+      text name tL at 26 20 size 420 20 { stroke transparent 0 solid fill transparent text-padding 0 content "Preintegrated 위치 \\(\\Delta\\tilde{\\mathbf p}_{ik}\\)  (\\(\\{i\\}\\) 좌표계)" font "Pretendard" 12.5 #0c0c0c left valign middle math auto font-weight 500 }
+      text name lg0t at 52 42 size 96 16 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\bar{\\mathbf b}=\\mathbf 0\\)으로 적분" font "Pretendard" 11 #3b3838 left valign middle math auto }
+      text name lg1t at 174 42 size 124 16 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\bar{\\mathbf b}+\\delta\\mathbf b\\)로 다시 적분" font "Pretendard" 11 #1f6fd1 left valign middle math auto }
+      text name lg2t at 320 42 size 130 16 { stroke transparent 0 solid fill transparent text-padding 0 content "1차 보정 (imu11)" font "Pretendard" 11 #b38f00 left valign middle }
+      text name zt at 301 228 size 142 14 { stroke transparent 0 solid fill transparent text-padding 0 content "끝점 확대" font "Pretendard" 10.5 #3b3838 left valign middle }
+      text name zsbt at 304 325 size 60 12 { stroke transparent 0 solid fill transparent text-padding 0 content "5 mm" font "Pretendard" 9.5 #3b3838 left valign middle }
+      text name tR at 482 20 size 260 20 { stroke transparent 0 solid fill transparent text-padding 0 content "bias 변화량 \\(\\delta\\mathbf b = s\\,(\\mathbf b^g_i, \\mathbf b^a_i)\\)" font "Pretendard" 12.5 #0c0c0c left valign middle math auto font-weight 500 }
+      text name rs at 482 46 size 120 16 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(s\\)" font "Pretendard" 11.5 #3b3838 left valign middle math auto }
+      text name rsv at 612 46 size 120 16 { stroke transparent 0 solid fill transparent text-padding 0 content "0.00" font "Pretendard" 12 #0c0c0c right valign middle font-weight 500 }
+      text name rg at 482 66 size 140 16 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\lVert\\delta\\mathbf b^g\\rVert\\) [rad/s]" font "Pretendard" 11 #2e9a4a left valign middle math auto }
+      text name rgv at 632 66 size 100 16 { stroke transparent 0 solid fill transparent text-padding 0 content "0.000" font "Pretendard" 12 #0c0c0c right valign middle font-weight 500 }
+      text name ra at 482 86 size 140 16 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\lVert\\delta\\mathbf b^a\\rVert\\) [m/s²]" font "Pretendard" 11 #2e9a4a left valign middle math auto }
+      text name rav at 632 86 size 100 16 { stroke transparent 0 solid fill transparent text-padding 0 content "0.00" font "Pretendard" 12 #0c0c0c right valign middle font-weight 500 }
+      text name ry at 482 108 size 260 14 { stroke transparent 0 solid fill transparent text-padding 0 content "1차 보정의 위치 오차 [mm]" font "Pretendard" 10.5 #c00000 left valign middle }
+      text name s1t at 556.5 126 size 60 12 { stroke transparent 0 solid fill transparent text-padding 0 content "정답 bias" font "Pretendard" 9.5 #2e9a4a center valign middle }
+      text name rx at 540 320 size 186 14 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(s\\)" font "Pretendard" 10.5 #3b3838 center valign middle math auto }
+      text name rsh at 482 338 size 170 16 { stroke transparent 0 solid fill transparent text-padding 0 content "bias로 바뀐 \\(\\Delta\\tilde{\\mathbf p}_{ij}\\)" font "Pretendard" 11 #1f6fd1 left valign middle math auto }
+      text name rshv at 652 338 size 80 16 { stroke transparent 0 solid fill transparent text-padding 0 content "0.0 cm" font "Pretendard" 12 #1f6fd1 right valign middle font-weight 500 }
+      text name rep at 482 360 size 170 16 { stroke transparent 0 solid fill transparent text-padding 0 content "1차 보정 오차" font "Pretendard" 11 #c00000 left valign middle }
+      text name repv at 652 360 size 80 16 { stroke transparent 0 solid fill transparent text-padding 0 content "0.0 mm" font "Pretendard" 12 #c00000 right valign middle font-weight 500 }
+      text name rnote at 482 382 size 256 14 { stroke transparent 0 solid fill transparent text-padding 0 content "오차 = 다시 적분한 끝점과의 거리" font "Pretendard" 10 #3b3838 left valign middle }
+      text name exl0 at 516 306 size 48 14 { stroke transparent 0 solid fill transparent text-padding 0 content "0" font "Pretendard" 10.5 #3b3838 center valign middle }
+      text name exl1 at 562.5 306 size 48 14 { stroke transparent 0 solid fill transparent text-padding 0 content "1" font "Pretendard" 10.5 #3b3838 center valign middle }
+      text name exl2 at 609 306 size 48 14 { stroke transparent 0 solid fill transparent text-padding 0 content "2" font "Pretendard" 10.5 #3b3838 center valign middle }
+      text name exl3 at 655.5 306 size 48 14 { stroke transparent 0 solid fill transparent text-padding 0 content "3" font "Pretendard" 10.5 #3b3838 center valign middle }
+      text name exl4 at 702 306 size 48 14 { stroke transparent 0 solid fill transparent text-padding 0 content "4" font "Pretendard" 10.5 #3b3838 center valign middle }
+      text name eyl0 at 496 253.5 size 38 14 { stroke transparent 0 solid fill transparent text-padding 0 content "4" font "Pretendard" 10.5 #3b3838 right valign middle }
+      text name eyl1 at 496 214 size 38 14 { stroke transparent 0 solid fill transparent text-padding 0 content "8" font "Pretendard" 10.5 #3b3838 right valign middle }
+      text name eyl2 at 496 174.5 size 38 14 { stroke transparent 0 solid fill transparent text-padding 0 content "12" font "Pretendard" 10.5 #3b3838 right valign middle }
+      text name eyl3 at 496 135 size 38 14 { stroke transparent 0 solid fill transparent text-padding 0 content "16" font "Pretendard" 10.5 #3b3838 right valign middle }
     }
     animate {
       @fps 30
-      @range 0f 30f
+      @range 0f 300f
+      motion sweep from 0f to 255f {
+        samples csv "frame,rx,ry,fx,fy,zx,zy,lx,ly,lw,la,ex,ey,s,bg,ba,sh,ep\n0,210.01,87.88,210.01,87.88,372.00,300.00,371.75,299.20,0.50,0.00,540.00,300.00,0.00,0.00,0.00,0.00,0.00\n15,210.01,87.88,210.01,87.88,372.00,300.00,371.75,299.20,0.50,0.00,540.00,300.00,0.00,0.00,0.00,0.00,0.00\n30,204.87,87.76,204.87,87.75,372.00,299.82,371.75,299.11,0.50,-89.40,551.62,299.41,0.25,0.02,0.14,2.06,0.06\n45,199.73,87.68,199.73,87.62,372.01,299.29,371.65,298.84,0.71,-89.53,563.25,297.65,0.50,0.04,0.28,4.11,0.24\n60,194.59,87.62,194.59,87.49,372.01,298.39,371.20,298.40,1.61,-89.66,574.88,294.71,0.75,0.06,0.41,6.17,0.54\n75,189.45,87.60,189.45,87.36,372.01,297.14,370.58,297.77,2.86,-89.80,586.50,290.60,1.00,0.08,0.55,8.22,0.95\n90,184.31,87.61,184.31,87.23,372.01,295.54,369.77,296.97,4.46,-89.93,598.12,285.32,1.25,0.10,0.69,10.27,1.49\n105,179.17,87.64,179.17,87.10,371.99,293.58,368.78,295.99,6.42,-90.06,609.75,278.86,1.50,0.12,0.83,12.33,2.14\n120,174.03,87.71,174.03,86.97,371.97,291.26,367.61,294.83,8.74,-90.20,621.38,271.22,1.75,0.14,0.97,14.38,2.91\n135,168.89,87.80,168.89,86.84,371.93,288.58,366.26,293.49,11.42,-90.33,633.00,262.41,2.00,0.16,1.10,16.44,3.81\n150,163.75,87.92,163.74,86.71,371.88,285.55,364.72,291.97,14.45,-90.46,644.62,252.43,2.25,0.18,1.24,18.49,4.82\n165,158.62,88.08,158.60,86.58,371.81,282.16,362.99,290.28,17.84,-90.60,656.25,241.27,2.50,0.20,1.38,20.54,5.95\n180,153.49,88.26,153.46,86.45,371.72,278.41,361.07,288.41,21.59,-90.73,667.88,228.94,2.75,0.22,1.52,22.59,7.20\n195,148.36,88.48,148.32,86.32,371.61,274.31,358.96,286.36,25.69,-90.86,679.50,215.44,3.00,0.24,1.66,24.64,8.56\n210,143.23,88.72,143.18,86.19,371.48,269.86,356.66,284.13,30.15,-91.00,691.12,200.76,3.25,0.26,1.80,26.70,10.05\n225,138.10,89.00,138.04,86.06,371.31,265.04,354.17,281.72,34.96,-91.13,702.75,184.91,3.50,0.28,1.93,28.75,11.65\n240,132.97,89.30,132.90,85.94,371.12,259.88,351.49,279.14,40.13,-91.26,714.38,167.89,3.75,0.30,2.07,30.80,13.38\n255,127.85,89.63,127.76,85.81,370.89,254.35,348.61,276.38,45.66,-91.40,726.00,149.70,4.00,0.32,2.21,32.85,15.22" condition "EuRoC V1_01_easy, bias scaled by s = 0..4"
+        follow rend.x rx offset -5
+        follow rend.y ry offset -5
+        follow fend.x fx offset -6
+        follow fend.y fy offset -6
+        follow zfo.x zx offset -6
+        follow zfo.y zy offset -6
+        follow err.x lx
+        follow err.y ly
+        follow err.width lw
+        follow err.rotation la
+        trace el ex ey
+        follow ed.x ex offset -3.6
+        follow ed.y ey offset -3.6
+        readout rsv s digits 2
+        readout rgv bg digits 3
+        readout rav ba digits 2
+        readout rshv sh digits 1 suffix " cm"
+        readout repv ep digits 1 suffix " mm"
+      }
     }
   }
 }

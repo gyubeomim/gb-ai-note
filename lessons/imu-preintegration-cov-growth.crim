@@ -1,110 +1,330 @@
 crim 0.1
-# 5.2절 Noise propagation 애니메이션 (2026-12-19, .crim 원본). IMU 측정값이 하나 들어올 때마다 preintegrated 노이즈의 공분산 Σ_ik가 커진다.
-# 색 이름표: 연파랑 = IMU 측정값과 preintegrated 측정값(Δp̃_ik), 살구 = 노이즈와 불확실성(δφ, δv, δp, Σ), 남색 = 키프레임.
-# 키프레임 i와 j 사이의 IMU 측정값은 10개(k = i … j−1). s = 0 … 10은 지금까지 적분한 측정값 수이고 u = s / 10.
-# 예시용 곡선: σ_φ ∝ √u, σ_v ∝ u^1.5, σ_p ∝ u^2.5 (자이로 노이즈가 회전 → 속도 → 위치로 적분되며 쌓일 때의 지수).
-#   타원의 긴 반지름(경로에 수직) = 3 + 44 u^2.5 px, 짧은 반지름 = 3 + 12 u^2.5 px.
-#   블록 진하기: δφδφ = 0.30 √u, δvδv = 0.60 u^1.5, δpδp = 0.95 u^2.5, 비대각 블록 = 0.5 √(두 대각 블록의 곱).
-# 실제 값은 Σ_ij = A Σ_{i,j−1} Aᵀ + B Σ_η Bᵀ (6.1절)로 계산하며 시작은 Σ_ii = 0 이다.
-deck "cov-growth" {
-  slide figure "Noise propagation: the preintegrated covariance grows with every IMU sample" {
+# 5.2절 Noise propagation (gen_figs.py가 생성, 2026-12-21). EuRoC V1_01_easy 구간의 실제 측정값으로 Σ_ik = A Σ Aᵀ + B Σ_η Bᵀ (6.1절)를 샘플마다 계산한다.
+# Σ_η = diag(σ_g²/Δt I, σ_a²/Δt I), σ_g = 0.0001697 rad/s/√Hz, σ_a = 0.002 m/s²/√Hz (EuRoC imu0/sensor.yaml).
+# 몬테카를로: 측정값에 이산 노이즈(σ/√Δt)를 더해 400번 다시 적분하고, 노이즈를 더하기 전 값과의 차이 δφ, δv, δp를 본다(점은 그중 60개, 5샘플마다 기록해 사이를 보간).
+# 왼쪽: {i} 좌표계 Δp̃_ik를 가로 y_i, 세로 x_i로 그린 것. 가운데 확대 패널: 지금 Δp̃_ik를 원점으로 한 δp_ik의 (y, x) 성분, 50 px/mm. 오른쪽: 세 성분 평균 표준편차를 t_j의 값으로 나눈 비율.
+deck "Noise propagation with real IMU samples" {
+  slide figure "Noise propagation with real IMU samples" {
     scene {
-      canvas #ffffff size 760 380
+      canvas #ffffff size 760 418
       @calc {
-        precision 2
-        def clamp(x) = min(max(x, 0), 1)
-        s = 10 * clamp((frame - 20) / 230)
-        u = s / 10
-        publish n = floor(s + 0.001)
-        rect name cardT at (14, 14) size (732, 64) { fill #ffffff stroke #dbdbdb 1.2 solid radius 2 }
-        rect name cardL at (14, 88) size (404, 278) { fill #ffffff stroke #dbdbdb 1.2 solid radius 2 }
-        rect name cardR at (430, 88) size (316, 278) { fill #ffffff stroke #dbdbdb 1.2 solid radius 2 }
-        # 위: 키프레임 i … j 사이의 시간축
-        TX = 120
-        TW = 52
-        TY = 52
-        line name axis from (TX, TY) to (TX + 10 * TW, TY) { stroke #c2c2c2 2 solid }
-        line name done from (TX, TY) to (TX + TW * s + 0.01, TY) { stroke #1f6fd1 4 solid stroke-cap round }
-        for k in range(1, 10) {
-          line name tickBg[k] from (TX + TW * k, TY - 7) to (TX + TW * k, TY + 7) { stroke #b9c6dc 1.6 solid }
-          line name tick[k] from (TX + TW * k, TY - 7) to (TX + TW * k, TY + 7) opacity clamp((s - k) * 6) { stroke #1f6fd1 2.2 solid }
+        def cl(x, a, b) = min(max(x, a), b)
+        s = cl((frame - 15) / 3, 0, 100)
+        publish kk = floor(s)
+        publish tt = floor(s) * 0.005000
+        rect name cT at (14, 14) size (732, 66) { fill #ffffff stroke #dbdbdb 1.2 solid radius 2 }
+        rect name cL at (14, 92) size (288, 312) { fill #ffffff stroke #dbdbdb 1.2 solid radius 2 }
+        rect name cM at (314, 92) size (212, 312) { fill #ffffff stroke #dbdbdb 1.2 solid radius 2 }
+        rect name cR at (538, 92) size (208, 312) { fill #ffffff stroke #dbdbdb 1.2 solid radius 2 }
+        line name axis from (120, 54) to (640, 54) { stroke #c2c2c2 2 solid }
+        line name done from (120, 54) to (120 + 5.200 * s + 0.01, 54) { stroke #1f6fd1 4 solid stroke-cap round }
+        for m in range(1, 100) {
+          line name tick[m] from (120 + 5.200 * m, 49) to (120 + 5.200 * m, 59) opacity cl((s - m) * 6, 0.25, 1) { stroke #1f6fd1 1 solid }
         }
-        circle name cur center (TX + TW * s, TY) radius 5 { fill #ffffff stroke #1f6fd1 2.2 solid }
-        circle name kfI center (TX, TY) radius 6 { fill #0b2a5b stroke #ffffff 1.4 solid }
-        circle name kfJ center (TX + 10 * TW, TY) radius 6 { fill #0b2a5b stroke #ffffff 1.4 solid }
-        # 왼쪽: frame i에서 본 preintegrated 위치 경로와 불확실성 타원
-        O = (62, 326)
-        def P(q) = O + (300 * q, -52 * q - 118 * q * q)
-        def ang(q) = degrees(atan2(-52 - 236 * q, 300))
-        def rmaj(q) = 3 + 44 * q ** 2.5
-        def rmin(q) = 3 + 12 * q ** 2.5
-        arrow name axX from O to O + (46, 0) { stroke #9a9a9a 1.3 solid head arrow }
-        arrow name axY from O to O + (0, -46) { stroke #9a9a9a 1.3 solid head arrow }
-        polyline name rest points [P(i / 40) for i in range(41)] { fill transparent stroke #c8d4e8 1.4 solid stroke-dash 4 3 }
-        for m in range(4) {
-          ellipse name ghost[m] center P(0.2 * (m + 1)) size (2 * rmin(0.2 * (m + 1)), 2 * rmaj(0.2 * (m + 1))) rotate ang(0.2 * (m + 1)) opacity 0.55 * clamp((s - 2 * (m + 1)) * 4) { fill #fadecb fill-opacity 0.45 stroke #c55a11 1 solid stroke-dash 3 3 }
-        }
-        ellipse name ell center P(u) size (2 * rmin(u), 2 * rmaj(u)) rotate ang(u) opacity clamp(s * 4) { fill #fadecb fill-opacity 0.8 stroke #c55a11 1.6 solid }
-        polyline name path points [P(min(i / 40, u)) for i in range(41)] { fill transparent stroke #1f6fd1 2.4 solid }
-        for k in range(11) {
-          circle name smp[k] center P(k / 10) radius 2.6 opacity clamp((s - k) * 6 + 1) { fill #1f6fd1 stroke #ffffff 0.8 solid }
-        }
-        circle name orig center O radius 5 { fill #0b2a5b stroke #ffffff 1.2 solid }
-        circle name head center P(u) radius 4.4 { fill #1f6fd1 stroke #ffffff 1.2 solid }
-        # 범례
-        line name lgP from (238, 334) to (262, 334) { stroke #1f6fd1 2.4 solid }
-        ellipse name lgE center (250, 352) size (22, 11) { fill #fadecb stroke #c55a11 1.4 solid }
-        # 오른쪽: 9×9 공분산을 3×3 블록으로
-        GX = 522
-        GY = 152
-        C = 56
-        oF = 0.30 * u ** 0.5
-        oV = 0.60 * u ** 1.5
-        oP = 0.95 * u ** 2.5
-        D = [oF, oV, oP]
-        for r in range(3) {
-          for c in range(3) {
-            rect name bg[3 * r + c] at (GX + C * c, GY + C * r) size (C, C) { fill #ffffff stroke #9a9a9a 1 solid }
-          }
-        }
-        rect name d0 at (GX + 1, GY + 1) size (C - 2, C - 2) opacity oF { fill #c55a11 stroke transparent 0 solid }
-        rect name d1 at (GX + C + 1, GY + C + 1) size (C - 2, C - 2) opacity oV { fill #c55a11 stroke transparent 0 solid }
-        rect name d2 at (GX + 2 * C + 1, GY + 2 * C + 1) size (C - 2, C - 2) opacity oP { fill #c55a11 stroke transparent 0 solid }
-        oFV = 0.5 * sqrt(oF * oV)
-        oFP = 0.5 * sqrt(oF * oP)
-        oVP = 0.5 * sqrt(oV * oP)
-        rect name o01 at (GX + C + 1, GY + 1) size (C - 2, C - 2) opacity oFV { fill #c55a11 stroke transparent 0 solid }
-        rect name o10 at (GX + 1, GY + C + 1) size (C - 2, C - 2) opacity oFV { fill #c55a11 stroke transparent 0 solid }
-        rect name o02 at (GX + 2 * C + 1, GY + 1) size (C - 2, C - 2) opacity oFP { fill #c55a11 stroke transparent 0 solid }
-        rect name o20 at (GX + 1, GY + 2 * C + 1) size (C - 2, C - 2) opacity oFP { fill #c55a11 stroke transparent 0 solid }
-        rect name o12 at (GX + 2 * C + 1, GY + C + 1) size (C - 2, C - 2) opacity oVP { fill #c55a11 stroke transparent 0 solid }
-        rect name o21 at (GX + C + 1, GY + 2 * C + 1) size (C - 2, C - 2) opacity oVP { fill #c55a11 stroke transparent 0 solid }
-        rect name frame9 at (GX, GY) size (3 * C, 3 * C) { fill transparent stroke #0c0c0c 1.4 solid }
+        circle name cur center (120 + 5.200 * s, 54) radius 4.5 { fill #ffffff stroke #1f6fd1 2 solid }
+        circle name kfI center (120, 54) radius 6 { fill #0b2a5b stroke #ffffff 1.4 solid }
+        circle name kfJ center (640, 54) radius 6 { fill #0b2a5b stroke #ffffff 1.4 solid }
+        polyline name rest points [(166.8, 357.6), (166.8, 357.6), (166.8, 357.5), (166.8, 357.4), (166.8, 357.3), (166.8, 357.1), (166.7, 356.9), (166.7, 356.7), (166.7, 356.4), (166.6, 356.0), (166.6, 355.7), (166.6, 355.3), (166.5, 354.8), (166.5, 354.3), (166.5, 353.8), (166.4, 353.2), (166.3, 352.6), (166.3, 351.9), (166.2, 351.2), (166.2, 350.5), (166.1, 349.7), (166.0, 348.9), (165.9, 348.0), (165.9, 347.1), (165.8, 346.1), (165.7, 345.2), (165.6, 344.1), (165.5, 343.1), (165.4, 342.0), (165.4, 340.8), (165.3, 339.7), (165.2, 338.4), (165.1, 337.2), (165.0, 335.9), (164.8, 334.5), (164.7, 333.2), (164.6, 331.7), (164.5, 330.3), (164.4, 328.8), (164.3, 327.2), (164.1, 325.7), (164.0, 324.1), (163.9, 322.4), (163.7, 320.7), (163.6, 319.0), (163.5, 317.3), (163.3, 315.5), (163.2, 313.7), (163.0, 311.8), (162.9, 309.9), (162.7, 307.9), (162.6, 306.0), (162.4, 304.0), (162.3, 301.9), (162.1, 299.8), (161.9, 297.7), (161.8, 295.6), (161.6, 293.4), (161.4, 291.2), (161.2, 288.9), (161.0, 286.6), (160.8, 284.3), (160.7, 281.9), (160.5, 279.5), (160.3, 277.1), (160.1, 274.6), (159.8, 272.1), (159.6, 269.5), (159.4, 266.9), (159.2, 264.3), (159.0, 261.6), (158.8, 258.9), (158.5, 256.2), (158.3, 253.4), (158.1, 250.6), (157.8, 247.8), (157.6, 244.9), (157.4, 242.0), (157.1, 239.0), (156.9, 236.0), (156.7, 232.9), (156.4, 229.9), (156.2, 226.7), (155.9, 223.6), (155.7, 220.4), (155.4, 217.2), (155.1, 213.9), (154.9, 210.6), (154.6, 207.3), (154.3, 203.9), (154.1, 200.5), (153.8, 197.0), (153.5, 193.6), (153.2, 190.1), (153.0, 186.5), (152.7, 182.9), (152.4, 179.3), (152.1, 175.6), (151.8, 171.9), (151.5, 168.2), (151.2, 164.4)] { fill transparent stroke #c8d4e8 1.4 solid stroke-dash 4 3 }
+        line name zx from (330, 266) to (510, 266) { stroke #ececec 1 solid }
+        line name zy from (420, 156) to (420, 376) { stroke #ececec 1 solid }
+        line name zs from (395, 388) to (445, 388) { stroke #3b3838 1.3 solid }
+        line name sx from (596.0, 340.0) to (732.0, 340.0) { stroke #bdbdbd 1 solid }
+        line name sy from (596.0, 162.0) to (596.0, 340.0) { stroke #bdbdbd 1 solid }
+        line name sg[0] from (596.0, 255.2) to (732.0, 255.2) { stroke #efefef 1 solid }
+        line name sg[1] from (596.0, 170.5) to (732.0, 170.5) { stroke #efefef 1 solid }
+        line name stx[0] from (596.0, 340.0) to (596.0, 344.0) { stroke #bdbdbd 1 solid }
+        line name stx[1] from (664.0, 340.0) to (664.0, 344.0) { stroke #bdbdbd 1 solid }
+        line name stx[2] from (732.0, 340.0) to (732.0, 344.0) { stroke #bdbdbd 1 solid }
+        polyline name sall0 points [(596.0, 340.0), (597.4, 323.0), (598.7, 316.0), (600.1, 310.6), (601.4, 306.1), (602.8, 302.1), (604.2, 298.5), (605.5, 295.1), (606.9, 292.1), (608.2, 289.1), (609.6, 286.4), (611.0, 283.8), (612.3, 281.3), (613.7, 278.9), (615.0, 276.6), (616.4, 274.3), (617.8, 272.2), (619.1, 270.1), (620.5, 268.1), (621.8, 266.1), (623.2, 264.2), (624.6, 262.3), (625.9, 260.5), (627.3, 258.7), (628.6, 257.0), (630.0, 255.2), (631.4, 253.6), (632.7, 251.9), (634.1, 250.3), (635.4, 248.7), (636.8, 247.1), (638.2, 245.6), (639.5, 244.1), (640.9, 242.6), (642.2, 241.2), (643.6, 239.7), (645.0, 238.3), (646.3, 236.9), (647.7, 235.5), (649.0, 234.1), (650.4, 232.8), (651.8, 231.5), (653.1, 230.1), (654.5, 228.8), (655.8, 227.6), (657.2, 226.3), (658.6, 225.0), (659.9, 223.8), (661.3, 222.6), (662.6, 221.3), (664.0, 220.1), (665.4, 218.9), (666.7, 217.8), (668.1, 216.6), (669.4, 215.4), (670.8, 214.3), (672.2, 213.1), (673.5, 212.0), (674.9, 210.9), (676.2, 209.8), (677.6, 208.7), (679.0, 207.6), (680.3, 206.5), (681.7, 205.4), (683.0, 204.4), (684.4, 203.3), (685.8, 202.3), (687.1, 201.2), (688.5, 200.2), (689.8, 199.2), (691.2, 198.2), (692.6, 197.2), (693.9, 196.2), (695.3, 195.2), (696.6, 194.2), (698.0, 193.2), (699.4, 192.2), (700.7, 191.2), (702.1, 190.3), (703.4, 189.3), (704.8, 188.4), (706.2, 187.4), (707.5, 186.5), (708.9, 185.6), (710.2, 184.6), (711.6, 183.7), (713.0, 182.8), (714.3, 181.9), (715.7, 181.0), (717.0, 180.1), (718.4, 179.2), (719.8, 178.3), (721.1, 177.4), (722.5, 176.5), (723.8, 175.6), (725.2, 174.8), (726.6, 173.9), (727.9, 173.0), (729.3, 172.2), (730.6, 171.3), (732.0, 170.5)] { fill transparent stroke #f1e2d6 1.1 solid }
+        polyline name sall1 points [(596.0, 340.0), (597.4, 323.3), (598.7, 316.4), (600.1, 311.1), (601.4, 306.7), (602.8, 302.8), (604.2, 299.2), (605.5, 295.9), (606.9, 292.9), (608.2, 290.0), (609.6, 287.3), (611.0, 284.7), (612.3, 282.3), (613.7, 279.9), (615.0, 277.7), (616.4, 275.5), (617.8, 273.3), (619.1, 271.3), (620.5, 269.3), (621.8, 267.3), (623.2, 265.4), (624.6, 263.6), (625.9, 261.8), (627.3, 260.0), (628.6, 258.3), (630.0, 256.6), (631.4, 255.0), (632.7, 253.3), (634.1, 251.7), (635.4, 250.2), (636.8, 248.6), (638.2, 247.1), (639.5, 245.6), (640.9, 244.1), (642.2, 242.7), (643.6, 241.2), (645.0, 239.8), (646.3, 238.4), (647.7, 237.0), (649.0, 235.7), (650.4, 234.3), (651.8, 233.0), (653.1, 231.7), (654.5, 230.4), (655.8, 229.1), (657.2, 227.8), (658.6, 226.6), (659.9, 225.3), (661.3, 224.1), (662.6, 222.9), (664.0, 221.7), (665.4, 220.5), (666.7, 219.3), (668.1, 218.1), (669.4, 217.0), (670.8, 215.8), (672.2, 214.6), (673.5, 213.5), (674.9, 212.4), (676.2, 211.3), (677.6, 210.1), (679.0, 209.0), (680.3, 207.9), (681.7, 206.9), (683.0, 205.8), (684.4, 204.7), (685.8, 203.6), (687.1, 202.6), (688.5, 201.5), (689.8, 200.5), (691.2, 199.4), (692.6, 198.4), (693.9, 197.4), (695.3, 196.3), (696.6, 195.3), (698.0, 194.3), (699.4, 193.3), (700.7, 192.3), (702.1, 191.3), (703.4, 190.3), (704.8, 189.3), (706.2, 188.3), (707.5, 187.3), (708.9, 186.4), (710.2, 185.4), (711.6, 184.4), (713.0, 183.5), (714.3, 182.5), (715.7, 181.6), (717.0, 180.6), (718.4, 179.7), (719.8, 178.8), (721.1, 177.8), (722.5, 176.9), (723.8, 176.0), (725.2, 175.0), (726.6, 174.1), (727.9, 173.2), (729.3, 172.3), (730.6, 171.4), (732.0, 170.5)] { fill transparent stroke #f1e2d6 1.1 solid }
+        polyline name sall2 points [(596.0, 340.0), (597.4, 339.9), (598.7, 339.5), (600.1, 339.1), (601.4, 338.7), (602.8, 338.1), (604.2, 337.5), (605.5, 336.9), (606.9, 336.2), (608.2, 335.5), (609.6, 334.7), (611.0, 333.9), (612.3, 333.0), (613.7, 332.1), (615.0, 331.2), (616.4, 330.2), (617.8, 329.2), (619.1, 328.2), (620.5, 327.2), (621.8, 326.1), (623.2, 325.0), (624.6, 323.8), (625.9, 322.6), (627.3, 321.4), (628.6, 320.2), (630.0, 319.0), (631.4, 317.7), (632.7, 316.4), (634.1, 315.1), (635.4, 313.7), (636.8, 312.4), (638.2, 311.0), (639.5, 309.5), (640.9, 308.1), (642.2, 306.6), (643.6, 305.1), (645.0, 303.6), (646.3, 302.1), (647.7, 300.6), (649.0, 299.0), (650.4, 297.4), (651.8, 295.8), (653.1, 294.2), (654.5, 292.5), (655.8, 290.8), (657.2, 289.2), (658.6, 287.4), (659.9, 285.7), (661.3, 284.0), (662.6, 282.2), (664.0, 280.4), (665.4, 278.6), (666.7, 276.8), (668.1, 275.0), (669.4, 273.1), (670.8, 271.2), (672.2, 269.3), (673.5, 267.4), (674.9, 265.5), (676.2, 263.6), (677.6, 261.6), (679.0, 259.6), (680.3, 257.6), (681.7, 255.6), (683.0, 253.6), (684.4, 251.6), (685.8, 249.5), (687.1, 247.4), (688.5, 245.3), (689.8, 243.2), (691.2, 241.1), (692.6, 239.0), (693.9, 236.8), (695.3, 234.7), (696.6, 232.5), (698.0, 230.3), (699.4, 228.1), (700.7, 225.8), (702.1, 223.6), (703.4, 221.3), (704.8, 219.0), (706.2, 216.8), (707.5, 214.4), (708.9, 212.1), (710.2, 209.8), (711.6, 207.4), (713.0, 205.1), (714.3, 202.7), (715.7, 200.3), (717.0, 197.9), (718.4, 195.5), (719.8, 193.0), (721.1, 190.6), (722.5, 188.1), (723.8, 185.6), (725.2, 183.2), (726.6, 180.6), (727.9, 178.1), (729.3, 175.6), (730.6, 173.0), (732.0, 170.5)] { fill transparent stroke #f1e2d6 1.1 solid }
+        circle name md0_0 center (609.6, 286.2) radius 2.4 opacity cl(s - 10 + 1, 0, 1) { fill #ffffff stroke #8a4a1a 1.2 solid }
+        circle name md0_1 center (623.2, 266.1) radius 2.4 opacity cl(s - 20 + 1, 0, 1) { fill #ffffff stroke #8a4a1a 1.2 solid }
+        circle name md0_2 center (636.8, 248.6) radius 2.4 opacity cl(s - 30 + 1, 0, 1) { fill #ffffff stroke #8a4a1a 1.2 solid }
+        circle name md0_3 center (650.4, 235.2) radius 2.4 opacity cl(s - 40 + 1, 0, 1) { fill #ffffff stroke #8a4a1a 1.2 solid }
+        circle name md0_4 center (664.0, 223.9) radius 2.4 opacity cl(s - 50 + 1, 0, 1) { fill #ffffff stroke #8a4a1a 1.2 solid }
+        circle name md0_5 center (677.6, 212.3) radius 2.4 opacity cl(s - 60 + 1, 0, 1) { fill #ffffff stroke #8a4a1a 1.2 solid }
+        circle name md0_6 center (691.2, 199.9) radius 2.4 opacity cl(s - 70 + 1, 0, 1) { fill #ffffff stroke #8a4a1a 1.2 solid }
+        circle name md0_7 center (704.8, 189.1) radius 2.4 opacity cl(s - 80 + 1, 0, 1) { fill #ffffff stroke #8a4a1a 1.2 solid }
+        circle name md0_8 center (718.4, 181.2) radius 2.4 opacity cl(s - 90 + 1, 0, 1) { fill #ffffff stroke #8a4a1a 1.2 solid }
+        circle name md0_9 center (732.0, 172.7) radius 2.4 opacity cl(s - 100 + 1, 0, 1) { fill #ffffff stroke #8a4a1a 1.2 solid }
+        circle name md1_0 center (609.6, 288.4) radius 2.4 opacity cl(s - 10 + 1, 0, 1) { fill #ffffff stroke #c55a11 1.2 solid }
+        circle name md1_1 center (623.2, 266.6) radius 2.4 opacity cl(s - 20 + 1, 0, 1) { fill #ffffff stroke #c55a11 1.2 solid }
+        circle name md1_2 center (636.8, 249.6) radius 2.4 opacity cl(s - 30 + 1, 0, 1) { fill #ffffff stroke #c55a11 1.2 solid }
+        circle name md1_3 center (650.4, 236.9) radius 2.4 opacity cl(s - 40 + 1, 0, 1) { fill #ffffff stroke #c55a11 1.2 solid }
+        circle name md1_4 center (664.0, 222.7) radius 2.4 opacity cl(s - 50 + 1, 0, 1) { fill #ffffff stroke #c55a11 1.2 solid }
+        circle name md1_5 center (677.6, 208.2) radius 2.4 opacity cl(s - 60 + 1, 0, 1) { fill #ffffff stroke #c55a11 1.2 solid }
+        circle name md1_6 center (691.2, 198.7) radius 2.4 opacity cl(s - 70 + 1, 0, 1) { fill #ffffff stroke #c55a11 1.2 solid }
+        circle name md1_7 center (704.8, 189.6) radius 2.4 opacity cl(s - 80 + 1, 0, 1) { fill #ffffff stroke #c55a11 1.2 solid }
+        circle name md1_8 center (718.4, 180.0) radius 2.4 opacity cl(s - 90 + 1, 0, 1) { fill #ffffff stroke #c55a11 1.2 solid }
+        circle name md1_9 center (732.0, 168.5) radius 2.4 opacity cl(s - 100 + 1, 0, 1) { fill #ffffff stroke #c55a11 1.2 solid }
+        circle name md2_0 center (609.6, 334.9) radius 2.4 opacity cl(s - 10 + 1, 0, 1) { fill #ffffff stroke #e8a272 1.2 solid }
+        circle name md2_1 center (623.2, 325.4) radius 2.4 opacity cl(s - 20 + 1, 0, 1) { fill #ffffff stroke #e8a272 1.2 solid }
+        circle name md2_2 center (636.8, 313.1) radius 2.4 opacity cl(s - 30 + 1, 0, 1) { fill #ffffff stroke #e8a272 1.2 solid }
+        circle name md2_3 center (650.4, 298.6) radius 2.4 opacity cl(s - 40 + 1, 0, 1) { fill #ffffff stroke #e8a272 1.2 solid }
+        circle name md2_4 center (664.0, 282.0) radius 2.4 opacity cl(s - 50 + 1, 0, 1) { fill #ffffff stroke #e8a272 1.2 solid }
+        circle name md2_5 center (677.6, 263.2) radius 2.4 opacity cl(s - 60 + 1, 0, 1) { fill #ffffff stroke #e8a272 1.2 solid }
+        circle name md2_6 center (691.2, 242.6) radius 2.4 opacity cl(s - 70 + 1, 0, 1) { fill #ffffff stroke #e8a272 1.2 solid }
+        circle name md2_7 center (704.8, 220.9) radius 2.4 opacity cl(s - 80 + 1, 0, 1) { fill #ffffff stroke #e8a272 1.2 solid }
+        circle name md2_8 center (718.4, 197.7) radius 2.4 opacity cl(s - 90 + 1, 0, 1) { fill #ffffff stroke #e8a272 1.2 solid }
+        circle name md2_9 center (732.0, 172.9) radius 2.4 opacity cl(s - 100 + 1, 0, 1) { fill #ffffff stroke #e8a272 1.2 solid }
       }
+      ellipse name e3 at 419.7 265.7 size 0.6 0.6 { fill #fadecb fill-opacity 0.35 stroke #c55a11 1.2 solid stroke-dash 4 3 }
+      ellipse name e1 at 419.7 265.7 size 0.6 0.6 { fill #fadecb fill-opacity 0.6 stroke #c55a11 1.4 solid }
+      ellipse name mc0 at 417.9 263.9 size 4.2 4.2 { fill #3b3838 stroke transparent 0 solid fill-opacity 0.75 }
+      ellipse name mc1 at 417.9 263.9 size 4.2 4.2 { fill #3b3838 stroke transparent 0 solid fill-opacity 0.75 }
+      ellipse name mc2 at 417.9 263.9 size 4.2 4.2 { fill #3b3838 stroke transparent 0 solid fill-opacity 0.75 }
+      ellipse name mc3 at 417.9 263.9 size 4.2 4.2 { fill #3b3838 stroke transparent 0 solid fill-opacity 0.75 }
+      ellipse name mc4 at 417.9 263.9 size 4.2 4.2 { fill #3b3838 stroke transparent 0 solid fill-opacity 0.75 }
+      ellipse name mc5 at 417.9 263.9 size 4.2 4.2 { fill #3b3838 stroke transparent 0 solid fill-opacity 0.75 }
+      ellipse name mc6 at 417.9 263.9 size 4.2 4.2 { fill #3b3838 stroke transparent 0 solid fill-opacity 0.75 }
+      ellipse name mc7 at 417.9 263.9 size 4.2 4.2 { fill #3b3838 stroke transparent 0 solid fill-opacity 0.75 }
+      ellipse name mc8 at 417.9 263.9 size 4.2 4.2 { fill #3b3838 stroke transparent 0 solid fill-opacity 0.75 }
+      ellipse name mc9 at 417.9 263.9 size 4.2 4.2 { fill #3b3838 stroke transparent 0 solid fill-opacity 0.75 }
+      ellipse name mc10 at 417.9 263.9 size 4.2 4.2 { fill #3b3838 stroke transparent 0 solid fill-opacity 0.75 }
+      ellipse name mc11 at 417.9 263.9 size 4.2 4.2 { fill #3b3838 stroke transparent 0 solid fill-opacity 0.75 }
+      ellipse name mc12 at 417.9 263.9 size 4.2 4.2 { fill #3b3838 stroke transparent 0 solid fill-opacity 0.75 }
+      ellipse name mc13 at 417.9 263.9 size 4.2 4.2 { fill #3b3838 stroke transparent 0 solid fill-opacity 0.75 }
+      ellipse name mc14 at 417.9 263.9 size 4.2 4.2 { fill #3b3838 stroke transparent 0 solid fill-opacity 0.75 }
+      ellipse name mc15 at 417.9 263.9 size 4.2 4.2 { fill #3b3838 stroke transparent 0 solid fill-opacity 0.75 }
+      ellipse name mc16 at 417.9 263.9 size 4.2 4.2 { fill #3b3838 stroke transparent 0 solid fill-opacity 0.75 }
+      ellipse name mc17 at 417.9 263.9 size 4.2 4.2 { fill #3b3838 stroke transparent 0 solid fill-opacity 0.75 }
+      ellipse name mc18 at 417.9 263.9 size 4.2 4.2 { fill #3b3838 stroke transparent 0 solid fill-opacity 0.75 }
+      ellipse name mc19 at 417.9 263.9 size 4.2 4.2 { fill #3b3838 stroke transparent 0 solid fill-opacity 0.75 }
+      ellipse name mc20 at 417.9 263.9 size 4.2 4.2 { fill #3b3838 stroke transparent 0 solid fill-opacity 0.75 }
+      ellipse name mc21 at 417.9 263.9 size 4.2 4.2 { fill #3b3838 stroke transparent 0 solid fill-opacity 0.75 }
+      ellipse name mc22 at 417.9 263.9 size 4.2 4.2 { fill #3b3838 stroke transparent 0 solid fill-opacity 0.75 }
+      ellipse name mc23 at 417.9 263.9 size 4.2 4.2 { fill #3b3838 stroke transparent 0 solid fill-opacity 0.75 }
+      ellipse name mc24 at 417.9 263.9 size 4.2 4.2 { fill #3b3838 stroke transparent 0 solid fill-opacity 0.75 }
+      ellipse name mc25 at 417.9 263.9 size 4.2 4.2 { fill #3b3838 stroke transparent 0 solid fill-opacity 0.75 }
+      ellipse name mc26 at 417.9 263.9 size 4.2 4.2 { fill #3b3838 stroke transparent 0 solid fill-opacity 0.75 }
+      ellipse name mc27 at 417.9 263.9 size 4.2 4.2 { fill #3b3838 stroke transparent 0 solid fill-opacity 0.75 }
+      ellipse name mc28 at 417.9 263.9 size 4.2 4.2 { fill #3b3838 stroke transparent 0 solid fill-opacity 0.75 }
+      ellipse name mc29 at 417.9 263.9 size 4.2 4.2 { fill #3b3838 stroke transparent 0 solid fill-opacity 0.75 }
+      ellipse name mc30 at 417.9 263.9 size 4.2 4.2 { fill #3b3838 stroke transparent 0 solid fill-opacity 0.75 }
+      ellipse name mc31 at 417.9 263.9 size 4.2 4.2 { fill #3b3838 stroke transparent 0 solid fill-opacity 0.75 }
+      ellipse name mc32 at 417.9 263.9 size 4.2 4.2 { fill #3b3838 stroke transparent 0 solid fill-opacity 0.75 }
+      ellipse name mc33 at 417.9 263.9 size 4.2 4.2 { fill #3b3838 stroke transparent 0 solid fill-opacity 0.75 }
+      ellipse name mc34 at 417.9 263.9 size 4.2 4.2 { fill #3b3838 stroke transparent 0 solid fill-opacity 0.75 }
+      ellipse name mc35 at 417.9 263.9 size 4.2 4.2 { fill #3b3838 stroke transparent 0 solid fill-opacity 0.75 }
+      ellipse name mc36 at 417.9 263.9 size 4.2 4.2 { fill #3b3838 stroke transparent 0 solid fill-opacity 0.75 }
+      ellipse name mc37 at 417.9 263.9 size 4.2 4.2 { fill #3b3838 stroke transparent 0 solid fill-opacity 0.75 }
+      ellipse name mc38 at 417.9 263.9 size 4.2 4.2 { fill #3b3838 stroke transparent 0 solid fill-opacity 0.75 }
+      ellipse name mc39 at 417.9 263.9 size 4.2 4.2 { fill #3b3838 stroke transparent 0 solid fill-opacity 0.75 }
+      ellipse name mc40 at 417.9 263.9 size 4.2 4.2 { fill #3b3838 stroke transparent 0 solid fill-opacity 0.75 }
+      ellipse name mc41 at 417.9 263.9 size 4.2 4.2 { fill #3b3838 stroke transparent 0 solid fill-opacity 0.75 }
+      ellipse name mc42 at 417.9 263.9 size 4.2 4.2 { fill #3b3838 stroke transparent 0 solid fill-opacity 0.75 }
+      ellipse name mc43 at 417.9 263.9 size 4.2 4.2 { fill #3b3838 stroke transparent 0 solid fill-opacity 0.75 }
+      ellipse name mc44 at 417.9 263.9 size 4.2 4.2 { fill #3b3838 stroke transparent 0 solid fill-opacity 0.75 }
+      ellipse name mc45 at 417.9 263.9 size 4.2 4.2 { fill #3b3838 stroke transparent 0 solid fill-opacity 0.75 }
+      ellipse name mc46 at 417.9 263.9 size 4.2 4.2 { fill #3b3838 stroke transparent 0 solid fill-opacity 0.75 }
+      ellipse name mc47 at 417.9 263.9 size 4.2 4.2 { fill #3b3838 stroke transparent 0 solid fill-opacity 0.75 }
+      ellipse name mc48 at 417.9 263.9 size 4.2 4.2 { fill #3b3838 stroke transparent 0 solid fill-opacity 0.75 }
+      ellipse name mc49 at 417.9 263.9 size 4.2 4.2 { fill #3b3838 stroke transparent 0 solid fill-opacity 0.75 }
+      ellipse name mc50 at 417.9 263.9 size 4.2 4.2 { fill #3b3838 stroke transparent 0 solid fill-opacity 0.75 }
+      ellipse name mc51 at 417.9 263.9 size 4.2 4.2 { fill #3b3838 stroke transparent 0 solid fill-opacity 0.75 }
+      ellipse name mc52 at 417.9 263.9 size 4.2 4.2 { fill #3b3838 stroke transparent 0 solid fill-opacity 0.75 }
+      ellipse name mc53 at 417.9 263.9 size 4.2 4.2 { fill #3b3838 stroke transparent 0 solid fill-opacity 0.75 }
+      ellipse name mc54 at 417.9 263.9 size 4.2 4.2 { fill #3b3838 stroke transparent 0 solid fill-opacity 0.75 }
+      ellipse name mc55 at 417.9 263.9 size 4.2 4.2 { fill #3b3838 stroke transparent 0 solid fill-opacity 0.75 }
+      ellipse name mc56 at 417.9 263.9 size 4.2 4.2 { fill #3b3838 stroke transparent 0 solid fill-opacity 0.75 }
+      ellipse name mc57 at 417.9 263.9 size 4.2 4.2 { fill #3b3838 stroke transparent 0 solid fill-opacity 0.75 }
+      ellipse name mc58 at 417.9 263.9 size 4.2 4.2 { fill #3b3838 stroke transparent 0 solid fill-opacity 0.75 }
+      ellipse name mc59 at 417.9 263.9 size 4.2 4.2 { fill #3b3838 stroke transparent 0 solid fill-opacity 0.75 }
+      ellipse name zc at 416.4 262.4 size 7.2 7.2 { fill #1f6fd1 stroke #ffffff 1 solid }
+      draw name path at 0 0 size 1 1 { fill transparent stroke #1f6fd1 2.4 solid points 0 0, 1 1 }
+      ellipse name orig at 161.8 352.6 size 10.0 10.0 { fill #0b2a5b stroke #ffffff 1.2 solid }
+      rect name zbox at 157.8 348.6 size 18 18 { fill transparent stroke #c55a11 1.2 solid }
+      ellipse name head at 162.8 353.6 size 8.0 8.0 { fill #1f6fd1 stroke #ffffff 1.2 solid }
+      arrow name axZ from 44.0 392.0 to 80.0 392.0 { stroke #9a9a9a 1.3 solid head arrow }
+      arrow name axX from 44.0 392.0 to 44.0 356.0 { stroke #9a9a9a 1.3 solid head arrow }
+      draw name sl0 at 0 0 size 1 1 { fill transparent stroke #8a4a1a 1.8 solid points 0 0, 1 1 }
+      ellipse name sd0 at 593.0 337.0 size 6.0 6.0 { fill #8a4a1a stroke #ffffff 1 solid }
+      draw name sl1 at 0 0 size 1 1 { fill transparent stroke #c55a11 1.8 solid points 0 0, 1 1 }
+      ellipse name sd1 at 593.0 337.0 size 6.0 6.0 { fill #c55a11 stroke #ffffff 1 solid }
+      draw name sl2 at 0 0 size 1 1 { fill transparent stroke #e8a272 1.8 solid points 0 0, 1 1 }
+      ellipse name sd2 at 593.0 337.0 size 6.0 6.0 { fill #e8a272 stroke #ffffff 1 solid }
       text name tI at 28 26 size 84 18 { stroke transparent 0 solid fill transparent text-padding 0 content "키프레임 \\(i\\)" font "Pretendard" 12 #0b2a5b left valign middle math auto font-weight 500 }
-      text name tJ at 652 26 size 84 18 { stroke transparent 0 solid fill transparent text-padding 0 content "키프레임 \\(j\\)" font "Pretendard" 12 #0b2a5b right valign middle math auto font-weight 500 }
-      text name tImu at 250 22 size 260 18 { stroke transparent 0 solid fill transparent text-padding 0 content "IMU 측정값 \\(\\tilde{\\boldsymbol\\omega}_k,\\ \\tilde{\\mathbf a}_k\\) 10개" font "Pretendard" 12 #1f6fd1 center valign middle math auto }
-      text name tL at 28 98 size 300 22 { stroke transparent 0 solid fill transparent text-padding 0 content "Preintegrated 위치 (frame \\(i\\) 기준)" font "Pretendard" 13 #0c0c0c left valign middle math auto font-weight 500 }
-      text name tR at 444 98 size 290 22 { stroke transparent 0 solid fill transparent text-padding 0 content "Preintegrated 노이즈의 공분산" font "Pretendard" 13 #0c0c0c left valign middle font-weight 500 }
-      text name frI at 28 336 size 30 16 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\{i\\}\\)" font "Pretendard" 12 #0b2a5b left valign middle math auto }
-      text name lgPt at 270 325 size 140 18 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\Delta\\tilde{\\mathbf p}_{ik}\\)" font "Pretendard" 12 #1f6fd1 left valign middle math auto }
-      text name lgEt at 270 343 size 140 18 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\delta\\mathbf p_{ik}\\) (1σ 타원)" font "Pretendard" 12 #c55a11 left valign middle math auto }
-      text name c0 at 522 130 size 56 18 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\delta\\boldsymbol\\phi\\)" font "Pretendard" 12 #c55a11 center valign middle math auto }
-      text name c1 at 578 130 size 56 18 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\delta\\mathbf v\\)" font "Pretendard" 12 #c55a11 center valign middle math auto }
-      text name c2 at 634 130 size 56 18 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\delta\\mathbf p\\)" font "Pretendard" 12 #c55a11 center valign middle math auto }
-      text name r0 at 486 171 size 30 18 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\delta\\boldsymbol\\phi\\)" font "Pretendard" 12 #c55a11 right valign middle math auto }
-      text name r1 at 486 227 size 30 18 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\delta\\mathbf v\\)" font "Pretendard" 12 #c55a11 right valign middle math auto }
-      text name r2 at 486 283 size 30 18 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\delta\\mathbf p\\)" font "Pretendard" 12 #c55a11 right valign middle math auto }
-      text name sigIK at 444 332 size 170 22 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\boldsymbol\\Sigma_{ik}\\in\\mathbb R^{9\\times 9}\\)" font "Pretendard" 13 #c55a11 left valign middle math auto }
-      text name sigIJ at 444 332 size 170 22 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\boldsymbol\\Sigma_{ij}\\in\\mathbb R^{9\\times 9}\\)" font "Pretendard" 13 #c55a11 left valign middle math auto font-weight 500 }
-      text name cnt at 620 332 size 114 22 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(k = i\\) + {@n:0}" font "Pretendard" 13 #0c0c0c right valign middle math auto font-weight 500 }
+      text name tJ at 650 26 size 84 18 { stroke transparent 0 solid fill transparent text-padding 0 content "키프레임 \\(j\\)" font "Pretendard" 12 #0b2a5b right valign middle math auto font-weight 500 }
+      text name tImu at 200 22 size 360 18 { stroke transparent 0 solid fill transparent text-padding 0 content "IMU 측정값 100개 (200 Hz, 0.5 s)" font "Pretendard" 12 #1f6fd1 center valign middle }
+      text name tK at 200 62 size 360 14 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(k-i\\) = {@kk:0},  \\(t_k-t_i\\) = {@tt:3} s" font "Pretendard" 11 #0c0c0c center valign middle math auto }
+      text name tL at 26 100 size 270 20 { stroke transparent 0 solid fill transparent text-padding 0 content "Preintegrated 위치 \\(\\Delta\\tilde{\\mathbf p}_{ik}\\)" font "Pretendard" 12.5 #0c0c0c left valign middle math auto font-weight 500 }
+      text name tL2 at 26 120 size 270 16 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\{i\\}\\) 좌표계에서 본 경로" font "Pretendard" 10.5 #3b3838 left valign middle math auto }
+      text name axZt at 84 384 size 30 16 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(y_i\\)" font "Pretendard" 11 #3b3838 left valign middle math auto }
+      text name axXt at 50 346 size 30 16 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(x_i\\)" font "Pretendard" 11 #3b3838 left valign middle math auto }
+      text name tM at 326 100 size 196 20 { stroke transparent 0 solid fill transparent text-padding 0 content "확대 : 노이즈 \\(\\delta\\mathbf p_{ik}\\)" font "Pretendard" 12.5 #c55a11 left valign middle math auto font-weight 500 }
+      text name tM2 at 326 120 size 196 16 { stroke transparent 0 solid fill transparent text-padding 0 content "점 = 몬테카를로, 타원 = \\(\\boldsymbol\\Sigma_{ik}\\)" font "Pretendard" 10.5 #3b3838 left valign middle math auto }
+      text name lg1 at 326 138 size 196 14 { stroke transparent 0 solid fill transparent text-padding 0 content "실선 1σ · 점선 3σ" font "Pretendard" 10 #3b3838 left valign middle }
+      text name zst at 380 391 size 80 12 { stroke transparent 0 solid fill transparent text-padding 0 content "1 mm" font "Pretendard" 10 #3b3838 center valign middle }
+      text name tR at 550 100 size 190 20 { stroke transparent 0 solid fill transparent text-padding 0 content "표준편차 (\\(t_j\\)의 값 = 1)" font "Pretendard" 12.5 #0c0c0c left valign middle math auto font-weight 500 }
+      text name tR2 at 550 120 size 190 16 { stroke transparent 0 solid fill transparent text-padding 0 content "선 = \\(\\boldsymbol\\Sigma_{ik}\\),  ○ = 몬테카를로 400번" font "Pretendard" 10.5 #3b3838 left valign middle math auto }
+      text name tR3 at 550 138 size 190 14 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(t_j\\) : 0.0069°,  1.4 mm/s,  0.41 mm" font "Pretendard" 10 #c55a11 left valign middle math auto }
+      text name sxl0 at 572 346 size 48 14 { stroke transparent 0 solid fill transparent text-padding 0 content "0" font "Pretendard" 10 #3b3838 center valign middle }
+      text name sxl1 at 640 346 size 48 14 { stroke transparent 0 solid fill transparent text-padding 0 content "0.25" font "Pretendard" 10 #3b3838 center valign middle }
+      text name sxl2 at 708 346 size 48 14 { stroke transparent 0 solid fill transparent text-padding 0 content "0.5" font "Pretendard" 10 #3b3838 center valign middle }
+      text name syl0 at 552 248.24 size 38 14 { stroke transparent 0 solid fill transparent text-padding 0 content "0.5" font "Pretendard" 10 #3b3838 right valign middle }
+      text name syl1 at 552 163.48 size 38 14 { stroke transparent 0 solid fill transparent text-padding 0 content "1" font "Pretendard" 10 #3b3838 right valign middle }
+      text name sxt at 596 358 size 136 14 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(t_k-t_i\\) [s]" font "Pretendard" 10 #3b3838 center valign middle math auto }
+      line name slg0 from 550 388 to 564 388 { stroke #8a4a1a 2 solid }
+      text name sv0 at 568 380 size 48 16 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\delta\\boldsymbol\\phi\\)" font "Pretendard" 11 #8a4a1a left valign middle math auto }
+      line name slg1 from 616 388 to 630 388 { stroke #c55a11 2 solid }
+      text name sv1 at 634 380 size 48 16 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\delta\\mathbf v\\)" font "Pretendard" 11 #c55a11 left valign middle math auto }
+      line name slg2 from 682 388 to 696 388 { stroke #e8a272 2 solid }
+      text name sv2 at 700 380 size 48 16 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\delta\\mathbf p\\)" font "Pretendard" 11 #e8a272 left valign middle math auto }
     }
     animate {
       @fps 30
-      @range 0f 310f
-      animate sigIJ.opacity 0 -> 0 from 0f to 1f ease out
-      animate sigIJ.opacity 0 -> 1 from 250f to 262f ease out
-      animate sigIK.opacity 1 -> 0 from 250f to 262f ease out
+      @range 0f 360f
+      motion run from 0f to 315f {
+        samples csv "frame,px,py,ax,ay,aw,ah,ar,bx,by,bw,bh,br,q0x,q0y,q1x,q1y,q2x,q2y\n0,166.81,357.60,419.70,265.70,0.60,0.60,-90.00,419.70,265.70,0.60,0.60,-90.00,596.00,340.00,596.00,340.00,596.00,340.00\n15,166.81,357.60,419.70,265.70,0.60,0.60,-90.00,419.70,265.70,0.60,0.60,-90.00,596.00,340.00,596.00,340.00,596.00,340.00\n18,166.81,357.58,419.70,265.70,0.60,0.60,-90.00,419.70,265.70,0.60,0.60,-90.00,597.36,323.05,597.36,323.34,597.36,339.85\n21,166.80,357.52,419.70,265.70,0.60,0.60,-179.00,419.70,265.70,0.60,0.60,-179.00,598.72,316.03,598.72,316.44,598.72,339.54\n24,166.79,357.43,419.70,265.70,0.60,0.60,177.09,419.69,265.69,0.63,0.63,177.09,600.08,310.64,600.08,311.15,600.08,339.14\n27,166.78,357.29,419.70,265.70,0.60,0.60,174.88,419.51,265.51,0.97,0.97,174.88,601.44,306.10,601.44,306.68,601.44,338.67\n30,166.76,357.12,419.70,265.70,0.60,0.60,174.00,419.32,265.32,1.36,1.36,174.00,602.80,302.09,602.80,302.75,602.80,338.13\n33,166.73,356.91,419.70,265.70,0.60,0.60,173.71,419.10,265.10,1.79,1.79,173.71,604.16,298.48,604.16,299.19,604.16,337.54\n36,166.71,356.66,419.62,265.62,0.75,0.75,173.80,418.87,264.87,2.26,2.26,173.80,605.52,295.15,605.52,295.92,605.52,336.89\n39,166.68,356.37,419.54,265.54,0.92,0.92,174.04,418.62,264.62,2.77,2.77,174.04,606.88,292.05,606.88,292.88,606.88,336.20\n42,166.65,356.05,419.45,265.45,1.10,1.10,174.37,418.35,264.35,3.30,3.30,174.37,608.24,289.14,608.24,290.02,608.24,335.47\n45,166.62,355.68,419.36,265.36,1.29,1.29,174.65,418.07,264.07,3.87,3.87,174.65,609.60,286.39,609.60,287.31,609.60,334.69\n48,166.58,355.27,419.26,265.26,1.49,1.49,174.86,417.77,263.77,4.46,4.46,174.86,610.96,283.78,610.96,284.74,610.96,333.87\n51,166.54,354.81,419.15,265.15,1.70,1.70,175.02,417.46,263.46,5.09,5.09,175.02,612.32,281.28,612.32,282.28,612.32,333.01\n54,166.50,354.32,419.04,265.04,1.91,1.91,175.10,417.13,263.13,5.74,5.74,175.10,613.68,278.88,613.68,279.92,613.68,332.12\n57,166.45,353.79,418.93,264.93,2.14,2.14,175.12,416.79,262.79,6.41,6.41,175.12,615.04,276.57,615.04,277.65,615.04,331.20\n60,166.40,353.21,418.81,264.81,2.37,2.37,175.15,416.44,262.44,7.11,7.11,175.15,616.40,274.34,616.40,275.46,616.40,330.23\n63,166.35,352.59,418.69,264.69,2.61,2.61,175.21,416.08,262.08,7.84,7.83,175.21,617.76,272.19,617.76,273.34,617.76,329.24\n66,166.29,351.92,418.57,264.57,2.86,2.86,175.26,415.71,261.71,8.58,8.58,175.26,619.12,270.10,619.12,271.28,619.12,328.22\n69,166.23,351.22,418.44,264.44,3.12,3.12,175.29,415.32,261.33,9.35,9.35,175.29,620.48,268.08,620.48,269.28,620.48,327.16\n72,166.17,350.47,418.31,264.31,3.38,3.38,175.28,414.93,260.93,10.14,10.14,175.28,621.84,266.11,621.84,267.34,621.84,326.07\n75,166.09,349.69,418.17,264.17,3.65,3.65,175.26,414.52,260.52,10.96,10.95,175.26,623.20,264.19,623.20,265.45,623.20,324.96\n78,166.02,348.86,418.04,264.04,3.93,3.93,175.24,414.11,260.11,11.79,11.78,175.24,624.56,262.31,624.56,263.60,624.56,323.82\n81,165.95,347.99,417.89,263.89,4.21,4.21,175.25,413.68,259.68,12.64,12.64,175.25,625.92,260.49,625.92,261.80,625.92,322.64\n84,165.87,347.09,417.75,263.75,4.50,4.50,175.27,413.24,259.25,13.51,13.51,175.27,627.28,258.70,627.28,260.03,627.28,321.45\n87,165.79,346.15,417.60,263.60,4.80,4.80,175.31,412.80,258.80,14.41,14.40,175.31,628.64,256.95,628.64,258.31,628.64,320.22\n90,165.71,345.17,417.45,263.45,5.11,5.10,175.34,412.34,258.35,15.32,15.31,175.34,630.00,255.24,630.00,256.61,630.00,318.97\n93,165.63,344.15,417.29,263.29,5.42,5.41,175.35,411.88,257.88,16.25,16.24,175.35,631.36,253.56,631.36,254.95,631.36,317.70\n96,165.54,343.09,417.13,263.14,5.73,5.73,175.35,411.40,257.41,17.20,17.18,175.35,632.72,251.91,632.72,253.32,632.72,316.40\n99,165.45,341.99,416.97,262.98,6.05,6.05,175.35,410.92,256.93,18.16,18.15,175.35,634.08,250.30,634.08,251.72,634.08,315.07\n102,165.35,340.84,416.81,262.81,6.38,6.38,175.36,410.43,256.44,19.14,19.13,175.36,635.44,248.71,635.44,250.15,635.44,313.72\n105,165.25,339.66,416.64,262.65,6.71,6.71,175.38,409.93,255.94,20.14,20.12,175.38,636.80,247.15,636.80,248.61,636.80,312.35\n108,165.16,338.44,416.47,262.48,7.05,7.05,175.41,409.42,255.43,21.16,21.14,175.41,638.16,245.61,638.16,247.08,638.16,310.95\n111,165.06,337.18,416.30,262.30,7.40,7.39,175.44,408.90,254.91,22.20,22.17,175.44,639.52,244.10,639.52,245.59,639.52,309.54\n114,164.96,335.88,416.13,262.13,7.75,7.74,175.46,408.38,254.39,23.25,23.22,175.46,640.88,242.62,640.88,244.11,640.88,308.10\n117,164.85,334.54,415.95,261.95,8.10,8.09,175.48,407.84,253.86,24.31,24.28,175.48,642.24,241.15,642.24,242.65,642.24,306.63\n120,164.74,333.16,415.77,261.77,8.47,8.45,175.48,407.30,253.32,25.40,25.36,175.48,643.60,239.71,643.60,241.22,643.60,305.15\n123,164.62,331.74,415.58,261.59,8.83,8.82,175.49,406.75,252.77,26.49,26.46,175.49,644.96,238.29,644.96,239.80,644.96,303.64\n126,164.51,330.28,415.40,261.41,9.20,9.19,175.51,406.20,252.22,27.61,27.57,175.51,646.32,236.88,646.32,238.41,646.32,302.11\n129,164.39,328.78,415.21,261.22,9.58,9.56,175.52,405.63,251.65,28.74,28.69,175.52,647.68,235.50,647.68,237.03,647.68,300.56\n132,164.27,327.24,415.02,261.03,9.96,9.94,175.54,405.06,251.08,29.88,29.83,175.54,649.04,234.13,649.04,235.67,649.04,298.99\n135,164.14,325.67,414.83,260.84,10.35,10.33,175.55,404.48,250.51,31.04,30.99,175.55,650.40,232.78,650.40,234.33,650.40,297.40\n138,164.01,324.06,414.63,260.64,10.74,10.72,175.55,403.89,249.92,32.22,32.16,175.55,651.76,231.45,651.76,233.00,651.76,295.79\n141,163.88,322.42,414.43,260.44,11.14,11.11,175.56,403.30,249.33,33.41,33.34,175.56,653.12,230.14,653.12,231.69,653.12,294.16\n144,163.75,320.74,414.23,260.24,11.54,11.51,175.57,402.69,248.73,34.61,34.54,175.57,654.48,228.84,654.48,230.39,654.48,292.51\n147,163.61,319.03,414.03,260.04,11.94,11.92,175.57,402.08,248.12,35.83,35.75,175.57,655.84,227.55,655.84,229.11,655.84,290.84\n150,163.47,317.27,413.82,259.84,12.35,12.33,175.57,401.47,247.51,37.06,36.98,175.57,657.20,226.28,657.20,227.84,657.20,289.15\n153,163.33,315.48,413.61,259.63,12.77,12.74,175.58,400.84,246.89,38.31,38.22,175.58,658.56,225.02,658.56,226.58,658.56,287.44\n156,163.19,313.65,413.40,259.42,13.19,13.16,175.59,400.21,246.26,39.57,39.48,175.59,659.92,223.78,659.92,225.33,659.92,285.72\n159,163.04,311.78,413.19,259.21,13.62,13.58,175.60,399.58,245.63,40.85,40.74,175.60,661.28,222.55,661.28,224.10,661.28,283.97\n162,162.89,309.88,412.98,259.00,14.04,14.01,175.60,398.93,244.99,42.13,42.02,175.60,662.64,221.33,662.64,222.88,662.64,282.20\n165,162.74,307.94,412.76,258.78,14.48,14.44,175.61,398.28,244.34,43.44,43.32,175.61,664.00,220.13,664.00,221.67,664.00,280.42\n168,162.59,305.97,412.54,258.56,14.92,14.87,175.61,397.62,243.69,44.75,44.62,175.61,665.36,218.94,665.36,220.48,665.36,278.62\n171,162.43,303.96,412.32,258.34,15.36,15.31,175.61,396.96,243.03,46.08,45.94,175.61,666.72,217.75,666.72,219.29,666.72,276.80\n174,162.26,301.92,412.10,258.12,15.81,15.76,175.61,396.29,242.36,47.42,47.28,175.61,668.08,216.58,668.08,218.11,668.08,274.96\n177,162.09,299.84,411.87,257.90,16.26,16.21,175.61,395.61,241.69,48.78,48.62,175.61,669.44,215.43,669.44,216.95,669.44,273.11\n180,161.93,297.73,411.64,257.67,16.71,16.66,175.60,394.93,241.01,50.14,49.98,175.60,670.80,214.28,670.80,215.79,670.80,271.24\n183,161.75,295.58,411.41,257.44,17.17,17.12,175.61,394.24,240.32,51.52,51.35,175.61,672.16,213.14,672.16,214.64,672.16,269.35\n186,161.58,293.39,411.18,257.21,17.64,17.58,175.60,393.54,239.63,52.92,52.73,175.60,673.52,212.01,673.52,213.51,673.52,267.44\n189,161.40,291.17,410.95,256.98,18.11,18.04,175.60,392.84,238.94,54.32,54.13,175.60,674.88,210.89,674.88,212.37,674.88,265.51\n192,161.22,288.90,410.71,256.74,18.58,18.51,175.60,392.13,238.23,55.74,55.53,175.60,676.24,209.79,676.24,211.25,676.24,263.57\n195,161.03,286.60,410.47,256.51,19.06,18.98,175.59,391.41,237.52,57.17,56.95,175.59,677.60,208.69,677.60,210.14,677.60,261.61\n198,160.85,284.27,410.23,256.27,19.54,19.46,175.59,390.69,236.81,58.62,58.39,175.59,678.96,207.60,678.96,209.04,678.96,259.64\n201,160.65,281.90,409.99,256.03,20.02,19.94,175.58,389.96,236.09,60.07,59.83,175.58,680.32,206.52,680.32,207.93,680.32,257.64\n204,160.46,279.50,409.74,255.79,20.51,20.43,175.58,389.23,235.36,61.54,61.28,175.58,681.68,205.44,681.68,206.86,681.68,255.63\n207,160.26,277.06,409.50,255.54,21.01,20.92,175.57,388.49,234.63,63.02,62.75,175.57,683.04,204.38,683.04,205.77,683.04,253.61\n210,160.05,274.58,409.25,255.30,21.51,21.41,175.56,387.74,233.89,64.52,64.23,175.56,684.40,203.33,684.40,204.70,684.40,251.57\n213,159.85,272.07,409.00,255.05,22.01,21.91,175.56,386.99,233.14,66.02,65.72,175.56,685.76,202.28,685.76,203.63,685.76,249.51\n216,159.64,269.51,408.74,254.80,22.51,22.41,175.55,386.23,232.39,67.54,67.22,175.55,687.12,201.24,687.12,202.57,687.12,247.44\n219,159.43,266.92,408.49,254.54,23.02,22.91,175.55,385.47,231.63,69.07,68.73,175.55,688.48,200.21,688.48,201.51,688.48,245.35\n222,159.21,264.30,408.23,254.29,23.54,23.42,175.54,384.70,230.87,70.61,70.25,175.54,689.84,199.18,689.84,200.46,689.84,243.24\n225,158.99,261.64,407.97,254.04,24.05,23.93,175.53,383.92,230.11,72.16,71.79,175.53,691.20,198.17,691.20,199.43,691.20,241.12\n228,158.77,258.95,407.71,253.78,24.57,24.44,175.52,383.14,229.33,73.72,73.33,175.52,692.56,197.16,692.56,198.39,692.56,238.98\n231,158.54,256.21,407.45,253.52,25.10,24.96,175.51,382.35,228.55,75.30,74.89,175.51,693.92,196.15,693.92,197.36,693.92,236.83\n234,158.30,253.44,407.19,253.26,25.63,25.49,175.50,381.56,227.77,76.88,76.46,175.50,695.28,195.16,695.28,196.33,695.28,234.66\n237,158.07,250.64,406.92,252.99,26.16,26.01,175.49,380.76,226.98,78.48,78.04,175.49,696.64,194.17,696.64,195.32,696.64,232.47\n240,157.83,247.78,406.65,252.73,26.70,26.54,175.48,379.95,226.19,80.09,79.63,175.48,698.00,193.19,698.00,194.29,698.00,230.27\n243,157.60,244.89,406.38,252.46,27.24,27.08,175.48,379.14,225.39,81.72,81.23,175.48,699.36,192.21,699.36,193.28,699.36,228.06\n246,157.37,241.96,406.11,252.19,27.78,27.61,175.48,378.33,224.58,83.35,82.84,175.48,700.72,191.24,700.72,192.28,700.72,225.83\n249,157.13,239.00,405.83,251.92,28.33,28.15,175.48,377.50,223.77,84.99,84.46,175.48,702.08,190.28,702.08,191.28,702.08,223.58\n252,156.90,235.99,405.56,251.65,28.88,28.70,175.49,376.68,222.95,86.65,86.09,175.49,703.44,189.32,703.44,190.29,703.44,221.32\n255,156.65,232.94,405.28,251.38,29.44,29.25,175.49,375.84,222.13,88.32,87.74,175.49,704.80,188.37,704.80,189.30,704.80,219.04\n258,156.41,229.86,405.00,251.10,30.00,29.80,175.49,375.00,221.31,90.00,89.39,175.49,706.16,187.43,706.16,188.32,706.16,216.75\n261,156.16,226.75,404.72,250.82,30.56,30.35,175.49,374.16,220.47,91.69,91.05,175.49,707.52,186.49,707.52,187.34,707.52,214.45\n264,155.91,223.59,404.44,250.55,31.13,30.91,175.49,373.31,219.64,93.39,92.73,175.49,708.88,185.56,708.88,186.38,708.88,212.13\n267,155.65,220.40,404.15,250.26,31.70,31.47,175.49,372.45,218.79,95.10,94.41,175.49,710.24,184.63,710.24,185.40,710.24,209.79\n270,155.40,217.18,403.86,249.98,32.27,32.04,175.49,371.59,217.95,96.82,96.11,175.49,711.60,183.71,711.60,184.44,711.60,207.44\n273,155.14,213.91,403.57,249.70,32.85,32.60,175.49,370.72,217.10,98.55,97.81,175.49,712.96,182.79,712.96,183.48,712.96,205.08\n276,154.87,210.62,403.28,249.41,33.43,33.17,175.49,369.85,216.24,100.30,99.52,175.49,714.32,181.88,714.32,182.54,714.32,202.70\n279,154.61,207.28,402.99,249.13,34.02,33.75,175.49,368.97,215.38,102.05,101.25,175.49,715.68,180.97,715.68,181.57,715.68,200.31\n282,154.34,203.90,402.70,248.84,34.61,34.33,175.49,368.09,214.51,103.82,102.98,175.49,717.04,180.07,717.04,180.64,717.04,197.90\n285,154.07,200.49,402.40,248.55,35.20,34.91,175.49,367.20,213.64,105.60,104.73,175.49,718.40,179.18,718.40,179.69,718.40,195.48\n288,153.79,197.05,402.10,248.25,35.79,35.49,175.49,366.31,212.76,107.38,106.48,175.49,719.76,178.28,719.76,178.77,719.76,193.04\n291,153.52,193.57,401.80,247.96,36.39,36.08,175.50,365.41,211.88,109.18,108.25,175.50,721.12,177.40,721.12,177.83,721.12,190.59\n294,153.24,190.06,401.50,247.66,37.00,36.67,175.50,364.50,210.99,110.99,110.02,175.50,722.48,176.52,722.48,176.90,722.48,188.12\n297,152.96,186.50,401.20,247.37,37.60,37.27,175.50,363.59,210.10,112.81,111.80,175.50,723.84,175.64,723.84,175.95,723.84,185.64\n300,152.67,182.91,400.89,247.07,38.21,37.87,175.50,362.68,209.20,114.64,113.60,175.50,725.20,174.77,725.20,175.04,725.20,183.15\n303,152.38,179.28,400.59,246.77,38.83,38.47,175.50,361.76,208.30,116.48,115.40,175.50,726.56,173.90,726.56,174.11,726.56,180.64\n306,152.09,175.62,400.28,246.46,39.44,39.07,175.50,360.83,207.39,118.33,117.21,175.50,727.92,173.04,727.92,173.20,727.92,178.12\n309,151.79,171.91,399.97,246.16,40.07,39.68,175.50,359.90,206.48,120.20,119.04,175.50,729.28,172.18,729.28,172.28,729.28,175.59\n312,151.50,168.17,399.66,245.86,40.69,40.29,175.50,358.97,205.57,122.07,120.87,175.50,730.64,171.33,730.64,171.38,730.64,173.04\n315,151.19,164.40,399.34,245.55,41.32,40.90,175.49,358.02,204.65,123.95,122.71,175.49,732.00,170.48,732.00,170.48,732.00,170.48" condition "EuRoC V1_01_easy, covariance propagated per IMU sample"
+        trace path px py
+        follow head.x px offset -4
+        follow head.y py offset -4
+        follow zbox.x px offset -9
+        follow zbox.y py offset -9
+        follow e1.x ax
+        follow e1.y ay
+        follow e1.width aw
+        follow e1.height ah
+        follow e1.rotation ar
+        follow e3.x bx
+        follow e3.y by
+        follow e3.width bw
+        follow e3.height bh
+        follow e3.rotation br
+        trace sl0 q0x q0y
+        follow sd0.x q0x offset -3
+        follow sd0.y q0y offset -3
+        trace sl1 q1x q1y
+        follow sd1.x q1x offset -3
+        follow sd1.y q1y offset -3
+        trace sl2 q2x q2y
+        follow sd2.x q2x offset -3
+        follow sd2.y q2y offset -3
+      }
+      motion cloud from 0f to 315f {
+        samples csv "frame,m0x,m0y,m1x,m1y,m2x,m2y,m3x,m3y,m4x,m4y,m5x,m5y,m6x,m6y,m7x,m7y,m8x,m8y,m9x,m9y,m10x,m10y,m11x,m11y,m12x,m12y,m13x,m13y,m14x,m14y,m15x,m15y,m16x,m16y,m17x,m17y,m18x,m18y,m19x,m19y,m20x,m20y,m21x,m21y,m22x,m22y,m23x,m23y,m24x,m24y,m25x,m25y,m26x,m26y,m27x,m27y,m28x,m28y,m29x,m29y,m30x,m30y,m31x,m31y,m32x,m32y,m33x,m33y,m34x,m34y,m35x,m35y,m36x,m36y,m37x,m37y,m38x,m38y,m39x,m39y,m40x,m40y,m41x,m41y,m42x,m42y,m43x,m43y,m44x,m44y,m45x,m45y,m46x,m46y,m47x,m47y,m48x,m48y,m49x,m49y,m50x,m50y,m51x,m51y,m52x,m52y,m53x,m53y,m54x,m54y,m55x,m55y,m56x,m56y,m57x,m57y,m58x,m58y,m59x,m59y\n0,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00\n15,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00,420.00,266.00\n30,419.96,266.02,420.00,266.05,420.47,265.57,419.98,265.68,420.25,265.90,419.78,265.33,420.26,266.03,419.91,265.91,420.30,265.85,419.59,266.12,419.77,265.69,419.78,265.77,420.38,265.95,420.23,266.07,420.02,266.07,419.49,265.95,420.01,266.41,420.26,265.85,420.38,266.10,419.90,265.96,420.01,266.37,420.11,266.18,420.11,266.18,419.93,266.10,420.19,265.71,420.10,265.76,420.17,266.02,419.79,265.96,420.36,266.06,420.07,265.50,420.12,266.02,420.16,265.76,420.15,265.67,419.70,266.03,420.39,266.34,419.84,266.25,420.09,265.86,420.03,265.81,420.51,266.25,419.95,266.36,420.38,266.20,420.29,265.83,420.10,266.07,420.04,266.04,420.14,266.19,419.93,266.37,419.60,266.28,420.29,265.71,420.39,265.87,419.97,265.62,419.88,265.75,420.35,266.10,420.08,265.98,419.96,265.98,420.01,266.05,419.97,266.04,420.02,265.77,419.57,266.33,420.21,265.93,420.09,266.02\n45,419.57,266.23,419.69,266.12,421.61,264.60,419.77,264.87,420.49,266.29,419.79,264.35,420.10,265.92,419.97,265.58,420.88,265.90,418.96,266.17,419.57,265.00,419.43,265.13,420.11,266.30,420.64,266.20,419.85,266.11,418.72,265.25,419.94,266.75,420.31,265.59,420.85,266.11,419.78,265.72,420.17,266.83,420.14,265.89,420.31,266.56,419.63,265.68,420.49,264.93,420.58,265.57,420.16,266.29,419.61,265.68,421.06,266.34,420.11,264.79,420.47,265.84,420.23,265.54,419.77,265.41,419.41,266.85,420.49,267.20,419.45,266.63,420.15,265.82,419.97,265.22,421.32,266.80,419.66,266.38,421.11,266.40,420.95,266.09,420.00,266.39,419.77,265.81,420.03,266.62,419.86,267.40,418.82,266.95,420.64,265.30,421.34,265.99,420.44,265.16,419.60,265.91,420.55,266.52,420.05,265.58,419.99,266.10,419.99,266.23,420.05,265.97,420.24,265.59,419.52,266.69,420.53,266.00,419.71,266.19\n60,419.10,266.61,419.76,266.39,422.47,263.40,419.56,264.42,420.40,266.44,419.47,262.90,419.26,265.82,420.20,265.38,421.63,266.26,417.97,265.93,418.92,264.23,419.12,264.57,419.86,267.35,421.23,266.23,419.68,266.23,418.03,264.12,419.95,266.61,420.41,264.53,421.20,266.13,419.35,264.89,420.22,267.78,419.84,265.02,420.58,267.32,419.18,264.64,420.84,264.21,421.36,265.42,420.07,266.79,419.24,265.32,421.80,266.98,420.11,263.97,420.51,265.51,420.23,265.26,419.23,264.65,419.12,268.00,420.25,268.53,419.29,266.72,420.24,266.07,419.97,264.45,421.75,267.85,419.49,266.09,421.50,266.94,421.51,266.07,419.53,266.49,420.09,265.69,419.94,267.38,419.69,268.44,418.34,267.70,421.10,264.99,422.89,265.93,420.49,264.88,419.71,266.74,420.43,267.20,419.77,265.51,420.13,266.36,419.56,266.51,420.07,266.13,420.32,265.14,419.71,266.86,420.73,265.96,419.00,266.37\n75,418.78,267.26,420.10,266.98,423.47,262.01,418.92,263.91,420.18,266.49,419.33,260.78,418.46,265.91,420.65,265.00,422.32,267.18,417.33,265.55,418.23,263.86,418.32,264.02,419.91,268.46,422.11,266.43,419.40,266.62,416.98,263.12,419.93,266.49,420.57,263.35,421.76,266.83,419.15,263.94,420.60,268.98,419.15,264.47,420.30,268.12,418.60,262.96,421.06,263.32,422.09,265.23,420.50,266.89,418.62,265.08,422.11,267.28,419.68,263.30,419.63,264.89,420.33,264.68,418.86,264.43,418.80,269.04,419.67,270.28,418.76,266.47,420.45,266.77,420.19,263.88,422.41,269.67,419.44,265.52,421.42,267.71,421.93,265.88,419.24,266.17,420.62,265.81,420.41,268.44,419.44,269.43,417.72,268.21,421.26,264.46,424.11,266.72,420.32,264.34,419.40,267.64,419.73,267.73,418.90,265.05,420.15,266.42,419.69,266.87,419.96,266.21,420.49,264.52,419.62,266.79,420.62,265.49,418.24,266.67\n90,418.82,267.93,420.22,267.42,424.58,260.08,418.39,263.21,419.47,266.28,419.53,257.40,417.84,266.00,420.75,264.78,422.85,268.76,416.97,265.10,417.58,263.32,417.26,263.41,419.73,269.76,422.79,266.57,418.89,266.86,415.33,262.54,419.85,266.15,420.67,262.21,422.20,267.66,419.21,263.31,421.30,269.93,418.75,264.01,419.40,268.95,417.74,261.11,420.95,262.04,422.60,264.60,421.28,266.43,417.70,265.15,422.41,267.25,418.78,262.51,418.07,264.13,420.27,264.00,418.77,264.63,418.50,269.80,419.51,272.01,418.12,266.00,421.13,267.81,421.26,263.23,423.35,271.88,419.63,265.02,421.09,268.71,422.46,265.33,418.67,265.97,420.87,266.16,421.20,270.07,419.44,270.32,416.67,267.85,421.47,264.32,425.06,267.73,420.10,263.87,419.32,268.75,418.74,268.12,417.76,265.07,420.25,266.45,419.44,267.24,420.36,266.05,420.69,263.38,419.33,267.12,420.16,264.67,417.50,266.42\n105,419.40,268.69,420.03,267.76,426.15,258.38,417.75,262.26,418.67,265.95,419.62,254.16,417.53,266.69,421.11,264.39,423.21,270.58,417.12,264.36,417.58,262.57,416.20,262.98,419.81,270.51,423.93,266.43,418.85,267.59,413.62,262.28,419.51,265.50,420.81,261.03,422.33,268.58,419.86,262.65,422.31,270.79,418.59,263.39,418.11,269.29,416.70,258.88,420.93,260.77,422.99,264.25,422.31,265.77,416.81,265.12,422.39,267.20,417.64,261.41,416.44,263.56,420.91,263.60,418.84,264.99,418.01,270.06,419.29,273.80,417.20,265.93,421.73,268.52,423.35,262.70,424.80,274.07,419.74,264.59,420.85,269.93,423.22,264.29,417.66,265.57,420.68,266.64,422.33,272.06,419.22,270.95,415.70,267.30,421.87,264.37,425.82,268.78,420.16,263.51,419.33,269.66,417.96,268.61,416.65,265.37,420.89,266.44,419.31,267.64,420.44,266.05,421.33,262.38,418.41,267.39,419.06,263.77,416.69,266.14\n120,420.17,269.18,419.87,268.12,427.64,256.70,416.93,261.18,417.67,265.83,419.38,251.24,417.57,267.31,421.71,264.37,424.16,272.53,417.45,263.70,418.29,261.90,415.19,262.89,419.80,271.10,424.77,265.98,419.01,268.73,411.53,261.89,419.26,264.88,420.76,259.73,422.70,269.60,420.59,262.42,423.50,271.26,418.63,262.85,417.09,269.48,414.98,256.47,420.87,259.31,423.12,264.15,423.33,264.93,416.29,265.02,422.10,266.65,416.29,260.28,415.05,263.37,421.95,263.29,418.25,264.90,417.19,270.20,418.78,275.25,416.29,265.83,422.83,269.36,425.49,261.76,426.41,276.47,419.71,264.34,420.83,271.12,423.90,263.33,416.52,265.21,420.38,267.59,423.67,274.39,419.24,271.42,415.20,266.90,422.42,264.38,426.42,269.61,420.56,262.76,419.53,270.80,417.30,269.44,415.44,265.62,421.50,265.54,419.34,267.93,420.05,265.80,422.14,261.16,417.13,267.51,417.85,262.51,415.97,266.07\n135,421.10,269.45,420.01,268.92,428.72,255.13,415.97,260.10,416.50,265.54,418.71,248.28,417.82,267.88,422.08,264.52,425.27,274.33,418.15,263.24,418.86,261.74,414.23,262.90,419.50,271.41,425.07,265.26,418.90,269.73,409.02,261.46,419.05,264.11,420.66,258.32,423.40,270.68,421.12,262.32,424.82,271.77,418.72,262.61,416.34,269.33,412.53,254.73,420.26,257.81,423.43,263.87,424.55,263.75,415.58,265.11,421.43,265.77,414.96,259.33,413.52,263.28,422.73,263.49,416.76,264.31,416.13,270.60,418.42,276.60,415.36,265.63,423.84,270.29,428.12,261.18,428.43,278.90,419.91,263.93,421.21,272.28,424.70,262.29,415.76,265.51,420.04,268.55,425.02,277.22,419.53,271.58,414.40,266.32,422.95,264.54,427.24,270.69,420.91,261.92,419.66,271.95,416.49,269.80,414.08,266.26,422.17,264.53,419.45,268.33,419.99,265.89,423.27,259.48,415.52,267.42,416.58,261.92,415.18,265.52\n150,422.23,269.63,419.92,269.40,430.31,253.77,415.23,259.05,415.72,265.42,418.04,245.35,418.54,268.30,422.40,264.86,425.89,276.43,419.39,262.50,419.78,262.27,413.26,263.32,418.85,271.55,425.36,264.02,418.94,270.82,406.38,260.87,418.82,262.99,420.21,256.90,424.66,271.33,421.93,261.89,426.42,272.21,418.66,262.25,414.95,269.19,409.73,253.28,419.48,256.06,423.55,263.46,425.93,262.38,414.77,265.03,420.44,264.79,413.88,258.17,412.00,263.01,423.74,263.81,415.37,263.42,415.46,270.81,418.22,278.09,414.46,265.17,424.36,271.11,430.21,260.42,430.14,281.09,420.56,263.43,421.55,273.05,425.14,261.43,414.76,265.76,419.70,269.64,426.22,279.77,420.10,271.99,413.45,265.25,423.34,264.40,428.20,272.12,421.02,261.19,419.67,272.83,415.57,270.15,413.22,267.59,423.17,264.02,420.37,268.42,420.29,265.82,424.62,257.48,413.70,267.11,415.27,261.76,413.84,265.30\n165,423.57,269.62,419.96,269.56,431.98,252.50,414.69,258.14,415.21,264.93,417.27,242.33,418.97,268.88,423.61,265.09,426.13,278.78,420.38,261.51,421.06,262.79,412.03,263.42,418.46,271.86,426.09,262.76,419.51,272.00,403.56,260.13,418.63,261.65,419.50,255.65,425.67,272.14,422.94,260.95,427.87,272.77,418.84,261.78,412.91,268.82,406.71,252.76,418.70,254.48,423.58,263.28,427.26,260.82,413.36,264.72,419.25,264.12,413.05,256.68,410.86,262.61,425.23,264.87,413.88,262.34,415.05,271.69,417.73,279.66,412.91,264.72,424.86,272.43,432.42,259.82,432.09,283.66,421.16,262.62,421.68,274.22,424.70,260.65,414.53,265.96,419.20,271.05,427.50,282.60,420.70,272.73,413.16,263.89,423.57,263.39,429.24,273.72,420.96,260.54,419.16,273.67,415.29,270.49,412.59,269.31,424.34,263.94,421.38,268.03,420.89,266.26,426.17,255.84,411.79,267.03,414.04,261.52,412.07,264.78\n180,425.20,269.38,420.19,270.38,433.90,251.48,414.16,257.28,414.28,264.38,416.60,239.57,419.74,269.42,424.90,266.01,426.25,280.44,421.00,260.69,422.47,263.12,410.65,263.14,418.12,271.94,426.74,261.53,420.01,273.09,400.76,259.72,418.25,259.99,418.40,254.34,426.43,272.90,424.29,260.37,429.85,273.50,419.08,261.50,411.08,269.01,403.96,252.71,418.09,252.86,423.60,262.96,428.73,259.56,412.03,264.47,418.04,263.77,412.16,254.89,410.43,262.36,426.69,265.90,412.59,261.56,414.78,273.02,417.02,281.25,410.85,263.93,425.24,274.40,434.09,259.14,434.00,286.73,421.55,261.59,421.53,275.48,423.87,259.78,414.94,266.15,418.29,272.94,428.91,284.92,421.56,273.41,413.32,262.46,424.08,262.59,430.49,276.06,420.83,260.18,418.35,274.88,416.30,270.95,412.12,270.92,425.44,264.20,422.53,267.64,421.83,266.81,427.90,254.42,409.40,267.38,412.90,260.85,410.79,263.84\n195,427.30,268.75,420.37,271.19,435.80,250.62,413.70,256.40,413.60,263.89,416.01,237.09,420.37,269.95,426.15,267.27,425.96,281.28,421.60,260.41,423.98,262.97,408.82,262.40,418.40,271.87,427.23,260.24,421.00,274.15,397.17,259.63,417.74,257.98,416.89,253.30,427.45,273.46,425.68,259.86,431.88,274.26,419.20,261.22,409.05,269.59,401.24,253.15,417.31,252.04,423.64,262.47,430.72,258.63,410.54,265.10,417.04,263.84,410.96,253.15,410.41,262.19,428.16,267.28,411.54,261.19,414.50,274.22,417.10,283.43,408.83,263.01,425.41,276.93,435.51,257.83,435.53,289.96,421.75,259.95,421.11,276.74,422.70,258.34,415.69,266.11,417.07,274.29,430.78,287.01,422.43,273.77,413.52,260.65,424.10,262.10,431.74,278.45,420.55,260.10,417.58,276.08,417.05,271.50,411.07,272.85,426.28,264.72,423.19,267.17,423.22,267.54,429.45,253.32,406.84,268.47,411.28,259.46,409.35,262.66\n210,429.98,268.03,420.74,271.95,437.93,249.40,414.18,255.96,412.90,263.10,415.56,234.63,420.64,270.12,427.64,269.28,425.45,282.16,421.73,259.99,425.66,263.04,406.96,261.89,419.24,272.55,427.62,259.15,422.40,274.98,393.72,260.12,416.69,255.77,415.68,252.39,428.62,273.82,427.11,259.44,433.77,274.97,419.32,260.98,406.95,270.16,398.53,254.13,416.30,251.73,424.01,261.58,433.16,257.76,409.07,265.60,416.20,264.56,409.18,251.52,410.74,262.70,429.97,269.12,410.59,261.01,413.95,275.65,417.39,285.67,407.09,261.91,425.22,279.88,436.27,255.90,437.71,293.23,421.28,258.05,420.26,277.82,421.64,256.93,416.55,265.98,415.64,275.32,433.18,289.30,423.48,274.08,413.99,258.56,423.87,261.50,433.38,280.35,420.23,260.45,416.36,277.03,417.44,272.11,409.68,274.84,426.66,265.54,423.86,266.56,424.79,268.40,430.99,252.80,403.89,270.06,409.59,258.34,408.16,261.41\n225,432.85,267.06,421.02,272.41,440.27,248.83,415.44,255.52,412.49,262.18,416.01,232.06,420.78,269.96,429.45,271.42,424.90,282.53,421.37,259.52,427.65,263.08,404.50,261.32,419.74,273.64,427.86,257.67,424.22,275.50,390.43,261.36,415.88,253.43,414.25,251.58,429.67,274.05,428.85,259.23,435.94,274.88,419.20,260.45,404.51,270.79,396.22,254.84,415.38,251.32,424.54,260.08,436.33,256.40,408.07,266.24,415.63,265.05,407.88,250.10,411.58,263.49,432.30,271.39,409.48,261.32,413.36,277.22,417.48,288.53,404.93,261.04,425.07,282.54,436.37,253.73,440.22,296.62,420.26,256.41,418.95,279.08,420.86,255.36,417.51,265.54,414.03,276.84,435.60,291.87,424.41,273.86,413.90,256.43,423.74,261.08,435.24,282.15,419.45,261.30,415.03,277.78,417.58,272.78,407.87,276.56,426.85,266.33,424.21,265.69,426.54,269.32,432.12,252.39,401.37,272.01,406.89,257.28,406.92,260.25\n240,435.69,266.31,421.24,272.26,442.95,248.47,416.86,255.50,412.56,260.60,416.48,229.16,421.17,269.70,431.04,273.55,424.12,282.45,420.85,258.93,429.40,263.18,401.63,260.63,420.06,275.10,427.80,256.25,426.25,275.81,387.43,262.93,415.12,251.33,412.70,250.97,430.38,274.21,430.89,259.19,438.08,274.53,418.87,259.85,401.59,270.25,394.37,255.19,414.41,250.37,424.97,258.64,439.94,254.46,407.30,267.11,415.80,265.46,407.39,248.81,412.52,264.32,434.61,273.93,407.78,261.61,412.68,279.10,418.18,291.68,402.41,260.78,424.99,285.41,436.02,251.53,442.62,300.50,419.32,254.58,417.30,280.47,419.92,253.52,418.47,265.45,412.18,278.43,437.85,294.21,425.47,273.22,413.44,254.17,423.56,260.71,436.78,283.56,419.15,261.87,413.93,278.44,417.76,272.91,406.40,278.53,426.86,266.55,424.61,264.86,428.42,270.08,432.98,251.62,398.87,274.62,403.71,256.37,405.09,259.00\n255,438.43,266.22,421.50,271.81,445.47,248.24,418.71,255.63,412.89,258.79,416.75,226.10,421.02,269.23,432.17,275.14,423.48,282.56,420.50,258.50,430.59,263.37,398.21,259.24,420.02,276.38,427.89,255.25,428.22,275.89,384.56,264.47,414.19,249.50,411.38,250.20,431.46,274.71,433.08,259.42,439.92,273.98,418.44,259.06,398.35,269.09,392.39,255.86,413.21,249.94,425.35,257.38,443.21,252.44,406.42,267.90,415.87,265.38,406.79,247.49,413.47,265.09,437.06,277.35,406.12,261.32,412.40,281.66,418.86,294.78,399.89,260.70,424.93,288.76,436.06,249.46,444.87,304.60,417.74,252.15,415.77,281.51,418.53,251.50,418.98,265.58,409.47,280.03,439.94,296.30,426.22,272.42,413.02,251.62,423.54,260.59,438.84,285.05,418.23,263.02,412.50,278.09,417.74,273.32,405.14,280.44,426.51,266.85,424.62,264.06,430.22,270.88,433.66,250.81,396.19,276.69,400.57,255.67,402.96,257.80\n270,440.90,265.75,421.37,271.29,447.99,248.07,420.51,256.14,413.47,257.17,417.36,223.17,420.98,269.19,433.09,276.74,422.71,282.49,420.41,258.33,432.07,263.48,394.68,257.92,419.67,277.22,428.03,254.35,429.75,275.67,381.91,265.71,413.13,248.28,409.91,249.01,433.13,275.31,435.82,259.95,441.84,273.52,417.84,257.98,395.53,268.53,390.11,257.15,411.79,249.73,425.81,256.28,446.41,250.08,405.48,268.74,415.56,264.97,406.62,246.18,414.39,266.05,438.96,281.06,403.58,260.79,412.12,284.32,419.34,297.93,397.79,260.69,425.09,291.65,436.05,246.81,447.56,308.58,415.98,249.67,414.58,282.61,417.30,250.00,419.70,265.41,406.04,281.98,441.81,298.53,426.84,271.43,412.43,249.18,423.74,260.84,441.48,286.74,417.19,264.54,411.28,277.29,418.05,273.79,404.42,282.56,425.56,266.56,424.16,263.19,432.24,272.08,433.55,250.03,393.19,278.77,397.42,254.46,400.34,257.04\n285,443.05,264.88,420.81,271.36,450.47,248.01,422.06,257.00,413.76,255.68,417.99,220.14,421.51,269.13,433.54,278.10,422.27,282.72,420.83,257.92,433.43,263.11,391.71,256.80,419.10,278.14,427.95,253.36,430.51,274.97,379.09,266.95,412.61,247.03,408.55,247.82,434.48,276.23,438.31,260.60,444.51,273.18,417.76,257.50,392.67,268.49,387.07,258.19,409.97,249.44,426.45,255.07,450.27,247.38,404.27,269.88,415.47,264.34,406.68,245.03,415.04,267.30,440.75,284.70,401.14,260.49,411.87,286.81,419.94,300.21,395.85,260.77,425.34,294.49,435.85,244.08,450.13,312.81,414.51,246.79,413.74,283.37,416.70,249.24,420.88,264.95,401.98,284.11,443.35,300.62,427.71,270.39,411.83,246.69,423.88,261.13,444.05,288.62,415.91,266.46,410.15,276.49,418.64,274.33,404.06,284.94,424.58,266.42,423.39,261.89,434.54,273.54,433.01,249.04,390.12,280.91,393.72,253.20,397.47,255.91\n300,445.55,263.66,420.87,271.46,453.35,247.52,423.54,258.13,413.70,254.39,418.20,217.48,422.31,268.90,433.83,279.45,422.68,282.74,420.79,257.30,434.27,262.87,388.88,255.86,418.14,279.45,427.92,252.42,431.36,274.18,375.96,268.29,412.44,245.62,406.82,246.67,435.79,277.45,439.84,260.36,447.43,272.89,417.75,257.83,389.84,268.72,383.38,259.33,408.30,249.17,427.15,254.41,454.51,245.20,402.67,270.70,415.42,264.22,406.92,243.98,415.76,268.50,443.17,288.47,398.66,260.18,411.78,289.20,420.64,302.28,393.65,261.16,425.66,297.69,435.67,241.50,452.82,316.93,413.21,243.75,413.29,284.08,416.56,248.61,422.29,264.89,397.51,286.31,445.21,302.51,428.61,269.38,411.02,244.58,424.19,261.29,446.40,290.57,415.10,268.22,409.11,275.91,419.50,274.88,403.53,287.12,423.78,266.32,422.40,260.86,436.95,275.24,431.90,248.16,387.00,283.23,389.95,252.09,394.47,254.84\n315,447.97,262.55,421.12,271.58,456.59,246.76,424.94,259.16,413.82,252.57,418.25,215.40,423.34,268.53,433.87,280.99,423.22,282.46,421.10,256.27,435.23,263.08,385.80,255.13,417.03,281.16,428.40,251.69,432.42,273.63,372.09,269.94,412.43,244.33,405.12,245.53,437.06,278.56,441.16,260.09,450.28,272.71,417.44,258.29,386.54,269.03,380.12,260.51,406.41,248.72,428.29,254.31,459.07,243.25,400.67,271.38,415.27,264.39,406.98,242.99,416.47,269.63,445.98,292.53,395.83,259.88,412.10,291.62,421.00,304.45,391.01,261.66,426.12,301.49,435.59,239.14,455.42,321.20,412.43,240.50,413.07,284.29,416.55,248.13,423.97,265.19,392.80,288.70,447.39,304.63,429.26,269.04,410.07,242.13,424.20,261.59,448.70,292.21,414.45,270.41,408.31,274.96,420.73,276.01,403.14,288.68,423.16,265.44,421.17,259.70,439.35,276.84,430.44,248.21,384.18,285.48,386.13,251.08,391.25,253.26" condition "Monte Carlo: 60 of 400 noisy re-integrations, every 5th sample"
+        follow mc0.x m0x offset -2.1
+        follow mc0.y m0y offset -2.1
+        follow mc1.x m1x offset -2.1
+        follow mc1.y m1y offset -2.1
+        follow mc2.x m2x offset -2.1
+        follow mc2.y m2y offset -2.1
+        follow mc3.x m3x offset -2.1
+        follow mc3.y m3y offset -2.1
+        follow mc4.x m4x offset -2.1
+        follow mc4.y m4y offset -2.1
+        follow mc5.x m5x offset -2.1
+        follow mc5.y m5y offset -2.1
+        follow mc6.x m6x offset -2.1
+        follow mc6.y m6y offset -2.1
+        follow mc7.x m7x offset -2.1
+        follow mc7.y m7y offset -2.1
+        follow mc8.x m8x offset -2.1
+        follow mc8.y m8y offset -2.1
+        follow mc9.x m9x offset -2.1
+        follow mc9.y m9y offset -2.1
+        follow mc10.x m10x offset -2.1
+        follow mc10.y m10y offset -2.1
+        follow mc11.x m11x offset -2.1
+        follow mc11.y m11y offset -2.1
+        follow mc12.x m12x offset -2.1
+        follow mc12.y m12y offset -2.1
+        follow mc13.x m13x offset -2.1
+        follow mc13.y m13y offset -2.1
+        follow mc14.x m14x offset -2.1
+        follow mc14.y m14y offset -2.1
+        follow mc15.x m15x offset -2.1
+        follow mc15.y m15y offset -2.1
+        follow mc16.x m16x offset -2.1
+        follow mc16.y m16y offset -2.1
+        follow mc17.x m17x offset -2.1
+        follow mc17.y m17y offset -2.1
+        follow mc18.x m18x offset -2.1
+        follow mc18.y m18y offset -2.1
+        follow mc19.x m19x offset -2.1
+        follow mc19.y m19y offset -2.1
+        follow mc20.x m20x offset -2.1
+        follow mc20.y m20y offset -2.1
+        follow mc21.x m21x offset -2.1
+        follow mc21.y m21y offset -2.1
+        follow mc22.x m22x offset -2.1
+        follow mc22.y m22y offset -2.1
+        follow mc23.x m23x offset -2.1
+        follow mc23.y m23y offset -2.1
+        follow mc24.x m24x offset -2.1
+        follow mc24.y m24y offset -2.1
+        follow mc25.x m25x offset -2.1
+        follow mc25.y m25y offset -2.1
+        follow mc26.x m26x offset -2.1
+        follow mc26.y m26y offset -2.1
+        follow mc27.x m27x offset -2.1
+        follow mc27.y m27y offset -2.1
+        follow mc28.x m28x offset -2.1
+        follow mc28.y m28y offset -2.1
+        follow mc29.x m29x offset -2.1
+        follow mc29.y m29y offset -2.1
+        follow mc30.x m30x offset -2.1
+        follow mc30.y m30y offset -2.1
+        follow mc31.x m31x offset -2.1
+        follow mc31.y m31y offset -2.1
+        follow mc32.x m32x offset -2.1
+        follow mc32.y m32y offset -2.1
+        follow mc33.x m33x offset -2.1
+        follow mc33.y m33y offset -2.1
+        follow mc34.x m34x offset -2.1
+        follow mc34.y m34y offset -2.1
+        follow mc35.x m35x offset -2.1
+        follow mc35.y m35y offset -2.1
+        follow mc36.x m36x offset -2.1
+        follow mc36.y m36y offset -2.1
+        follow mc37.x m37x offset -2.1
+        follow mc37.y m37y offset -2.1
+        follow mc38.x m38x offset -2.1
+        follow mc38.y m38y offset -2.1
+        follow mc39.x m39x offset -2.1
+        follow mc39.y m39y offset -2.1
+        follow mc40.x m40x offset -2.1
+        follow mc40.y m40y offset -2.1
+        follow mc41.x m41x offset -2.1
+        follow mc41.y m41y offset -2.1
+        follow mc42.x m42x offset -2.1
+        follow mc42.y m42y offset -2.1
+        follow mc43.x m43x offset -2.1
+        follow mc43.y m43y offset -2.1
+        follow mc44.x m44x offset -2.1
+        follow mc44.y m44y offset -2.1
+        follow mc45.x m45x offset -2.1
+        follow mc45.y m45y offset -2.1
+        follow mc46.x m46x offset -2.1
+        follow mc46.y m46y offset -2.1
+        follow mc47.x m47x offset -2.1
+        follow mc47.y m47y offset -2.1
+        follow mc48.x m48x offset -2.1
+        follow mc48.y m48y offset -2.1
+        follow mc49.x m49x offset -2.1
+        follow mc49.y m49y offset -2.1
+        follow mc50.x m50x offset -2.1
+        follow mc50.y m50y offset -2.1
+        follow mc51.x m51x offset -2.1
+        follow mc51.y m51y offset -2.1
+        follow mc52.x m52x offset -2.1
+        follow mc52.y m52y offset -2.1
+        follow mc53.x m53x offset -2.1
+        follow mc53.y m53y offset -2.1
+        follow mc54.x m54x offset -2.1
+        follow mc54.y m54y offset -2.1
+        follow mc55.x m55x offset -2.1
+        follow mc55.y m55y offset -2.1
+        follow mc56.x m56x offset -2.1
+        follow mc56.y m56y offset -2.1
+        follow mc57.x m57x offset -2.1
+        follow mc57.y m57y offset -2.1
+        follow mc58.x m58x offset -2.1
+        follow mc58.y m58y offset -2.1
+        follow mc59.x m59x offset -2.1
+        follow mc59.y m59y offset -2.1
+      }
     }
   }
 }
