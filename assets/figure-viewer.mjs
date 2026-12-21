@@ -2,6 +2,34 @@
 // so inline players, slide state and the reader's position survive zooming.
 const clamp = (n, min, max) => Math.max(min, Math.min(n, max));
 
+// An animated figure plays or pauses when clicked. Its full-screen button opens the
+// dialog: inside the playback bar, or on the picture when it follows another bar.
+const ENTER = 'M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5';
+const LEAVE = 'M8 3v5H3m9-5v5h5m0 4h-5v5m-4 0v-5H3';
+
+function setFull(button, open) {
+  button.title = open ? '크게 보기 닫기 (Esc)' : '크게 보기';
+  button.setAttribute('aria-label', open ? '크게 보기 닫기' : '그림 크게 보기');
+  button.querySelector('path').setAttribute('d', open ? LEAVE : ENTER);
+  if (open) button.removeAttribute('aria-haspopup');
+  else button.setAttribute('aria-haspopup', 'dialog');
+}
+
+function fullButton(doc, source) {
+  const button = doc.createElement('button');
+  button.type = 'button';
+  button.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true"><path/></svg>';
+  setFull(button, false);
+  button.addEventListener('click', e => {
+    e.preventDefault();
+    e.stopPropagation();
+    const open = document.querySelector('dialog.gbn-viewer');
+    if (open) open.close();
+    else openFigure(source, button);
+  });
+  return button;
+}
+
 function playbackFor(source) {
   // A video that follows a Crimate player (data-follow) is driven by that player's controls.
   if (source.matches('video[data-follow]')) {
@@ -35,6 +63,8 @@ function mountPlayback(dialog, source) {
   const expanded = toggle?.getAttribute('aria-expanded');
   bar.replaceWith(slot);
   if (expanded === 'false') toggle.click();
+  const full = bar.shadowRoot?.getElementById('gbn-full');
+  if (full) setFull(full, true);
   const dock = document.createElement('div');
   dock.className = 'gbn-playback';
   // Use the full row height for seeking without changing the inline player.
@@ -72,6 +102,7 @@ function mountPlayback(dialog, source) {
       if (seek) seek.style.alignSelf = align;
       bar.remove();
       if (toggle && toggle.getAttribute('aria-expanded') !== expanded) toggle.click();
+      if (full) setFull(full, false);
       slot.replaceWith(bar);
     }
   };
@@ -366,6 +397,71 @@ function openFigure(source, trigger) {
   if (media.flow) observer.observe(media.flow);
 }
 
+function playFor(source) {
+  const bar = playbackFor(source);
+  return bar && (bar.shadowRoot || bar).querySelector('#play');
+}
+
+function nameOf(source, label) {
+  return label || source.getAttribute('alt') || source.closest('figure')?.querySelector('figcaption')?.textContent.trim() || source.getAttribute('aria-label');
+}
+
+// Media that follow another figure's bar (data-follow videos, the optimization demo)
+// get the button on the picture itself, since that bar already has its own.
+function placeOverlay(button, source) {
+  const box = source.parentElement;
+  if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
+  button.className = 'gbn-full-overlay';
+  box.append(button);
+  const place = () => {
+    button.style.left = source.offsetLeft + source.offsetWidth - button.offsetWidth - 6 + 'px';
+    button.style.top = source.offsetTop + 6 + 'px';
+  };
+  new ResizeObserver(place).observe(source);
+  place();
+}
+
+const decorated = new WeakSet();
+function decorate(source, label) {
+  if (!playFor(source)) return;
+  const trigger = source.closest('a') || source;
+  if (!trigger.hasAttribute('data-gbn-play')) {
+    trigger.setAttribute('data-gbn-play', '');
+    trigger.removeAttribute('aria-haspopup');
+    const name = nameOf(source, label);
+    if (!source.closest('a')) trigger.setAttribute('aria-label', (name ? name + ' ' : '') + '재생 또는 일시 정지');
+    if (source.ownerDocument !== document) source.style.cursor = 'pointer';
+  }
+  if (decorated.has(source)) return;
+  if (source.matches('video[data-follow], .render canvas, .top-wrap canvas')) {
+    decorated.add(source);
+    placeOverlay(fullButton(document, source), source);
+    return;
+  }
+  const root = playbackFor(source).shadowRoot;
+  if (!root) return;
+  decorated.add(source);
+  if (root.getElementById('gbn-full')) return;
+  const button = fullButton(root.ownerDocument, source);
+  button.id = 'gbn-full';
+  (root.querySelector('.row') || root.lastElementChild).append(button);
+  // The player's own link opens the lesson in a new tab. Keep it apart from the dialog button.
+  const large = root.getElementById('large');
+  if (large) {
+    large.title = '새 탭에서 열기';
+    large.setAttribute('aria-label', '새 탭에서 열기');
+    large.querySelector('path')?.setAttribute('d', 'M11 3h6v6m0-6-7 7M8 4H4v12h12v-4');
+  }
+}
+
+// A click on an animation plays or pauses it; anything else opens the dialog.
+function activate(source, trigger) {
+  const play = playFor(source);
+  if (!play) return openFigure(source, trigger);
+  if (!play.disabled) play.click();
+}
+
+const sources = [];
 function enable(source, label) {
   const link = source.closest('a');
   if (link && !link.matches('.vins-still')) return;
@@ -373,31 +469,45 @@ function enable(source, label) {
   if (trigger.hasAttribute('data-gbn-zoom')) return;
   trigger.setAttribute('data-gbn-zoom', '');
   trigger.setAttribute('aria-haspopup', 'dialog');
+  sources.push([source, label]);
   if (!link) {
     trigger.setAttribute('role', 'button');
     trigger.setAttribute('tabindex', '0');
-    const name = label || source.getAttribute('alt') || source.closest('figure')?.querySelector('figcaption')?.textContent.trim() || source.getAttribute('aria-label');
+    const name = nameOf(source, label);
     trigger.setAttribute('aria-label', name ? name + ' 확대 보기' : '그림 확대 보기');
     trigger.addEventListener('keydown', e => {
       if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) {
         e.preventDefault();
-        openFigure(source, trigger);
+        activate(source, trigger);
       }
     });
   }
   trigger.addEventListener('click', e => {
     if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || e.button) return;
     e.preventDefault();
-    openFigure(source, trigger);
+    activate(source, trigger);
   });
+  decorate(source, label);
 }
 
 for (const source of document.querySelectorAll('figure > svg, figure img, figure canvas:not([aria-hidden]), figure > .flow, figure video:not([controls]), .top-wrap canvas[role=img]')) {
   enable(source);
 }
 
+// Inline GIFs and videos get their playback bars after the article loads, and a
+// video that follows a Crimate frame waits for that frame's bar.
+let pendingScan = 0;
+function refresh() {
+  if (pendingScan) return;
+  pendingScan = requestAnimationFrame(() => {
+    pendingScan = 0;
+    for (const [source, label] of sources) if (source.isConnected) decorate(source, label);
+  });
+}
+new MutationObserver(refresh).observe(document.body, {subtree:true, childList:true});
+
 // Same-origin Crimate frames may mount or replace the scene after load.
-// Only the painted canvas opens the viewer. Sliders and other overlay controls keep their events.
+// Only the painted canvas plays, pauses or opens the viewer. Sliders and other overlay controls keep their events.
 for (const frame of document.querySelectorAll('figure iframe, #ct-lesson')) {
   let observer;
   function bind() {
@@ -405,11 +515,14 @@ for (const frame of document.querySelectorAll('figure iframe, #ct-lesson')) {
     const doc = frame.contentDocument;
     if (!doc?.body || doc.URL === 'about:blank') return;
     function scan() {
-      const canvas = doc.querySelector('.stage > canvas:not([data-gbn-zoom])');
-      if (canvas) {
+      const canvas = doc.querySelector('.stage > canvas');
+      if (!canvas) return;
+      if (!canvas.hasAttribute('data-gbn-zoom')) {
         canvas.style.cursor = 'zoom-in';
         enable(canvas, frame.title);
       }
+      decorate(canvas, frame.title);
+      refresh();
     }
     scan();
     observer = new MutationObserver(scan);
