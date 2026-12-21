@@ -7,7 +7,7 @@
 // 3) 목차가 보이는 동안은 노트 위쪽의 가로 목차(nav.toc)를 숨기고, 좁은 화면에서는 목차를 숨기고 가로 목차를 그대로 쓴다.
 (function () {
   var NUM = /^\s*\d+(\.\d+)*\.?\s/;
-  var TOP = 80, GAP = 40, GAP_MIN = 24, MAXW = 250, MINW = 150;
+  var TOP = 80, BOTTOM = 104, GAP = 40, GAP_MIN = 24, MAXW = 250, MINW = 150;
 
   // 번호 뱃지(<span class="n">1</span>Agent loop)를 "1. Agent loop" 글자로 바꾼다.
   function normalize(h) {
@@ -78,7 +78,10 @@
     if (!on) return;
     box.style.left = left + 'px';
     box.style.width = w + 'px';
-    box.style.top = Math.max(TOP, Math.round(anchor.getBoundingClientRect().top)) + 'px';
+    var top = Math.max(TOP, Math.round(anchor.getBoundingClientRect().top));
+    box.style.top = top + 'px';
+    // 오른쪽 아래의 맨 위로·맨 아래로 버튼(note.js, 아래에서 91px까지) 위에서 목차가 끝나게 한다.
+    box.style.maxHeight = Math.max(120, window.innerHeight - top - BOTTOM) + 'px';
   }
 
   var cur = -1;

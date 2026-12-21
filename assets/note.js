@@ -2,6 +2,7 @@
 // 1) 사이트 머리글에 GitHub 링크와 테마 선택을 넣는다.
 // 2) notes.json에서 이 노트를 찾아, 첫 h1 아래에 작성자 뱃지와 UPDATED/CREATED 칩을 넣는다.
 // 3) 사이트 파비콘 링크를 넣는다.
+// 4) 오른쪽 아래에 맨 위로·맨 아래로 버튼을 띄운다(목차 index.html에도).
 (function () {
   var me = document.currentScript || document.querySelector('script[src$="assets/note.js"]');
 
@@ -34,7 +35,7 @@
     if (getComputedStyle(actions).display !== 'flex') {
       var sheet = document.createElement('link');
       sheet.rel = 'stylesheet';
-      sheet.href = new URL('theme.css?v=d07ae3207795', me.src).href;
+      sheet.href = new URL('theme.css?v=094d25a01c32', me.src).href;
       document.head.appendChild(sheet);
     }
   }
@@ -91,8 +92,60 @@
     header.appendChild(control);
   }
 
+  // 4) 오른쪽 아래에 맨 위로·맨 아래로 버튼을 띄운다(2026-12-21 사용자 지정).
+  //    alida 블로그의 #gotop·#gofoot과 같은 자리·크기(41px 회색 원)이고, alida처럼 바로 이동한다.
+  //    쪽이 화면보다 짧아 스크롤할 곳이 없으면 숨긴다.
+  function installJump() {
+    var html = document.documentElement;
+    var box = document.createElement('div');
+    box.className = 'gbn-jump';
+    box.setAttribute('role', 'group');
+    box.setAttribute('aria-label', '페이지 이동');
+    box.innerHTML = [['top', '맨 위로', 'M11 24.5l9.5-9.5 9.5 9.5'], ['bottom', '맨 아래로', 'M11 16.5l9.5 9.5 9.5-9.5']].map(function (b) {
+      return '<button type="button" data-gbn-jump="' + b[0] + '" title="' + b[1] + '" aria-label="' + b[1] + '">' +
+        '<svg viewBox="0 0 41 41" aria-hidden="true"><path d="' + b[2] + '"/></svg></button>';
+    }).join('');
+    function end() { return Math.max(html.scrollHeight, document.body.scrollHeight) - window.innerHeight; }
+    function go(y) {
+      try { window.scrollTo({ top: y, behavior: 'instant' }); } catch (_) { window.scrollTo(0, y); }
+    }
+    // 맨 아래로 간 뒤 늦게 읽히는 그림·수식이 쪽을 늘리면 잠깐(1.5초) 끝을 따라간다. 사용자가 손대면 멈춘다.
+    var chase = 0, until = 0;
+    function follow() {
+      chase = 0;
+      if (performance.now() > until) return;
+      if (window.scrollY < end() - 1) go(end());
+      chase = requestAnimationFrame(follow);
+    }
+    function stop() { until = 0; }
+    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (type) {
+      window.addEventListener(type, stop, { passive: true, capture: true });
+    });
+    box.addEventListener('click', function (event) {
+      var button = event.target.closest('button');
+      if (!button) return;
+      if (chase) cancelAnimationFrame(chase);
+      chase = 0;
+      if (button.getAttribute('data-gbn-jump') === 'top') { go(0); return; }
+      go(end());
+      until = performance.now() + 1500;
+      chase = requestAnimationFrame(follow);
+    });
+    var queued = false;
+    function update() {
+      queued = false;
+      box.hidden = end() <= 8;
+    }
+    function schedule() { if (!queued) { queued = true; requestAnimationFrame(update); } }
+    window.addEventListener('resize', schedule);
+    if (window.ResizeObserver) new ResizeObserver(schedule).observe(document.body);
+    document.body.appendChild(box);
+    update();
+  }
+
   if (me.hasAttribute('data-gbn-index')) {
     installHeaderActions(document.querySelector('header.site .in'));
+    installJump();
     return;
   }
   import(new URL('figure-viewer.mjs', me.src).href);
@@ -119,6 +172,7 @@
                    '<a class="gbn-home" href="' + root.href + '">전체 글</a></div>';
   document.body.insertBefore(site, document.body.firstChild);
   installHeaderActions(site.querySelector('.gbn-in'), file);
+  installJump();
 
   function ago(iso) {
     var s = (Date.now() - Date.parse(iso)) / 1000;

@@ -56,4 +56,20 @@ a.gbn-repo:focus-visible { outline:2px solid var(--gbn-accent); outline-offset:2
 .gbn-theme input:checked + span { background:var(--gbn-toggle); color:var(--gbn-fg); box-shadow:0 1px 3px #0002,0 0 0 1px #00000008; }
 .gbn-theme input:focus-visible + span { outline:2px solid var(--gbn-accent); outline-offset:1px; }
 @media (forced-colors:active) { .gbn-theme input:checked + span { border:2px solid Highlight; } }
-@media print { .gbn-repo, .gbn-theme { display:none !important; } }
+/* 맨 위로·맨 아래로: alida 블로그(#gotop·#gofoot)와 같은 자리(오른쪽 12px, 아래 5px·50px)와 41px 회색 원 */
+.gbn-jump {
+  position:fixed; z-index:30; display:flex; flex-direction:column; gap:4px;
+  right:calc(12px + env(safe-area-inset-right)); bottom:calc(5px + env(safe-area-inset-bottom));
+}
+.gbn-jump[hidden] { display:none; }
+.gbn-jump button {
+  display:block; box-sizing:border-box; width:41px; height:41px; margin:0; padding:0; border:0; border-radius:50%;
+  background:rgb(66 66 66 / 80%); color:#fff; box-shadow:none; cursor:pointer; -webkit-tap-highlight-color:transparent;
+}
+.gbn-jump button:hover { background:rgb(66 66 66 / 94%); }
+.gbn-jump button:focus-visible { outline:2px solid var(--gbn-accent); outline-offset:2px; }
+.gbn-jump svg { display:block; width:41px; height:41px; max-width:none; fill:none; stroke:currentColor; stroke-width:3.2; }
+:root[data-theme=dark] .gbn-jump button { background:rgb(124 131 140 / 78%); }
+:root[data-theme=dark] .gbn-jump button:hover { background:rgb(124 131 140 / 94%); }
+@media (forced-colors:active) { .gbn-jump button { border:1px solid ButtonText; } }
+@media print { .gbn-repo, .gbn-theme, .gbn-jump { display:none !important; } }
