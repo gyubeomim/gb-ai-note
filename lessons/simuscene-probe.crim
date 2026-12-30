@@ -1,0 +1,76 @@
+crim 0.1
+# 5.1절 진단 시뮬레이션과 stretch (2026-12-30, .crim 원본, 애니메이션 0–330f, 30 fps, 11초).
+# 주장: 관통 해소와 낙하의 합이 곧 아랫면의 에러이고, 원래 포즈에서 윗면을 고정한 채 아랫면만 그만큼 옮기면 받침에 닿는다.
+# 색 이름표: 다루는 물체 살구 #fbe2d3/#c55a11, 관통 해소 빨강 #c00000, 중력 낙하 연파랑 #1f6fd1, 합(변위) 연초록 #2e9a4a, 고정된 받침 회색, S^pre 점선.
+# 숫자(example.py): 상자 8 x 8 x 20 cm. 왼쪽 바닥 +20 mm(떠 있음), 오른쪽 -24 mm(가라앉음). 오른쪽은 24 + 7 = 31 mm 올리고 7 mm 떨어진다. eta = 0.10, -0.12. 1 cm = 9 px.
+# 단계: 0–40f S^pre, 40–90f 관통 해소, 100–150f 낙하, 160–190f 합 읽기, 200–260f stretch, 이후 멈춤.
+deck "probe" {
+  slide figure "Displacement of the diagnostic simulation as a shape signal" {
+    scene {
+      canvas #ffffff size 760 372
+      @calc {
+        precision 2
+        def cl(x) = min(max(x, 0), 1)
+        def sm(x) = cl(x) * cl(x) * (3 - 2 * cl(x))
+        U = 9
+        YT = 268
+        pen = sm((frame - 40) / 50)
+        grv = cl((frame - 100) / 50) ** 2
+        sumv = sm((frame - 160) / 24)
+        fit = sm((frame - 200) / 60)
+        PX = [14, 387]
+        D0 = [2.0, -2.4]
+        PN = [0, 3.1]
+        GV = [2.0, 0.7]
+        for k in range(2) {
+          rect name pn[k] at (PX[k], 14) size (359, 292) { fill #ffffff stroke #dbdbdb 1.2 solid radius 2 }
+          CX = PX[k] + 92
+          rect name sup[k] at (PX[k] + 14, YT) size (156, 26) { fill #e8e8e8 stroke #a6a6a6 1 solid }
+          # 바닥 높이 [cm]: S^pre -> 관통 해소 -> 낙하
+          bot = D0[k] + PN[k] * pen - GV[k] * grv
+          topSim = bot + 20
+          topPre = D0[k] + 20
+          top = topSim + (topPre - topSim) * fit
+          rect name ob[k] at (CX - 36, YT - top * U) size (72, (top - bot) * U) { fill #fbe2d3 fill-opacity 0.85 stroke #c55a11 1.6 solid }
+          rect name gh[k] at (CX - 36, YT - topPre * U) size (72, 20 * U) { fill transparent stroke #3b3838 1.1 solid stroke-dash 4 3 }
+          line name lt[k] from (CX - 50, YT - topPre * U) to (CX + 50, YT - topPre * U) opacity fit { stroke #3b3838 1.2 solid }
+        }
+        # 변위 화살표: 물체 오른쪽
+        XA = 154
+        arrow name g0 from (PX[0] + XA, YT - 2.0 * U) to (PX[0] + XA, YT - 2.0 * U + 2.0 * U * grv) opacity cl((frame - 102) / 6) { stroke #1f6fd1 2 solid head arrow }
+        arrow name p1 from (PX[1] + XA - 8, YT + 2.4 * U) to (PX[1] + XA - 8, YT + 2.4 * U - 3.1 * U * pen) opacity cl((frame - 44) / 6) { stroke #c00000 2 solid head arrow }
+        arrow name g1 from (PX[1] + XA + 4, YT - 0.7 * U) to (PX[1] + XA + 4, YT - 0.7 * U + 0.7 * U * grv) opacity cl((frame - 106) / 6) { stroke #1f6fd1 2 solid head arrow }
+        # 단계 표시
+        SX = [14, 163, 312, 461, 610]
+        now = [cl((40 - frame) / 4), cl((frame - 38) / 4) * cl((96 - frame) / 4), cl((frame - 94) / 4) * cl((156 - frame) / 4), cl((frame - 154) / 4) * cl((196 - frame) / 4), cl((frame - 194) / 4)]
+        for i in range(5) {
+          rect name st[i] at (SX[i], 324) size (136, 32) { fill #ffffff stroke #dbdbdb 1 solid radius 3 }
+          rect name sn[i] at (SX[i], 324) size (136, 32) opacity now[i] { fill #fff2a8 stroke #a07800 1.2 solid radius 3 }
+        }
+        a1 = cl((frame - 90) / 8)
+        a2 = cl((frame - 150) / 8)
+        a3 = cl((frame - 252) / 8)
+        text name lp at (207, 92) size (156, 24) opacity a1 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\hat{\\mathbf g}^\\top\\Delta\\mathbf t^{\\mathrm{pen}}=0\\)" font "Pretendard" 13 #c00000 left valign middle math auto }
+        text name lg at (207, 122) size (156, 24) opacity a2 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\hat{\\mathbf g}^\\top\\Delta\\mathbf t^{\\mathrm{grv}}=+20\\) mm" font "Pretendard" 13 #1f6fd1 left valign middle math auto }
+        text name ls at (207, 152) size (156, 24) opacity sumv { stroke transparent 0 solid fill transparent text-padding 0 content "합 \\(=+20\\) mm" font "Pretendard" 13 #2e9a4a left valign middle math auto font-weight 500 }
+        text name le at (207, 182) size (156, 24) opacity sumv { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\eta=+20/200=+0.10\\)" font "Pretendard" 13 #0c0c0c left valign middle math auto }
+        text name lf at (207, 212) size (156, 24) opacity a3 { stroke transparent 0 solid fill transparent text-padding 0 content "10% 늘림" font "Pretendard" 13 #c55a11 left valign middle font-weight 500 }
+        text name rp at (580, 92) size (160, 24) opacity a1 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\hat{\\mathbf g}^\\top\\Delta\\mathbf t^{\\mathrm{pen}}=-31\\) mm" font "Pretendard" 13 #c00000 left valign middle math auto }
+        text name rg at (580, 122) size (160, 24) opacity a2 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\hat{\\mathbf g}^\\top\\Delta\\mathbf t^{\\mathrm{grv}}=+7\\) mm" font "Pretendard" 13 #1f6fd1 left valign middle math auto }
+        text name rs at (580, 152) size (160, 24) opacity sumv { stroke transparent 0 solid fill transparent text-padding 0 content "합 \\(=-24\\) mm" font "Pretendard" 13 #2e9a4a left valign middle math auto font-weight 500 }
+        text name re at (580, 182) size (160, 24) opacity sumv { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\eta=-24/200=-0.12\\)" font "Pretendard" 13 #0c0c0c left valign middle math auto }
+        text name rf at (580, 212) size (160, 24) opacity a3 { stroke transparent 0 solid fill transparent text-padding 0 content "12% 줄임" font "Pretendard" 13 #c55a11 left valign middle font-weight 500 }
+      }
+      text name ta at 28 24 size 320 22 { stroke transparent 0 solid fill transparent text-padding 0 content "떠 있는 물체" font "Pretendard" 13 #0c0c0c left valign middle font-weight 500 }
+      text name tb at 401 24 size 320 22 { stroke transparent 0 solid fill transparent text-padding 0 content "받침에 파묻힌 물체" font "Pretendard" 13 #0c0c0c left valign middle font-weight 500 }
+      text name s1 at 14 324 size 136 32 { stroke transparent 0 solid fill transparent text-padding 0 content "① \\(\\mathcal S^{\\mathrm{pre}}\\)" font "Pretendard" 13 #0c0c0c center valign middle math auto }
+      text name s2 at 163 324 size 136 32 { stroke transparent 0 solid fill transparent text-padding 0 content "② 관통 해소" font "Pretendard" 13 #0c0c0c center valign middle }
+      text name s3 at 312 324 size 136 32 { stroke transparent 0 solid fill transparent text-padding 0 content "③ 중력 낙하" font "Pretendard" 13 #0c0c0c center valign middle }
+      text name s4 at 461 324 size 136 32 { stroke transparent 0 solid fill transparent text-padding 0 content "④ 변위의 합" font "Pretendard" 13 #0c0c0c center valign middle }
+      text name s5 at 610 324 size 136 32 { stroke transparent 0 solid fill transparent text-padding 0 content "⑤ stretch" font "Pretendard" 13 #0c0c0c center valign middle }
+    }
+    animate {
+      @range 0f 330f
+    }
+  }
+}
