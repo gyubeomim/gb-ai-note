@@ -1,0 +1,71 @@
+crim 0.1
+# 3.2절 애니메이션. f b = 40 px·m, 정답 depth 2.5 m(flow 16 px), 시작 1.6 m(25 px). log-logistic loss를 Adam으로 줄인 gf_check.py 4절의 기록 73개. 72번째에 2.40 m, 16.7 px, loss 0.009.
+# 왼쪽: 위에서 본 두 카메라와 광선 위의 가우시안. 오른쪽: 반복 횟수에 따른 flow 차이와 loss.
+deck "depth-fit" {
+  slide figure "Flow loss moves a Gaussian along the ray" {
+    scene {
+      canvas #ffffff size 760 372
+      @calc {
+        precision 2
+        rect name r1 at (14, 14) size (340, 344) { fill #ffffff stroke #dbdbdb 1.2 solid radius 2 }
+        rect name r2 at (366, 14) size (380, 344) { fill #ffffff stroke #dbdbdb 1.2 solid radius 2 }
+        line name l5 from (90, 248) to (182, 248) { stroke #3b4a66 2 solid }
+        line name l6 from (194, 248) to (286, 248) { stroke #3b4a66 2 solid }
+        line name l7 from (136, 308) to (136, 60) { stroke #5b7fce 1.4 solid stroke-dash 4 3 }
+        ellipse name e8 center (136, 88) size (40, 16) rotate 0 { fill transparent stroke #2e9a4a 1.4 solid stroke-dash 4 3 }
+        circle name c10 center (211.64, 248) radius 6 { fill #ffffff stroke #1f6fd1 2 solid }
+        polygon name g11 points [(136, 308), (126.65, 293.55), (145.35, 293.55)] { fill #ffffff stroke #262626 1.4 solid }
+        circle name c12 center (136, 308) radius 2.72 { fill #262626 stroke transparent 0 solid }
+        polygon name g13 points [(240, 308), (230.65, 293.55), (249.35, 293.55)] { fill #ffffff stroke #262626 1.4 solid }
+        circle name c14 center (240, 308) radius 2.72 { fill #262626 stroke transparent 0 solid }
+        line name l18 from (410, 222) to (726, 222) { stroke #ececec 1 solid }
+        line name l20 from (410, 168.67) to (726, 168.67) { stroke #ececec 1 solid }
+        line name l22 from (410, 115.33) to (726, 115.33) { stroke #ececec 1 solid }
+        line name l24 from (410, 62) to (726, 62) { stroke #ececec 1 solid }
+        line name l26 from (410, 62) to (410, 222) { stroke #a0a0a0 1 solid }
+        line name l27 from (410, 222) to (726, 222) { stroke #a0a0a0 1 solid }
+        polyline name p33 points [(410, 83.77), (414.39, 89.42), (418.78, 94.98), (423.17, 100.47), (427.56, 105.89), (431.94, 111.26), (436.33, 116.56), (440.72, 121.81), (445.11, 127.01), (449.5, 132.16), (453.89, 137.26), (458.28, 142.31), (462.67, 147.31), (467.06, 152.25), (471.44, 157.12), (475.83, 161.93), (480.22, 166.65), (484.61, 171.27), (489, 175.78), (493.39, 180.15), (497.78, 184.36), (502.17, 188.39), (506.56, 192.22), (510.94, 195.81), (515.33, 199.14), (519.72, 202.2), (524.11, 204.97), (528.5, 207.45), (532.89, 209.64), (537.28, 211.55), (541.67, 213.19), (546.06, 214.59), (550.44, 215.78), (554.83, 216.77), (559.22, 217.6), (563.61, 218.28), (568, 218.85), (572.39, 219.32), (576.78, 219.7), (581.17, 220.02), (585.56, 220.29), (589.94, 220.51), (594.33, 220.69), (598.72, 220.84), (603.11, 220.97), (607.5, 221.08), (611.89, 221.17), (616.28, 221.25), (620.67, 221.31), (625.06, 221.37), (629.44, 221.42), (633.83, 221.46), (638.22, 221.5), (642.61, 221.53), (647, 221.55), (651.39, 221.58), (655.78, 221.6), (660.17, 221.62), (664.56, 221.64), (668.94, 221.65), (673.33, 221.67), (677.72, 221.68), (682.11, 221.69), (686.5, 221.7), (690.89, 221.71), (695.28, 221.72), (699.67, 221.73), (704.06, 221.73), (708.44, 221.74), (712.83, 221.74), (717.22, 221.75), (721.61, 221.75), (726, 221.76)] { fill transparent stroke #f0dccd 1.6 solid }
+      }
+      draw name tr at 0 0 size 1 1 { fill transparent stroke #c55a11 2.4 solid points 0 0, 1 1 }
+      ellipse name gs at 116 159.2 size 40 16 { fill #e2f0d9 stroke #2e9a4a 1.6 solid }
+      ellipse name px at 191.18 243.5 size 9 9 { fill #c55a11 stroke #ffffff 1.2 solid }
+      ellipse name cd at 405.5 79.27 size 9 9 { fill #c55a11 stroke #ffffff 1.2 solid }
+      text name t3 at 28 22 size 320 20 { stroke transparent 0 solid fill transparent text-padding 0 content "Along the ray" font "Pretendard" 14 #0c0c0c left valign middle font-weight 500 }
+      text name t4 at 380 22 size 320 20 { stroke transparent 0 solid fill transparent text-padding 0 content "Flow loss \\(\\psi\\)" font "Pretendard" 14 #0c0c0c left valign middle math auto font-weight 500 }
+      text name t9 at 162 79 size 110 18 { stroke transparent 0 solid fill transparent text-padding 0 content "실제 표면 2.5 m" font "Pretendard" 12 #2e9a4a left valign middle }
+      text name t15 at 66 300 size 50 18 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(I_t\\)" font "Pretendard" 13 #3b3838 right valign middle math auto }
+      text name t16 at 262 300 size 50 18 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(I_{t+1}\\)" font "Pretendard" 13 #3b3838 left valign middle math auto }
+      text name t17 at 219.64 226 size 90 18 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(X_t\\) = 16 px" font "Pretendard" 12 #1f6fd1 left valign middle math auto }
+      text name t19 at 366 214 size 38 16 { stroke transparent 0 solid fill transparent text-padding 0 content "0" font "Pretendard" 11 #3b3838 right valign middle }
+      text name t21 at 366 160.67 size 38 16 { stroke transparent 0 solid fill transparent text-padding 0 content "2" font "Pretendard" 11 #3b3838 right valign middle }
+      text name t23 at 366 107.33 size 38 16 { stroke transparent 0 solid fill transparent text-padding 0 content "4" font "Pretendard" 11 #3b3838 right valign middle }
+      text name t25 at 366 54 size 38 16 { stroke transparent 0 solid fill transparent text-padding 0 content "6" font "Pretendard" 11 #3b3838 right valign middle }
+      text name t28 at 388 226 size 44 16 { stroke transparent 0 solid fill transparent text-padding 0 content "0" font "Pretendard" 11 #3b3838 center valign middle }
+      text name t29 at 493.33 226 size 44 16 { stroke transparent 0 solid fill transparent text-padding 0 content "24" font "Pretendard" 11 #3b3838 center valign middle }
+      text name t30 at 598.67 226 size 44 16 { stroke transparent 0 solid fill transparent text-padding 0 content "48" font "Pretendard" 11 #3b3838 center valign middle }
+      text name t31 at 704 226 size 44 16 { stroke transparent 0 solid fill transparent text-padding 0 content "72" font "Pretendard" 11 #3b3838 center valign middle }
+      text name t32 at 410 242 size 316 18 { stroke transparent 0 solid fill transparent text-padding 0 content "반복 횟수" font "Pretendard" 12 #3b3838 center valign middle }
+      text name t34 at 384 272 size 150 20 { stroke transparent 0 solid fill transparent text-padding 0 content "depth" font "Pretendard" 12 #3b3838 left valign middle }
+      text name t35 at 384 296 size 150 20 { stroke transparent 0 solid fill transparent text-padding 0 content "flow \\(\\zeta_t\\)" font "Pretendard" 12 #c55a11 left valign middle math auto }
+      text name t36 at 384 320 size 150 20 { stroke transparent 0 solid fill transparent text-padding 0 content "loss \\(\\psi\\)" font "Pretendard" 12 #3b3838 left valign middle math auto }
+      text name rd at 520 272 size 90 20 { stroke transparent 0 solid fill transparent text-padding 0 content "1.60 m" font "Pretendard" 13 #0c0c0c right valign middle font-weight 500 }
+      text name rf at 520 296 size 90 20 { stroke transparent 0 solid fill transparent text-padding 0 content "25.0 px" font "Pretendard" 13 #c55a11 right valign middle font-weight 500 }
+      text name rl at 520 320 size 90 20 { stroke transparent 0 solid fill transparent text-padding 0 content "5.18" font "Pretendard" 13 #0c0c0c right valign middle font-weight 500 }
+    }
+    animate {
+      @fps 30
+      @range 0f 276f
+      motion run from 0f to 231f {
+        samples csv "frame,gy,px,cx,cy,d,f,l\n0,167.20,195.68,410.00,83.77,1.6000,25.000,5.1836\n15,167.20,195.68,410.00,83.77,1.6000,25.000,5.1836\n18,164.47,196.52,414.39,89.42,1.6310,24.525,4.9719\n21,161.82,197.31,418.78,94.98,1.6611,24.080,4.7633\n24,159.24,198.05,423.17,100.47,1.6904,23.664,4.5574\n27,156.75,198.75,427.56,105.89,1.7188,23.272,4.3540\n30,154.32,199.40,431.94,111.26,1.7464,22.904,4.1529\n33,151.95,200.01,436.33,116.56,1.7733,22.557,3.9540\n36,149.65,200.59,440.72,121.81,1.7994,22.229,3.7571\n39,147.41,201.14,445.11,127.01,1.8249,21.920,3.5621\n42,145.24,201.66,449.50,132.16,1.8496,21.626,3.3690\n45,143.11,202.16,453.89,137.26,1.8737,21.348,3.1777\n48,141.06,202.62,458.28,142.31,1.8971,21.084,2.9884\n51,139.04,203.07,462.67,147.31,1.9200,20.834,2.8010\n54,137.09,203.49,467.06,152.25,1.9422,20.595,2.6157\n57,135.18,203.89,471.44,157.12,1.9639,20.368,2.4329\n60,133.32,204.28,475.83,161.93,1.9850,20.151,2.2527\n63,131.51,204.64,480.22,166.65,2.0056,19.944,2.0757\n66,129.75,204.99,484.61,171.27,2.0256,19.747,1.9024\n69,128.03,205.33,489.00,175.78,2.0451,19.559,1.7334\n72,126.36,205.65,493.39,180.15,2.0641,19.379,1.5694\n75,124.74,205.95,497.78,184.36,2.0825,19.207,1.4114\n78,123.16,206.24,502.17,188.39,2.1005,19.043,1.2603\n81,121.62,206.52,506.56,192.22,2.1179,18.887,1.1169\n84,120.14,206.78,510.94,195.81,2.1348,18.738,0.9823\n87,118.70,207.04,515.33,199.14,2.1511,18.595,0.8573\n90,117.32,207.27,519.72,202.20,2.1668,18.460,0.7425\n93,115.98,207.50,524.11,204.97,2.1820,18.332,0.6386\n96,114.70,207.72,528.50,207.45,2.1966,18.210,0.5456\n99,113.48,207.92,532.89,209.64,2.2105,18.095,0.4635\n102,112.31,208.11,537.28,211.55,2.2238,17.987,0.3919\n105,111.19,208.29,541.67,213.19,2.2365,17.885,0.3303\n108,110.14,208.46,546.06,214.59,2.2484,17.790,0.2777\n111,109.14,208.62,550.44,215.78,2.2598,17.701,0.2333\n114,108.20,208.77,554.83,216.77,2.2704,17.618,0.1961\n117,107.32,208.90,559.22,217.60,2.2804,17.541,0.1651\n120,106.51,209.03,563.61,218.28,2.2897,17.470,0.1394\n123,105.75,209.15,568.00,218.85,2.2983,17.404,0.1182\n126,105.04,209.26,572.39,219.32,2.3064,17.343,0.1006\n129,104.38,209.36,576.78,219.70,2.3139,17.287,0.0861\n132,103.77,209.45,581.17,220.02,2.3208,17.236,0.0741\n135,103.21,209.53,585.56,220.29,2.3272,17.188,0.0642\n138,102.69,209.61,589.94,220.51,2.3331,17.145,0.0560\n141,102.21,209.68,594.33,220.69,2.3385,17.105,0.0491\n144,101.77,209.74,598.72,220.84,2.3435,17.069,0.0434\n147,101.38,209.80,603.11,220.97,2.3480,17.035,0.0386\n150,101.00,209.86,607.50,221.08,2.3523,17.005,0.0346\n153,100.66,209.90,611.89,221.17,2.3561,16.977,0.0312\n156,100.35,209.95,616.28,221.25,2.3597,16.952,0.0283\n159,100.06,209.99,620.67,221.31,2.3629,16.928,0.0258\n162,99.80,210.03,625.06,221.37,2.3659,16.907,0.0237\n165,99.55,210.06,629.44,221.42,2.3687,16.887,0.0219\n168,99.33,210.10,633.83,221.46,2.3712,16.869,0.0203\n171,99.13,210.12,638.22,221.50,2.3735,16.853,0.0189\n174,98.95,210.15,642.61,221.53,2.3756,16.838,0.0177\n177,98.77,210.18,647.00,221.55,2.3776,16.824,0.0167\n180,98.61,210.20,651.39,221.58,2.3794,16.811,0.0158\n183,98.47,210.22,655.78,221.60,2.3810,16.800,0.0149\n186,98.34,210.24,660.17,221.62,2.3825,16.789,0.0142\n189,98.22,210.26,664.56,221.64,2.3839,16.779,0.0136\n192,98.10,210.27,668.94,221.65,2.3852,16.770,0.0130\n195,97.99,210.29,673.33,221.67,2.3865,16.761,0.0125\n198,97.89,210.30,677.72,221.68,2.3876,16.753,0.0120\n201,97.80,210.31,682.11,221.69,2.3886,16.746,0.0116\n204,97.72,210.33,686.50,221.70,2.3896,16.739,0.0113\n207,97.64,210.34,690.89,221.71,2.3905,16.733,0.0109\n210,97.57,210.35,695.28,221.72,2.3913,16.727,0.0106\n213,97.50,210.36,699.67,221.73,2.3921,16.722,0.0103\n216,97.43,210.37,704.06,221.73,2.3928,16.717,0.0101\n219,97.37,210.37,708.44,221.74,2.3935,16.712,0.0098\n222,97.32,210.38,712.83,221.74,2.3941,16.708,0.0096\n225,97.27,210.39,717.22,221.75,2.3947,16.703,0.0094\n228,97.21,210.40,721.61,221.75,2.3953,16.699,0.0092\n231,97.17,210.40,726.00,221.76,2.3958,16.696,0.0090" condition "Adam on the log-logistic flow loss, one row per iteration"
+        trace tr cx cy
+        follow gs.y gy offset -8
+        follow px.x px offset -4.5
+        follow cd.x cx offset -4.5
+        follow cd.y cy offset -4.5
+        readout rd d digits 2 suffix " m"
+        readout rf f digits 1 suffix " px"
+        readout rl l digits 2
+      }
+    }
+  }
+}
