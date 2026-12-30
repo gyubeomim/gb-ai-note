@@ -1,0 +1,351 @@
+crim 0.1
+deck "LTGS code review" {
+  look {
+    code1 = "semantic_similarity_map = torch.nn.functional.cosine_similarity(\n    embed_resized_t0, embed_resized_t1, dim=-1\n)\n... 184\nsimilarity_map = (1-self.ssim_ratio)*semantic_similarity_map + self.ssim_ratio*ssim_map\n... 190\ninitial_pseudo_mask = cv2.threshold(\n    (similarity_map * 255).astype(np.uint8), 0, 255, cv2.THRESH_BINARY_INV | cv2.THRESH_OTSU\n)[1]\n... 234\nfor i in range(len(masks_t0)):\n    iou, overlap_mask = calculate_iou(initial_pseudo_mask, masks_t0[i]['segmentation'])\n    if iou >= self.alpha_t:\n... 239\n        mask_embedding_t0 = embed_resized_t0[overlap_mask].mean(axis=0)\n        mask_embedding_t1 = embed_resized_t1[overlap_mask].mean(axis=0)\n... 243\n        if cosine_similarity < self.cosine_thr:\n            mask_idx_t0.append(i)"
+    code2 = "L123-126  두 점군에서 점을 1,000개까지 뽑는다\nL129-131  DINO 특징의 코사인 유사도를 구한다\nL135-136  Hungarian으로 일대일 대응을 만든다\nL142-143  유사도가 0.5보다 큰 대응만 남긴다\nL221-222  노이즈의 한계를 0.05로 둔다\nL223      스케일은 추정하지 않는다\nL224-227  회전은 GNC-TLS로 구한다\nL234-239  대응점으로 포즈를 추정한다\nL240-241  4×4 변환 행렬로 저장한다"
+    code3 = "L360-361  대응점을 찾고 물체마다 포즈를 구한다\nL365      첫 시점의 대응점을 옮긴다\nL366      옮긴 점과 대응점의 거리를 구한다\nL368-373  거리가 크면 다른 물체로 취급한다\nL389-398  새 번호를 붙이고 템플릿을 추가한다\nL400-404  새 템플릿이 나타난 시점을 기록한다\nL407-408  정합된 물체의 시점을 기록한다\nL428      시점마다 포즈를 저장한다"
+    code4 = "        if time_idx in object_tracks[obj_label] and obj_label in est_mats[time_idx].keys():\n            indices = object_indices[obj_label]\n... 109\n                err = est_mats_errors[time_idx][obj_label].unsqueeze(0)\n                err_mat = exp_map_SO3xR3(err).squeeze(0)\n                err_mat = torch.cat((err_mat, torch.tensor([[0, 0, 0, 1]], device=err_mat.device)), dim=0)\n                est_mat = est_mat @ err_mat\n... 114\n            xyz = means3D[indices]\n            rotation = quaternion_to_matrix(rotations[indices])\n... 118\n            means3D[indices] = (est_mat[:3, :3] @ xyz.T + est_mat[:3, 3:4]).T\n            rotations[indices] = matrix_to_quaternion(est_mat[:3, :3] @ rotation)\n... 123\n                dc, sh_rest = shs[indices,0:1], shs[indices,1:]\n                rotated_sh_rest = sh_rotation(sh_rest, est_mat[:3, :3])\n                shs[indices] = torch.cat((dc, rotated_sh_rest), dim=1)\n... 127\nif opacity_filters is not None:\n    with torch.no_grad():\n        opacity = opacity * opacity_filters[time_idx]"
+    code5 = "L549-551  첫 시점의 물체는 기존 가우시안을 쓴다\nL555-562  새 물체는 MASt3R의 점으로 추가한다\nL593-601  물체의 포즈마다 보정값 6개를 둔다\nL606-614  초기 시점의 렌더링을 학습에 섞는다\nL657-662  이미지를 무작위로 골라 시점을 정한다\nL676-677  물체를 옮겨 렌더링한다\nL692      L1과 D-SSIM을 더한다\nL794-800  초반에 물체를 떼어낸 자리를 정리한다\nL821-823  포즈의 보정값을 업데이트한다\nL835-836  가우시안을 업데이트한다"
+  }
+  slide cover "LTGS code review" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 90 200 size 1100 64 { content "LTGS code review" font "Pretendard" 44 #1f3864 left valign middle }
+      text name sub at 90 280 size 1100 40 { content "변화 검출, 물체 정합, 공동 최적화" font "Pretendard" 26 #3b3838 left valign middle }
+      text name from at 90 380 size 1100 128 { content "저장소 : github.com/mkjjang3598/LTGS\ncommit : bba8bee (2026-06-12)\n라이선스 : LTGS는 없음(요약만 실음), GeSCF는 Apache 2.0, 3DGS는 Inria 비상업\n원본 코드를 읽기만 했고 실행해 보지는 않았다." font "Pretendard" 19 #3b3838 left valign top line-height 1.6 }
+    }
+  }
+  slide chain "Call chain" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "1. Call chain" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      rect name box0 at 40 140 size 340 124 { fill #e2f0d9 stroke #3b4a66 1.5 solid radius 6 }
+      text name num0 at 54 148 size 80 26 { content "2.1" font "Pretendard" 16 #7f7f7f left valign middle }
+      text name fn0 at 54 172 size 316 30 { content "forward()" font "Pretendard" 19 #1f3864 left valign middle }
+      text name at0 at 54 201 size 316 24 { content "framework_modified.py:107" font "Pretendard" 14 #7f7f7f left valign middle }
+      text name what0 at 54 227 size 316 28 { content "바뀐 물체의 mask" font "Pretendard" 17 #3b3838 left valign middle }
+      rect name box1 at 470 140 size 340 124 { fill #dae3f3 stroke #3b4a66 1.5 solid radius 6 }
+      text name num1 at 484 148 size 80 26 { content "2.2" font "Pretendard" 16 #7f7f7f left valign middle }
+      text name fn1 at 484 172 size 316 30 { content "run_teaserpp()" font "Pretendard" 19 #1f3864 left valign middle }
+      text name at1 at 484 201 size 316 24 { content "registration_utils.py:219" font "Pretendard" 14 #7f7f7f left valign middle }
+      text name what1 at 484 227 size 316 28 { content "시점 사이의 물체 포즈" font "Pretendard" 17 #3b3838 left valign middle }
+      rect name box2 at 900 140 size 340 124 { fill #dae3f3 stroke #3b4a66 1.5 solid radius 6 }
+      text name num2 at 914 148 size 80 26 { content "2.3" font "Pretendard" 16 #7f7f7f left valign middle }
+      text name fn2 at 914 172 size 316 30 { content "update_3dgs()" font "Pretendard" 19 #1f3864 left valign middle }
+      text name at2 at 914 201 size 316 24 { content "long_term_update.py:207" font "Pretendard" 14 #7f7f7f left valign middle }
+      text name what2 at 914 227 size 316 28 { content "같은 물체인지 판정" font "Pretendard" 17 #3b3838 left valign middle }
+      rect name box3 at 900 390 size 340 124 { fill #fbe2d3 stroke #3b4a66 1.5 solid radius 6 }
+      text name num3 at 914 398 size 80 26 { content "2.4" font "Pretendard" 16 #7f7f7f left valign middle }
+      text name fn3 at 914 422 size 316 30 { content "dynamic_render()" font "Pretendard" 19 #1f3864 left valign middle }
+      text name at3 at 914 451 size 316 24 { content "gaussian_renderer:26" font "Pretendard" 14 #7f7f7f left valign middle }
+      text name what3 at 914 477 size 316 28 { content "물체를 옮겨 렌더링" font "Pretendard" 17 #3b3838 left valign middle }
+      rect name box4 at 470 390 size 340 124 { fill #fbe2d3 stroke #3b4a66 1.5 solid radius 6 }
+      text name num4 at 484 398 size 80 26 { content "2.5" font "Pretendard" 16 #7f7f7f left valign middle }
+      text name fn4 at 484 422 size 316 30 { content "refine_optimize()" font "Pretendard" 19 #1f3864 left valign middle }
+      text name at4 at 484 451 size 316 24 { content "long_term_update.py:467" font "Pretendard" 14 #7f7f7f left valign middle }
+      text name what4 at 484 477 size 316 28 { content "가우시안과 포즈를 최적화" font "Pretendard" 17 #3b3838 left valign middle }
+      text name al0 at 374 168 size 102 26 { content "물체 mask" font "Pretendard" 15 #7f7f7f center valign middle }
+      arrow name a0 from 384 202 to 466 202 { stroke #3b4a66 2.5 solid head arrow }
+      text name al1 at 804 168 size 102 26 { content "포즈" font "Pretendard" 15 #7f7f7f center valign middle }
+      arrow name a1 from 814 202 to 896 202 { stroke #3b4a66 2.5 solid head arrow }
+      text name al2 at 1082 314 size 190 26 { content "템플릿" font "Pretendard" 15 #7f7f7f left valign middle }
+      arrow name a2 from 1070 268 to 1070 386 { stroke #3b4a66 2.5 solid head arrow }
+      text name al3 at 804 418 size 102 26 { content "이미지" font "Pretendard" 15 #7f7f7f center valign middle }
+      arrow name a3 from 896 452 to 814 452 { stroke #3b4a66 2.5 solid head arrow }
+      rect name lg0 at 40 684 size 22 16 { fill #e2f0d9 stroke #3b4a66 1 solid }
+      text name lgt0 at 72 678 size 180 28 { content "변화 검출" font "Pretendard" 15 #7f7f7f left valign middle }
+      rect name lg1 at 260 684 size 22 16 { fill #dae3f3 stroke #3b4a66 1 solid }
+      text name lgt1 at 292 678 size 180 28 { content "추적" font "Pretendard" 15 #7f7f7f left valign middle }
+      rect name lg2 at 480 684 size 22 16 { fill #fbe2d3 stroke #3b4a66 1 solid }
+      text name lgt2 at 512 678 size 180 28 { content "최적화" font "Pretendard" 15 #7f7f7f left valign middle }
+    }
+  }
+  slide code11 "Two stages" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.1. Change detection → Two stages" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code1 code python file "framework_modified.py::forward()" from 173 }
+      text name say at 800 128 size 440 60 { content "렌더링과 촬영 이미지에서 바뀐 물체를 찾는다.\n픽셀로 후보를 정하고 SAM mask로 확인한다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name notes at 800 202 size 440 116 { content "embed_resized_t0, t1 : 두 이미지의 SAM 특징\nmasks_t0 : 첫 번째 이미지의 SAM mask\n두 이미지의 순서를 바꾸어 두 번 실행한다\n(change_detection.py 250, 257행)." font "Pretendard" 18 #3b3838 left valign top line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "submodules/GeSCF/gescf/framework_modified.py#L173" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code12 "Coarse mask L173-192" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.1. Change detection → Coarse mask" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code1 code python file "framework_modified.py::forward()" from 173 mark "173-192" }
+      text name say at 800 128 size 440 30 { content "의미와 구조의 유사도를 섞어 낮은 픽셀을 고른다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 172 size 440 54 { content "\\(\\gamma\\cos(\\mathcal E,\\hat{\\mathcal E})+(1-\\gamma)\\,\\mathrm{SSIM}\\le\\tau\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 236 size 440 87 { content "논문의 식 (3)이다. \\(\\mathcal E\\) : SAM 특징\nssim_ratio : \\(1-\\gamma = 0.35\\). 논문은 0.3이다.\n\\(\\tau\\)는 Otsu 방법으로 이미지마다 정한다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "submodules/GeSCF/gescf/framework_modified.py#L173-L192" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code13 "Object mask L234-244" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.1. Change detection → Object mask" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code1 code python file "framework_modified.py::forward()" from 173 mark "234-244" }
+      text name say at 800 214 size 440 30 { content "후보와 겹치고 평균 특징도 달라진 mask만 남긴다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 258 size 440 80 { content "\\(\\dfrac{|o\\cap M|}{|o|}\\ge 0.65\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name eq2 at 800 348 size 440 54 { content "\\(\\cos\\big(\\Phi(o\\cap M,\\mathcal E),\\ \\Phi(o\\cap M,\\hat{\\mathcal E})\\big)<\\tau_{\\cos}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 412 size 440 87 { content "\\(o\\) : SAM mask, \\(M\\) : 후보, \\(\\Phi\\) : 영역의 평균\n논문의 식 (4)는 IoU와 mask 전체의 평균을 쓴다.\n코드는 mask의 넓이로 나누고 겹친 곳만 평균한다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "submodules/GeSCF/gescf/framework_modified.py#L234-L244" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code21 "Correspondences" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.2. Registration → Correspondences" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code2 code text file "registration_utils.py::find_3d_correspondences(), run_teaserpp() 요약" mark "1-4" }
+      text name say at 800 128 size 440 60 { content "두 시점의 점군에서 특징이 비슷한 점끼리\n짝을 짓는다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 202 size 440 80 { content "\\(\\min_\\pi\\sum_j\\big(1-\\cos(\\mathbf f_j,\\mathbf g_{\\pi(j)})\\big)\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 292 size 440 58 { content "\\(\\mathbf f,\\ \\mathbf g\\) : 두 점군의 DINO 특징\n한 점은 상대 점군의 한 점과만 짝을 짓는다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "src/utils/registration_utils.py" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code22 "Truncated least squares" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.2. Registration → Truncated least squares" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code2 code text file "registration_utils.py::find_3d_correspondences(), run_teaserpp() 요약" mark "5-9" }
+      text name say at 800 232 size 440 30 { content "에러가 큰 대응점은 일정한 비용만 준다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 276 size 440 80 { content "\\(\\min_{\\mathbf R,\\mathbf T}\\sum_j\\min\\Big(\\dfrac{\\lVert\\mathbf b_j-\\mathbf R\\mathbf a_j-\\mathbf T\\rVert^2}{\\beta^2},\\ \\bar c^2\\Big)\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 366 size 440 87 { content "\\(\\beta = 0.05\\), \\(\\bar c^2 = 1\\)\n이상치가 많아도 포즈가 끌려가지 않는다.\n\\(\\beta\\)의 단위는 미터가 아니라 COLMAP의 스케일이다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "src/utils/registration_utils.py" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code31 "Chamfer check" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.3. Template sharing → Chamfer check" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code3 code text file "long_term_update.py::update_3dgs() 요약" mark "2-4" }
+      text name say at 800 154 size 440 30 { content "정합한 뒤에도 거리가 크면 템플릿을 나눈다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 198 size 440 54 { content "\\(\\mathbf a'_j = \\mathbf R\\,\\mathbf a_j+\\mathbf T\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name eq2 at 800 262 size 440 54 { content "\\(\\overline{\\min_i\\lVert\\mathbf a'_j-\\mathbf b_i\\rVert}+\\overline{\\min_j\\lVert\\mathbf a'_j-\\mathbf b_i\\rVert}\\le\\tau\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 326 size 440 87 { content "윗줄 : 평균. \\(\\tau\\)의 기본값은 0.20, 논문은 0.15\n논문은 두 템플릿의 거리를 비교한다고 설명한다.\n코드는 짝지은 대응점끼리만 비교한다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "long_term_update.py" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code32 "New template" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.3. Template sharing → New template" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code3 code text file "long_term_update.py::update_3dgs() 요약" mark "5-8" }
+      text name say at 800 232 size 440 30 { content "정합에 실패한 물체에는 새 번호를 준다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 276 size 440 54 { content "\\(k \\rightarrow k+0.1\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 340 size 440 87 { content "열린 노트북처럼 모양이 바뀐 물체는\n상태마다 별도의 가우시안을 갖는다.\n정합된 물체는 처음 만든 가우시안을 같이 쓴다." font "Pretendard" 18 #3b3838 left valign top line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "long_term_update.py" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code41 "Transform per object" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.4. Template rendering → Transform per object" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code4 code python file "gaussian-splatting/gaussian_renderer/__init__.py::dynamic_render()" from 104 }
+      text name say at 800 128 size 440 60 { content "물체마다 가우시안을 시점 \\(t\\)의 위치로 옮긴 뒤\n장면 전체를 한 번에 렌더링한다." font "Pretendard" 20 #c00000 left valign top math auto line-height 1.4 }
+      text name notes at 800 202 size 440 116 { content "est_mat : \\(\\mathbf P_{0\\rightarrow t}\\), 정합으로 구한 포즈\nindices : 물체에 속한 가우시안\nmeans3D, rotations는 복사본이므로 저장된\n템플릿은 바뀌지 않는다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "gaussian-splatting/gaussian_renderer/__init__.py#L104" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code42 "Pose correction L109-112" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.4. Template rendering → Pose correction" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code4 code python file "gaussian-splatting/gaussian_renderer/__init__.py::dynamic_render()" from 104 mark "109-112" }
+      text name say at 800 180 size 440 30 { content "학습하는 6차원 보정값을 오른쪽에 곱한다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 224 size 440 86 { content "\\(\\mathbf P' = \\mathbf P_{0\\rightarrow t}\\begin{bmatrix}\\mathrm{Exp}(\\boldsymbol\\phi)&\\boldsymbol\\rho\\\\ \\mathbf 0&1\\end{bmatrix}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 320 size 440 87 { content "err : \\((\\boldsymbol\\rho,\\boldsymbol\\phi)\\), 앞의 세 값이 이동\n회전의 중심은 장면의 원점이다. 원점에서 먼 물체는\n\\(\\boldsymbol\\phi\\)만 바뀌어도 위치가 크게 움직인다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "gaussian-splatting/gaussian_renderer/__init__.py#L109-L112" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code43 "Mean and rotation L114-119" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.4. Template rendering → Mean and rotation" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code4 code python file "gaussian-splatting/gaussian_renderer/__init__.py::dynamic_render()" from 104 mark "114-119" }
+      text name say at 800 285 size 440 30 { content "중심점과 방향에 같은 변환을 적용한다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 329 size 440 54 { content "\\(\\boldsymbol\\mu_t = \\mathbf R'\\boldsymbol\\mu_0+\\mathbf T'\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name eq2 at 800 393 size 440 54 { content "\\(\\mathbf R_t = \\mathbf R'\\mathbf R_0\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 457 size 440 87 { content "논문의 식 (1)은 행벡터로 써서 \\(\\mathbf R\\)을 전치해\n오른쪽에 곱한다. 같은 계산이다.\n스케일은 바꾸지 않는다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "gaussian-splatting/gaussian_renderer/__init__.py#L114-L119" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code44 "Spherical harmonics L123-125" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.4. Template rendering → Spherical harmonics" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code4 code python file "gaussian-splatting/gaussian_renderer/__init__.py::dynamic_render()" from 104 mark "123-125" }
+      text name say at 800 389 size 440 30 { content "색상의 방향 성분도 물체와 같이 회전한다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 433 size 440 54 { content "\\(\\mathbf c_t = \\mathbf c_0\\,\\mathcal R_{\\mathrm{SH}}(\\mathbf R')^\\top\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 497 size 440 87 { content "dc : 방향과 무관한 0차 항. 회전하지 않는다\nsh_rest : 1–3차 항\n회전하지 않으면 반사광이 물체를 따라 돌지 않는다." font "Pretendard" 18 #3b3838 left valign top line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "gaussian-splatting/gaussian_renderer/__init__.py#L123-L125" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code45 "Opacity filter L127-129" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.4. Template rendering → Opacity filter" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code4 code python file "gaussian-splatting/gaussian_renderer/__init__.py::dynamic_render()" from 104 mark "127-129" }
+      text name say at 800 459 size 440 30 { content "이 시점에 없는 물체는 불투명도를 0으로 만든다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 503 size 440 54 { content "\\(\\alpha'_t = \\mathcal M_{t,o}\\,\\alpha\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 567 size 440 58 { content "opacity_filters : \\(\\mathcal M_{t,o}\\), 0 또는 1\nlong_term_update.py 94–98행에서 만든다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "gaussian-splatting/gaussian_renderer/__init__.py#L127-L129" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code51 "Shared parameters" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.5. Joint optimization → Shared parameters" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code5 code text file "long_term_update.py::refine_optimize() 요약" }
+      text name say at 800 128 size 440 60 { content "모든 시점의 이미지로 같은 가우시안과\n물체의 포즈를 함께 최적화한다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 202 size 440 54 { content "\\(\\min_{\\mathcal G,\\,\\boldsymbol\\xi}\\ 0.8\\,\\mathcal L_1+0.2\\,(1-\\mathrm{SSIM})\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 266 size 440 87 { content "\\(\\mathcal G\\) : 템플릿과 배경의 가우시안\n\\(\\boldsymbol\\xi\\) : 물체와 시점마다 하나인 포즈 보정값\n논문의 식 (2)이다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "long_term_update.py" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code52 "Initial views" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.5. Joint optimization → Initial views" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code5 code text file "long_term_update.py::refine_optimize() 요약" mark "4-5" }
+      text name say at 800 206 size 440 60 { content "초기 카메라에서 렌더링한 이미지를 섞어\n새 이미지에 과적합되는 것을 막는다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name notes at 800 280 size 440 87 { content "새 이미지와 같은 장수를 매번 이어서 가져온다.\n--use_previous_viewpoints를 줄 때만 사용한다.\n장면별 스크립트의 마지막 실행은 이 값을 준다." font "Pretendard" 18 #3b3838 left valign top line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "long_term_update.py" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code53 "Pruning" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.5. Joint optimization → Pruning" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code5 code text file "long_term_update.py::refine_optimize() 요약" mark "8" }
+      text name say at 800 311 size 440 30 { content "물체를 떼어낸 자리에 남은 가우시안을 지운다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 355 size 440 54 { content "\\(\\lVert\\nabla_{\\mathrm{2D}}\\rVert\\ge 5\\times10^{-5},\\quad d<0.03\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 419 size 440 87 { content "\\(d\\) : 떼어낸 물체까지의 가장 짧은 거리\n100번째와 200번째 iteration에 실행한다.\n논문은 제거를 생략한다고 설명한다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "long_term_update.py" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide table17 "3. Differences from the paper" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "3. Differences from the paper" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      rect name head at 40 100 size 1200 40 { fill #1f3864 }
+      text name t0_0 at 52 100 size 180 40 { content "항목" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      text name t0_1 at 252 100 size 310 40 { content "논문" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      text name t0_2 at 582 100 size 370 40 { content "코드" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      text name t0_3 at 972 100 size 260 40 { content "위치" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      line name rule1 from 40 206 to 1240 206 { stroke #bfbfbf 1 solid }
+      text name t1_0 at 52 140 size 180 66 { content "\\(\\gamma\\), 식 (3)" font "Pretendard" 17 #111111 left valign middle math auto line-height 1.4 }
+      text name t1_1 at 252 140 size 310 66 { content "0.7" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t1_2 at 582 140 size 370 66 { content "0.65 (SSIM 비율 0.35)" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t1_3 at 972 140 size 260 66 { content "change_detection.py:364" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      line name rule2 from 40 272 to 1240 272 { stroke #bfbfbf 1 solid }
+      text name t2_0 at 52 206 size 180 66 { content "IoU, 식 (4)" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t2_1 at 252 206 size 310 66 { content "교집합 / 합집합" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t2_2 at 582 206 size 370 66 { content "교집합 / SAM mask의 넓이" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t2_3 at 972 206 size 260 66 { content "gescf/utils.py:7" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      line name rule3 from 40 338 to 1240 338 { stroke #bfbfbf 1 solid }
+      text name t3_0 at 52 272 size 180 66 { content "평균 특징, 식 (4)" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t3_1 at 252 272 size 310 66 { content "mask 전체" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t3_2 at 582 272 size 370 66 { content "후보와 겹친 부분" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t3_3 at 972 272 size 260 66 { content "framework_modified.py:239" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      line name rule4 from 40 404 to 1240 404 { stroke #bfbfbf 1 solid }
+      text name t4_0 at 52 338 size 180 66 { content "시점 사이의 대응" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t4_1 at 252 338 size 310 66 { content "Hungarian" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t4_2 at 582 338 size 370 66 { content "greedy가 기본" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t4_3 at 972 338 size 260 66 { content "matching_utils.py:377" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      line name rule5 from 40 470 to 1240 470 { stroke #bfbfbf 1 solid }
+      text name t5_0 at 52 404 size 180 66 { content "Chamfer distance" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t5_1 at 252 404 size 310 66 { content "두 템플릿" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t5_2 at 582 404 size 370 66 { content "짝지은 대응점, 최대 1,000개" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t5_3 at 972 404 size 260 66 { content "long_term_update.py:366" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      line name rule6 from 40 536 to 1240 536 { stroke #bfbfbf 1 solid }
+      text name t6_0 at 52 470 size 180 66 { content "\\(\\tau_{\\mathrm{overlap}}\\)" font "Pretendard" 17 #111111 left valign middle math auto line-height 1.4 }
+      text name t6_1 at 252 470 size 310 66 { content "0.15" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t6_2 at 582 470 size 370 66 { content "기본 0.20, 장면마다 0.10–0.23" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t6_3 at 972 470 size 260 66 { content "arguments:145" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      line name rule7 from 40 602 to 1240 602 { stroke #bfbfbf 1 solid }
+      text name t7_0 at 52 536 size 180 66 { content "다운샘플링" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t7_1 at 252 536 size 310 66 { content "무작위 1/4" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t7_2 at 582 536 size 370 66 { content "순서대로 4개마다 하나" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t7_3 at 972 536 size 260 66 { content "long_term_update.py:558" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      line name rule8 from 40 668 to 1240 668 { stroke #bfbfbf 1 solid }
+      text name t8_0 at 52 602 size 180 66 { content "가우시안 제거" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t8_1 at 252 602 size 310 66 { content "생략" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t8_2 at 582 602 size 370 66 { content "초반에 두 번 실행" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t8_3 at 972 602 size 260 66 { content "long_term_update.py:794" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+    }
+  }
+  slide table18 "4. Summary" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "4. Summary" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      rect name head at 40 100 size 1200 40 { fill #1f3864 }
+      text name t0_0 at 52 100 size 50 40 { content "절" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      text name t0_1 at 122 100 size 510 40 { content "식" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      text name t0_2 at 652 100 size 260 40 { content "함수" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      text name t0_3 at 932 100 size 300 40 { content "줄" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      line name rule1 from 40 232 to 1240 232 { stroke #bfbfbf 1 solid }
+      text name t1_0 at 52 140 size 50 92 { content "2.1" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t1_1 at 122 140 size 510 92 { content "\\(\\gamma\\cos+(1-\\gamma)\\,\\mathrm{SSIM}\\le\\tau\\)" font "Pretendard" 18 #111111 left valign middle math auto line-height 1.4 }
+      text name t1_2 at 652 140 size 260 92 { content "forward()" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t1_3 at 932 140 size 300 92 { content "framework_modified.py:173–244" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      line name rule2 from 40 324 to 1240 324 { stroke #bfbfbf 1 solid }
+      text name t2_0 at 52 232 size 50 92 { content "2.2" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t2_1 at 122 232 size 510 92 { content "\\(\\min\\sum_j\\min(\\lVert\\mathbf r_j\\rVert^2/\\beta^2,\\ \\bar c^2)\\)" font "Pretendard" 18 #111111 left valign middle math auto line-height 1.4 }
+      text name t2_2 at 652 232 size 260 92 { content "run_teaserpp()" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t2_3 at 932 232 size 300 92 { content "registration_utils.py:219–241" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      line name rule3 from 40 416 to 1240 416 { stroke #bfbfbf 1 solid }
+      text name t3_0 at 52 324 size 50 92 { content "2.3" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t3_1 at 122 324 size 510 92 { content "\\(d_{\\mathrm{CD}}\\le\\tau_{\\mathrm{overlap}}\\)" font "Pretendard" 18 #111111 left valign middle math auto line-height 1.4 }
+      text name t3_2 at 652 324 size 260 92 { content "update_3dgs()" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t3_3 at 932 324 size 300 92 { content "long_term_update.py:360–428" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      line name rule4 from 40 508 to 1240 508 { stroke #bfbfbf 1 solid }
+      text name t4_0 at 52 416 size 50 92 { content "2.4" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t4_1 at 122 416 size 510 92 { content "\\(\\boldsymbol\\mu_t=\\mathbf R'\\boldsymbol\\mu_0+\\mathbf T',\\ \\mathbf R_t=\\mathbf R'\\mathbf R_0\\)" font "Pretendard" 18 #111111 left valign middle math auto line-height 1.4 }
+      text name t4_2 at 652 416 size 260 92 { content "dynamic_render()" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t4_3 at 932 416 size 300 92 { content "gaussian_renderer:104–129" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      line name rule5 from 40 600 to 1240 600 { stroke #bfbfbf 1 solid }
+      text name t5_0 at 52 508 size 50 92 { content "2.5" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t5_1 at 122 508 size 510 92 { content "\\(0.8\\,\\mathcal L_1+0.2\\,(1-\\mathrm{SSIM})\\)" font "Pretendard" 18 #111111 left valign middle math auto line-height 1.4 }
+      text name t5_2 at 652 508 size 260 92 { content "refine_optimize()" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t5_3 at 932 508 size 300 92 { content "long_term_update.py:549–836" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+    }
+  }
+}

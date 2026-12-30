@@ -1,0 +1,456 @@
+crim 0.1
+deck "Vid2Sim code review" {
+  look {
+    code1 = "def patch_based_ncc_loss(pred, gt, mask, patch_size=3, stride=1):\n... 119\n    pred = pred * mask\n    gt = gt * mask\n... 126\n    unfold = torch.nn.Unfold(kernel_size=patch_size, padding=patch_size // 2, stride=stride)\n    pred_patches = unfold(pred)[0].permute(1,0)  # Shape: (1, K*K, h*w)\n    gt_patches = unfold(gt)[0].permute(1,0)      # Shape: (1, K*K, h*w)\n\n    # Subtract the mean from predictions and ground truth\n    pred_centered = pred_patches - pred_patches.mean()\n    gt_centered = gt_patches - gt_patches.mean()\n\n    # Calculate standard deviations of centered predictions and ground truth\n    pred_std = torch.sqrt(torch.mean(pred_centered ** 2, dim=1))\n    gt_std = torch.sqrt(torch.mean(gt_centered ** 2, dim=1))\n\n    # Calculate the NCC\n    ncc = torch.sum(pred_centered * gt_centered, dim=1) / (pred_std * gt_std + 1e-5)\n    ncc_loss = 1 - (ncc / patch_size**2)\n    return ncc_loss.mean()"
+    code2 = "  glm::vec3 norm;\n  if(scale.x > scale.z && scale.y > scale.z)\n  {\n    norm = glm::vec3(0.0, 0.0, 1.0);\n  }\n  else if(scale.x > scale.y && scale.z > scale.y)\n  {\n    norm = glm::vec3(0.0, 1.0, 0.0);\n  }\n  else\n  {\n    norm = glm::vec3(1.0, 0.0, 0.0);\n  }\n  norm = glm::transpose(R) * norm;\n\n  glm::vec3 raydir = means[idx] - campos;\n  if(glm::dot(raydir, norm) > 0)\n    norm = -norm;\n\n  norm3D[0] = norm.x;\n  norm3D[1] = norm.y;\n  norm3D[2] = norm.z;\n}"
+    code3 = "pred_normals_right = F.pad(pred_normals[:, :, :-1], (1, 0), mode='replicate')  # (3, H, W)\n... 178\npred_normals_down = F.pad(pred_normals[:, :-1, :], (0, 0, 1, 0), mode='replicate')  # (3, H, W)\n... 182\npred_normals = F.normalize(pred_normals, p=2, dim=0)\n... 191\ngrad_x = F.conv2d(depth, sobel_x, padding=1)\ngrad_y = F.conv2d(depth, sobel_y, padding=1)\ngrad_magnitude = torch.sqrt(grad_x ** 2 + grad_y ** 2)\n... 196\ngrad_min = grad_magnitude.min()\ngrad_max = grad_magnitude.max()\ngrad_magnitude_normalized = 1.0 - (grad_magnitude - grad_min) / (grad_max - grad_min + epsilon)\n... 202\n    grad_magnitude_normalized = grad_magnitude_normalized * mask  # Shape: (H, W)\n\npred_normals_right = shift_right(pred_normals)\npred_normals_down = shift_down(pred_normals)\ndot_right = torch.sum(pred_normals * pred_normals_right, dim=0)\ndot_down = torch.sum(pred_normals * pred_normals_down, dim=0)\n... 212\nangle_right = 1 - dot_right  # Shape: (H, W)\nangle_down = 1 - dot_down    # Shape: (H, W)\nangle_loss = (angle_right + angle_down) / 2.0  # Shape: (H, W)\nweighted_loss = angle_loss * grad_magnitude_normalized  # Shape: (H, W)\nloss = weighted_loss.sum() / (grad_magnitude_normalized.sum() + epsilon)"
+    code4 = "out = render(view, gaussians, pipeline, background)\n... 56\ndepth = out[\"depth\"].squeeze()\n... 60\nnormal = out[\"normals\"].permute(1,2,0)\nnormal = normal/(normal.norm(dim=-1, keepdim=True)+1.0e-8)\n... 64\nground_normal = torch.tensor([0,-1,0], dtype=torch.float32, device=\"cuda\")\ndot = torch.sum(normal*ground_normal, dim=-1)\nangle = torch.acos(dot)\nmask = mask | (angle < (angle_threshold / 180 * 3.14159))\n... 70\n    depth_tsdf[mask] = 0\n... 79\n    ref_depth[ref_depth>max_depth] = 0\n... 83\n    pose[:3,:3] = view.R.transpose(-1,-2)\n    pose[:3, 3] = view.T\n... 87\n    depth = o3d.geometry.Image((ref_depth*1000).astype(np.uint16))\n    rgbd = o3d.geometry.RGBDImage.create_from_color_and_depth(\n        color, depth, depth_scale=1000.0, depth_trunc=max_depth, convert_rgb_to_intensity=False)\n... 91\n    volume.integrate(\n        rgbd,\n        o3d.camera.PinholeCameraIntrinsic(W, H, view.Fx, view.Fy, view.Cx, view.Cy),\n        pose\n    )"
+    code5 = "    collideCount++;\n    AddReward(collisionPenalty);\n... 246\nfloat timePenalty = timePenaltyMultiplier * Time.deltaTime;\nAddReward(timePenalty);\n... 266\nif (collideCount >= collisionLimit)\n{\n    AddReward(failPenalty); // Fail, add a large negative reward\n... 276\nfloat deltaDistance = previousDistance - currentDistance;\nfloat reward = deltaDistance * distanceRewardMultiplier;\nAddReward(reward);\npreviousDistance = currentDistance;\nif (currentDistance < successRange)\n{\n    AddReward(goalReward);\n... 346\n    float steerDiff = Mathf.Abs(steerInput - lastSteerAction);\n    float reward = -steerDiff * speed * steerSmoothRewardMultiplier;\n    AddReward(reward);\n... 359\nAct(actionBuffers);\nApplyActionReward(actionBuffers);\n\nHandleCollision();\nCheckSuccess();\nCheckFail();\nApplyTimePenalty();"
+  }
+  slide cover "Vid2Sim code review" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 90 200 size 1100 64 { content "Vid2Sim code review" font "Pretendard" 44 #1f3864 left valign middle }
+      text name sub at 90 280 size 1100 40 { content "형상 loss, 충돌용 메쉬, 강화학습의 보상" font "Pretendard" 26 #3b3838 left valign middle }
+      text name from at 90 380 size 1100 192 { content "저장소 : github.com/Vid2Sim/Vid2Sim\ncommit : 310e6bd (2025-09-17)\n라이선스 : pyproject.toml에 MIT로 표기(LICENSE 파일은 없음), rasterizer는 Gaussian-Splatting License\nrasterizer : github.com/ZiYang-xie/video2sim-rasterization, commit cac6af6 (2025-06-28)\nloss_utils.py(2.1, 2.3절)의 머리말에는 Inria의 비상업적 연구·평가용 조건이 적혀 있다.\n식 번호는 노트의 번호이다. 원본 코드를 읽기만 했고 실행해 보지는 않았다." font "Pretendard" 19 #3b3838 left valign top line-height 1.6 }
+    }
+  }
+  slide chain "Call chain" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "1. Call chain" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      rect name box0 at 40 96 size 340 124 { fill #dae3f3 stroke #3b4a66 1.5 solid radius 6 }
+      text name num0 at 54 104 size 80 26 { content "" font "Pretendard" 16 #7f7f7f left valign middle }
+      text name fn0 at 54 128 size 316 30 { content "process_image()" font "Pretendard" 19 #1f3864 left valign middle }
+      text name at0 at 54 157 size 316 24 { content "generate_depth.py:99" font "Pretendard" 14 #7f7f7f left valign middle }
+      text name what0 at 54 183 size 316 28 { content "역깊이를 SfM에 맞춤 (식 10)" font "Pretendard" 17 #3b3838 left valign middle }
+      rect name box1 at 470 96 size 340 124 { fill #dae3f3 stroke #3b4a66 1.5 solid radius 6 }
+      text name num1 at 484 104 size 80 26 { content "" font "Pretendard" 16 #7f7f7f left valign middle }
+      text name fn1 at 484 128 size 316 30 { content "training()" font "Pretendard" 19 #1f3864 left valign middle }
+      text name at1 at 484 157 size 316 24 { content "train.py:97" font "Pretendard" 14 #7f7f7f left valign middle }
+      text name what1 at 484 183 size 316 28 { content "loss를 더해 가우시안 학습" font "Pretendard" 17 #3b3838 left valign middle }
+      rect name box2 at 900 96 size 340 124 { fill #dae3f3 stroke #3b4a66 1.5 solid radius 6 }
+      text name num2 at 914 104 size 80 26 { content "2.1" font "Pretendard" 16 #7f7f7f left valign middle }
+      text name fn2 at 914 128 size 316 30 { content "patch_based_ncc_loss()" font "Pretendard" 19 #1f3864 left valign middle }
+      text name at2 at 914 157 size 316 24 { content "loss_utils.py:116" font "Pretendard" 14 #7f7f7f left valign middle }
+      text name what2 at 914 183 size 316 28 { content "역깊이의 NCC loss" font "Pretendard" 17 #3b3838 left valign middle }
+      rect name box3 at 470 296 size 340 124 { fill #e2f0d9 stroke #3b4a66 1.5 solid radius 6 }
+      text name num3 at 484 304 size 80 26 { content "2.2" font "Pretendard" 16 #7f7f7f left valign middle }
+      text name fn3 at 484 328 size 316 30 { content "computeNorm3D()" font "Pretendard" 19 #1f3864 left valign middle }
+      text name at3 at 484 357 size 316 24 { content "forward.cu:175" font "Pretendard" 14 #7f7f7f left valign middle }
+      text name what3 at 484 383 size 316 28 { content "가우시안의 법선" font "Pretendard" 17 #3b3838 left valign middle }
+      rect name box4 at 900 296 size 340 124 { fill #dae3f3 stroke #3b4a66 1.5 solid radius 6 }
+      text name num4 at 914 304 size 80 26 { content "2.3" font "Pretendard" 16 #7f7f7f left valign middle }
+      text name fn4 at 914 328 size 316 30 { content "geo_consist_loss()" font "Pretendard" 19 #1f3864 left valign middle }
+      text name at4 at 914 357 size 316 24 { content "loss_utils.py:181" font "Pretendard" 14 #7f7f7f left valign middle }
+      text name what4 at 914 383 size 316 28 { content "이웃한 법선의 일관성" font "Pretendard" 17 #3b3838 left valign middle }
+      rect name box5 at 40 296 size 340 124 { fill #dae3f3 stroke #3b4a66 1.5 solid radius 6 }
+      text name num5 at 54 304 size 80 26 { content "3.1" font "Pretendard" 16 #7f7f7f left valign middle }
+      text name fn5 at 54 328 size 316 30 { content "render_set()" font "Pretendard" 19 #1f3864 left valign middle }
+      text name at5 at 54 357 size 316 24 { content "export_mesh.py:30" font "Pretendard" 14 #7f7f7f left valign middle }
+      text name what5 at 54 383 size 316 28 { content "바닥을 지우고 TSDF 메쉬" font "Pretendard" 17 #3b3838 left valign middle }
+      rect name box6 at 40 496 size 340 124 { fill #fbe2d3 stroke #3b4a66 1.5 solid radius 6 }
+      text name num6 at 54 504 size 80 26 { content "4.1" font "Pretendard" 16 #7f7f7f left valign middle }
+      text name fn6 at 54 528 size 316 30 { content "OnActionReceived()" font "Pretendard" 19 #1f3864 left valign middle }
+      text name at6 at 54 557 size 316 24 { content "BuildEnv.cs:356" font "Pretendard" 14 #7f7f7f left valign middle }
+      text name what6 at 54 583 size 316 28 { content "이동, 보상, 종료 판정" font "Pretendard" 17 #3b3838 left valign middle }
+      rect name box7 at 470 496 size 340 124 { fill #fbe2d3 stroke #3b4a66 1.5 solid radius 6 }
+      text name num7 at 484 504 size 80 26 { content "" font "Pretendard" 16 #7f7f7f left valign middle }
+      text name fn7 at 484 528 size 316 30 { content "main()" font "Pretendard" 19 #1f3864 left valign middle }
+      text name at7 at 484 557 size 316 24 { content "infer.py:108" font "Pretendard" 14 #7f7f7f left valign middle }
+      text name what7 at 484 583 size 316 28 { content "성공률, SPL, Cost" font "Pretendard" 17 #3b3838 left valign middle }
+      text name al0 at 374 124 size 102 26 { content "역깊이" font "Pretendard" 15 #7f7f7f center valign middle }
+      arrow name a0 from 384 158 to 466 158 { stroke #3b4a66 2.5 solid head arrow }
+      text name al1 at 804 124 size 102 26 { content "depth" font "Pretendard" 15 #7f7f7f center valign middle }
+      arrow name a1 from 814 158 to 896 158 { stroke #3b4a66 2.5 solid head arrow }
+      text name al2 at 652 245 size 190 26 { content "법선" font "Pretendard" 15 #7f7f7f left valign middle }
+      arrow name a2 from 640 292 to 640 224 { stroke #3b4a66 2.5 solid head arrow }
+      text name al3 at 804 324 size 102 26 { content "법선" font "Pretendard" 15 #7f7f7f center valign middle }
+      arrow name a3 from 814 358 to 896 358 { stroke #3b4a66 2.5 solid head arrow }
+      text name al4 at 374 324 size 102 26 { content "법선" font "Pretendard" 15 #7f7f7f center valign middle }
+      arrow name a4 from 466 358 to 384 358 { stroke #3b4a66 2.5 solid head arrow }
+      text name al5 at 222 445 size 190 26 { content "충돌용 메쉬" font "Pretendard" 15 #7f7f7f left valign middle }
+      arrow name a5 from 210 424 to 210 492 { stroke #3b4a66 2.5 solid head arrow }
+      text name al6 at 374 524 size 102 26 { content "충돌 횟수" font "Pretendard" 15 #7f7f7f center valign middle }
+      arrow name a6 from 384 558 to 466 558 { stroke #3b4a66 2.5 solid head arrow }
+      rect name lg0 at 40 684 size 22 16 { fill #dae3f3 stroke #3b4a66 1 solid }
+      text name lgt0 at 72 678 size 180 28 { content "복원" font "Pretendard" 15 #7f7f7f left valign middle }
+      rect name lg1 at 260 684 size 22 16 { fill #e2f0d9 stroke #3b4a66 1 solid }
+      text name lgt1 at 292 678 size 180 28 { content "rasterizer" font "Pretendard" 15 #7f7f7f left valign middle }
+      rect name lg2 at 480 684 size 22 16 { fill #fbe2d3 stroke #3b4a66 1 solid }
+      text name lgt2 at 512 678 size 180 28 { content "강화학습" font "Pretendard" 15 #7f7f7f left valign middle }
+    }
+  }
+  slide code11 "Patch NCC" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.1. Depth loss → Patch NCC" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code1 code python file "vid2sim_recon/utils/loss_utils.py::patch_based_ncc_loss()" from 116 }
+      text name say at 800 128 size 440 60 { content "두 depth의 값 대신 3×3 패치의 모양을 비교한다.\n스케일과 오프셋이 달라도 비교할 수 있다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 202 size 440 80 { content "\\(\\mathcal L_{\\mathrm{depth}} = 1-\\frac{1}{|\\mathcal P|}\\sum_{p}\\frac{1}{K^2}\\sum_{k}\\frac{\\hat{\\mathbf D}'_{p,k}\\,\\mathbf D'_{p,k}}{\\hat\\sigma_p\\,\\sigma_p}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 292 size 440 145 { content "입력 : H×W 크기의 역깊이 두 장과 마스크\n출력 : 스칼라 loss\n논문은 depth라고 쓰지만 코드는 역깊이를 넣는다\n(train.py 128, 134행). 예측 역깊이는 SfM 점으로\n스케일과 오프셋을 미리 맞춘 값이다." font "Pretendard" 18 #3b3838 left valign top line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "src/vid2sim_recon/utils/loss_utils.py#L116" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code12 "Patches L119-120, 126-128" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.1. Depth loss → Patches" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code1 code python file "vid2sim_recon/utils/loss_utils.py::patch_based_ncc_loss()" from 116 mark "119-120, 126-128" }
+      text name say at 800 163 size 440 60 { content "모든 픽셀을 중심으로 패치를 만든다. 이미지\n밖과 마스크 밖은 0으로 채워져 함께 계산된다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 237 size 440 54 { content "\\(\\hat{\\mathbf P},\\ \\mathbf P \\in \\mathbb R^{HW\\times K^2},\\quad K = 3\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 301 size 440 87 { content "한 행이 패치 하나, 한 열이 패치 안의 한 자리이다.\n주석의 Shape는 permute를 하기 전의 순서이다.\n바꾼 뒤에는 (h*w, K*K)가 된다." font "Pretendard" 18 #3b3838 left valign top line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "src/vid2sim_recon/utils/loss_utils.py#L119-L120" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code13 "Global mean L131-132" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.1. Depth loss → Global mean" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code1 code python file "vid2sim_recon/utils/loss_utils.py::patch_based_ncc_loss()" from 116 mark "131-132" }
+      text name say at 800 277 size 440 60 { content "패치마다 평균을 빼지 않고 전체의 평균을 뺀다.\n논문의 식과 가장 크게 다른 줄이다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 351 size 440 80 { content "\\(\\hat{\\mathbf D}'_{p,k} = \\hat{\\mathbf D}_{p,k} - \\frac{1}{HWK^2}\\sum_{q,l}\\hat{\\mathbf D}_{q,l}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 441 size 440 87 { content "아래 두 패치의 NCC는 패치 평균을 빼면 -1.00,\n전체 평균을 빼면 0.98이다. 반대로 기울어도\nloss가 거의 0이 되어 잡아내지 못한다." font "Pretendard" 18 #3b3838 left valign top line-height 1.5 }
+      text name t1 at 800 542 size 440 26 { content "기울기가 반대인 패치 (3×3의 한 행)" font "Pretendard" 16 #3b3838 left valign middle }
+      line name al0 from 840 586 to 920 600 { stroke #2f5597 2 solid }
+      line name al1 from 920 600 to 1000 614 { stroke #2f5597 2 solid }
+      ellipse name ad0 at 836 582 size 8 8 { fill #2f5597 }
+      ellipse name ad1 at 916 596 size 8 8 { fill #2f5597 }
+      ellipse name ad2 at 996 610 size 8 8 { fill #2f5597 }
+      line name bl0 from 840 614 to 920 600 { stroke #548235 2 solid }
+      line name bl1 from 920 600 to 1000 586 { stroke #548235 2 solid }
+      ellipse name bd0 at 836 610 size 8 8 { fill #548235 }
+      ellipse name bd1 at 916 596 size 8 8 { fill #548235 }
+      ellipse name bd2 at 996 582 size 8 8 { fill #548235 }
+      line name m1 from 820 600 to 1030 600 { stroke #7f7f7f 1.2 dashed }
+      line name m2 from 820 648 to 1030 648 { stroke #c00000 1.2 dashed }
+      text name p1 at 1012 574 size 90 24 { content "예측" font "Pretendard" 15 #548235 left valign middle }
+      text name p2 at 1012 604 size 90 24 { content "렌더링" font "Pretendard" 15 #2f5597 left valign middle }
+      text name m1t at 1090 586 size 150 28 { content "패치 평균 0.42" font "Pretendard" 15 #3b3838 left valign middle }
+      text name m2t at 1040 634 size 200 28 { content "전체 평균 0.25" font "Pretendard" 15 #c00000 left valign middle }
+      text name link at 400 680 size 840 24 { content "src/vid2sim_recon/utils/loss_utils.py#L131-L132" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code14 "Normalized correlation L135-136, 139-141" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.1. Depth loss → Normalized correlation" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code1 code python file "vid2sim_recon/utils/loss_utils.py::patch_based_ncc_loss()" from 116 mark "135-136, 139-141" }
+      text name say at 800 370 size 440 60 { content "논문의 식에 없는 1/9이 들어 있어\n값이 -1과 1 사이에 놓인다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 444 size 440 80 { content "\\(\\mathrm{NCC}_p = \\frac{1}{K^2}\\,\\frac{\\sum_k \\hat{\\mathbf D}'_{p,k}\\mathbf D'_{p,k}}{\\hat\\sigma_p\\sigma_p + 10^{-5}}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 534 size 440 116 { content "평균만 패치마다 빼도록 고치면 분모의 \\(10^{-5}\\)도\n줄여야 한다. 이웃한 역깊이의 차이가 0.001이면\n\\(\\hat\\sigma_p\\sigma_p\\)는 \\(6.7\\times10^{-7}\\)이라 모양이 완전히 같은\n패치의 NCC도 0.06에 그친다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "src/vid2sim_recon/utils/loss_utils.py#L135-L136" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code21 "Shortest axis" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.2. Gaussian normal → Shortest axis" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code2 code cpp file "video2sim-rasterization/cuda_rasterizer/forward.cu::computeNorm3D()" from 197 }
+      text name say at 800 128 size 440 60 { content "가우시안마다 가장 짧은 축을 법선으로 정하고\n카메라를 향하게 부호를 맞춘다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 202 size 440 54 { content "\\(\\hat{\\mathbf n}_i = \\pm\\,\\mathbf R_i\\,\\mathbf e_k,\\quad k = \\arg\\min_j s_{i,j}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 266 size 440 116 { content "scale : \\(\\mathbf s_i \\in \\mathbb R^3\\), 세 축의 표준편차\nR : \\(\\mathbf R_i^\\top\\). glm은 열부터 채우는데 행 순서로\n넣어 전치되어 있다(191행)\nnorm3D : \\(\\hat{\\mathbf n}_i \\in \\mathbb R^3\\)" font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "video2sim-rasterization/cuda_rasterizer/forward.cu#L197" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code22 "Axis selection L197-209" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.2. Gaussian normal → Axis selection" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code2 code cpp file "video2sim-rasterization/cuda_rasterizer/forward.cu::computeNorm3D()" from 197 mark "197-209" }
+      text name say at 800 128 size 440 60 { content "세 표준편차를 비교하여 가장 짧은 축의\n단위 벡터를 고른다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 202 size 440 120 { content "\\(\\mathbf e_k \\in \\left\\{\\begin{bmatrix}0\\\\0\\\\1\\end{bmatrix}, \\begin{bmatrix}0\\\\1\\\\0\\end{bmatrix}, \\begin{bmatrix}1\\\\0\\\\0\\end{bmatrix}\\right\\}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 332 size 440 87 { content "부등호에 등호가 없어 가장 짧은 축이 둘이면\n마지막 갈래의 x축이 된다. 세 축의 길이가 같은\n가우시안의 법선도 x축에서 시작한다." font "Pretendard" 18 #3b3838 left valign top line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "video2sim-rasterization/cuda_rasterizer/forward.cu#L197-L209" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code23 "World-frame normal L210-214" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.2. Gaussian normal → World-frame normal" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code2 code cpp file "video2sim-rasterization/cuda_rasterizer/forward.cu::computeNorm3D()" from 197 mark "210-214" }
+      text name say at 800 303 size 440 60 { content "축을 세계 좌표계로 돌리고, 카메라에서 멀어지는\n방향이면 뒤집는다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 377 size 440 54 { content "\\(\\hat{\\mathbf n}_i = \\mathbf R_i\\mathbf e_k\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name eq2 at 800 441 size 440 54 { content "\\(\\hat{\\mathbf n}_i^\\top(\\boldsymbol\\mu_i - \\mathbf c) \\le 0\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 505 size 440 145 { content "means[idx], campos : \\(\\boldsymbol\\mu_i,\\ \\mathbf c\\), 세계 좌표\n누적한 \\(\\hat{\\mathbf N}\\)도 세계 좌표계이다. 법선 loss(식 3)에서\n비교하는 \\(\\mathbf N\\)은 depth를 카메라 좌표계의 점으로 바꿔\n구하며(graphics_utils.py 107행), 둘을 같은 좌표계로\n옮기는 줄은 찾지 못했다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "video2sim-rasterization/cuda_rasterizer/forward.cu#L210-L214" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code31 "Weighted smoothness" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.3. Geometry-consistent loss → Weighted smoothness" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code3 code python file "vid2sim_recon/utils/loss_utils.py::shift_right(), shift_down(), geo_consist_loss()" from 174 }
+      text name say at 800 128 size 440 60 { content "depth의 변화가 작은 곳에서 이웃한 법선이\n같아지도록 만든다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 202 size 440 80 { content "\\(\\mathcal L_{\\mathrm{geo}} = \\frac{\\sum_{i,j}w_{i,j}\\big(1-\\hat{\\mathbf N}_{i,j}\\cdot\\hat{\\mathbf N}_{i+\\Delta x,j+\\Delta y}\\big)}{\\sum_{i,j}w_{i,j}}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 292 size 440 116 { content "입력 : 법선 \\(\\hat{\\mathbf N}\\) (3×H×W), 예측 depth \\(\\mathbf D\\) (H×W)\n출력 : 스칼라 loss\n\\(\\mathbf D\\)는 예측 역깊이의 역수를 150에서 자른 값이다\n(train.py 124, 125행)." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "src/vid2sim_recon/utils/loss_utils.py#L174" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code32 "Depth gradient L191-193" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.3. Geometry-consistent loss → Depth gradient" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code3 code python file "vid2sim_recon/utils/loss_utils.py::shift_right(), shift_down(), geo_consist_loss()" from 174 mark "191-193" }
+      text name say at 800 250 size 440 30 { content "Sobel 필터로 gradient의 크기를 구한다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 294 size 440 54 { content "\\(g_{i,j} = \\sqrt{(\\nabla_x\\mathbf D_{i,j})^2+(\\nabla_y\\mathbf D_{i,j})^2}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 358 size 440 145 { content "sobel_x, sobel_y : 3×3 Sobel 필터(183–188행)\n이미지 밖을 0으로 채우고 계산하므로 테두리\n픽셀에서는 depth가 0까지 떨어진 것으로 본다.\n값이 \\(D\\)로 일정한 이미지도 변에서 \\(4D\\), 모서리에서\n\\(3\\sqrt 2\\,D\\)가 나온다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "src/vid2sim_recon/utils/loss_utils.py#L191-L193" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code33 "Edge weight L196-198, 202" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.3. Geometry-consistent loss → Edge weight" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code3 code python file "vid2sim_recon/utils/loss_utils.py::shift_right(), shift_down(), geo_consist_loss()" from 174 mark "196-198, 202" }
+      text name say at 800 319 size 440 60 { content "이미지 안의 최댓값이 가중치의 기준이 된다.\n기준이 크면 물체의 경계도 평면처럼 취급된다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 393 size 440 80 { content "\\(w_{i,j} = 1-\\frac{g_{i,j}-g_{\\min}}{g_{\\max}-g_{\\min}+10^{-6}}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 483 size 440 116 { content "depth 4와 6이 맞닿은 경계에서 \\(g\\)는 8이다. 이미지\n모서리가 6이면 \\(g_{\\max}\\)는 25.5, \\(w\\)는 0.69이다.\n모서리가 하늘(150)이면 \\(g_{\\max}\\)는 636, \\(w\\)는 0.99이다.\n같은 식을 PyTorch로 따로 계산한 값이다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "src/vid2sim_recon/utils/loss_utils.py#L196-L198" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code34 "Neighbor normals L174, 178, 204-207, 212-216" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.3. Geometry-consistent loss → Neighbor normals" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code3 code python file "vid2sim_recon/utils/loss_utils.py::shift_right(), shift_down(), geo_consist_loss()" from 174 mark "174, 178, 204-207, 212-216" }
+      text name say at 800 128 size 440 60 { content "법선 이미지를 한 칸씩 밀어 이웃과 비교한다.\n논문과 달리 왼쪽과 위쪽 이웃이다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 202 size 440 86 { content "\\(\\begin{aligned}\\tfrac{1}{2}\\big[&(1-\\hat{\\mathbf N}_{i,j}\\cdot\\hat{\\mathbf N}_{i,j-1})\\\\+\\,&(1-\\hat{\\mathbf N}_{i,j}\\cdot\\hat{\\mathbf N}_{i-1,j})\\big]\\end{aligned}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 298 size 440 116 { content "\\(i\\) : 행, \\(j\\) : 열\n비교하는 쌍은 같고 어느 픽셀의 가중치를 쓰는지만\n다르다. 첫 열과 첫 행은 자기 자신과 비교하므로\n0이 된다(174, 178행)." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "src/vid2sim_recon/utils/loss_utils.py#L174" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code41 "TSDF fusion" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "3.1. Collision mesh → TSDF fusion" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code4 code python file "vid2sim_recon/export_mesh.py::render_set()" from 53 }
+      text name say at 800 128 size 440 60 { content "카메라마다 depth를 렌더링하고 바닥을 지워\n충돌용 메쉬를 만들 TSDF에 합친다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name notes at 800 202 size 440 203 { content "입력 : 학습이 끝난 가우시안, 모든 카메라\n출력 : TSDF 볼륨. 복셀 0.1, 절단 거리 0.4가\n기본값이다(106–110, 139행)\ndepth는 \\(\\sum_i T_i\\alpha_i d_i\\)이고 누적 불투명도로 나누지\n않으므로, 불투명도가 1보다 작은 픽셀에서는 실제보다\n가깝게 나온다(forward.cu 449, 478행). 논문은 이를\nmedian depth라고 부르지만 식은 같은 가중합이다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "src/vid2sim_recon/export_mesh.py#L53" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code42 "Ground mask L64-67, 70" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "3.1. Collision mesh → Ground mask" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code4 code python file "vid2sim_recon/export_mesh.py::render_set()" from 53 mark "64-67, 70" }
+      text name say at 800 250 size 440 60 { content "렌더링한 법선과 고정된 위쪽 방향의 각도로\n바닥을 찾는다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 324 size 440 54 { content "\\(\\mathcal M_i = \\big[\\arccos(\\hat{\\mathbf N}_i\\cdot\\bar{\\mathbf n}) < 15^\\circ\\big]\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name eq2 at 800 388 size 440 54 { content "\\(\\bar{\\mathbf n} = [\\,0\\ \\ {-1}\\ \\ 0\\,]^\\top\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 452 size 440 116 { content "논문은 SAM-HQ 마스크 안의 평균 법선을 쓴다.\n고정값은 세계 좌표계의 y축이 바닥을 향할 때만\n맞는다. 하늘 옵션을 함께 켜면 SAM-HQ로 찾은\n바닥 마스크는 지워진다(49행)." font "Pretendard" 18 #3b3838 left valign top line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "src/vid2sim_recon/export_mesh.py#L64-L67" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code43 "16-bit depth L79, 87-89" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "3.1. Collision mesh → 16-bit depth" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code4 code python file "vid2sim_recon/export_mesh.py::render_set()" from 53 mark "79, 87-89" }
+      text name say at 800 372 size 440 60 { content "depth에 1000을 곱해 정수로 저장한다.\n16비트로는 65.535까지만 나타낼 수 있다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 446 size 440 54 { content "\\(z_{\\mathrm{int}} = 1000\\,z \\bmod 2^{16}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 510 size 440 116 { content "최대 depth의 기본값이 999라 먼 값이 걸러지지\n않는다(138행). 70을 직접 넣어 보면 4.464가 되어\n가까운 곳에 잘못된 면이 생길 수 있다. 60 정도로\n제한하는 것이 안전하다." font "Pretendard" 18 #3b3838 left valign top line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "src/vid2sim_recon/export_mesh.py#L79" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code51 "Reward terms" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "4.1. Reward → Reward terms" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code5 code cs file "vid2sim_rl/unity_envs/BuildEnv.cs::CocoAgent" from 237 }
+      text name say at 800 128 size 440 60 { content "행동을 받을 때마다 로봇을 움직이고\n다섯 가지 보상을 더한다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 202 size 440 86 { content "\\(\\begin{aligned}R =\\ &R_{\\mathrm{term}}+c_1R_{\\mathrm{dist}}+c_2R_{\\mathrm{steer}}\\\\&+c_3R_{\\mathrm{crash}}+c_4R_{\\mathrm{time}}\\end{aligned}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 298 size 440 116 { content "입력 : 속도 [0, 1], 조향 [-1, 1]\n\\(c_1 = 1,\\ c_2 = 0.05,\\ c_3 = 1,\\ c_4 = 0.1\\)\n시간 초과는 논문에서 -10이지만 코드에는 벌점이\n없다(366행)." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "src/vid2sim_rl/unity_envs/BuildEnv.cs#L237" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code52 "Collision and time L237-238, 246-247" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "4.1. Reward → Collision and time" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code5 code cs file "vid2sim_rl/unity_envs/BuildEnv.cs::CocoAgent" from 237 mark "237-238, 246-247" }
+      text name say at 800 128 size 440 30 { content "새로 부딪힐 때마다 1점, 1초마다 0.1점을 뺀다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 172 size 440 54 { content "\\(c_3R_{\\mathrm{crash}} = -[\\,\\text{새 충돌}\\,]\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name eq2 at 800 236 size 440 54 { content "\\(c_4R_{\\mathrm{time}} = -0.1\\,\\Delta t\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 300 size 440 145 { content "Time.deltaTime : \\(\\Delta t\\), 초\n닿기 시작한 순간만 세므로 계속 붙어 있어도\n한 번이다(224행). 이름이 Obstacle인 물체만 센다.\n논문은 \\(R_{\\mathrm{time}} = -\\Delta t\\), \\(c_4 = -0.1\\)로 적어 그대로\n곱하면 벌점이 아니라 보상이 된다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "src/vid2sim_rl/unity_envs/BuildEnv.cs#L237-L238" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code53 "Terminal and distance L266-268, 276-282" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "4.1. Reward → Terminal and distance" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code5 code cs file "vid2sim_rl/unity_envs/BuildEnv.cs::CocoAgent" from 237 mark "266-268, 276-282" }
+      text name say at 800 233 size 440 30 { content "충돌 5번이면 실패, 목표 0.5 m 안이면 도착이다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 277 size 440 86 { content "\\(R_{\\mathrm{term}} = \\begin{cases} +10 & d_t < 0.5 \\\\ -10 & n_{\\mathrm{crash}} \\ge 5 \\end{cases}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name eq2 at 800 373 size 440 54 { content "\\(R_{\\mathrm{dist}} = d_{t-1} - d_t\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 437 size 440 145 { content "논문의 \\(d_t - d_{t-1}\\)은 부호가 반대이다. 논문의 실패\n조건은 3회 초과이고, 5회는 설정 파일의 값이다.\n실패 벌점은 보내는 이름(failReward, env.py 169행)과\n읽는 이름(failPenalty, 94행)이 달라 설정값이\n전달되지 않는다. 기본값도 -10이라 결과는 같다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "src/vid2sim_rl/unity_envs/BuildEnv.cs#L266-L268" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code54 "Steering smoothness L346-348" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "4.1. Reward → Steering smoothness" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code5 code cs file "vid2sim_rl/unity_envs/BuildEnv.cs::CocoAgent" from 237 mark "346-348" }
+      text name say at 800 443 size 440 30 { content "조향이 급하게 바뀌면 속도에 비례하여 벌점을 준다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 487 size 440 54 { content "\\(R_{\\mathrm{steer}} = -|s_t - s_{t-1}|\\,v_t\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 551 size 440 87 { content "steerInput : \\(s_t\\), 조향 입력 [-1, 1]. 각도가 아니다\nspeed : \\(v_t\\), 속도, 최대 1 m/s\n첫 행동에는 이전 조향이 없어 건너뛴다(343행)." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "src/vid2sim_rl/unity_envs/BuildEnv.cs#L346-L348" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide table20 "5. Differences from the paper" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "5. Differences from the paper" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      rect name head at 40 100 size 1200 40 { fill #1f3864 }
+      text name t0_0 at 52 100 size 160 40 { content "항목" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      text name t0_1 at 232 100 size 330 40 { content "논문" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      text name t0_2 at 582 100 size 410 40 { content "코드" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      text name t0_3 at 1012 100 size 220 40 { content "위치" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      line name rule1 from 40 188 to 1240 188 { stroke #bfbfbf 1 solid }
+      text name t1_0 at 52 140 size 160 48 { content "NCC의 평균과 입력" font "Pretendard" 16 #111111 left valign middle line-height 1.4 }
+      text name t1_1 at 232 140 size 330 48 { content "패치마다 뺀 평균, depth" font "Pretendard" 16 #111111 left valign middle line-height 1.4 }
+      text name t1_2 at 582 140 size 410 48 { content "모든 패치의 평균 하나, 역깊이" font "Pretendard" 16 #111111 left valign middle line-height 1.4 }
+      text name t1_3 at 1012 140 size 220 48 { content "loss_utils.py:131" font "Pretendard" 16 #111111 left valign middle line-height 1.4 }
+      line name rule2 from 40 236 to 1240 236 { stroke #bfbfbf 1 solid }
+      text name t2_0 at 52 188 size 160 48 { content "예측 법선 \\(\\mathbf N\\)" font "Pretendard" 16 #111111 left valign middle math auto line-height 1.4 }
+      text name t2_1 at 232 188 size 330 48 { content "투영한 점들의 PCA" font "Pretendard" 16 #111111 left valign middle line-height 1.4 }
+      text name t2_2 at 582 188 size 410 48 { content "네 이웃 점으로 만든 두 벡터의 외적" font "Pretendard" 16 #111111 left valign middle line-height 1.4 }
+      text name t2_3 at 1012 188 size 220 48 { content "graphics_utils.py:127–133" font "Pretendard" 16 #111111 left valign middle line-height 1.4 }
+      line name rule3 from 40 284 to 1240 284 { stroke #bfbfbf 1 solid }
+      text name t3_0 at 52 236 size 160 48 { content "법선의 좌표계" font "Pretendard" 16 #111111 left valign middle line-height 1.4 }
+      text name t3_1 at 232 236 size 330 48 { content "언급 없음" font "Pretendard" 16 #111111 left valign middle line-height 1.4 }
+      text name t3_2 at 582 236 size 410 48 { content "\\(\\hat{\\mathbf N}\\)은 세계, \\(\\mathbf N\\)은 카메라 좌표계" font "Pretendard" 16 #111111 left valign middle math auto line-height 1.4 }
+      text name t3_3 at 1012 236 size 220 48 { content "graphics_utils.py:107" font "Pretendard" 16 #111111 left valign middle line-height 1.4 }
+      line name rule4 from 40 332 to 1240 332 { stroke #bfbfbf 1 solid }
+      text name t4_0 at 52 284 size 160 48 { content "geo loss의 이웃" font "Pretendard" 16 #111111 left valign middle line-height 1.4 }
+      text name t4_1 at 232 284 size 330 48 { content "오른쪽, 아래" font "Pretendard" 16 #111111 left valign middle line-height 1.4 }
+      text name t4_2 at 582 284 size 410 48 { content "왼쪽, 위" font "Pretendard" 16 #111111 left valign middle line-height 1.4 }
+      text name t4_3 at 1012 284 size 220 48 { content "loss_utils.py:174" font "Pretendard" 16 #111111 left valign middle line-height 1.4 }
+      line name rule5 from 40 380 to 1240 380 { stroke #bfbfbf 1 solid }
+      text name t5_0 at 52 332 size 160 48 { content "loss의 가중치" font "Pretendard" 16 #111111 left valign middle line-height 1.4 }
+      text name t5_1 at 232 332 size 330 48 { content "모두 1" font "Pretendard" 16 #111111 left valign middle line-height 1.4 }
+      text name t5_2 at 582 332 size 410 48 { content "depth 0.5 → 0.1, 법선 0.1, geo 0.1, scale 100" font "Pretendard" 16 #111111 left valign middle line-height 1.4 }
+      text name t5_3 at 1012 332 size 220 48 { content "arguments/__init__.py:94–102" font "Pretendard" 16 #111111 left valign middle line-height 1.4 }
+      line name rule6 from 40 428 to 1240 428 { stroke #bfbfbf 1 solid }
+      text name t6_0 at 52 380 size 160 48 { content "형상 loss의 시작" font "Pretendard" 16 #111111 left valign middle line-height 1.4 }
+      text name t6_1 at 232 380 size 330 48 { content "500 iteration" font "Pretendard" 16 #111111 left valign middle line-height 1.4 }
+      text name t6_2 at 582 380 size 410 48 { content "처음부터" font "Pretendard" 16 #111111 left valign middle line-height 1.4 }
+      text name t6_3 at 1012 380 size 220 48 { content "arguments/__init__.py:89" font "Pretendard" 16 #111111 left valign middle line-height 1.4 }
+      line name rule7 from 40 476 to 1240 476 { stroke #bfbfbf 1 solid }
+      text name t7_0 at 52 428 size 160 48 { content "covariance culling" font "Pretendard" 16 #111111 left valign middle line-height 1.4 }
+      text name t7_1 at 232 428 size 330 48 { content "\\(\\lVert\\boldsymbol\\Sigma'\\rVert_\\infty > \\alpha A_{\\mathrm{img}}\\)이면 제외" font "Pretendard" 16 #111111 left valign middle math auto line-height 1.4 }
+      text name t7_2 at 582 428 size 410 48 { content "주석으로 꺼져 있다. 기준은 표준편차 > 화면의 15%" font "Pretendard" 16 #111111 left valign middle line-height 1.4 }
+      text name t7_3 at 1012 428 size 220 48 { content "forward.cu:122–128" font "Pretendard" 16 #111111 left valign middle line-height 1.4 }
+      line name rule8 from 40 524 to 1240 524 { stroke #bfbfbf 1 solid }
+      text name t8_0 at 52 476 size 160 48 { content "바닥의 기준 법선" font "Pretendard" 16 #111111 left valign middle line-height 1.4 }
+      text name t8_1 at 232 476 size 330 48 { content "SAM-HQ 마스크 안의 평균" font "Pretendard" 16 #111111 left valign middle line-height 1.4 }
+      text name t8_2 at 582 476 size 410 48 { content "고정값 \\((0,-1,0)\\)" font "Pretendard" 16 #111111 left valign middle math auto line-height 1.4 }
+      text name t8_3 at 1012 476 size 220 48 { content "export_mesh.py:64" font "Pretendard" 16 #111111 left valign middle line-height 1.4 }
+      line name rule9 from 40 572 to 1240 572 { stroke #bfbfbf 1 solid }
+      text name t9_0 at 52 524 size 160 48 { content "실패까지의 충돌" font "Pretendard" 16 #111111 left valign middle line-height 1.4 }
+      text name t9_1 at 232 524 size 330 48 { content "3회 초과" font "Pretendard" 16 #111111 left valign middle line-height 1.4 }
+      text name t9_2 at 582 524 size 410 48 { content "5회 이상 (설정 파일)" font "Pretendard" 16 #111111 left valign middle line-height 1.4 }
+      text name t9_3 at 1012 524 size 220 48 { content "BuildEnv.cs:266" font "Pretendard" 16 #111111 left valign middle line-height 1.4 }
+      line name rule10 from 40 620 to 1240 620 { stroke #bfbfbf 1 solid }
+      text name t10_0 at 52 572 size 160 48 { content "최대 조향각" font "Pretendard" 16 #111111 left valign middle line-height 1.4 }
+      text name t10_1 at 232 572 size 330 48 { content "30°" font "Pretendard" 16 #111111 left valign middle line-height 1.4 }
+      text name t10_2 at 582 572 size 410 48 { content "60°, 각속도에 0.5를 곱한다" font "Pretendard" 16 #111111 left valign middle line-height 1.4 }
+      text name t10_3 at 1012 572 size 220 48 { content "BuildEnv.cs:67, 323" font "Pretendard" 16 #111111 left valign middle line-height 1.4 }
+      line name rule11 from 40 668 to 1240 668 { stroke #bfbfbf 1 solid }
+      text name t11_0 at 52 620 size 160 48 { content "SPL" font "Pretendard" 16 #111111 left valign middle line-height 1.4 }
+      text name t11_1 at 232 620 size 330 48 { content "경로 길이로 가중한 성공률" font "Pretendard" 16 #111111 left valign middle line-height 1.4 }
+      text name t11_2 at 582 620 size 410 48 { content "성공 여부 × (충돌 횟수 / step 수)" font "Pretendard" 16 #111111 left valign middle line-height 1.4 }
+      text name t11_3 at 1012 620 size 220 48 { content "infer.py:113–115" font "Pretendard" 16 #111111 left valign middle line-height 1.4 }
+    }
+  }
+  slide table21 "6. Summary" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "6. Summary" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      rect name head at 40 100 size 1200 40 { fill #1f3864 }
+      text name t0_0 at 52 100 size 50 40 { content "절" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      text name t0_1 at 122 100 size 590 40 { content "식" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      text name t0_2 at 732 100 size 260 40 { content "함수" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      text name t0_3 at 1012 100 size 220 40 { content "줄" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      line name rule1 from 40 215 to 1240 215 { stroke #bfbfbf 1 solid }
+      text name t1_0 at 52 140 size 50 75 { content "–" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t1_1 at 122 140 size 590 75 { content "(10)  \\(o = t_{\\mathrm{sfm}} - s\\,t_{\\mathrm{mono}}\\), 예측 역깊이의 스케일과 오프셋" font "Pretendard" 17 #111111 left valign middle math auto line-height 1.4 }
+      text name t1_2 at 732 140 size 260 75 { content "process_image()" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t1_3 at 1012 140 size 220 75 { content "generate_depth.py:141–150" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      line name rule2 from 40 290 to 1240 290 { stroke #bfbfbf 1 solid }
+      text name t2_0 at 52 215 size 50 75 { content "2.1" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t2_1 at 122 215 size 590 75 { content "(2)  \\(\\mathcal L_{\\mathrm{depth}} = 1 - \\mathrm{mean}_p\\,\\mathrm{NCC}_p\\)" font "Pretendard" 17 #111111 left valign middle math auto line-height 1.4 }
+      text name t2_2 at 732 215 size 260 75 { content "patch_based_ncc_loss()" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t2_3 at 1012 215 size 220 75 { content "loss_utils.py:126–141" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      line name rule3 from 40 365 to 1240 365 { stroke #bfbfbf 1 solid }
+      text name t3_0 at 52 290 size 50 75 { content "2.2" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t3_1 at 122 290 size 590 75 { content "\\(\\hat{\\mathbf n}_i = \\pm\\mathbf R_i\\mathbf e_k,\\ \\ k = \\arg\\min_j s_{i,j}\\)" font "Pretendard" 17 #111111 left valign middle math auto line-height 1.4 }
+      text name t3_2 at 732 290 size 260 75 { content "computeNorm3D()" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t3_3 at 1012 290 size 220 75 { content "forward.cu:197–218" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      line name rule4 from 40 440 to 1240 440 { stroke #bfbfbf 1 solid }
+      text name t4_0 at 52 365 size 50 75 { content "–" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t4_1 at 122 365 size 590 75 { content "(3)  \\(\\mathcal L_{\\mathrm{normal}} = 1 - \\mathrm{mean}(\\hat{\\mathbf N}\\cdot\\mathbf N)\\)" font "Pretendard" 17 #111111 left valign middle math auto line-height 1.4 }
+      text name t4_2 at 732 365 size 260 75 { content "angular_loss()" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t4_3 at 1012 365 size 220 75 { content "loss_utils.py:156–171" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      line name rule5 from 40 515 to 1240 515 { stroke #bfbfbf 1 solid }
+      text name t5_0 at 52 440 size 50 75 { content "2.3" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t5_1 at 122 440 size 590 75 { content "(4)  \\(w = 1-(g-g_{\\min})/(g_{\\max}-g_{\\min})\\)" font "Pretendard" 17 #111111 left valign middle math auto line-height 1.4 }
+      text name t5_2 at 732 440 size 260 75 { content "geo_consist_loss()" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t5_3 at 1012 440 size 220 75 { content "loss_utils.py:191–216" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      line name rule6 from 40 590 to 1240 590 { stroke #bfbfbf 1 solid }
+      text name t6_0 at 52 515 size 50 75 { content "3.1" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t6_1 at 122 515 size 590 75 { content "(6)  \\(\\mathcal M_i = [\\arccos(\\hat{\\mathbf N}_i\\cdot\\bar{\\mathbf n}) < 15^\\circ]\\)" font "Pretendard" 17 #111111 left valign middle math auto line-height 1.4 }
+      text name t6_2 at 732 515 size 260 75 { content "render_set()" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t6_3 at 1012 515 size 220 75 { content "export_mesh.py:64–67" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      line name rule7 from 40 665 to 1240 665 { stroke #bfbfbf 1 solid }
+      text name t7_0 at 52 590 size 50 75 { content "4.1" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t7_1 at 122 590 size 590 75 { content "(8)  \\(R = R_{\\mathrm{term}}+c_1R_{\\mathrm{dist}}+c_2R_{\\mathrm{steer}}+c_3R_{\\mathrm{crash}}+c_4R_{\\mathrm{time}}\\)" font "Pretendard" 17 #111111 left valign middle math auto line-height 1.4 }
+      text name t7_2 at 732 590 size 260 75 { content "OnActionReceived()" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t7_3 at 1012 590 size 220 75 { content "BuildEnv.cs:233–370" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+    }
+  }
+}
