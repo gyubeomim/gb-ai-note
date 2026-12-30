@@ -1,0 +1,390 @@
+crim 0.1
+deck "GaussianFlow-SLAM code review" {
+  look {
+    code1 = "float3 cov = computeCov2D(p_view, focal_x, focal_y, tan_fovx, tan_fovy, cov3D, viewmatrix);\nfloat3 cov_next = {0.0f, 0.0f, 0.0f};\nif constexpr (UseFlow)\n    cov_next = computeCov2D(p_view_next, focal_x, focal_y, tan_fovx, tan_fovy, cov3D, viewmatrix_next);\n... 370\nif constexpr (UseFlow)\n{\n    computeSqrtCov2DInv(cov, sqrtcov2D, sqrtcov2Dinv);\n    computeSqrtCov2DInv(cov_next, sqrtcov2D_next, sqrtcov2Dinv_next);\n    covmap = sqrtcov2D_next * sqrtcov2Dinv;\n}\n... 508\n    if constexpr (UseFlow)\n    {\n        points_xy_image_next[idx] = point_image_next; // 2D pixel coordinate of each GS\n        covmap_next[idx] = { covmap[0][0], covmap[1][0], covmap[0][1], covmap[1][1] };\n    }"
+    code2 = "__device__ void computeSqrtCov2DInv(float3 cov2D, glm::mat2& sqrtcov2D, glm::mat2& sqrtcov2Dinv)\n{\n    float delta = sqrt(4*cov2D.y*cov2D.y + (cov2D.x - cov2D.z)*(cov2D.x - cov2D.z));\n    float lambda1 = (cov2D.x + cov2D.z - delta) / 2.0f;\n    float lambda2 = (cov2D.x + cov2D.z + delta) / 2.0f;\n\n    float2 v1 = { 1.0f, 0.0f };\n    float2 v2 = { 0.0f, 1.0f };\n\n    if (abs(cov2D.y) > ZDE)\n    {\n        float v11 = (lambda1 - cov2D.z) / (cov2D.y);\n        float v21 = (lambda2 - cov2D.z) / (cov2D.y);\n        float v1_norm = sqrt(1 + v11 * v11);\n        float v2_norm = sqrt(1 + v21 * v21);\n        v1 = { v11 / v1_norm, 1.0f / v1_norm };\n        v2 = { v21 / v2_norm, 1.0f / v2_norm };\n    }\n\n    if (lambda1 > ZDE && lambda2 > ZDE)\n    {\n        glm::mat2 Q = glm::mat2(v1.x, v1.y, v2.x, v2.y);\n        glm::mat2 S_sqrt = glm::mat2(sqrt(lambda1), 0, 0, sqrt(lambda2));\n        glm::mat2 S_sqrt_inv = glm::mat2(1.0f / sqrt(lambda1), 0, 0, 1.0f / sqrt(lambda2));\n\n        sqrtcov2D = Q * S_sqrt * glm::transpose(Q);\n        sqrtcov2Dinv = Q * S_sqrt_inv * glm::transpose(Q);\n    }"
+    code3 = "float2 d = { xy.x - pixf.x, xy.y - pixf.y };\n... 680\nfloat alpha = min(0.99f, con_o.w * exp(power));\n... 683\nfloat test_T = T * (1 - alpha);\n... 733\nif constexpr (UseFlow)\n{\n... 737\n    {\n        float f1 = (collected_covmap_next[j].x * -d.x + collected_covmap_next[j].y * -d.y\n            + collected_xy_next[j].x - pixf.x);\n        float f2 = (collected_covmap_next[j].z * -d.x + collected_covmap_next[j].w * -d.y\n            + collected_xy_next[j].y - pixf.y);\n        Flow[0] += f1 * alpha * T;\n        Flow[1] += f2 * alpha * T;\n    }\n... 747\n}\nT = test_T;"
+    code4 = "out_depth[pix_id] = D;\nout_silh[pix_id] = 1-T;\nif constexpr (UseFlow)\n{\n... 789\n    float _A3 = 1.0f - T;\n    float _iA3 = (_A3 > 1e-6f) ? (1.0f / _A3) : 0.0f;\n    float Gx3 = Flow[0] * _iA3;\n    float Gy3 = Flow[1] * _iA3;\n    out_gsflow[0 * H * W + pix_id] = Gx3;\n    out_gsflow[1 * H * W + pix_id] = Gy3;\n\n    float dx1 = Gx3;                       // cost on the NORMALIZED flow (matches backward dx1=gsflow=G)\n    float dx2 = flowimg[pix_id];\n    float dy1 = Gy3;\n    float dy2 = flowimg[H * W + pix_id];\n    float cost = 0.f;\n    float in_weight = flowconf[pix_id];\n... 806\n    fun_cost(dx1, dy1, dx2, dy2, in_weight, cost, flowconf[pix_id], updateconf);\n    out_flowcost[pix_id] = cost;\n}"
+    code5 = "const float dx1 = inside ? gsflow[pix_id] : 0.f;\nconst float dy1 = inside ? gsflow[H * W + pix_id] : 0.f;\nconst float dx2 = inside ? flowimg[pix_id] : 0.f;\nconst float dy2 = inside ? flowimg[H * W + pix_id] : 0.f;\n... 1911\n    if constexpr (UseFlow) // && !done_flow\n    {\n... 1917\n        dL_dfcost = dL_dflowcost[pix_id];\n        computeFunCostCUDA(dx1, dy1, dx2, dy2, flowconf[pix_id], dL_dfcost, dL_dflows);\n... 1921\n        { const float A3 = 1.0f - T_final; const float invA3 = (A3 > 1e-6f) ? (1.0f / A3) : 0.0f;\n          dL_dflows.x *= invA3; dL_dflows.y *= invA3; }"
+  }
+  slide cover "GaussianFlow-SLAM code review" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 90 200 size 1100 64 { content "GaussianFlow-SLAM code review" font "Pretendard" 44 #1f3864 left valign middle }
+      text name sub at 90 280 size 1100 40 { content "GaussianFlow를 렌더링하고 미분하는 CUDA 커널" font "Pretendard" 26 #3b3838 left valign middle }
+      text name from at 90 380 size 1100 128 { content "저장소 : github.com/url-kaist/gaussianflow-slam\ncommit : cb5e54a (2026-09-28)\n라이선스 : 저장소 GPL v3, rasterizer는 Gaussian-Splatting License\n원본 코드를 읽기만 했고 실행해 보지는 않았다." font "Pretendard" 19 #3b3838 left valign top line-height 1.6 }
+    }
+  }
+  slide chain "Call chain" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "1. Call chain" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      rect name box0 at 40 140 size 340 124 { fill #dae3f3 stroke #3b4a66 1.5 solid radius 6 }
+      text name num0 at 54 148 size 80 26 { content "2.1" font "Pretendard" 16 #7f7f7f left valign middle }
+      text name fn0 at 54 172 size 316 30 { content "preprocessCUDA()" font "Pretendard" 19 #1f3864 left valign middle }
+      text name at0 at 54 201 size 316 24 { content "forward.cu:370" font "Pretendard" 14 #7f7f7f left valign middle }
+      text name what0 at 54 227 size 316 28 { content "가우시안마다 2×2 행렬" font "Pretendard" 17 #3b3838 left valign middle }
+      rect name box1 at 40 390 size 340 124 { fill #dae3f3 stroke #3b4a66 1.5 solid radius 6 }
+      text name num1 at 54 398 size 80 26 { content "2.2" font "Pretendard" 16 #7f7f7f left valign middle }
+      text name fn1 at 54 422 size 316 30 { content "computeSqrtCov2DInv()" font "Pretendard" 19 #1f3864 left valign middle }
+      text name at1 at 54 451 size 316 24 { content "forward.cu:221" font "Pretendard" 14 #7f7f7f left valign middle }
+      text name what1 at 54 477 size 316 28 { content "공분산의 제곱근과 역" font "Pretendard" 17 #3b3838 left valign middle }
+      rect name box2 at 470 140 size 340 124 { fill #dae3f3 stroke #3b4a66 1.5 solid radius 6 }
+      text name num2 at 484 148 size 80 26 { content "2.3" font "Pretendard" 16 #7f7f7f left valign middle }
+      text name fn2 at 484 172 size 316 30 { content "renderCUDA()" font "Pretendard" 19 #1f3864 left valign middle }
+      text name at2 at 484 201 size 316 24 { content "forward.cu:733" font "Pretendard" 14 #7f7f7f left valign middle }
+      text name what2 at 484 227 size 316 28 { content "픽셀마다 flow 누적" font "Pretendard" 17 #3b3838 left valign middle }
+      rect name box3 at 470 390 size 340 124 { fill #dae3f3 stroke #3b4a66 1.5 solid radius 6 }
+      text name num3 at 484 398 size 80 26 { content "2.4" font "Pretendard" 16 #7f7f7f left valign middle }
+      text name fn3 at 484 422 size 316 30 { content "renderCUDA()" font "Pretendard" 19 #1f3864 left valign middle }
+      text name at3 at 484 451 size 316 24 { content "forward.cu:783" font "Pretendard" 14 #7f7f7f left valign middle }
+      text name what3 at 484 477 size 316 28 { content "정규화와 flow cost" font "Pretendard" 17 #3b3838 left valign middle }
+      rect name box4 at 900 390 size 340 124 { fill #fbe2d3 stroke #3b4a66 1.5 solid radius 6 }
+      text name num4 at 914 398 size 80 26 { content "3.1" font "Pretendard" 16 #7f7f7f left valign middle }
+      text name fn4 at 914 422 size 316 30 { content "renderCUDA()" font "Pretendard" 19 #1f3864 left valign middle }
+      text name at4 at 914 451 size 316 24 { content "backward.cu:1911" font "Pretendard" 14 #7f7f7f left valign middle }
+      text name what4 at 914 477 size 316 28 { content "flow gradient" font "Pretendard" 17 #3b3838 left valign middle }
+      text name al0 at 222 314 size 190 26 { content "호출" font "Pretendard" 15 #7f7f7f left valign middle }
+      arrow name a0 from 210 268 to 210 386 { stroke #3b4a66 2.5 solid head arrow }
+      text name al1 at 374 168 size 102 26 { content "covmap" font "Pretendard" 15 #7f7f7f center valign middle }
+      arrow name a1 from 384 202 to 466 202 { stroke #3b4a66 2.5 solid head arrow }
+      text name al2 at 652 314 size 190 26 { content "Flow, T" font "Pretendard" 15 #7f7f7f left valign middle }
+      arrow name a2 from 640 268 to 640 386 { stroke #3b4a66 2.5 solid head arrow }
+      text name al3 at 804 418 size 102 26 { content "gsflow" font "Pretendard" 15 #7f7f7f center valign middle }
+      arrow name a3 from 814 452 to 896 452 { stroke #3b4a66 2.5 solid head arrow }
+      rect name lg0 at 40 684 size 22 16 { fill #dae3f3 stroke #3b4a66 1 solid }
+      text name lgt0 at 72 678 size 180 28 { content "forward pass" font "Pretendard" 15 #7f7f7f left valign middle }
+      rect name lg1 at 260 684 size 22 16 { fill #fbe2d3 stroke #3b4a66 1 solid }
+      text name lgt1 at 292 678 size 180 28 { content "backward pass" font "Pretendard" 15 #7f7f7f left valign middle }
+    }
+  }
+  slide code11 "Affine map" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.1. Preprocessing → Affine map" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code1 code cpp file "forward.cu::preprocessCUDA()" from 354 }
+      text name say at 800 128 size 440 60 { content "가우시안마다 정규 공간을 거쳐 다음 프레임으로\n옮기는 2×2 행렬을 한 번만 계산한다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 202 size 440 54 { content "\\(\\mathbf M_i = \\mathbf B_{i,t+1}\\,\\mathbf B_{i,t}^{-1}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 266 size 440 87 { content "cov : \\(\\boldsymbol\\Sigma'_{i,t}\\), 현재 프레임의 2차원 공분산\ncov_next : \\(\\boldsymbol\\Sigma'_{i,t+1}\\), 다음 프레임의 공분산\ncovmap : \\(\\mathbf M_i \\in \\mathbb R^{2\\times 2}\\)" font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "thirdparty/diff-gaussian-rasterization/cuda_rasterizer/forward.cu#L354" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code12 "Affine map L372-373" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.1. Preprocessing → Affine map" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code1 code cpp file "forward.cu::preprocessCUDA()" from 354 mark "372-373" }
+      text name say at 800 267 size 440 30 { content "두 프레임의 공분산에서 제곱근과 그 역을 구한다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 311 size 440 54 { content "\\(\\mathbf B_{i,t} = \\boldsymbol\\Sigma_{i,t}^{\\prime\\,1/2}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 375 size 440 58 { content "sqrtcov2D_next : \\(\\mathbf B_{i,t+1}\\)\nsqrtcov2Dinv : \\(\\mathbf B_{i,t}^{-1}\\)" font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "thirdparty/diff-gaussian-rasterization/cuda_rasterizer/forward.cu#L372-L373" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code13 "Affine map L374" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.1. Preprocessing → Affine map" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code1 code cpp file "forward.cu::preprocessCUDA()" from 354 mark "374" }
+      text name say at 800 302 size 440 30 { content "두 행렬을 곱한다. 논문의 식 (1)과 순서가 같다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 346 size 440 54 { content "\\(\\mathbf M_i = \\mathbf B_{i,t+1}\\,\\mathbf B_{i,t}^{-1}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name link at 400 680 size 840 24 { content "thirdparty/diff-gaussian-rasterization/cuda_rasterizer/forward.cu#L374" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code14 "Affine map L510-511" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.1. Preprocessing → Affine map" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code1 code cpp file "forward.cu::preprocessCUDA()" from 354 mark "510-511" }
+      text name say at 800 389 size 440 60 { content "float4에 행 우선으로 저장한다.\nglm은 열 우선이라 첨자의 앞뒤가 바뀌어 있다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name notes at 800 463 size 440 29 { content "covmap[c][r] : c열 r행의 원소" font "Pretendard" 18 #3b3838 left valign top line-height 1.5 }
+      text name g0 at 800 540 size 70 30 { content "\\(\\mathbf M_i =\\)" font "Pretendard" 22 #111111 left valign middle math auto }
+      rect name c00 at 884 506 size 146 46 { fill #dae3f3 stroke #3b4a66 1 solid }
+      text name c00t at 884 506 size 146 46 { content ".x = [0][0]" font "Pretendard" 17 #111111 center valign middle }
+      rect name c01 at 1034 506 size 146 46 { fill #dae3f3 stroke #3b4a66 1 solid }
+      text name c01t at 1034 506 size 146 46 { content ".y = [1][0]" font "Pretendard" 17 #111111 center valign middle }
+      rect name c10 at 884 556 size 146 46 { fill #dae3f3 stroke #3b4a66 1 solid }
+      text name c10t at 884 556 size 146 46 { content ".z = [0][1]" font "Pretendard" 17 #111111 center valign middle }
+      rect name c11 at 1034 556 size 146 46 { fill #dae3f3 stroke #3b4a66 1 solid }
+      text name c11t at 1034 556 size 146 46 { content ".w = [1][1]" font "Pretendard" 17 #111111 center valign middle }
+      text name link at 400 680 size 840 24 { content "thirdparty/diff-gaussian-rasterization/cuda_rasterizer/forward.cu#L510-L511" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code21 "Closed form" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.2. Matrix square root → Closed form" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code2 code cpp file "forward.cu::computeSqrtCov2DInv()" from 221 }
+      text name say at 800 128 size 440 60 { content "2×2 대칭 행렬의 제곱근과 그 역을 고유값 분해로\n반복 없이 구한다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 202 size 440 86 { content "\\(\\boldsymbol\\Sigma' = \\begin{bmatrix} a & b \\\\ b & c \\end{bmatrix} = \\mathbf Q\\,\\boldsymbol\\Lambda\\,\\mathbf Q^\\top\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name eq2 at 800 298 size 440 54 { content "\\(\\boldsymbol\\Sigma'^{1/2} = \\mathbf Q\\,\\boldsymbol\\Lambda^{1/2}\\,\\mathbf Q^\\top\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 362 size 440 87 { content "cov2D.x, .y, .z : \\(a,\\ b,\\ c\\)\nsqrtcov2D : \\(\\boldsymbol\\Sigma'^{1/2} \\in \\mathbb R^{2\\times 2}\\)\nsqrtcov2Dinv : \\(\\boldsymbol\\Sigma'^{-1/2} \\in \\mathbb R^{2\\times 2}\\)" font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "thirdparty/diff-gaussian-rasterization/cuda_rasterizer/forward.cu#L221" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code22 "Eigenvalues L223-225" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.2. Matrix square root → Eigenvalues" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code2 code cpp file "forward.cu::computeSqrtCov2DInv()" from 221 mark "223-225" }
+      text name say at 800 180 size 440 30 { content "고유값 두 개를 구한다. lambda1이 작은 쪽이다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 224 size 440 54 { content "\\(\\Delta = \\sqrt{4b^2 + (a-c)^2}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name eq2 at 800 288 size 440 80 { content "\\(\\lambda_{1,2} = \\dfrac{a + c \\mp \\Delta}{2}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 378 size 440 29 { content "delta : \\(\\Delta\\)" font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "thirdparty/diff-gaussian-rasterization/cuda_rasterizer/forward.cu#L223-L225" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code23 "Eigenvectors L227-228" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.2. Matrix square root → Eigenvectors" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code2 code cpp file "forward.cu::computeSqrtCov2DInv()" from 221 mark "227-228" }
+      text name say at 800 250 size 440 60 { content "b가 0이면 나눌 수 없으므로 축 방향을 쓴다.\n이 때 a < c이면 고유값과 축이 맞는다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 324 size 440 120 { content "\\(\\mathbf v_1 = \\begin{bmatrix}1\\\\0\\end{bmatrix},\\quad \\mathbf v_2 = \\begin{bmatrix}0\\\\1\\end{bmatrix}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 454 size 440 87 { content "a > c이면 \\(\\lambda_1 = c\\)인데 \\(\\mathbf v_1\\)은 a의 축이다.\na = 4, b = 0, c = 1을 넣어 계산하면 a와 c가\n바뀐 행렬의 제곱근이 나온다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "thirdparty/diff-gaussian-rasterization/cuda_rasterizer/forward.cu#L227-L228" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code24 "Eigenvectors L230-238" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.2. Matrix square root → Eigenvectors" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code2 code cpp file "forward.cu::computeSqrtCov2DInv()" from 221 mark "230-238" }
+      text name say at 800 302 size 440 30 { content "고유벡터를 구해 길이를 1로 만든다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 346 size 440 86 { content "\\(\\mathbf v_k = \\dfrac{1}{\\sqrt{1+\\beta_k^2}}\\begin{bmatrix} \\beta_k \\\\ 1 \\end{bmatrix}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name eq2 at 800 442 size 440 80 { content "\\(\\beta_k = \\dfrac{\\lambda_k - c}{b}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 532 size 440 29 { content "v11, v21 : \\(\\beta_1,\\ \\beta_2\\)" font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "thirdparty/diff-gaussian-rasterization/cuda_rasterizer/forward.cu#L230-L238" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code25 "Square root L242-247" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.2. Matrix square root → Square root" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code2 code cpp file "forward.cu::computeSqrtCov2DInv()" from 221 mark "242-247" }
+      text name say at 800 449 size 440 30 { content "고유값의 제곱근과 그 역수로 다시 합친다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 493 size 440 54 { content "\\(\\boldsymbol\\Sigma'^{1/2} = \\mathbf Q\\,\\mathrm{diag}(\\sqrt{\\lambda_1}, \\sqrt{\\lambda_2})\\,\\mathbf Q^\\top\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name eq2 at 800 557 size 440 54 { content "\\(\\boldsymbol\\Sigma'^{-1/2} = \\mathbf Q\\,\\mathrm{diag}\\big(\\tfrac{1}{\\sqrt{\\lambda_1}}, \\tfrac{1}{\\sqrt{\\lambda_2}}\\big)\\,\\mathbf Q^\\top\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 621 size 440 29 { content "Q : \\([\\mathbf v_1\\ \\ \\mathbf v_2]\\), glm은 열부터 채운다" font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "thirdparty/diff-gaussian-rasterization/cuda_rasterizer/forward.cu#L242-L247" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code31 "Flow accumulation" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.3. Pixel loop → Flow accumulation" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code3 code cpp file "forward.cu::renderCUDA()" from 669 }
+      text name say at 800 128 size 440 60 { content "픽셀에 걸친 가우시안을 가까운 순서로 돌며\n각 가우시안의 flow를 불투명도로 누적한다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 202 size 440 80 { content "\\(\\mathbf F = \\sum_i w_i\\,\\mathbf f_i,\\quad w_i = \\alpha_i T_i\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 292 size 440 116 { content "d : \\(\\boldsymbol\\mu_{i,t} - \\mathbf p\\)\nalpha : \\(\\alpha_i\\), 이 픽셀에서의 불투명도\nT : \\(T_i = \\prod_{k<i}(1-\\alpha_k)\\), 남은 투과율\nFlow : \\(\\mathbf F \\in \\mathbb R^2\\)" font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "thirdparty/diff-gaussian-rasterization/cuda_rasterizer/forward.cu#L669" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code32 "Flow of one Gaussian L738-741" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.3. Pixel loop → Flow of one Gaussian" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code3 code cpp file "forward.cu::renderCUDA()" from 669 mark "738-741" }
+      text name say at 800 308 size 440 60 { content "중심에서 본 픽셀을 다음 프레임의 타원으로 옮기고\n원래 위치를 뺀다. d의 부호가 반대라 -d를 쓴다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 382 size 440 54 { content "\\(\\mathbf f_i = \\mathbf M_i(\\mathbf p - \\boldsymbol\\mu_{i,t}) + \\boldsymbol\\mu_{i,t+1} - \\mathbf p\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 446 size 440 58 { content "collected_xy_next[j] : \\(\\boldsymbol\\mu_{i,t+1}\\)\npixf : \\(\\mathbf p\\)" font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      ellipse name e1 at 810 558 size 150 90 { fill #dae3f3 stroke #3b4a66 1.5 solid }
+      ellipse name e2 at 1050 528 size 130 124 { fill #e2f0d9 stroke #548235 1.5 solid }
+      ellipse name m1 at 881 599 size 8 8 { fill #1f3864 }
+      ellipse name m2 at 1111 586 size 8 8 { fill #1f3864 }
+      ellipse name p1 at 916 576 size 9 9 { fill #c55a11 }
+      ellipse name p2 at 1140 552 size 9 9 { fill #c55a11 }
+      arrow name fl from 928 579 to 1137 558 { stroke #c55a11 2 solid head arrow }
+      text name fi at 996 532 size 40 30 { content "\\(\\mathbf f_i\\)" font "Pretendard" 19 #c55a11 center valign middle math auto }
+      text name mt at 844 608 size 60 28 { content "\\(\\boldsymbol\\mu_{i,t}\\)" font "Pretendard" 17 #1f3864 center valign middle math auto }
+      text name mn at 1076 598 size 76 28 { content "\\(\\boldsymbol\\mu_{i,t+1}\\)" font "Pretendard" 17 #1f3864 center valign middle math auto }
+      text name p at 896 560 size 22 26 { content "\\(\\mathbf p\\)" font "Pretendard" 17 #c55a11 center valign middle math auto }
+      text name link at 400 680 size 840 24 { content "thirdparty/diff-gaussian-rasterization/cuda_rasterizer/forward.cu#L738-L741" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code33 "Alpha blending L742-743, 748" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.3. Pixel loop → Alpha blending" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code3 code cpp file "forward.cu::renderCUDA()" from 669 mark "742-743, 748" }
+      text name say at 800 380 size 440 60 { content "가중치를 곱해 더한 뒤 투과율을 줄인다.\n색을 누적하는 방법과 같다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 454 size 440 54 { content "\\(\\mathbf F \\leftarrow \\mathbf F + \\alpha_i T_i\\,\\mathbf f_i\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name eq2 at 800 518 size 440 54 { content "\\(T_{i+1} = T_i(1-\\alpha_i)\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 582 size 440 29 { content "test_T : \\(T_{i+1}\\)" font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "thirdparty/diff-gaussian-rasterization/cuda_rasterizer/forward.cu#L742-L743" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code41 "Normalized flow" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.4. Pixel output → Normalized flow" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code4 code cpp file "forward.cu::renderCUDA()" from 781 }
+      text name say at 800 128 size 440 60 { content "누적이 끝난 뒤 flow를 정규화하고,\n네트워크가 예측한 flow와 비교해 cost를 만든다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name notes at 800 202 size 440 116 { content "out_silh : \\(A = 1 - T = \\sum_i w_i\\), 누적 불투명도\nout_gsflow : \\(\\boldsymbol\\zeta_t(\\mathbf p)\\)\nflowimg : \\(X_t\\), 네트워크가 예측한 flow\nflowconf : \\(q\\), flow의 신뢰도" font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "thirdparty/diff-gaussian-rasterization/cuda_rasterizer/forward.cu#L781" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code42 "Normalized flow L789-794" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.4. Pixel output → Normalized flow" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code4 code cpp file "forward.cu::renderCUDA()" from 781 mark "789-794" }
+      text name say at 800 215 size 440 60 { content "누적 불투명도로 나눈다. A가 1보다 작은 픽셀에서도\nflow가 0쪽으로 끌리지 않는다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 289 size 440 80 { content "\\(\\boldsymbol\\zeta_t(\\mathbf p) = \\dfrac{1}{A}\\sum_i w_i\\,\\mathbf f_i\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 379 size 440 58 { content "논문의 식 (1)에는 1/A가 없다.\n_iA3 : \\(1/A\\). A가 1e-6 이하면 0" font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "thirdparty/diff-gaussian-rasterization/cuda_rasterizer/forward.cu#L789-L794" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code43 "Flow cost L796-807" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.4. Pixel output → Flow cost" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code4 code cpp file "forward.cu::renderCUDA()" from 781 mark "796-807" }
+      text name say at 800 337 size 440 30 { content "정규화한 flow로 log-logistic cost를 구한다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 381 size 440 80 { content "\\(\\mathrm{cost} = q\\,\\psi,\\quad \\psi = -\\log\\dfrac{\\rho}{\\rho + \\nu}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 471 size 440 116 { content "\\(\\rho\\) : inlier일 때의 확률 밀도\n\\(\\nu\\) : outlier일 때의 확률 밀도\n마지막에서 두 번째 인자가 출력이다. updateconf가\n참이면 flowconf를 \\(\\rho/(\\rho+\\nu)\\)로 덮어쓴다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "thirdparty/diff-gaussian-rasterization/cuda_rasterizer/forward.cu#L796-L807" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code51 "Flow gradient" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "3.1. Backward pass → Flow gradient" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code5 code cpp file "backward.cu::renderCUDA()" from 1891 }
+      text name say at 800 128 size 440 60 { content "픽셀마다 cost의 gradient를 flow까지 전파한다.\n이 뒤로 가우시안과 두 포즈까지 이어진다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 202 size 440 80 { content "\\(\\dfrac{\\partial\\mathcal L}{\\partial\\mathbf F} = \\dfrac{\\partial\\mathcal L}{\\partial\\boldsymbol\\zeta}\\,\\dfrac{\\partial\\boldsymbol\\zeta}{\\partial\\mathbf F}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 292 size 440 87 { content "dx1, dy1 : \\(\\boldsymbol\\zeta_t(\\mathbf p)\\)\ndx2, dy2 : \\(X_t\\)\ndL_dflows : flow에 대한 gradient \\(\\in \\mathbb R^2\\)" font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "thirdparty/diff-gaussian-rasterization/cuda_rasterizer/backward.cu#L1891" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code52 "Cost gradient L1917-1918" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "3.1. Backward pass → Cost gradient" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code5 code cpp file "backward.cu::renderCUDA()" from 1891 mark "1917-1918" }
+      text name say at 800 267 size 440 30 { content "forward와 같은 cost를 정규화된 flow로 미분한다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 311 size 440 80 { content "\\(\\mathrm{dL\\_dflows} = \\dfrac{\\partial\\mathcal L}{\\partial\\boldsymbol\\zeta}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 401 size 440 29 { content "dL_dfcost : PyTorch가 넘겨준 \\(\\partial\\mathcal L/\\partial\\,\\mathrm{cost}\\)" font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "thirdparty/diff-gaussian-rasterization/cuda_rasterizer/backward.cu#L1917-L1918" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code53 "Normalization gradient L1921-1922" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "3.1. Backward pass → Normalization gradient" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code5 code cpp file "backward.cu::renderCUDA()" from 1891 mark "1921-1922" }
+      text name say at 800 319 size 440 30 { content "flow를 A로 나누었으므로 gradient에도 1/A를 곱한다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 363 size 440 80 { content "\\(\\dfrac{\\partial\\mathcal L}{\\partial\\mathbf F} = \\dfrac{1}{A}\\,\\dfrac{\\partial\\mathcal L}{\\partial\\boldsymbol\\zeta}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 453 size 440 87 { content "A도 \\(\\alpha_i\\)의 함수이므로 \\(\\alpha_i\\)에 대한 gradient에는\n\\(-\\boldsymbol\\zeta\\,\\partial A/\\partial\\alpha_i\\)가 더 필요하다. 이 항은\n2102–2103행에서 dL_dalpha에 더한다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "thirdparty/diff-gaussian-rasterization/cuda_rasterizer/backward.cu#L1921-L1922" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide table20 "4. Differences from the paper" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "4. Differences from the paper" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      rect name head at 40 100 size 1200 40 { fill #1f3864 }
+      text name t0_0 at 52 100 size 190 40 { content "항목" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      text name t0_1 at 262 100 size 380 40 { content "논문" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      text name t0_2 at 662 100 size 400 40 { content "코드" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      text name t0_3 at 1082 100 size 150 40 { content "위치" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      line name rule1 from 40 232 to 1240 232 { stroke #bfbfbf 1 solid }
+      text name t1_0 at 52 140 size 190 92 { content "flow의 정규화" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t1_1 at 262 140 size 380 92 { content "\\(\\sum_i w_i[\\mathbf M_i\\boldsymbol\\delta_i+\\boldsymbol\\mu_{i,t+1}]-\\mathbf p\\)" font "Pretendard" 18 #111111 left valign middle math auto line-height 1.4 }
+      text name t1_2 at 662 140 size 400 92 { content "\\(\\frac{1}{A}\\sum_i w_i[\\mathbf M_i\\boldsymbol\\delta_i+\\boldsymbol\\mu_{i,t+1}]-\\mathbf p\\)" font "Pretendard" 18 #111111 left valign middle math auto line-height 1.4 }
+      text name t1_3 at 1082 140 size 150 92 { content "forward.cu:789" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      line name rule2 from 40 324 to 1240 324 { stroke #bfbfbf 1 solid }
+      text name t2_0 at 52 232 size 190 92 { content "outlier 밀도 \\(\\nu\\)" font "Pretendard" 18 #111111 left valign middle math auto line-height 1.4 }
+      text name t2_1 at 262 232 size 380 92 { content "균일 분포" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t2_2 at 662 232 size 400 92 { content "차이가 \\(0.15\\lVert X_t\\rVert\\)일 때의 log-logistic 밀도" font "Pretendard" 18 #111111 left valign middle math auto line-height 1.4 }
+      text name t2_3 at 1082 232 size 150 92 { content "auxiliary.h:307" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      line name rule3 from 40 416 to 1240 416 { stroke #bfbfbf 1 solid }
+      text name t3_0 at 52 324 size 190 92 { content "A의 하한" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t3_1 at 262 324 size 380 92 { content "없음" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t3_2 at 662 324 size 400 92 { content "A가 1e-6 이하면 flow를 0으로 둔다" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t3_3 at 1082 324 size 150 92 { content "forward.cu:790" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      line name rule4 from 40 508 to 1240 508 { stroke #bfbfbf 1 solid }
+      text name t4_0 at 52 416 size 190 92 { content "확률의 하한" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t4_1 at 262 416 size 380 92 { content "없음" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t4_2 at 662 416 size 400 92 { content "\\(\\rho/(\\rho+\\nu)\\)를 1e-6에서 자른다" font "Pretendard" 18 #111111 left valign middle math auto line-height 1.4 }
+      text name t4_3 at 1082 416 size 150 92 { content "auxiliary.h:315" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+    }
+  }
+  slide table21 "5. Summary" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "5. Summary" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      rect name head at 40 100 size 1200 40 { fill #1f3864 }
+      text name t0_0 at 52 100 size 70 40 { content "절" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      text name t0_1 at 142 100 size 540 40 { content "식" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      text name t0_2 at 702 100 size 310 40 { content "함수" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      text name t0_3 at 1032 100 size 200 40 { content "줄" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      line name rule1 from 40 232 to 1240 232 { stroke #bfbfbf 1 solid }
+      text name t1_0 at 52 140 size 70 92 { content "2.1" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t1_1 at 142 140 size 540 92 { content "\\(\\mathbf M_i=\\mathbf B_{i,t+1}\\mathbf B_{i,t}^{-1}\\)" font "Pretendard" 18 #111111 left valign middle math auto line-height 1.4 }
+      text name t1_2 at 702 140 size 310 92 { content "preprocessCUDA()" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t1_3 at 1032 140 size 200 92 { content "forward.cu:372–374" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      line name rule2 from 40 324 to 1240 324 { stroke #bfbfbf 1 solid }
+      text name t2_0 at 52 232 size 70 92 { content "2.2" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t2_1 at 142 232 size 540 92 { content "\\(\\boldsymbol\\Sigma'^{1/2}=\\mathbf Q\\boldsymbol\\Lambda^{1/2}\\mathbf Q^\\top\\)" font "Pretendard" 18 #111111 left valign middle math auto line-height 1.4 }
+      text name t2_2 at 702 232 size 310 92 { content "computeSqrtCov2DInv()" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t2_3 at 1032 232 size 200 92 { content "forward.cu:223–247" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      line name rule3 from 40 416 to 1240 416 { stroke #bfbfbf 1 solid }
+      text name t3_0 at 52 324 size 70 92 { content "2.3" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t3_1 at 142 324 size 540 92 { content "\\(\\mathbf F=\\sum_i w_i[\\mathbf M_i\\boldsymbol\\delta_i+\\boldsymbol\\mu_{i,t+1}-\\mathbf p]\\)" font "Pretendard" 18 #111111 left valign middle math auto line-height 1.4 }
+      text name t3_2 at 702 324 size 310 92 { content "renderCUDA()" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t3_3 at 1032 324 size 200 92 { content "forward.cu:738–743" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      line name rule4 from 40 508 to 1240 508 { stroke #bfbfbf 1 solid }
+      text name t4_0 at 52 416 size 70 92 { content "2.4" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t4_1 at 142 416 size 540 92 { content "\\(\\boldsymbol\\zeta_t=\\mathbf F/A,\\quad \\mathrm{cost}=-q\\log\\frac{\\rho}{\\rho+\\nu}\\)" font "Pretendard" 18 #111111 left valign middle math auto line-height 1.4 }
+      text name t4_2 at 702 416 size 310 92 { content "renderCUDA()" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t4_3 at 1032 416 size 200 92 { content "forward.cu:789–807" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      line name rule5 from 40 600 to 1240 600 { stroke #bfbfbf 1 solid }
+      text name t5_0 at 52 508 size 70 92 { content "3.1" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t5_1 at 142 508 size 540 92 { content "\\(\\partial\\mathcal L/\\partial\\mathbf F=\\frac{1}{A}\\,\\partial\\mathcal L/\\partial\\boldsymbol\\zeta\\)" font "Pretendard" 18 #111111 left valign middle math auto line-height 1.4 }
+      text name t5_2 at 702 508 size 310 92 { content "renderCUDA()" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t5_3 at 1032 508 size 200 92 { content "backward.cu:1917–1922" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+    }
+  }
+}
