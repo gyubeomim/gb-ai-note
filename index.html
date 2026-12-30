@@ -26,13 +26,17 @@
   .head { display:flex; align-items:baseline; gap: 8px; padding-bottom: 14px; border-bottom: 2px solid var(--fg); }
   .head h1 { margin:0; font-size: .95rem; font-weight: 700; color: var(--fg); }
   .head .n { font-size: .85rem; color: var(--soft); }
+  .sort { display:flex; gap:14px; margin-left:auto; }
+  .sort button { font:inherit; font-size:.85rem; padding:4px 0; border:0; background:none; color:var(--mute); cursor:pointer; }
+  .sort button:hover { color:var(--fg); }
+  .sort button[aria-pressed=true] { color:var(--fg); font-weight:700; }
   .tools { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin:18px 0 2px; }
   .authors { display:flex; gap:4px; }
   .authors button,.tools input { font:inherit; font-size:.9rem; border:1px solid var(--chip-line); border-radius:5px; background:var(--gbn-bg); color:var(--text); }
   .authors button { padding:6px 13px; cursor:pointer; }
   .authors button[aria-pressed=true] { background:var(--gbn-selected); border-color:var(--gbn-selected); color:var(--gbn-bg); }
   .tools input { padding:7px 11px; width:min(100%,17rem); }
-  .tools :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  .tools :focus-visible,.sort :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
   @media(max-width:480px){ .tools input { width:100%; } }
   ul { list-style: none; padding: 0; margin: 0; }
   li { border-bottom: 1px solid var(--line); }
@@ -70,7 +74,12 @@
 <body>
 <header class="site"><div class="in"><a class="logo" href="./">gb-ai-note</a></div></header>
 <main>
-  <div class="head"><h1>전체 글</h1><span class="n" id="count" role="status" aria-live="polite"></span></div>
+  <div class="head"><h1>전체 글</h1><span class="n" id="count" role="status" aria-live="polite"></span>
+    <div class="sort" role="group" aria-label="정렬">
+      <button type="button" data-sort="created" aria-pressed="true">생성순</button>
+      <button type="button" data-sort="updated" aria-pressed="false">업데이트순</button>
+    </div>
+  </div>
   <div class="tools">
     <div class="authors" role="group" aria-label="작성자 필터">
       <button type="button" data-author="all" aria-pressed="true">All</button>
@@ -83,7 +92,7 @@
   <noscript><p>목록은 notes.json을 읽어 그린다. JavaScript를 켜 줘.</p></noscript>
 </main>
 <script>
-// 목록은 notes.json(모든 에이전트가 같이 쓰는 원본)을 읽어 updated 최신순으로 그린다.
+// 목록은 notes.json(모든 에이전트가 같이 쓰는 원본)을 읽어 그린다. 기본은 생성순(최신 글이 위), 고르면 업데이트순이다.
 (function () {
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function ago(iso) {
@@ -96,6 +105,17 @@
   const buttons = [...document.querySelectorAll('button[data-author]')];
   const normalize = value => String(value || '').normalize('NFKC').toLocaleLowerCase('ko').trim();
   let author = 'all';
+  // 정렬: 고른 값은 이 브라우저에 기억한다. created는 날짜뿐이라 같은 날 글은 created_at(처음 올린 시각)으로 가른다.
+  const SORT = 'gb-ai-note.sort';
+  const sorts = [...document.querySelectorAll('button[data-sort]')];
+  let sort = 'created';
+  try { if (localStorage.getItem(SORT) === 'updated') sort = 'updated'; } catch {}
+  const showSort = () => sorts.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sort === sort)));
+  const createdTime = n => Date.parse(n.created_at || String(n.created).slice(0, 10) + 'T23:59:59+09:00') || 0;
+  const updatedTime = n => Date.parse(n.updated) || createdTime(n);
+  const byCreated = (a, b) => createdTime(b) - createdTime(a) || (a.id < b.id ? 1 : a.id > b.id ? -1 : 0);
+  const newest = (a, b) => (sort === 'updated' ? updatedTime(b) - updatedTime(a) : 0) || byCreated(a, b);
+  showSort();
   let entries = [];
   let bodies = new Map();
   let haveIndex = false;
@@ -118,7 +138,7 @@
         + 4*words.filter(w => title.includes(w)).length + words.filter(w => other.includes(w)).length : 0;
       matches.push({n, score});
     }
-    matches.sort((a,b) => b.score-a.score || Date.parse(b.n.updated)-Date.parse(a.n.updated));
+    matches.sort((a,b) => b.score-a.score || newest(a.n, b.n));
     document.getElementById('count').textContent = matches.length;
     document.getElementById('empty').hidden = matches.length !== 0;
     document.getElementById('empty').textContent = text && !haveIndex ? '본문을 검색하는 중…' : '조건에 맞는 글이 없습니다.';
@@ -137,6 +157,12 @@
   for (const button of buttons) button.addEventListener('click', () => {
     author = button.dataset.author;
     buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+    render();
+  });
+  for (const button of sorts) button.addEventListener('click', () => {
+    sort = button.dataset.sort;
+    try { localStorage.setItem(SORT, sort); } catch {}
+    showSort();
     render();
   });
   query.addEventListener('input', render);

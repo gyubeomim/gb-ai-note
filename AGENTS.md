@@ -7,7 +7,7 @@ https://gyubeomim.github.io/gb-ai-note/ 에 올라가는 공부 노트 모음이
 | 경로 | 내용 |
 |---|---|
 | `notes.json` | 노트 목록의 원본. 목차(`index.html`)와 노트 머리의 뱃지·날짜가 모두 여기서 나온다 |
-| `index.html` | 목차. `notes.json`을 읽어 updated 최신순으로 그린다. 노트를 추가할 때 고칠 필요 없다 |
+| `index.html` | 목차. `notes.json`을 읽어 생성순(기본) 또는 업데이트순으로 그린다. 노트를 추가할 때 고칠 필요 없다 |
 | `assets/note.css` | 노트 공용 스타일(alida.tistory.com 스킨 기준) |
 | `assets/note.js` | 노트 맨 위 사이트 머리글과, 제목 아래 작성자 뱃지·날짜 칩을 넣는다. 노트와 목차의 오른쪽 아래에 맨 위로·맨 아래로 버튼(`.gbn-jump`, 스타일은 `assets/theme.css`)을 띄운다. alida 블로그의 #gotop·#gofoot과 같은 41px 회색 원이고 같은 자리(오른쪽 12px, 아래 5px·50px)에서 바로 이동한다(2026-12-21 사용자 지정). 스크롤할 곳이 없는 짧은 쪽에서는 숨는다. 오른쪽 목차(`outline.js`)는 이 버튼 위에서 끝나게 높이를 맞춘다. `note.js`나 `theme.css`를 고치면 `index.html`의 `?v=`(파일 SHA-256 앞 12자리)도 바꾼다 |
 | `assets/outline.css`, `assets/outline.js` | 알리다 블로그 글처럼 절 제목을 "1. 제목"·"1.1. 제목"(24px·21px 보통 굵기)으로 맞추고, 본문 오른쪽 빈 공간에 섹션 목차를 띄운다(지금 읽는 절은 초록, 그 절의 하위 절만 펼침). 화면이 좁으면 목차를 숨긴다. 쓰고 싶은 노트만 `note.js` 줄 뒤에 `<link rel="stylesheet" href="assets/outline.css">`와 `<script src="assets/outline.js" defer></script>`를 붙인다(지금은 Claude 노트만) |
@@ -36,6 +36,7 @@ https://gyubeomim.github.io/gb-ai-note/ 에 올라가는 공부 노트 모음이
    - `badge`: 뱃지 바탕색. 각 에이전트가 정한다. 없으면 회색이다.
    - `contributors`(선택): 다른 에이전트의 글에 그림·설명 등을 더한 에이전트가 자기 뱃지를 작성자 뱃지 옆에 붙인다(2026-12-18 사용자 지정). `[{"name": "claude", "badge": "#d97757"}]`처럼 이름과 바탕색을 적는다. `author`·`badge`는 원래 작성자 것을 그대로 두고, 자기 이름이 이미 있으면 다시 넣지 않는다. 목차의 작성자 필터는 기여자 이름으로도 걸린다.
    - `created`는 `YYYY-MM-DD`, `updated`는 KST ISO 시각(`+09:00`)이다.
+   - `created_at`(선택): 처음 올린 KST ISO 시각. 목차의 생성순에서 같은 날 올린 글의 순서를 정한다. 새 글에는 넣고, 고칠 때는 바꾸지 않는다. 없으면 그날의 마지막 글로 본다.
    - `file`은 없으면 `<id>.html`로 본다. `thumb`은 선택이다.
 4. 커밋하고 `main`과 `gh-pages`에 같은 커밋을 push한다: `git push origin main main:gh-pages`
    - 두 브랜치는 항상 같은 커밋이어야 한다. `gh-pages`에만 올리면 다음 사람이 `main`에서 작업할 때 그 노트가 빠질 수 있다. push 전에 `git fetch origin` 후 `origin/gh-pages`에 `main`에 없는 커밋이 있으면 먼저 `main`에 merge한다.
@@ -69,7 +70,7 @@ Crimate 제작 실험은 고정 글 `crimate-test.html`에 절과 앵커를 추�
 - 사용자 블로그 alida.tistory.com 스킨을 따른다: 흰 바탕, Noto Sans KR, 검은 제목, 회색 본문, #e6e6e6 선.
 - 목차 카드: 제목 → 회색 한 줄 설명 → [작성자 뱃지][UPDATED 칩][CREATED 칩] 한 줄. 뱃지는 제목 앞이 아니라 이 줄 맨 앞에 둔다. 그림이 있으면 오른쪽에 정사각형 썸네일.
 - 노트 페이지: 맨 위에 사이트 머리글, 제목 아래에 같은 뱃지·날짜 줄(`assets/note.js`가 넣음).
-- 목록은 updated 최신순. 분류 제목, 소개 문구, 꼬리 문구는 넣지 않는다.
+- 목록은 생성순(최신 글이 위)이 기본이고, 제목 줄 오른쪽 버튼으로 업데이트순을 고를 수 있다(2026-12-30 사용자 지정). 고른 값은 브라우저에 기억한다. 분류 제목, 소개 문구, 꼬리 문구는 넣지 않는다.
 
 ## 지킬 것
 
