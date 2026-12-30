@@ -15,7 +15,7 @@ deck "TranSplat code review" {
       text name from at 90 380 size 1100 128 { content "저장소 : github.com/jeongyun0609/TranSplat\ncommit : ce53b4f (2025-11-24)\n라이선스 : 저장소와 stage_0은 MIT, stage_2는 Gaussian-Splatting License\n원본 코드를 읽기만 했고 실행해 보지는 않았다." font "Pretendard" 19 #3b3838 left valign top line-height 1.6 }
     }
   }
-  slide chain "Call chain" {
+  slide chain "1. Call chain" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "1. Call chain" font "Pretendard" 26 #333333 left valign middle }
@@ -69,7 +69,7 @@ deck "TranSplat code review" {
       text name lgt2 at 512 678 size 180 28 { content "이름만 언급하는 파일" font "Pretendard" 15 #7f7f7f left valign middle }
     }
   }
-  slide code11 "Embedding image" {
+  slide code11 "2.1. Ground truth embedding → Embedding image" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.1. Ground truth embedding → Embedding image" font "Pretendard" 26 #333333 left valign middle }
@@ -82,7 +82,7 @@ deck "TranSplat code review" {
       text name link at 400 680 size 840 24 { content "stage_0/SurfEmb/surfemb/scripts/save_emb.py#L80" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code12 "Key model L83-85" {
+  slide code12 "2.1. Ground truth embedding → Key model" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.1. Ground truth embedding → Key model" font "Pretendard" 26 #333333 left valign middle }
@@ -96,7 +96,7 @@ deck "TranSplat code review" {
       text name link at 400 680 size 840 24 { content "stage_0/SurfEmb/surfemb/scripts/save_emb.py#L83-L85" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code13 "Normalization L86-87" {
+  slide code13 "2.1. Ground truth embedding → Normalization" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.1. Ground truth embedding → Normalization" font "Pretendard" 26 #333333 left valign middle }
@@ -109,7 +109,7 @@ deck "TranSplat code review" {
       text name link at 400 680 size 840 24 { content "stage_0/SurfEmb/surfemb/scripts/save_emb.py#L86-L87" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code14 "Mask L88-91, 93" {
+  slide code14 "2.1. Ground truth embedding → Mask" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.1. Ground truth embedding → Mask" font "Pretendard" 26 #333333 left valign middle }
@@ -122,7 +122,7 @@ deck "TranSplat code review" {
       text name link at 400 680 size 840 24 { content "stage_0/SurfEmb/surfemb/scripts/save_emb.py#L88-L91" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code21 "Conditional diffusion" {
+  slide code21 "2.2. Embedding generation → Conditional diffusion" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.2. Embedding generation → Conditional diffusion" font "Pretendard" 26 #333333 left valign middle }
@@ -134,7 +134,7 @@ deck "TranSplat code review" {
       text name link at 400 680 size 840 24 { content "stage_1/test_TRansPose.py#L321" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code22 "Conditions L321-326" {
+  slide code22 "2.2. Embedding generation → Conditions" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.2. Embedding generation → Conditions" font "Pretendard" 26 #333333 left valign middle }
@@ -147,7 +147,7 @@ deck "TranSplat code review" {
       text name link at 400 680 size 840 24 { content "stage_1/test_TRansPose.py#L321-L326" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code23 "Guided sampling L330-342" {
+  slide code23 "2.2. Embedding generation → Guided sampling" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.2. Embedding generation → Guided sampling" font "Pretendard" 26 #333333 left valign middle }
@@ -160,7 +160,7 @@ deck "TranSplat code review" {
       text name link at 400 680 size 840 24 { content "stage_1/test_TRansPose.py#L330-L342" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code24 "Decoding L343-344" {
+  slide code24 "2.2. Embedding generation → Decoding" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.2. Embedding generation → Decoding" font "Pretendard" 26 #333333 left valign middle }
@@ -173,7 +173,7 @@ deck "TranSplat code review" {
       text name link at 400 680 size 840 24 { content "stage_1/test_TRansPose.py#L343-L344" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code31 "Two output images" {
+  slide code31 "2.3. Composition → Two output images" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.3. Composition → Two output images" font "Pretendard" 26 #333333 left valign middle }
@@ -185,7 +185,7 @@ deck "TranSplat code review" {
       text name link at 400 680 size 840 24 { content "stage_1/test_TRansPose.py#L364" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code32 "Alpha L364-369" {
+  slide code32 "2.3. Composition → Alpha" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.3. Composition → Alpha" font "Pretendard" 26 #333333 left valign middle }
@@ -198,7 +198,7 @@ deck "TranSplat code review" {
       text name link at 400 680 size 840 24 { content "stage_1/test_TRansPose.py#L364-L369" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code33 "Background L376-380" {
+  slide code33 "2.3. Composition → Background" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.3. Composition → Background" font "Pretendard" 26 #333333 left valign middle }
@@ -211,7 +211,7 @@ deck "TranSplat code review" {
       text name link at 400 680 size 840 24 { content "stage_1/test_TRansPose.py#L376-L380" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code41 "Two images" {
+  slide code41 "3.1. Joint optimization → Two images" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "3.1. Joint optimization → Two images" font "Pretendard" 26 #333333 left valign middle }
@@ -224,7 +224,7 @@ deck "TranSplat code review" {
       text name link at 400 680 size 840 24 { content "stage_2/train.py#L78" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code42 "Shared opacity L86-87" {
+  slide code42 "3.1. Joint optimization → Shared opacity" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "3.1. Joint optimization → Shared opacity" font "Pretendard" 26 #333333 left valign middle }
@@ -238,7 +238,7 @@ deck "TranSplat code review" {
       text name link at 400 680 size 840 24 { content "stage_2/train.py#L86-L87" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code43 "Loss L93-96" {
+  slide code43 "3.1. Joint optimization → Loss" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "3.1. Joint optimization → Loss" font "Pretendard" 26 #333333 left valign middle }
@@ -251,7 +251,7 @@ deck "TranSplat code review" {
       text name link at 400 680 size 840 24 { content "stage_2/train.py#L93-L96" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code44 "Gradient of opacity L97, 131" {
+  slide code44 "3.1. Joint optimization → Gradient of opacity" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "3.1. Joint optimization → Gradient of opacity" font "Pretendard" 26 #333333 left valign middle }
@@ -264,7 +264,7 @@ deck "TranSplat code review" {
       text name link at 400 680 size 840 24 { content "stage_2/train.py#L97" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code51 "Rendered depth" {
+  slide code51 "3.2. Depth evaluation → Rendered depth" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "3.2. Depth evaluation → Rendered depth" font "Pretendard" 26 #333333 left valign middle }
@@ -277,7 +277,7 @@ deck "TranSplat code review" {
       text name link at 400 680 size 840 24 { content "stage_2/render.py#L90" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code52 "Valid pixels L98-100" {
+  slide code52 "3.2. Depth evaluation → Valid pixels" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "3.2. Depth evaluation → Valid pixels" font "Pretendard" 26 #333333 left valign middle }
@@ -290,7 +290,7 @@ deck "TranSplat code review" {
       text name link at 400 680 size 840 24 { content "stage_2/render.py#L98-L100" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code53 "MAE and RMSE L101-102, 120-121" {
+  slide code53 "3.2. Depth evaluation → MAE and RMSE" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "3.2. Depth evaluation → MAE and RMSE" font "Pretendard" 26 #333333 left valign middle }

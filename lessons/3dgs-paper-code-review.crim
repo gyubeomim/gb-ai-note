@@ -16,7 +16,7 @@ deck "3D Gaussian Splatting code review" {
       text name from at 90 380 size 1100 128 { content "저장소 : github.com/graphdeco-inria/gaussian-splatting\ncommit : 54c035f (2024-10-30)\n라이선스 : Gaussian-Splatting License (Inria, MPII), 비상업 연구용\n원본 코드는 읽기만 하고 실행하지 않았다. backward의 식은 따로 옮겨 적어 유한 차분과 비교했다." font "Pretendard" 19 #3b3838 left valign top line-height 1.6 }
     }
   }
-  slide chain "Call chain" {
+  slide chain "1. Call chain" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "1. Call chain" font "Pretendard" 26 #333333 left valign middle }
@@ -93,7 +93,7 @@ deck "3D Gaussian Splatting code review" {
       text name lgt3 at 732 678 size 180 28 { content "이 덱에서 다루지 않음" font "Pretendard" 15 #7f7f7f left valign middle }
     }
   }
-  slide code11 "Rotation and scale" {
+  slide code11 "2.1. Covariance → Rotation and scale" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.1. Covariance → Rotation and scale" font "Pretendard" 26 #333333 left valign middle }
@@ -106,7 +106,7 @@ deck "3D Gaussian Splatting code review" {
       text name link at 400 680 size 840 24 { content "submodules/diff-gaussian-rasterization/cuda_rasterizer/forward.cu#L116" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code12 "Transposed product L130-139" {
+  slide code12 "2.1. Covariance → Transposed product" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.1. Covariance → Transposed product" font "Pretendard" 26 #333333 left valign middle }
@@ -121,7 +121,7 @@ deck "3D Gaussian Splatting code review" {
       text name link at 400 680 size 840 24 { content "submodules/diff-gaussian-rasterization/cuda_rasterizer/forward.cu#L130-L139" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code21 "EWA splatting" {
+  slide code21 "2.2. Projection → EWA splatting" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.2. Projection → EWA splatting" font "Pretendard" 26 #333333 left valign middle }
@@ -134,7 +134,7 @@ deck "3D Gaussian Splatting code review" {
       text name link at 400 680 size 840 24 { content "submodules/diff-gaussian-rasterization/cuda_rasterizer/forward.cu#L80" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code22 "Jacobian L82-92" {
+  slide code22 "2.2. Projection → Jacobian" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.2. Projection → Jacobian" font "Pretendard" 26 #333333 left valign middle }
@@ -148,7 +148,7 @@ deck "3D Gaussian Splatting code review" {
       text name link at 400 680 size 840 24 { content "submodules/diff-gaussian-rasterization/cuda_rasterizer/forward.cu#L82-L92" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code23 "2D covariance L94-99, 106-108" {
+  slide code23 "2.2. Projection → 2D covariance" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.2. Projection → 2D covariance" font "Pretendard" 26 #333333 left valign middle }
@@ -162,7 +162,7 @@ deck "3D Gaussian Splatting code review" {
       text name link at 400 680 size 840 24 { content "submodules/diff-gaussian-rasterization/cuda_rasterizer/forward.cu#L94-L99" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code31 "Pixel loop" {
+  slide code31 "2.3. Alpha blending → Pixel loop" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.3. Alpha blending → Pixel loop" font "Pretendard" 26 #333333 left valign middle }
@@ -175,7 +175,7 @@ deck "3D Gaussian Splatting code review" {
       text name link at 400 680 size 840 24 { content "submodules/diff-gaussian-rasterization/cuda_rasterizer/forward.cu#L349" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code32 "Alpha at a pixel L350-362" {
+  slide code32 "2.3. Alpha blending → Alpha at a pixel" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.3. Alpha blending → Alpha at a pixel" font "Pretendard" 26 #333333 left valign middle }
@@ -189,7 +189,7 @@ deck "3D Gaussian Splatting code review" {
       text name link at 400 680 size 840 24 { content "submodules/diff-gaussian-rasterization/cuda_rasterizer/forward.cu#L350-L362" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code33 "Accumulation L363-372, 377, 389-392" {
+  slide code33 "2.3. Alpha blending → Accumulation" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.3. Alpha blending → Accumulation" font "Pretendard" 26 #333333 left valign middle }
@@ -204,7 +204,7 @@ deck "3D Gaussian Splatting code review" {
       text name link at 400 680 size 840 24 { content "submodules/diff-gaussian-rasterization/cuda_rasterizer/forward.cu#L363-L372" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code41 "Back-to-front loop" {
+  slide code41 "3.1. Blending gradient → Back-to-front loop" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "3.1. Blending gradient → Back-to-front loop" font "Pretendard" 26 #333333 left valign middle }
@@ -217,7 +217,7 @@ deck "3D Gaussian Splatting code review" {
       text name link at 400 680 size 840 24 { content "submodules/diff-gaussian-rasterization/cuda_rasterizer/backward.cu#L573" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code42 "Gradient of alpha L573, 585-589, 606, 612-615" {
+  slide code42 "3.1. Blending gradient → Gradient of alpha" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "3.1. Blending gradient → Gradient of alpha" font "Pretendard" 26 #333333 left valign middle }
@@ -232,7 +232,7 @@ deck "3D Gaussian Splatting code review" {
       text name link at 400 680 size 840 24 { content "submodules/diff-gaussian-rasterization/cuda_rasterizer/backward.cu#L573" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code43 "Gradient of mean and conic L619-632" {
+  slide code43 "3.1. Blending gradient → Gradient of mean and conic" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "3.1. Blending gradient → Gradient of mean and conic" font "Pretendard" 26 #333333 left valign middle }
@@ -246,7 +246,7 @@ deck "3D Gaussian Splatting code review" {
       text name link at 400 680 size 840 24 { content "submodules/diff-gaussian-rasterization/cuda_rasterizer/backward.cu#L619-L632" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code51 "Chain to 3D" {
+  slide code51 "3.2. Covariance gradient → Chain to 3D" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "3.2. Covariance gradient → Chain to 3D" font "Pretendard" 26 #333333 left valign middle }
@@ -260,7 +260,7 @@ deck "3D Gaussian Splatting code review" {
       text name link at 400 680 size 840 24 { content "submodules/diff-gaussian-rasterization/cuda_rasterizer/backward.cu#L248" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code52 "Inverse matrix L248-260" {
+  slide code52 "3.2. Covariance gradient → Inverse matrix" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "3.2. Covariance gradient → Inverse matrix" font "Pretendard" 26 #333333 left valign middle }
@@ -274,7 +274,7 @@ deck "3D Gaussian Splatting code review" {
       text name link at 400 680 size 840 24 { content "submodules/diff-gaussian-rasterization/cuda_rasterizer/backward.cu#L248-L260" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code53 "To 3D covariance L265, 273" {
+  slide code53 "3.2. Covariance gradient → To 3D covariance" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "3.2. Covariance gradient → To 3D covariance" font "Pretendard" 26 #333333 left valign middle }
@@ -287,7 +287,7 @@ deck "3D Gaussian Splatting code review" {
       text name link at 400 680 size 840 24 { content "submodules/diff-gaussian-rasterization/cuda_rasterizer/backward.cu#L265" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code54 "To the mean L300-312, 320" {
+  slide code54 "3.2. Covariance gradient → To the mean" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "3.2. Covariance gradient → To the mean" font "Pretendard" 26 #333333 left valign middle }
@@ -302,7 +302,7 @@ deck "3D Gaussian Splatting code review" {
       text name link at 400 680 size 840 24 { content "submodules/diff-gaussian-rasterization/cuda_rasterizer/backward.cu#L300-L312" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code61 "Selection" {
+  slide code61 "4.1. Densification → Selection" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "4.1. Densification → Selection" font "Pretendard" 26 #333333 left valign middle }
@@ -316,7 +316,7 @@ deck "3D Gaussian Splatting code review" {
       text name link at 400 680 size 840 24 { content "scene/gaussian_model.py#L414" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code62 "Split L418-423" {
+  slide code62 "4.1. Densification → Split" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "4.1. Densification → Split" font "Pretendard" 26 #333333 left valign middle }
@@ -330,7 +330,7 @@ deck "3D Gaussian Splatting code review" {
       text name link at 400 680 size 840 24 { content "scene/gaussian_model.py#L418-L423" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code63 "Clone L437-441" {
+  slide code63 "4.1. Densification → Clone" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "4.1. Densification → Clone" font "Pretendard" 26 #333333 left valign middle }

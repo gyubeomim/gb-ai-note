@@ -182,6 +182,8 @@ figure.af>svg{display:block;width:100%;max-width:900px;height:auto;background:#f
 figure.af figcaption{margin-top:8px}
 @media(max-width:640px){figure.af{overflow-x:auto}figure.af>svg{min-width:600px}}
 
+.cr-deck{margin:1.4em 0 1.8em}.cr-deck>iframe{display:block;box-sizing:content-box;width:calc(100% - 2px);aspect-ratio:800/530;border:1px solid #d3dae3;border-radius:8px;background:#fff}@media(max-width:640px){.cr-deck>iframe{aspect-ratio:auto;height:490px}}@media print{.cr-deck{display:none}}
+:root[data-theme=dark] td.hi{color:#1f2933}
 </style>
 <link rel="stylesheet" href="assets/note.css">
 <script src="assets/note.js" defer></script>
@@ -558,6 +560,7 @@ c-10,0,-16.667,5,-20,15z M410 15 H367 v585 v0 v585 h43z"/></svg></span></span></
 <section id="s10">
   <h2><span class="no">10</span>Code review<span class="ref">muskie82/MonoGS 6c9254c</span></h2>
   <p><a href="https://gyubeomim.github.io/gb-ai-note/lessons/monogs-paper-code-review.html">코드 리뷰 슬라이드</a>(22장)에서는 트래킹 loss, 포즈 gradient, 키프레임과 윈도우, 매핑을 구현한 함수를 줄 번호와 함께 따라간다. MonoGS 본체는 라이선스가 배포를 금지하므로 코드 대신 요약을 싣고, rasterizer는 원본 줄을 싣는다.</p>
+  <div class="cr-deck" id="code-review-slides"><iframe title="코드 리뷰 슬라이드" loading="lazy" allow="fullscreen" src="lessons/monogs-paper-code-review.html?view=figure"></iframe></div>
   <p>본 절에서는 공식 코드를 리뷰한다. MonoGS는 원래 3DGS의 모델과 rasterizer를 거의 그대로 사용하고 그 위에 <b>트래킹 프론트엔드</b>와 <b>키프레임 윈도우 매핑 백엔드</b>를 추가한 구조이다. 새로 읽어야 하는 파이썬 코드는 SLAM 부분 약 1,500줄이며 전체 구조는 DSO 같은 direct sliding window SLAM과 유사하다. 줄 번호는 6c9254c(2024-05-13) 커밋 기준이고, 따로 표기하지 않은 숫자는 <code>configs/mono/tum/base_config.yaml</code>을 기준으로 한다. 각 소절의 첫머리에는 대응하는 논문 절과 식 번호를 표기하였다.</p>
 
   <h3 id="s10-1">10.1. Differences from the original 3DGS</h3>

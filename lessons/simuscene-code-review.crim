@@ -17,7 +17,7 @@ deck "SimuScene code review" {
       text name from at 90 380 size 1100 128 { content "저장소 : github.com/snuvclab/SimuScene\ncommit : a7e1dd6 (2026-12-07)\n라이선스 : CC BY-NC 4.0\n원본 코드를 읽기만 했고 실행해 보지는 않았다." font "Pretendard" 19 #3b3838 left valign top line-height 1.6 }
     }
   }
-  slide chain "Call chain" {
+  slide chain "1. Call chain" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "1. Call chain" font "Pretendard" 26 #333333 left valign middle }
@@ -71,7 +71,7 @@ deck "SimuScene code review" {
       text name lgt2 at 512 678 size 180 28 { content "보정" font "Pretendard" 15 #7f7f7f left valign middle }
     }
   }
-  slide code11 "One-sided chamfer" {
+  slide code11 "2.1. Initial alignment → One-sided chamfer" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.1. Initial alignment → One-sided chamfer" font "Pretendard" 26 #333333 left valign middle }
@@ -84,7 +84,7 @@ deck "SimuScene code review" {
       text name link at 400 680 size 840 24 { content "simuscene/fitter/fdp/initial_alignment.py#L447" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code12 "One-sided chamfer L475-480" {
+  slide code12 "2.1. Initial alignment → One-sided chamfer" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.1. Initial alignment → One-sided chamfer" font "Pretendard" 26 #333333 left valign middle }
@@ -97,7 +97,7 @@ deck "SimuScene code review" {
       text name link at 400 680 size 840 24 { content "simuscene/fitter/fdp/initial_alignment.py#L475-L480" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code13 "Scale prior L460-461, 482-485" {
+  slide code13 "2.1. Initial alignment → Scale prior" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.1. Initial alignment → Scale prior" font "Pretendard" 26 #333333 left valign middle }
@@ -110,7 +110,7 @@ deck "SimuScene code review" {
       text name link at 400 680 size 840 24 { content "simuscene/fitter/fdp/initial_alignment.py#L460-L461" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code21 "One push" {
+  slide code21 "2.2. Penetration resolution → One push" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.2. Penetration resolution → One push" font "Pretendard" 26 #333333 left valign middle }
@@ -123,7 +123,7 @@ deck "SimuScene code review" {
       text name link at 400 680 size 840 24 { content "simuscene/sim/sequential/core/penetration_resolver.py#L862" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code22 "Weighted normal L863-867" {
+  slide code22 "2.2. Penetration resolution → Weighted normal" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.2. Penetration resolution → Weighted normal" font "Pretendard" 26 #333333 left valign middle }
@@ -137,7 +137,7 @@ deck "SimuScene code review" {
       text name link at 400 680 size 840 24 { content "simuscene/sim/sequential/core/penetration_resolver.py#L863-L867" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code23 "Push distance L875-879, 896-897" {
+  slide code23 "2.2. Penetration resolution → Push distance" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.2. Penetration resolution → Push distance" font "Pretendard" 26 #333333 left valign middle }
@@ -150,7 +150,7 @@ deck "SimuScene code review" {
       text name link at 400 680 size 840 24 { content "simuscene/sim/sequential/core/penetration_resolver.py#L875-L879" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code31 "Grace period" {
+  slide code31 "2.3. Freeze on contact → Grace period" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.3. Freeze on contact → Grace period" font "Pretendard" 26 #333333 left valign middle }
@@ -163,7 +163,7 @@ deck "SimuScene code review" {
       text name link at 400 680 size 840 24 { content "simuscene/sim/sequential/core/simulator.py#L1014" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code32 "Grace period L1044-1050" {
+  slide code32 "2.3. Freeze on contact → Grace period" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.3. Freeze on contact → Grace period" font "Pretendard" 26 #333333 left valign middle }
@@ -175,7 +175,7 @@ deck "SimuScene code review" {
       text name link at 400 680 size 840 24 { content "simuscene/sim/sequential/core/simulator.py#L1044-L1050" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code33 "Rollback L1055-1059" {
+  slide code33 "2.3. Freeze on contact → Rollback" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.3. Freeze on contact → Rollback" font "Pretendard" 26 #333333 left valign middle }
@@ -188,7 +188,7 @@ deck "SimuScene code review" {
       text name link at 400 680 size 840 24 { content "simuscene/sim/sequential/core/simulator.py#L1055-L1059" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code41 "Displacement" {
+  slide code41 "2.4. Pose after diagnosis → Displacement" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.4. Pose after diagnosis → Displacement" font "Pretendard" 26 #333333 left valign middle }
@@ -200,7 +200,7 @@ deck "SimuScene code review" {
       text name link at 400 680 size 840 24 { content "simuscene/sim/sequential/sequential/stretcher.py#L147" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code42 "Displacement L150-154" {
+  slide code42 "2.4. Pose after diagnosis → Displacement" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.4. Pose after diagnosis → Displacement" font "Pretendard" 26 #333333 left valign middle }
@@ -214,7 +214,7 @@ deck "SimuScene code review" {
       text name link at 400 680 size 840 24 { content "simuscene/sim/sequential/sequential/stretcher.py#L150-L154" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code43 "Averaged pose L186-204" {
+  slide code43 "2.4. Pose after diagnosis → Averaged pose" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.4. Pose after diagnosis → Averaged pose" font "Pretendard" 26 #333333 left valign middle }
@@ -227,7 +227,7 @@ deck "SimuScene code review" {
       text name link at 400 680 size 840 24 { content "simuscene/sim/sequential/sequential/stretcher.py#L186-L204" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code51 "Stretch" {
+  slide code51 "2.5. Gravity-axis stretch → Stretch" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.5. Gravity-axis stretch → Stretch" font "Pretendard" 26 #333333 left valign middle }
@@ -240,7 +240,7 @@ deck "SimuScene code review" {
       text name link at 400 680 size 840 24 { content "simuscene/sim/sequential/sequential/stretcher.py#L218" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code52 "Conditions L218, 224-229" {
+  slide code52 "2.5. Gravity-axis stretch → Conditions" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.5. Gravity-axis stretch → Conditions" font "Pretendard" 26 #333333 left valign middle }
@@ -253,7 +253,7 @@ deck "SimuScene code review" {
       text name link at 400 680 size 840 24 { content "simuscene/sim/sequential/sequential/stretcher.py#L218" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code53 "Axis and scale L239-253" {
+  slide code53 "2.5. Gravity-axis stretch → Axis and scale" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.5. Gravity-axis stretch → Axis and scale" font "Pretendard" 26 #333333 left valign middle }
@@ -267,7 +267,7 @@ deck "SimuScene code review" {
       text name link at 400 680 size 840 24 { content "simuscene/sim/sequential/sequential/stretcher.py#L239-L253" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code61 "Threshold L104-108" {
+  slide code61 "2.6. Resampling decision → Threshold" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.6. Resampling decision → Threshold" font "Pretendard" 26 #333333 left valign middle }
@@ -280,7 +280,7 @@ deck "SimuScene code review" {
       text name link at 400 680 size 840 24 { content "simuscene/sim/sequential/sequential/resample_integration.py#L104-L108" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code71 "Lowest vertices" {
+  slide code71 "2.7. Auxiliary crop mask → Lowest vertices" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.7. Auxiliary crop mask → Lowest vertices" font "Pretendard" 26 #333333 left valign middle }
@@ -293,7 +293,7 @@ deck "SimuScene code review" {
       text name link at 400 680 size 840 24 { content "simuscene/sim/sequential/sequential/resample_integration.py#L433" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code72 "Lowest vertices L441-445" {
+  slide code72 "2.7. Auxiliary crop mask → Lowest vertices" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.7. Auxiliary crop mask → Lowest vertices" font "Pretendard" 26 #333333 left valign middle }

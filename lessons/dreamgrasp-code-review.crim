@@ -15,7 +15,7 @@ deck "DreamGrasp code review" {
       text name from at 90 380 size 1100 128 { content "저장소 : github.com/yhun96/DreamGrasp_Public\ncommit : 79d5dcf (2026-04-28)\n라이선스 : 없음. 원문 대신 줄 번호와 요약만 실었다.\n원본 코드를 읽기만 했고 실행해 보지는 않았다." font "Pretendard" 19 #3b3838 left valign top line-height 1.6 }
     }
   }
-  slide chain "Call chain" {
+  slide chain "1. Call chain" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "1. Call chain" font "Pretendard" 26 #333333 left valign middle }
@@ -62,7 +62,7 @@ deck "DreamGrasp code review" {
       text name lgt2 at 512 678 size 180 28 { content "분할" font "Pretendard" 15 #7f7f7f left valign middle }
     }
   }
-  slide code11 "Losses" {
+  slide code11 "2.1. Training loop → Losses" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.1. Training loop → Losses" font "Pretendard" 26 #333333 left valign middle }
@@ -75,7 +75,7 @@ deck "DreamGrasp code review" {
       text name link at 400 680 size 840 24 { content "DreamGrasp/system/dreamgrasp.py" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code12 "Alternation" {
+  slide code12 "2.1. Training loop → Alternation" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.1. Training loop → Alternation" font "Pretendard" 26 #333333 left valign middle }
@@ -88,7 +88,7 @@ deck "DreamGrasp code review" {
       text name link at 400 680 size 840 24 { content "DreamGrasp/system/dreamgrasp.py" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code21 "SDS" {
+  slide code21 "2.2. Multi-view Zero123 → SDS" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.2. Multi-view Zero123 → SDS" font "Pretendard" 26 #333333 left valign middle }
@@ -101,7 +101,7 @@ deck "DreamGrasp code review" {
       text name link at 400 680 size 840 24 { content "DreamGrasp/models/guidance/stable_zero123_multiview_guidance.py" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code22 "Guidance" {
+  slide code22 "2.2. Multi-view Zero123 → Guidance" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.2. Multi-view Zero123 → Guidance" font "Pretendard" 26 #333333 left valign middle }
@@ -114,7 +114,7 @@ deck "DreamGrasp code review" {
       text name link at 400 680 size 840 24 { content "DreamGrasp/models/guidance/stable_zero123_multiview_guidance.py" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code23 "Angle weight" {
+  slide code23 "2.2. Multi-view Zero123 → Angle weight" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.2. Multi-view Zero123 → Angle weight" font "Pretendard" 26 #333333 left valign middle }
@@ -128,7 +128,7 @@ deck "DreamGrasp code review" {
       text name link at 400 680 size 840 24 { content "DreamGrasp/models/guidance/stable_zero123_multiview_guidance.py" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code24 "Gradient as a loss" {
+  slide code24 "2.2. Multi-view Zero123 → Gradient as a loss" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.2. Multi-view Zero123 → Gradient as a loss" font "Pretendard" 26 #333333 left valign middle }
@@ -141,7 +141,7 @@ deck "DreamGrasp code review" {
       text name link at 400 680 size 840 24 { content "DreamGrasp/models/guidance/stable_zero123_multiview_guidance.py" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code31 "Softmax over instances" {
+  slide code31 "2.3. Contrastive loss → Softmax over instances" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.3. Contrastive loss → Softmax over instances" font "Pretendard" 26 #333333 left valign middle }
@@ -154,7 +154,7 @@ deck "DreamGrasp code review" {
       text name link at 400 680 size 840 24 { content "DreamGrasp/system/dreamgrasp.py" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code32 "Temperature" {
+  slide code32 "2.3. Contrastive loss → Temperature" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.3. Contrastive loss → Temperature" font "Pretendard" 26 #333333 left valign middle }
@@ -167,7 +167,7 @@ deck "DreamGrasp code review" {
       text name link at 400 680 size 840 24 { content "DreamGrasp/system/dreamgrasp.py" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code33 "Normalization" {
+  slide code33 "2.3. Contrastive loss → Normalization" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.3. Contrastive loss → Normalization" font "Pretendard" 26 #333333 left valign middle }
@@ -180,7 +180,7 @@ deck "DreamGrasp code review" {
       text name link at 400 680 size 840 24 { content "DreamGrasp/system/dreamgrasp.py" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code41 "Surface smoothness" {
+  slide code41 "2.4. SIFR → Surface smoothness" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.4. SIFR → Surface smoothness" font "Pretendard" 26 #333333 left valign middle }
@@ -193,7 +193,7 @@ deck "DreamGrasp code review" {
       text name link at 400 680 size 840 24 { content "DreamGrasp/system/dreamgrasp.py" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code42 "Feature field" {
+  slide code42 "2.4. SIFR → Feature field" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.4. SIFR → Feature field" font "Pretendard" 26 #333333 left valign middle }
@@ -207,7 +207,7 @@ deck "DreamGrasp code review" {
       text name link at 400 680 size 840 24 { content "DreamGrasp/system/dreamgrasp.py" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code43 "Unit-vector derivative" {
+  slide code43 "2.4. SIFR → Unit-vector derivative" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.4. SIFR → Unit-vector derivative" font "Pretendard" 26 #333333 left valign middle }
@@ -220,7 +220,7 @@ deck "DreamGrasp code review" {
       text name link at 400 680 size 840 24 { content "DreamGrasp/system/dreamgrasp.py" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code44 "Metric" {
+  slide code44 "2.4. SIFR → Metric" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.4. SIFR → Metric" font "Pretendard" 26 #333333 left valign middle }
@@ -234,7 +234,7 @@ deck "DreamGrasp code review" {
       text name link at 400 680 size 840 24 { content "DreamGrasp/system/dreamgrasp.py" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code45 "Trace" {
+  slide code45 "2.4. SIFR → Trace" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.4. SIFR → Trace" font "Pretendard" 26 #333333 left valign middle }
@@ -247,7 +247,7 @@ deck "DreamGrasp code review" {
       text name link at 400 680 size 840 24 { content "DreamGrasp/system/dreamgrasp.py" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code51 "Classification" {
+  slide code51 "2.5. Instance segmentation → Classification" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.5. Instance segmentation → Classification" font "Pretendard" 26 #333333 left valign middle }
@@ -260,7 +260,7 @@ deck "DreamGrasp code review" {
       text name link at 400 680 size 840 24 { content "DreamGrasp/system/dreamgrasp.py" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code52 "Label matching" {
+  slide code52 "2.5. Instance segmentation → Label matching" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.5. Instance segmentation → Label matching" font "Pretendard" 26 #333333 left valign middle }

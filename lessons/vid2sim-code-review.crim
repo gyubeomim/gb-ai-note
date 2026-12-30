@@ -15,7 +15,7 @@ deck "Vid2Sim code review" {
       text name from at 90 380 size 1100 192 { content "저장소 : github.com/Vid2Sim/Vid2Sim\ncommit : 310e6bd (2025-09-17)\n라이선스 : pyproject.toml에 MIT로 표기(LICENSE 파일은 없음), rasterizer는 Gaussian-Splatting License\nrasterizer : github.com/ZiYang-xie/video2sim-rasterization, commit cac6af6 (2025-06-28)\nloss_utils.py(2.1, 2.3절)의 머리말에는 Inria의 비상업적 연구·평가용 조건이 적혀 있다.\n식 번호는 노트의 번호이다. 원본 코드를 읽기만 했고 실행해 보지는 않았다." font "Pretendard" 19 #3b3838 left valign top line-height 1.6 }
     }
   }
-  slide chain "Call chain" {
+  slide chain "1. Call chain" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "1. Call chain" font "Pretendard" 26 #333333 left valign middle }
@@ -83,7 +83,7 @@ deck "Vid2Sim code review" {
       text name lgt2 at 512 678 size 180 28 { content "강화학습" font "Pretendard" 15 #7f7f7f left valign middle }
     }
   }
-  slide code11 "Patch NCC" {
+  slide code11 "2.1. Depth loss → Patch NCC" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.1. Depth loss → Patch NCC" font "Pretendard" 26 #333333 left valign middle }
@@ -96,7 +96,7 @@ deck "Vid2Sim code review" {
       text name link at 400 680 size 840 24 { content "src/vid2sim_recon/utils/loss_utils.py#L116" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code12 "Patches L119-120, 126-128" {
+  slide code12 "2.1. Depth loss → Patches" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.1. Depth loss → Patches" font "Pretendard" 26 #333333 left valign middle }
@@ -109,7 +109,7 @@ deck "Vid2Sim code review" {
       text name link at 400 680 size 840 24 { content "src/vid2sim_recon/utils/loss_utils.py#L119-L120" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code13 "Global mean L131-132" {
+  slide code13 "2.1. Depth loss → Global mean" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.1. Depth loss → Global mean" font "Pretendard" 26 #333333 left valign middle }
@@ -139,7 +139,7 @@ deck "Vid2Sim code review" {
       text name link at 400 680 size 840 24 { content "src/vid2sim_recon/utils/loss_utils.py#L131-L132" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code14 "Normalized correlation L135-136, 139-141" {
+  slide code14 "2.1. Depth loss → Normalized correlation" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.1. Depth loss → Normalized correlation" font "Pretendard" 26 #333333 left valign middle }
@@ -152,7 +152,7 @@ deck "Vid2Sim code review" {
       text name link at 400 680 size 840 24 { content "src/vid2sim_recon/utils/loss_utils.py#L135-L136" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code21 "Shortest axis" {
+  slide code21 "2.2. Gaussian normal → Shortest axis" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.2. Gaussian normal → Shortest axis" font "Pretendard" 26 #333333 left valign middle }
@@ -165,7 +165,7 @@ deck "Vid2Sim code review" {
       text name link at 400 680 size 840 24 { content "video2sim-rasterization/cuda_rasterizer/forward.cu#L197" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code22 "Axis selection L197-209" {
+  slide code22 "2.2. Gaussian normal → Axis selection" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.2. Gaussian normal → Axis selection" font "Pretendard" 26 #333333 left valign middle }
@@ -178,7 +178,7 @@ deck "Vid2Sim code review" {
       text name link at 400 680 size 840 24 { content "video2sim-rasterization/cuda_rasterizer/forward.cu#L197-L209" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code23 "World-frame normal L210-214" {
+  slide code23 "2.2. Gaussian normal → World-frame normal" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.2. Gaussian normal → World-frame normal" font "Pretendard" 26 #333333 left valign middle }
@@ -192,7 +192,7 @@ deck "Vid2Sim code review" {
       text name link at 400 680 size 840 24 { content "video2sim-rasterization/cuda_rasterizer/forward.cu#L210-L214" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code31 "Weighted smoothness" {
+  slide code31 "2.3. Geometry-consistent loss → Weighted smoothness" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.3. Geometry-consistent loss → Weighted smoothness" font "Pretendard" 26 #333333 left valign middle }
@@ -205,7 +205,7 @@ deck "Vid2Sim code review" {
       text name link at 400 680 size 840 24 { content "src/vid2sim_recon/utils/loss_utils.py#L174" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code32 "Depth gradient L191-193" {
+  slide code32 "2.3. Geometry-consistent loss → Depth gradient" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.3. Geometry-consistent loss → Depth gradient" font "Pretendard" 26 #333333 left valign middle }
@@ -218,7 +218,7 @@ deck "Vid2Sim code review" {
       text name link at 400 680 size 840 24 { content "src/vid2sim_recon/utils/loss_utils.py#L191-L193" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code33 "Edge weight L196-198, 202" {
+  slide code33 "2.3. Geometry-consistent loss → Edge weight" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.3. Geometry-consistent loss → Edge weight" font "Pretendard" 26 #333333 left valign middle }
@@ -231,7 +231,7 @@ deck "Vid2Sim code review" {
       text name link at 400 680 size 840 24 { content "src/vid2sim_recon/utils/loss_utils.py#L196-L198" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code34 "Neighbor normals L174, 178, 204-207, 212-216" {
+  slide code34 "2.3. Geometry-consistent loss → Neighbor normals" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.3. Geometry-consistent loss → Neighbor normals" font "Pretendard" 26 #333333 left valign middle }
@@ -244,7 +244,7 @@ deck "Vid2Sim code review" {
       text name link at 400 680 size 840 24 { content "src/vid2sim_recon/utils/loss_utils.py#L174" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code41 "TSDF fusion" {
+  slide code41 "3.1. Collision mesh → TSDF fusion" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "3.1. Collision mesh → TSDF fusion" font "Pretendard" 26 #333333 left valign middle }
@@ -256,7 +256,7 @@ deck "Vid2Sim code review" {
       text name link at 400 680 size 840 24 { content "src/vid2sim_recon/export_mesh.py#L53" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code42 "Ground mask L64-67, 70" {
+  slide code42 "3.1. Collision mesh → Ground mask" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "3.1. Collision mesh → Ground mask" font "Pretendard" 26 #333333 left valign middle }
@@ -270,7 +270,7 @@ deck "Vid2Sim code review" {
       text name link at 400 680 size 840 24 { content "src/vid2sim_recon/export_mesh.py#L64-L67" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code43 "16-bit depth L79, 87-89" {
+  slide code43 "3.1. Collision mesh → 16-bit depth" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "3.1. Collision mesh → 16-bit depth" font "Pretendard" 26 #333333 left valign middle }
@@ -283,7 +283,7 @@ deck "Vid2Sim code review" {
       text name link at 400 680 size 840 24 { content "src/vid2sim_recon/export_mesh.py#L79" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code51 "Reward terms" {
+  slide code51 "4.1. Reward → Reward terms" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "4.1. Reward → Reward terms" font "Pretendard" 26 #333333 left valign middle }
@@ -296,7 +296,7 @@ deck "Vid2Sim code review" {
       text name link at 400 680 size 840 24 { content "src/vid2sim_rl/unity_envs/BuildEnv.cs#L237" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code52 "Collision and time L237-238, 246-247" {
+  slide code52 "4.1. Reward → Collision and time" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "4.1. Reward → Collision and time" font "Pretendard" 26 #333333 left valign middle }
@@ -310,7 +310,7 @@ deck "Vid2Sim code review" {
       text name link at 400 680 size 840 24 { content "src/vid2sim_rl/unity_envs/BuildEnv.cs#L237-L238" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code53 "Terminal and distance L266-268, 276-282" {
+  slide code53 "4.1. Reward → Terminal and distance" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "4.1. Reward → Terminal and distance" font "Pretendard" 26 #333333 left valign middle }
@@ -324,7 +324,7 @@ deck "Vid2Sim code review" {
       text name link at 400 680 size 840 24 { content "src/vid2sim_rl/unity_envs/BuildEnv.cs#L266-L268" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code54 "Steering smoothness L346-348" {
+  slide code54 "4.1. Reward → Steering smoothness" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "4.1. Reward → Steering smoothness" font "Pretendard" 26 #333333 left valign middle }

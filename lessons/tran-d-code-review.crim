@@ -15,7 +15,7 @@ deck "TRAN-D code review" {
       text name from at 90 380 size 1100 128 { content "저장소 : github.com/jeongyun0609/TRAN-D\ncommit : c7457e7 (2026-07-28)\n라이선스 : tran-d_gs/는 Gaussian-Splatting License, 최상위에는 라이선스 파일이 없음\n원본 코드를 읽기만 했고 실행해 보지는 않았다." font "Pretendard" 19 #3b3838 left valign top line-height 1.6 }
     }
   }
-  slide chain "Call chain" {
+  slide chain "1. Call chain" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "1. Call chain" font "Pretendard" 26 #333333 left valign middle }
@@ -83,7 +83,7 @@ deck "TRAN-D code review" {
       text name lgt2 at 512 678 size 180 28 { content "이름만 언급하는 함수" font "Pretendard" 15 #7f7f7f left valign middle }
     }
   }
-  slide code11 "Mask and object index" {
+  slide code11 "2.1. Rendering → Mask and object index" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.1. Rendering → Mask and object index" font "Pretendard" 26 #333333 left valign middle }
@@ -97,7 +97,7 @@ deck "TRAN-D code review" {
       text name link at 400 680 size 840 24 { content "tran-d_gs/submodules/diff-surfel-seg-rasterization/cuda_rasterizer/forward.cu#L368" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code12 "Gaussian value L368-379, 399" {
+  slide code12 "2.1. Rendering → Gaussian value" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.1. Rendering → Gaussian value" font "Pretendard" 26 #333333 left valign middle }
@@ -112,7 +112,7 @@ deck "TRAN-D code review" {
       text name link at 400 680 size 840 24 { content "tran-d_gs/submodules/diff-surfel-seg-rasterization/cuda_rasterizer/forward.cu#L368-L379" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code13 "Shared weight L402-409, 431-441" {
+  slide code13 "2.1. Rendering → Shared weight" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.1. Rendering → Shared weight" font "Pretendard" 26 #333333 left valign middle }
@@ -126,7 +126,7 @@ deck "TRAN-D code review" {
       text name link at 400 680 size 840 24 { content "tran-d_gs/submodules/diff-surfel-seg-rasterization/cuda_rasterizer/forward.cu#L402-L409" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code21 "Total loss" {
+  slide code21 "2.2. Image losses → Total loss" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.2. Image losses → Total loss" font "Pretendard" 26 #333333 left valign middle }
@@ -139,7 +139,7 @@ deck "TRAN-D code review" {
       text name link at 400 680 size 840 24 { content "tran-d_gs/train.py#L36" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code22 "Dice loss L36-41" {
+  slide code22 "2.2. Image losses → Dice loss" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.2. Image losses → Dice loss" font "Pretendard" 26 #333333 left valign middle }
@@ -152,7 +152,7 @@ deck "TRAN-D code review" {
       text name link at 400 680 size 840 24 { content "tran-d_gs/train.py#L36-L41" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code23 "RGB and mask loss L93-94, 97-101" {
+  slide code23 "2.2. Image losses → RGB and mask loss" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.2. Image losses → RGB and mask loss" font "Pretendard" 26 #333333 left valign middle }
@@ -165,7 +165,7 @@ deck "TRAN-D code review" {
       text name link at 400 680 size 840 24 { content "tran-d_gs/train.py#L93-L94" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code31 "Grouping" {
+  slide code31 "2.3. Object-aware loss → Grouping" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.3. Object-aware loss → Grouping" font "Pretendard" 26 #333333 left valign middle }
@@ -179,7 +179,7 @@ deck "TRAN-D code review" {
       text name link at 400 680 size 840 24 { content "tran-d_gs/train.py#L111" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code32 "FPS and kNN L113-118" {
+  slide code32 "2.3. Object-aware loss → FPS and kNN" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.3. Object-aware loss → FPS and kNN" font "Pretendard" 26 #333333 left valign middle }
@@ -192,7 +192,7 @@ deck "TRAN-D code review" {
       text name link at 400 680 size 840 24 { content "tran-d_gs/train.py#L113-L118" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code33 "Sum of distances L120-125" {
+  slide code33 "2.3. Object-aware loss → Sum of distances" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.3. Object-aware loss → Sum of distances" font "Pretendard" 26 #333333 left valign middle }
@@ -224,7 +224,7 @@ deck "TRAN-D code review" {
       text name link at 400 680 size 840 24 { content "tran-d_gs/train.py#L120-L125" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code34 "Distance of centers L126-130" {
+  slide code34 "2.3. Object-aware loss → Distance of centers" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.3. Object-aware loss → Distance of centers" font "Pretendard" 26 #333333 left valign middle }
@@ -238,7 +238,7 @@ deck "TRAN-D code review" {
       text name link at 400 680 size 840 24 { content "tran-d_gs/train.py#L126-L130" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code35 "Weights L125, 130, 138" {
+  slide code35 "2.3. Object-aware loss → Weights" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.3. Object-aware loss → Weights" font "Pretendard" 26 #333333 left valign middle }
@@ -251,7 +251,7 @@ deck "TRAN-D code review" {
       text name link at 400 680 size 840 24 { content "tran-d_gs/train.py#L125" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code41 "MPM" {
+  slide code41 "3.1. Physics simulation → MPM" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "3.1. Physics simulation → MPM" font "Pretendard" 26 #333333 left valign middle }
@@ -264,7 +264,7 @@ deck "TRAN-D code review" {
       text name link at 400 680 size 840 24 { content "tran-d_gs/physim.py#L65" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code42 "Particles L71-79, 83-85, 89-91" {
+  slide code42 "3.1. Physics simulation → Particles" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "3.1. Physics simulation → Particles" font "Pretendard" 26 #333333 left valign middle }
@@ -277,7 +277,7 @@ deck "TRAN-D code review" {
       text name link at 400 680 size 840 24 { content "tran-d_gs/physim.py#L71-L79" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code43 "Material and floor L65-66, 86-88, 93" {
+  slide code43 "3.1. Physics simulation → Material and floor" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "3.1. Physics simulation → Material and floor" font "Pretendard" 26 #333333 left valign middle }
@@ -292,7 +292,7 @@ deck "TRAN-D code review" {
       text name link at 400 680 size 840 24 { content "tran-d_gs/physim.py#L65-L66" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code44 "Time steps L96-100" {
+  slide code44 "3.1. Physics simulation → Time steps" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "3.1. Physics simulation → Time steps" font "Pretendard" 26 #333333 left valign middle }
@@ -305,7 +305,7 @@ deck "TRAN-D code review" {
       text name link at 400 680 size 840 24 { content "tran-d_gs/physim.py#L96-L100" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code51 "Write back" {
+  slide code51 "3.2. Update of Gaussians → Write back" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "3.2. Update of Gaussians → Write back" font "Pretendard" 26 #333333 left valign middle }
@@ -317,7 +317,7 @@ deck "TRAN-D code review" {
       text name link at 400 680 size 840 24 { content "tran-d_gs/scene/gaussian_model.py#L448" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code52 "Positions L451-456" {
+  slide code52 "3.2. Update of Gaussians → Positions" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "3.2. Update of Gaussians → Positions" font "Pretendard" 26 #333333 left valign middle }
@@ -330,7 +330,7 @@ deck "TRAN-D code review" {
       text name link at 400 680 size 840 24 { content "tran-d_gs/scene/gaussian_model.py#L451-L456" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code53 "Rotations L469, 481" {
+  slide code53 "3.2. Update of Gaussians → Rotations" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "3.2. Update of Gaussians → Rotations" font "Pretendard" 26 #333333 left valign middle }

@@ -17,7 +17,7 @@ deck "ExCellGen code review" {
       text name from at 90 380 size 1100 128 { content "저장소 : github.com/clementjambon/excellgen, excellgen-gca\ncommit : 0095b16 (2026-03-30), e7eb0b0 (2026-03-22)\n라이선스 : excellgen은 pyproject.toml에 MIT로 표기(LICENSE 파일은 없음), excellgen-gca는 MIT\n원본 코드를 읽기만 했고 실행해 보지는 않았다." font "Pretendard" 19 #3b3838 left valign top line-height 1.6 }
     }
   }
-  slide chain "Call chain" {
+  slide chain "1. Call chain" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "1. Call chain" font "Pretendard" 26 #333333 left valign middle }
@@ -71,7 +71,7 @@ deck "ExCellGen code review" {
       text name lgt2 at 512 678 size 180 28 { content "patch와 복사" font "Pretendard" 15 #7f7f7f left valign middle }
     }
   }
-  slide code11 "Upsampled voxels" {
+  slide code11 "2.1. Initial state → Upsampled voxels" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.1. Initial state → Upsampled voxels" font "Pretendard" 26 #333333 left valign middle }
@@ -84,7 +84,7 @@ deck "ExCellGen code review" {
       text name link at 400 680 size 840 24 { content "excellgen-gca/src/fast_gca/datasets/fine_stage_dataset.py#L813" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code12 "Random features L821-835" {
+  slide code12 "2.1. Initial state → Random features" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.1. Initial state → Random features" font "Pretendard" 26 #333333 left valign middle }
@@ -97,7 +97,7 @@ deck "ExCellGen code review" {
       text name link at 400 680 size 840 24 { content "excellgen-gca/src/fast_gca/datasets/fine_stage_dataset.py#L821-L835" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code21 "Infusion" {
+  slide code21 "2.2. Infusion loss → Infusion" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.2. Infusion loss → Infusion" font "Pretendard" 26 #333333 left valign middle }
@@ -110,7 +110,7 @@ deck "ExCellGen code review" {
       text name link at 400 680 size 840 24 { content "excellgen-gca/src/fast_gca/models/components/gca_latent_losses.py#L163" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code22 "Mixing the answer L163-203" {
+  slide code22 "2.2. Infusion loss → Mixing the answer" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.2. Infusion loss → Mixing the answer" font "Pretendard" 26 #333333 left valign middle }
@@ -124,7 +124,7 @@ deck "ExCellGen code review" {
       text name link at 400 680 size 840 24 { content "excellgen-gca/src/fast_gca/models/components/gca_latent_losses.py#L163-L203" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code23 "KL divergence L241-261" {
+  slide code23 "2.2. Infusion loss → KL divergence" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.2. Infusion loss → KL divergence" font "Pretendard" 26 #333333 left valign middle }
@@ -137,7 +137,7 @@ deck "ExCellGen code review" {
       text name link at 400 680 size 840 24 { content "excellgen-gca/src/fast_gca/models/components/gca_latent_losses.py#L241-L261" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code31 "One step" {
+  slide code31 "2.3. Transition → One step" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.3. Transition → One step" font "Pretendard" 26 #333333 left valign middle }
@@ -151,7 +151,7 @@ deck "ExCellGen code review" {
       text name link at 400 680 size 840 24 { content "excellgen-gca/src/fast_gca/models/fine_stage_transition.py#L151" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code32 "Sampling L156-164" {
+  slide code32 "2.3. Transition → Sampling" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.3. Transition → Sampling" font "Pretendard" 26 #333333 left valign middle }
@@ -164,7 +164,7 @@ deck "ExCellGen code review" {
       text name link at 400 680 size 840 24 { content "excellgen-gca/src/fast_gca/models/fine_stage_transition.py#L156-L164" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code33 "Mode seeking L151-152" {
+  slide code33 "2.3. Transition → Mode seeking" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.3. Transition → Mode seeking" font "Pretendard" 26 #333333 left valign middle }
@@ -177,7 +177,7 @@ deck "ExCellGen code review" {
       text name link at 400 680 size 840 24 { content "excellgen-gca/src/fast_gca/models/fine_stage_transition.py#L151-L152" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code34 "Coarse limit L198-211" {
+  slide code34 "2.3. Transition → Coarse limit" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.3. Transition → Coarse limit" font "Pretendard" 26 #333333 left valign middle }
@@ -190,7 +190,7 @@ deck "ExCellGen code review" {
       text name link at 400 680 size 840 24 { content "excellgen-gca/src/fast_gca/models/fine_stage_transition.py#L198-L211" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code41 "Weighted sum" {
+  slide code41 "2.4. Patch distance → Weighted sum" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.4. Patch distance → Weighted sum" font "Pretendard" 26 #333333 left valign middle }
@@ -203,7 +203,7 @@ deck "ExCellGen code review" {
       text name link at 400 680 size 840 24 { content "excellgen/src/sprim/patch/exact_search.py#L24" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code42 "Normalization L32-37" {
+  slide code42 "2.4. Patch distance → Normalization" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.4. Patch distance → Normalization" font "Pretendard" 26 #333333 left valign middle }
@@ -216,7 +216,7 @@ deck "ExCellGen code review" {
       text name link at 400 680 size 840 24 { content "excellgen/src/sprim/patch/exact_search.py#L32-L37" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code43 "Occupancy and feature L43-58" {
+  slide code43 "2.4. Patch distance → Occupancy and feature" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.4. Patch distance → Occupancy and feature" font "Pretendard" 26 #333333 left valign middle }
@@ -230,7 +230,7 @@ deck "ExCellGen code review" {
       text name link at 400 680 size 840 24 { content "excellgen/src/sprim/patch/exact_search.py#L43-L58" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code51 "Search and vote" {
+  slide code51 "2.5. Patch consistency → Search and vote" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.5. Patch consistency → Search and vote" font "Pretendard" 26 #333333 left valign middle }
@@ -243,7 +243,7 @@ deck "ExCellGen code review" {
       text name link at 400 680 size 840 24 { content "excellgen/src/sprim/patch/exact_search.py#L214" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code52 "Voting L249-264" {
+  slide code52 "2.5. Patch consistency → Voting" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.5. Patch consistency → Voting" font "Pretendard" 26 #333333 left valign middle }
@@ -256,7 +256,7 @@ deck "ExCellGen code review" {
       text name link at 400 680 size 840 24 { content "excellgen/src/sprim/patch/exact_search.py#L249-L264" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code61 "Expansion limit L271-277" {
+  slide code61 "2.5. Patch consistency → Expansion limit" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.5. Patch consistency → Expansion limit" font "Pretendard" 26 #333333 left valign middle }
@@ -269,7 +269,7 @@ deck "ExCellGen code review" {
       text name link at 400 680 size 840 24 { content "excellgen/src/sprim/patch/exact_search.py#L271-L277" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code62 "Last iterations L283-289" {
+  slide code62 "2.5. Patch consistency → Last iterations" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.5. Patch consistency → Last iterations" font "Pretendard" 26 #333333 left valign middle }
@@ -282,7 +282,7 @@ deck "ExCellGen code review" {
       text name link at 400 680 size 840 24 { content "excellgen/src/sprim/patch/exact_search.py#L283-L289" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code71 "Copy by voxel" {
+  slide code71 "2.6. Copying the Gaussians → Copy by voxel" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.6. Copying the Gaussians → Copy by voxel" font "Pretendard" 26 #333333 left valign middle }
@@ -294,7 +294,7 @@ deck "ExCellGen code review" {
       text name link at 400 680 size 840 24 { content "excellgen/src/sprim/inverse/grown_voxels.py#L199" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code72 "Shift by voxel L302-310" {
+  slide code72 "2.6. Copying the Gaussians → Shift by voxel" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.6. Copying the Gaussians → Shift by voxel" font "Pretendard" 26 #333333 left valign middle }

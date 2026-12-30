@@ -15,7 +15,7 @@ deck "LTGS code review" {
       text name from at 90 380 size 1100 128 { content "저장소 : github.com/mkjjang3598/LTGS\ncommit : bba8bee (2026-06-12)\n라이선스 : LTGS는 없음(요약만 실음), GeSCF는 Apache 2.0, 3DGS는 Inria 비상업\n원본 코드를 읽기만 했고 실행해 보지는 않았다." font "Pretendard" 19 #3b3838 left valign top line-height 1.6 }
     }
   }
-  slide chain "Call chain" {
+  slide chain "1. Call chain" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "1. Call chain" font "Pretendard" 26 #333333 left valign middle }
@@ -62,7 +62,7 @@ deck "LTGS code review" {
       text name lgt2 at 512 678 size 180 28 { content "최적화" font "Pretendard" 15 #7f7f7f left valign middle }
     }
   }
-  slide code11 "Two stages" {
+  slide code11 "2.1. Change detection → Two stages" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.1. Change detection → Two stages" font "Pretendard" 26 #333333 left valign middle }
@@ -74,7 +74,7 @@ deck "LTGS code review" {
       text name link at 400 680 size 840 24 { content "submodules/GeSCF/gescf/framework_modified.py#L173" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code12 "Coarse mask L173-192" {
+  slide code12 "2.1. Change detection → Coarse mask" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.1. Change detection → Coarse mask" font "Pretendard" 26 #333333 left valign middle }
@@ -87,7 +87,7 @@ deck "LTGS code review" {
       text name link at 400 680 size 840 24 { content "submodules/GeSCF/gescf/framework_modified.py#L173-L192" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code13 "Object mask L234-244" {
+  slide code13 "2.1. Change detection → Object mask" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.1. Change detection → Object mask" font "Pretendard" 26 #333333 left valign middle }
@@ -101,7 +101,7 @@ deck "LTGS code review" {
       text name link at 400 680 size 840 24 { content "submodules/GeSCF/gescf/framework_modified.py#L234-L244" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code21 "Correspondences" {
+  slide code21 "2.2. Registration → Correspondences" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.2. Registration → Correspondences" font "Pretendard" 26 #333333 left valign middle }
@@ -114,7 +114,7 @@ deck "LTGS code review" {
       text name link at 400 680 size 840 24 { content "src/utils/registration_utils.py" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code22 "Truncated least squares" {
+  slide code22 "2.2. Registration → Truncated least squares" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.2. Registration → Truncated least squares" font "Pretendard" 26 #333333 left valign middle }
@@ -127,7 +127,7 @@ deck "LTGS code review" {
       text name link at 400 680 size 840 24 { content "src/utils/registration_utils.py" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code31 "Chamfer check" {
+  slide code31 "2.3. Template sharing → Chamfer check" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.3. Template sharing → Chamfer check" font "Pretendard" 26 #333333 left valign middle }
@@ -141,7 +141,7 @@ deck "LTGS code review" {
       text name link at 400 680 size 840 24 { content "long_term_update.py" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code32 "New template" {
+  slide code32 "2.3. Template sharing → New template" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.3. Template sharing → New template" font "Pretendard" 26 #333333 left valign middle }
@@ -154,7 +154,7 @@ deck "LTGS code review" {
       text name link at 400 680 size 840 24 { content "long_term_update.py" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code41 "Transform per object" {
+  slide code41 "2.4. Template rendering → Transform per object" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.4. Template rendering → Transform per object" font "Pretendard" 26 #333333 left valign middle }
@@ -166,7 +166,7 @@ deck "LTGS code review" {
       text name link at 400 680 size 840 24 { content "gaussian-splatting/gaussian_renderer/__init__.py#L104" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code42 "Pose correction L109-112" {
+  slide code42 "2.4. Template rendering → Pose correction" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.4. Template rendering → Pose correction" font "Pretendard" 26 #333333 left valign middle }
@@ -179,7 +179,7 @@ deck "LTGS code review" {
       text name link at 400 680 size 840 24 { content "gaussian-splatting/gaussian_renderer/__init__.py#L109-L112" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code43 "Mean and rotation L114-119" {
+  slide code43 "2.4. Template rendering → Mean and rotation" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.4. Template rendering → Mean and rotation" font "Pretendard" 26 #333333 left valign middle }
@@ -193,7 +193,7 @@ deck "LTGS code review" {
       text name link at 400 680 size 840 24 { content "gaussian-splatting/gaussian_renderer/__init__.py#L114-L119" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code44 "Spherical harmonics L123-125" {
+  slide code44 "2.4. Template rendering → Spherical harmonics" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.4. Template rendering → Spherical harmonics" font "Pretendard" 26 #333333 left valign middle }
@@ -206,7 +206,7 @@ deck "LTGS code review" {
       text name link at 400 680 size 840 24 { content "gaussian-splatting/gaussian_renderer/__init__.py#L123-L125" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code45 "Opacity filter L127-129" {
+  slide code45 "2.4. Template rendering → Opacity filter" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.4. Template rendering → Opacity filter" font "Pretendard" 26 #333333 left valign middle }
@@ -219,7 +219,7 @@ deck "LTGS code review" {
       text name link at 400 680 size 840 24 { content "gaussian-splatting/gaussian_renderer/__init__.py#L127-L129" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code51 "Shared parameters" {
+  slide code51 "2.5. Joint optimization → Shared parameters" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.5. Joint optimization → Shared parameters" font "Pretendard" 26 #333333 left valign middle }
@@ -232,7 +232,7 @@ deck "LTGS code review" {
       text name link at 400 680 size 840 24 { content "long_term_update.py" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code52 "Initial views" {
+  slide code52 "2.5. Joint optimization → Initial views" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.5. Joint optimization → Initial views" font "Pretendard" 26 #333333 left valign middle }
@@ -244,7 +244,7 @@ deck "LTGS code review" {
       text name link at 400 680 size 840 24 { content "long_term_update.py" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code53 "Pruning" {
+  slide code53 "2.5. Joint optimization → Pruning" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.5. Joint optimization → Pruning" font "Pretendard" 26 #333333 left valign middle }

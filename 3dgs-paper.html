@@ -177,6 +177,8 @@ figure.af>img{display:block;width:100%;max-width:900px;height:auto;background:#f
 figure.af.lab>iframe{display:block;width:100%;max-width:900px;height:auto;background:#fff;border-radius:10px;border:1px solid #e3e3e3}
 @media(max-width:640px){figure.af.lab>iframe{min-width:600px}}
 figure.paper img{display:block;width:100%;height:auto;margin:0 auto;background:#fff}
+.cr-deck{margin:1.4em 0 1.8em}.cr-deck>iframe{display:block;box-sizing:content-box;width:calc(100% - 2px);aspect-ratio:800/530;border:1px solid #d3dae3;border-radius:8px;background:#fff}@media(max-width:640px){.cr-deck>iframe{aspect-ratio:auto;height:490px}}@media print{.cr-deck{display:none}}
+:root[data-theme=dark] td.hi{color:#1f2933}
 </style>
 <link rel="stylesheet" href="assets/note.css">
 <script src="assets/note.js" defer></script>
@@ -685,6 +687,7 @@ c100.7 8.3 195.3 44 280 108 55.3 42 101.7 93 139 153l9 14c2.7-4 5.7-8.7 9-14
 <section id="s8">
   <h2><span class="no">8</span>Code review<span class="ref">gaussian-splatting 54c035f</span></h2>
   <p><a href="https://gyubeomim.github.io/gb-ai-note/lessons/3dgs-paper-code-review.html">코드 리뷰 슬라이드</a>(22장)에서는 공분산과 프로젝션, alpha blending, backward pass, densify를 구현한 함수를 원본 줄 번호와 함께 몇 줄씩 따라간다.</p>
+  <div class="cr-deck" id="code-review-slides"><iframe title="코드 리뷰 슬라이드" loading="lazy" allow="fullscreen" src="lessons/3dgs-paper-code-review.html?view=figure"></iframe></div>
   <p>본 절에서는 3DGS의 공식 코드를 리뷰한다. 공식 코드는 파이썬 약 1,200줄, CUDA 약 1,900줄로 구성되어 있으며 8.2–8.9절 순서로 읽으면 된다. 이 중 핵심이 되는 부분은 <b>forward.cu의 EWA 프로젝션</b>(8.5절)과 <b>backward.cu에서 직접 유도하여 구현한 gradient 계산</b>(8.8절)이다. 각 절의 처음에는 해당하는 논문 리뷰의 절과 식을 표기하였다.</p>
   <p class="muted">소스 코드는 WSL 24.04의 <code>~/3dgs-src</code>에 있다. 줄 번호는 <code>gaussian-splatting</code> 54c035f(2024-10-30)와 rasterizer 서브모듈을 기준으로 한다.</p>
   <figure class="flowfig">

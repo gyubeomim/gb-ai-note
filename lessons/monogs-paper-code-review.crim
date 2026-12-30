@@ -16,7 +16,7 @@ deck "Gaussian Splatting SLAM (MonoGS) code review" {
       text name from at 90 380 size 1100 192 { content "저장소 : github.com/muskie82/MonoGS\ncommit : 6c9254c (2024-05-13)\n라이선스 : MonoGS는 Imperial College 라이선스가 배포를 금지해 코드를 싣지 않고 요약한다.\nrasterizer : Gaussian-Splatting License (Inria, MPII), 비상업 연구용. 원본 줄을 싣는다.\n원본 코드는 읽기만 하고 실행하지 않았다. 포즈 gradient의 식은 따로 옮겨 적어 유한 차분과 비교했다.\n논문의 식은 노트 3–6절에 옮겨 둔 것을 기준으로 했다." font "Pretendard" 19 #3b3838 left valign top line-height 1.6 }
     }
   }
-  slide chain "Call chain" {
+  slide chain "1. Call chain" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "1. Call chain" font "Pretendard" 26 #333333 left valign middle }
@@ -91,7 +91,7 @@ deck "Gaussian Splatting SLAM (MonoGS) code review" {
       text name lgt3 at 732 678 size 180 28 { content "이 덱에서 다루지 않음" font "Pretendard" 15 #7f7f7f left valign middle }
     }
   }
-  slide code11 "Photometric and geometric" {
+  slide code11 "2.1. Tracking loss → Photometric and geometric" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.1. Tracking loss → Photometric and geometric" font "Pretendard" 26 #333333 left valign middle }
@@ -104,7 +104,7 @@ deck "Gaussian Splatting SLAM (MonoGS) code review" {
       text name link at 400 680 size 840 24 { content "utils/slam_utils.py" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code12 "Photometric residual" {
+  slide code12 "2.1. Tracking loss → Photometric residual" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.1. Tracking loss → Photometric residual" font "Pretendard" 26 #333333 left valign middle }
@@ -118,7 +118,7 @@ deck "Gaussian Splatting SLAM (MonoGS) code review" {
       text name link at 400 680 size 840 24 { content "utils/slam_utils.py" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code13 "Geometric residual" {
+  slide code13 "2.1. Tracking loss → Geometric residual" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "2.1. Tracking loss → Geometric residual" font "Pretendard" 26 #333333 left valign middle }
@@ -131,7 +131,7 @@ deck "Gaussian Splatting SLAM (MonoGS) code review" {
       text name link at 400 680 size 840 24 { content "utils/slam_utils.py" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code21 "Two paths" {
+  slide code21 "3.1. Pose gradient via covariance → Two paths" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "3.1. Pose gradient via covariance → Two paths" font "Pretendard" 26 #333333 left valign middle }
@@ -144,7 +144,7 @@ deck "Gaussian Splatting SLAM (MonoGS) code review" {
       text name link at 400 680 size 840 24 { content "submodules/diff-gaussian-rasterization/cuda_rasterizer/backward.cu#L277" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code22 "Through J L277-284" {
+  slide code22 "3.1. Pose gradient via covariance → Through J" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "3.1. Pose gradient via covariance → Through J" font "Pretendard" 26 #333333 left valign middle }
@@ -158,7 +158,7 @@ deck "Gaussian Splatting SLAM (MonoGS) code review" {
       text name link at 400 680 size 840 24 { content "submodules/diff-gaussian-rasterization/cuda_rasterizer/backward.cu#L277-L284" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code23 "Gradient of W L299-307" {
+  slide code23 "3.1. Pose gradient via covariance → Gradient of W" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "3.1. Pose gradient via covariance → Gradient of W" font "Pretendard" 26 #333333 left valign middle }
@@ -190,7 +190,7 @@ deck "Gaussian Splatting SLAM (MonoGS) code review" {
       text name link at 400 680 size 840 24 { content "submodules/diff-gaussian-rasterization/cuda_rasterizer/backward.cu#L299-L307" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code24 "Rotation of W L329-341" {
+  slide code24 "3.1. Pose gradient via covariance → Rotation of W" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "3.1. Pose gradient via covariance → Rotation of W" font "Pretendard" 26 #333333 left valign middle }
@@ -204,7 +204,7 @@ deck "Gaussian Splatting SLAM (MonoGS) code review" {
       text name link at 400 680 size 840 24 { content "submodules/diff-gaussian-rasterization/cuda_rasterizer/backward.cu#L329-L341" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code31 "Projected mean" {
+  slide code31 "3.2. Pose gradient via mean → Projected mean" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "3.2. Pose gradient via mean → Projected mean" font "Pretendard" 26 #333333 left valign middle }
@@ -217,7 +217,7 @@ deck "Gaussian Splatting SLAM (MonoGS) code review" {
       text name link at 400 680 size 840 24 { content "submodules/diff-gaussian-rasterization/cuda_rasterizer/backward.cu#L465" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code32 "Projection Jacobian L465-473, 483-484" {
+  slide code32 "3.2. Pose gradient via mean → Projection Jacobian" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "3.2. Pose gradient via mean → Projection Jacobian" font "Pretendard" 26 #333333 left valign middle }
@@ -230,7 +230,7 @@ deck "Gaussian Splatting SLAM (MonoGS) code review" {
       text name link at 400 680 size 840 24 { content "submodules/diff-gaussian-rasterization/cuda_rasterizer/backward.cu#L465-L473" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code33 "Pose Jacobian L479-481, 486-511" {
+  slide code33 "3.2. Pose gradient via mean → Pose Jacobian" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "3.2. Pose gradient via mean → Pose Jacobian" font "Pretendard" 26 #333333 left valign middle }
@@ -244,7 +244,7 @@ deck "Gaussian Splatting SLAM (MonoGS) code review" {
       text name link at 400 680 size 840 24 { content "submodules/diff-gaussian-rasterization/cuda_rasterizer/backward.cu#L479-L481" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code41 "Inputs" {
+  slide code41 "4.1. Keyframe selection → Inputs" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "4.1. Keyframe selection → Inputs" font "Pretendard" 26 #333333 left valign middle }
@@ -258,7 +258,7 @@ deck "Gaussian Splatting SLAM (MonoGS) code review" {
       text name link at 400 680 size 840 24 { content "utils/slam_frontend.py" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code42 "Decision" {
+  slide code42 "4.1. Keyframe selection → Decision" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "4.1. Keyframe selection → Decision" font "Pretendard" 26 #333333 left valign middle }
@@ -272,7 +272,7 @@ deck "Gaussian Splatting SLAM (MonoGS) code review" {
       text name link at 400 680 size 840 24 { content "utils/slam_frontend.py" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code51 "Two rules" {
+  slide code51 "4.2. Window management → Two rules" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "4.2. Window management → Two rules" font "Pretendard" 26 #333333 left valign middle }
@@ -284,7 +284,7 @@ deck "Gaussian Splatting SLAM (MonoGS) code review" {
       text name link at 400 680 size 840 24 { content "utils/slam_frontend.py" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code52 "Overlap coefficient" {
+  slide code52 "4.2. Window management → Overlap coefficient" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "4.2. Window management → Overlap coefficient" font "Pretendard" 26 #333333 left valign middle }
@@ -298,7 +298,7 @@ deck "Gaussian Splatting SLAM (MonoGS) code review" {
       text name link at 400 680 size 840 24 { content "utils/slam_frontend.py" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code53 "Distance score" {
+  slide code53 "4.2. Window management → Distance score" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "4.2. Window management → Distance score" font "Pretendard" 26 #333333 left valign middle }
@@ -311,7 +311,7 @@ deck "Gaussian Splatting SLAM (MonoGS) code review" {
       text name link at 400 680 size 840 24 { content "utils/slam_frontend.py" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code61 "Joint optimization" {
+  slide code61 "5.1. Mapping → Joint optimization" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "5.1. Mapping → Joint optimization" font "Pretendard" 26 #333333 left valign middle }
@@ -324,7 +324,7 @@ deck "Gaussian Splatting SLAM (MonoGS) code review" {
       text name link at 400 680 size 840 24 { content "utils/slam_backend.py" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code62 "Isotropic loss" {
+  slide code62 "5.1. Mapping → Isotropic loss" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "5.1. Mapping → Isotropic loss" font "Pretendard" 26 #333333 left valign middle }
@@ -338,7 +338,7 @@ deck "Gaussian Splatting SLAM (MonoGS) code review" {
       text name link at 400 680 size 840 24 { content "utils/slam_backend.py" font "Pretendard" 13 #7f7f7f right valign middle }
     }
   }
-  slide code63 "Pose update" {
+  slide code63 "5.1. Mapping → Pose update" {
     scene {
       canvas #ffffff size 1280 720 exact
       text name title at 40 26 size 1000 40 { content "5.1. Mapping → Pose update" font "Pretendard" 26 #333333 left valign middle }
