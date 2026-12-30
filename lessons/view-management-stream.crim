@@ -1,0 +1,84 @@
+crim 0.1
+# 4절 뷰 관리 (2026-12-30, .crim 원본, 애니메이션 0–430f, 30 fps, 14.3초).
+# 주장: 업데이트 16번마다 non-keyframe 한 장이 들어오고, 세 그룹이 1:1:2로 업데이트를 나눠 갖는다. 일찍 들어온 이미지일수록 업데이트를 많이 받는다.
+# 색 이름표(논문 Fig. 4와 같음): 최근 키프레임 파랑 #1f6fd1, 모든 키프레임 주황 #c55a11, non-keyframe 초록 #2e9a4a.
+# 숫자(example.py stream): 이미지 24장, 키프레임은 4장마다, 업데이트 96번, 이미지 한 장당 업데이트 5번, kappa = 16, 한 라운드 4번(1/1/2), W = 2. 업데이트 한 번 = 4f = 조각 하나.
+deck "stream" {
+  slide figure "Admission and allocation in a toy stream" {
+    scene {
+      canvas #ffffff size 760 372
+      @calc {
+        precision 2
+        def cl(x) = min(max(x, 0), 1)
+        def X(f) = 34 + 20 * f
+        rect name pn0 at (14, 14) size (512, 344) { fill #ffffff stroke #dbdbdb 1.2 solid radius 2 }
+        rect name pn1 at (536, 14) size (210, 344) { fill #ffffff stroke #dbdbdb 1.2 solid radius 2 }
+        SR = [0, 4, 8, 12, 16, 20, 24, 28, 32, 36, 40, 44, 48, 52, 56, 60, 64, 68, 72, 76, 80, 84, 88, 92]
+        FR = [4, 0, 4, 0, 4, 4, 4, 8, 4, 8, 8, 8, 12, 12, 8, 16, 12, 16, 16, 16, 16, 20, 20, 20]
+        HR = [0, 3, 3, 7, 6, 7, 8, 1, 9, 2, 3, 4, 1, 2, 6, 0, 3, 2, 3, 4, 5, 0, 1, 2]
+        SK = [1, 2, 3, 5, 6, 7, 9, 10, 11, 13, 14, 15, 18, 22, 26, 30, 34, 38, 42, 46, 50, 54, 58, 62, 66, 70, 74, 78, 82, 86, 90, 94]
+        FK = [0, 0, 0, 4, 0, 4, 0, 4, 0, 4, 0, 0, 0, 0, 8, 0, 0, 0, 4, 12, 0, 8, 0, 4, 16, 4, 0, 4, 12, 4, 4, 12]
+        HK = [0, 1, 2, 1, 4, 2, 5, 4, 6, 5, 8, 9, 10, 11, 0, 12, 13, 14, 10, 0, 15, 5, 16, 11, 1, 12, 17, 13, 4, 14, 15, 5]
+        SI = [17, 19, 21, 23, 25, 27, 29, 31, 33, 35, 37, 39, 41, 43, 45, 47, 49, 51, 53, 55, 57, 59, 61, 63, 65, 67, 69, 71, 73, 75, 77, 79, 81, 83, 85, 87, 89, 91, 93, 95]
+        FI = [2, 2, 2, 2, 2, 2, 2, 2, 2, 6, 6, 2, 6, 2, 6, 2, 10, 2, 6, 10, 10, 2, 10, 2, 2, 10, 2, 6, 6, 2, 10, 2, 14, 10, 18, 10, 6, 10, 6, 14]
+        HI = [0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 9, 2, 10, 3, 11, 0, 12, 4, 1, 2, 13, 3, 14, 15, 4, 16, 5, 6, 17, 5, 18, 0, 6, 0, 7, 7, 8, 8, 1]
+        for j in range(24) { rect name tr[j] at (X(FR[j]) + 1, 251 - 9 * HR[j]) size (14, 8) opacity cl((frame - 4 * SR[j]) / 3) { fill #1f6fd1 stroke transparent 0 solid } }
+        for j in range(32) { rect name tk[j] at (X(FK[j]) + 1, 251 - 9 * HK[j]) size (14, 8) opacity cl((frame - 4 * SK[j]) / 3) { fill #c55a11 stroke transparent 0 solid } }
+        for j in range(40) { rect name ti[j] at (X(FI[j]) + 1, 251 - 9 * HI[j]) size (14, 8) opacity cl((frame - 4 * SI[j]) / 3) { fill #2e9a4a stroke transparent 0 solid } }
+        line name base from (28, 261) to (512, 261) { stroke #3b3838 1.2 solid }
+        # 이미지 칸: 도착하면 진한 테두리. 키프레임은 주황, 입장한 non-keyframe은 초록
+        for f in range(24) {
+          rect name ce[f] at (X(f), 268) size (16, 20) { fill #ffffff stroke #dbdbdb 1 solid }
+          rect name ca[f] at (X(f), 268) size (16, 20) opacity cl((frame - 20 * (f - 4) + 4) / 4) { fill #ffffff stroke #7f7f7f 1 solid }
+        }
+        KE = [80, 160, 240, 320, 9999, 9999]
+        for j in range(6) {
+          rect name ck[j] at (X(4 * j), 268) size (16, 20) opacity cl((frame - 80 * (j - 1) + 4) / 4) { fill #fbe2d3 stroke #c55a11 1.4 solid }
+          rect name cr[j] at (X(4 * j) - 2.5, 265.5) size (21, 25) opacity cl((frame - 80 * (j - 1) + 4) / 4) * cl((KE[j] - frame) / 4) { fill transparent stroke #1f6fd1 2 solid radius 2 }
+        }
+        AF = [2, 6, 10, 14, 18]
+        for j in range(5) { rect name ci[j] at (X(AF[j]), 268) size (16, 20) opacity cl((frame - 64 * (j + 1)) / 6) { fill #e2f0d9 stroke #2e9a4a 1.4 solid } }
+        NX = X(4 + min(frame / 20, 19.2)) + 8
+        polygon name now points [(NX, 294), (NX - 6, 304), (NX + 6, 304)] { fill #3b3838 stroke transparent 0 solid }
+        # 오른쪽: 업데이트 수, 16번마다 한 장, 한 라운드
+        publish S = min(floor(frame / 4) + 1, 96)
+        publish A = min(floor(frame / 64), 5)
+        inA = S - 16 * floor((S - 1) / 16)
+        for c in range(16) {
+          rect name gc[c] at (552 + 22 * mod(c, 8), 76 + 14 * floor(c / 8)) size (20, 12) { fill #f2f2f2 stroke #dbdbdb 1 solid }
+          rect name gf[c] at (552 + 22 * mod(c, 8), 76 + 14 * floor(c / 8)) size (20, 12) opacity cl(inA - c) { fill #7f7f7f stroke transparent 0 solid }
+        }
+        for j in range(5) {
+          rect name ad[j] at (552 + 26 * j, 142) size (20, 24) { fill #ffffff stroke #dbdbdb 1 solid }
+          rect name af[j] at (552 + 26 * j, 142) size (20, 24) opacity cl((frame - 64 * (j + 1)) / 6) { fill #e2f0d9 stroke #2e9a4a 1.4 solid }
+        }
+        rect name rr at (552, 214) size (42, 22) { fill #1f6fd1 stroke transparent 0 solid }
+        rect name rk at (596, 214) size (42, 22) { fill #c55a11 stroke transparent 0 solid }
+        rect name ri at (640, 214) size (86, 22) { fill #2e9a4a stroke transparent 0 solid }
+        e = cl((frame - 388) / 10)
+        text name n0 center (X(2) + 8, 80) size (30, 18) opacity e { stroke transparent 0 solid fill transparent text-padding 0 content "19" font "Pretendard" 13 #2e9a4a center valign middle font-weight 500 }
+        text name n1 center (X(6) + 8, 170) size (30, 18) opacity e { stroke transparent 0 solid fill transparent text-padding 0 content "9" font "Pretendard" 13 #2e9a4a center valign middle font-weight 500 }
+        text name n2 center (X(10) + 8, 170) size (30, 18) opacity e { stroke transparent 0 solid fill transparent text-padding 0 content "9" font "Pretendard" 13 #2e9a4a center valign middle font-weight 500 }
+        text name n3 center (X(14) + 8, 233) size (30, 18) opacity e { stroke transparent 0 solid fill transparent text-padding 0 content "2" font "Pretendard" 13 #2e9a4a center valign middle font-weight 500 }
+        text name n4 center (X(18) + 8, 242) size (30, 18) opacity e { stroke transparent 0 solid fill transparent text-padding 0 content "1" font "Pretendard" 13 #2e9a4a center valign middle font-weight 500 }
+      }
+      text name ta at 28 22 size 330 24 { stroke transparent 0 solid fill transparent text-padding 0 content "이미지마다 받은 업데이트 (조각 하나 = 1번)" font "Pretendard" 13 #0c0c0c left valign middle }
+      text name tx at 34 310 size 300 20 { stroke transparent 0 solid fill transparent text-padding 0 content "이미지 도착 순서" font "Pretendard" 12 #3b3838 left valign middle }
+      text name s1 at 552 24 size 180 24 { stroke transparent 0 solid fill transparent text-padding 0 content "업데이트 {@S:0}번" font "Pretendard" 14 #0c0c0c left valign middle font-weight 500 }
+      text name s2 at 552 50 size 180 22 { stroke transparent 0 solid fill transparent text-padding 0 content "16번마다 한 장 추가" font "Pretendard" 12 #3b3838 left valign middle }
+      text name s3 at 552 116 size 180 22 { stroke transparent 0 solid fill transparent text-padding 0 content "추가한 non-keyframe {@A:0}장" font "Pretendard" 12 #2e9a4a left valign middle }
+      text name s4 at 552 188 size 180 22 { stroke transparent 0 solid fill transparent text-padding 0 content "그룹별 배분 1:1:2" font "Pretendard" 12 #3b3838 left valign middle }
+      text name g1 at 552 214 size 42 22 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathcal R_t\\)" font "Pretendard" 13 #ffffff center valign middle math auto }
+      text name g2 at 596 214 size 42 22 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathcal K_t\\)" font "Pretendard" 13 #ffffff center valign middle math auto }
+      text name g3 at 640 214 size 86 22 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathcal I_t\\)" font "Pretendard" 13 #ffffff center valign middle math auto }
+      text name l1 at 552 252 size 184 22 { stroke transparent 0 solid fill transparent text-padding 0 content "파란 테두리 : 최근 키프레임" font "Pretendard" 12 #1f6fd1 left valign middle }
+      text name l2 at 552 276 size 184 22 { stroke transparent 0 solid fill transparent text-padding 0 content "주황 칸 : 키프레임" font "Pretendard" 12 #c55a11 left valign middle }
+      text name l3 at 552 300 size 184 22 { stroke transparent 0 solid fill transparent text-padding 0 content "초록 칸 : non-keyframe" font "Pretendard" 12 #2e9a4a left valign middle }
+      text name l4 at 552 324 size 184 22 { stroke transparent 0 solid fill transparent text-padding 0 content "흰 칸 : 학습에 쓰지 않음" font "Pretendard" 12 #3b3838 left valign middle }
+    }
+    animate {
+      @fps 30
+      @range 0f 430f
+    }
+  }
+}
