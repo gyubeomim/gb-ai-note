@@ -42,6 +42,12 @@ https://gyubeomim.github.io/gb-ai-note/ 에 올라가는 공부 노트 모음이
 
 글 본문이나 목록을 수정한 뒤에는 게시 전에 `python3 tools/build-search-index.py`로 본문 검색 색인을 갱신한다. 제목·요약·태그는 `notes.json`에서 직접 검색한다.
 
+## 수식
+
+수식은 항상 LaTeX로 조판한 진짜 수식(MathJax 또는 KaTeX)으로 넣는다. 수식을 이미지로 넣는 것은 LaTeX로 표현할 수 없는 그림 요소(도형, 좌표축, 궤적 등)가 있을 때만 한다(2026-12-30 사용자 지정, 모든 글). 행렬 블록, 표, 색상 강조만 있는 그림은 `bmatrix`·`array`·`\bbox[#색,2pt]{…}`이나 HTML 표로 쓴다.
+
+모든 수식은 우클릭하면 LaTeX을 보거나 복사할 수 있어야 한다. 메뉴는 `assets/note.js`가 `assets/formula-menu.mjs`로 모든 글에 넣는다(원본은 crimate-app의 `apps/electron/renderer/src/formulaMenu.mjs`, 고칠 때는 원본을 고쳐 복사한다). 메뉴가 LaTeX을 찾으려면 수식에 원문이 남아 있어야 한다: MathJax는 `data-latex` 또는 `<mjx-container data-tex="…">`, KaTeX는 `<annotation encoding="application/x-tex">`(기본 `htmlAndMathml` 출력). Crimate로 뽑은 SVG와 재생기(2026-12-30 이후 버전) 속 수식도 같은 메뉴가 뜬다.
+
 ## 새 글의 애니메이션
 
 애니메이션은 처음부터 SVG 등 벡터 형식으로 제작하고 게시한다. 제작과 재생에 GIF를 사용하지 않는다. 본문과 확대 모달에서 같은 벡터 장면과 재생 시점을 유지하고, 확대해도 선·글자·수식이 선명한지 확인한다.

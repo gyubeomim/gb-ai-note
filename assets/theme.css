@@ -73,3 +73,8 @@ a.gbn-repo:focus-visible { outline:2px solid var(--gbn-accent); outline-offset:2
 :root[data-theme=dark] .gbn-jump button:hover { background:rgb(124 131 140 / 94%); }
 @media (forced-colors:active) { .gbn-jump button { border:1px solid ButtonText; } }
 @media print { .gbn-repo, .gbn-theme, .gbn-jump { display:none !important; } }
+/* 어두운 화면에서 색 배경을 깐 수식(\bbox, \colorbox)은 배경이 밝으므로 글자를 어둡게 둔다. 색을 따로 준 글자는 그대로다. 인용 상자의 글자는 바탕 글자색을 따른다. */
+:root[data-theme=dark] mjx-container rect[data-bgcolor] ~ :not([fill]:not([fill=currentColor])) { color:#1c222b; fill:#1c222b; stroke:#1c222b; }
+:root[data-theme=dark] .katex .vlist:has(> span > .colorbox) > span > .boxpad { color:#1c222b; }
+:root[data-theme=dark] body blockquote { background:var(--gbn-soft); color:var(--gbn-text); border-left-color:var(--gbn-edge); }
+:root[data-theme=dark] body blockquote strong { color:var(--gbn-accent); }

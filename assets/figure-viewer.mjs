@@ -205,6 +205,8 @@ function mountPicture(picture, source) {
     // Keep the original player and mirror its current frame only while the dialog is open.
     const canvas = document.createElement('canvas');
     const ctx = canvas.getContext('2d');
+    // A right press on an equation asks the player what it drew there (formula-menu.mjs).
+    canvas.formulaAt = (across, down) => source.formulaAt?.(across, down);
     picture.append(canvas);
     if (lesson) controls = mountLessonControls(picture, source);
     let drawVector;

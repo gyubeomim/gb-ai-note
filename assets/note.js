@@ -3,6 +3,7 @@
 // 2) notes.json에서 이 노트를 찾아, 첫 h1 아래에 작성자 뱃지와 UPDATED/CREATED 칩을 넣는다.
 // 3) 사이트 파비콘 링크를 넣는다.
 // 4) 오른쪽 아래에 맨 위로·맨 아래로 버튼을 띄운다(목차 index.html에도).
+// 5) 수식(MathJax, KaTeX, 그림·애니메이션 속 수식)을 우클릭하면 LaTeX을 보거나 복사하는 메뉴를 띄운다(formula-menu.mjs).
 (function () {
   var me = document.currentScript || document.querySelector('script[src$="assets/note.js"]');
 
@@ -35,7 +36,7 @@
     if (getComputedStyle(actions).display !== 'flex') {
       var sheet = document.createElement('link');
       sheet.rel = 'stylesheet';
-      sheet.href = new URL('theme.css?v=094d25a01c32', me.src).href;
+      sheet.href = new URL('theme.css?v=23a3220ef6bd', me.src).href;
       document.head.appendChild(sheet);
     }
   }
@@ -149,6 +150,8 @@
     return;
   }
   import(new URL('figure-viewer.mjs', me.src).href);
+  // 5) 수식 우클릭 메뉴(2026-12-30 사용자 지정). 원본은 crimate-app의 formulaMenu.mjs이고 본문, 인라인 SVG, SVG 파일, 확대 보기에서 같이 쓴다.
+  import(new URL('formula-menu.mjs', me.src).href).then(function (menu) { menu.listenForFormulaMenu(document, { pictures: true }); }).catch(function () {});
   var root = new URL('../', me.src);            // assets/의 한 단계 위 = 사이트 루트
   var here = decodeURIComponent(location.pathname);
   var rootPath = decodeURIComponent(root.pathname);
