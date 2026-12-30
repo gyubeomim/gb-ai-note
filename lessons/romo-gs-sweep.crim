@@ -1,0 +1,73 @@
+crim 0.1
+# 3.1절 노출 구간 동안의 시간 평균 (2026-12-30, .crim 원본, 애니메이션 0–330f, 30 fps, 11초).
+# 주장: 픽셀 x를 고정하고 가우시안이 지나가는 동안의 kernel 값을 적분해 t_e로 나누면 식 (3)의 평균 불투명도가 된다. 넓이가 같은 직사각형의 높이가 곧 평균이다.
+# 색 이름표: delta(중심까지의 거리) 살구 #fbe2d3/#c55a11, v' 연파랑 #1f6fd1, 노출 구간과 적분 연초록 #e2f0d9/#2e9a4a, 가우시안 남색.
+# 숫자(example.py): Sigma' = [[4, -2], [-2, 6]] px^2, delta = (-3, 1) px, v' t_e = (13.374, 6.087) px, t_e = 20 ms, o = 0.8.
+#   평균 0.1648(닫힌 식과 적분기 일치), 정지 가우시안이면 0.2533, 최근접 시각 tau* = 2.92 ms에서 값 0.8 x 0.7236 = 0.579. 1 px = 14.
+# 단계: 0–30f 정지, 30–210f 노출(-10 → +10 ms), 220–260f 넓이를 직사각형으로, 이후 멈춤.
+deck "sweep" {
+  slide figure "Opacity contribution over the exposure" {
+    scene {
+      canvas #ffffff size 760 350
+      @calc {
+        precision 2
+        def cl(x) = min(max(x, 0), 1)
+        def sm(x) = cl(x) * cl(x) * (3 - 2 * cl(x))
+        U = 14
+        dx = -3
+        dy = 1
+        vx = 13.374
+        vy = 6.087
+        def q(s) = (6 * (dx + vx * s) ** 2 + 4 * (dx + vx * s) * (dy + vy * s) + 4 * (dy + vy * s) ** 2) / 20
+        def k(s) = 0.8 * exp(-0.5 * q(s))
+        s = -0.5 + cl((frame - 30) / 180)
+        done = sm((frame - 220) / 40)
+        rect name pa at (14, 14) size (352, 322) { fill #ffffff stroke #dbdbdb 1.2 solid radius 2 }
+        rect name pb at (378, 14) size (368, 322) { fill #ffffff stroke #dbdbdb 1.2 solid radius 2 }
+        # 왼쪽: 이미지 평면. M0 = tau 0의 중심, 픽셀 x = mu' - delta
+        M0 = (188, 184)
+        XP = M0 - U * (dx, dy)
+        V = U * (vx, vy)
+        M = M0 + s * V
+        for i in range(24) { line name gx[i] from (27 + U * i, 58) to (27 + U * i, 310) { stroke #f1f1f1 1 solid } }
+        for j in range(19) { line name gy[j] from (27, 58 + U * j) to (349, 58 + U * j) { stroke #f1f1f1 1 solid } }
+        line name path from M0 - 0.5 * V to M0 + 0.5 * V { stroke #1f6fd1 1.4 solid stroke-dash 5 4 }
+        ellipse name e2 center M size (4 * 2.69 * U, 4 * 1.663 * U) rotate -58.28 { fill #0b2a5b fill-opacity 0.14 stroke #0b2a5b 1 solid stroke-dash 4 3 }
+        ellipse name e1 center M size (2 * 2.69 * U, 2 * 1.663 * U) rotate -58.28 { fill #0b2a5b fill-opacity 0.4 stroke #0b2a5b 1.2 solid }
+        arrow name vv from M to M + unit(V) * 46 { stroke #1f6fd1 2.4 solid head arrow }
+        rect name xp center XP size (U, U) { fill #fbe2d3 stroke #c55a11 1.8 solid }
+        line name dl from XP to M { stroke #c55a11 1.8 solid }
+        circle name mc center M radius 3.4 { fill #0b2a5b stroke #ffffff 0.8 solid }
+        # 오른쪽: kernel 값의 시간 곡선
+        OX = 566
+        OY = 264
+        W = 296
+        H = 270
+        def pt(u) = (OX + W * u, OY - H * k(u))
+        rect name win at (OX - W / 2, 84) size (W, OY - 84) { fill #e2f0d9 fill-opacity 0.35 stroke transparent 0 solid }
+        polygon name area points concat([(OX - W / 2, OY)], [pt(-0.5 + (s + 0.5) * i / 80) for i in range(81)], [(OX + W * s, OY)]) opacity 1 - 0.75 * done { fill #2e9a4a fill-opacity 0.35 stroke transparent 0 solid }
+        rect name avg at (OX - W / 2, OY - H * 0.16484) size (W, H * 0.16484) opacity done { fill #2e9a4a fill-opacity 0.4 stroke #2e9a4a 1.4 solid }
+        line name ax from (OX - W / 2 - 10, OY) to (OX + W / 2 + 10, OY) { stroke #808080 1.2 solid }
+        polyline name cur points [pt(-0.5 + (s + 0.5) * i / 80) for i in range(81)] { fill transparent stroke #0b2a5b 2 solid }
+        circle name now center pt(s) radius 4 { fill #c55a11 stroke #ffffff 0.8 solid }
+        for i, u in enumerate([-0.5, 0, 0.5]) { line name tk[i] from (OX + W * u, OY) to (OX + W * u, OY + 5) { stroke #808080 1.2 solid } }
+        publish ms = 20 * s
+        publish kv = k(s)
+        text name tavg at (OX - W / 2, OY - H * 0.16484 - 26) size (150, 20) opacity done { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\bar\\alpha=0.165\\)" font "Pretendard" 13 #2e9a4a left valign middle math auto font-weight 500 }
+      }
+      text name ta at 28 24 size 320 22 { stroke transparent 0 solid fill transparent text-padding 0 content "이미지 평면 : \\(\\boldsymbol\\delta+\\mathbf v'\\tau\\)" font "Pretendard" 13 #0c0c0c left valign middle math auto font-weight 500 }
+      text name tb at 392 24 size 344 22 { stroke transparent 0 solid fill transparent text-padding 0 content "픽셀 \\(\\mathbf x\\)에서의 값 : \\(\\alpha(\\tau)\\)" font "Pretendard" 13 #0c0c0c left valign middle math auto font-weight 500 }
+      text name tx at 240 143 size 24 20 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\mathbf x\\)" font "Pretendard" 13 #c55a11 left valign middle math auto }
+      text name a1 at 388 272 size 60 20 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(-t_e/2\\)" font "Pretendard" 12 #3b3838 center valign middle math auto }
+      text name a2 at 536 272 size 60 20 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\tau=0\\)" font "Pretendard" 12 #3b3838 center valign middle math auto }
+      text name a3 at 684 272 size 60 20 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(+t_e/2\\)" font "Pretendard" 12 #3b3838 center valign middle math auto }
+      text name v1 at 392 54 size 170 20 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\tau\\) = {@ms:1} ms" font "Pretendard" 12 #3b3838 left valign middle math auto }
+      text name v2 at 566 54 size 170 20 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\alpha(\\tau)\\) = {@kv:3}" font "Pretendard" 12 #3b3838 right valign middle math auto }
+      text name lb at 392 302 size 344 22 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(\\bar\\alpha=\\frac{1}{t_e}\\int_{-t_e/2}^{t_e/2}\\alpha(\\tau)\\,d\\tau\\)" font "Pretendard" 12 #2e9a4a left valign middle math auto }
+    }
+    animate {
+      @fps 30
+      @range 0f 330f
+    }
+  }
+}

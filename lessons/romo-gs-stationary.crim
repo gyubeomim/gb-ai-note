@@ -1,0 +1,58 @@
+crim 0.1
+# 3.5절 정지 극한 (2026-12-30, .crim 원본, 애니메이션 0–300f, 30 fps, 10초).
+# 주장: 이동 길이 |v'| t_e가 0에서 늘어나면 봉우리는 낮아지고 폭은 넓어지지만 합(넓이)은 그대로다. 0으로 가면 정지 가우시안과 같아진다.
+# 색 이름표: v' 연파랑 짝 #1f6fd1, 적분 결과 연초록 짝 #2e9a4a, 정지 가우시안 회색 점선 #7f7f7f, 가우시안 남색.
+# 숫자: sigma = 2 px, o = 0.8. 이동 길이 L: 0 → 24 px (30–210f), 24 → 12 px (240–290f). a t_e^2 = (L / sigma)^2. 봉우리(L = 24) 0.1671.
+#   erf는 Abramowitz-Stegun 7.1.26. L은 0으로 나누지 않도록 0.05 px부터 시작한다(그때 봉우리와 0.8의 차이 0.0001 미만).
+deck "stationary" {
+  slide figure "From a static footprint to a streak" {
+    scene {
+      canvas #ffffff size 760 300
+      @calc {
+        precision 2
+        def cl(x) = min(max(x, 0), 1)
+        def sm(x) = cl(x) * cl(x) * (3 - 2 * cl(x))
+        def tt(x) = 1 / (1 + 0.3275911 * abs(x))
+        def er(x) = sign(x) * (1 - ((((1.061405429 * tt(x) - 1.453152027) * tt(x) + 1.421413741) * tt(x) - 0.284496736) * tt(x) + 0.254829592) * tt(x) * exp(-x * x))
+        SG = 2
+        LL = 0.05 + 23.95 * sm((frame - 30) / 180) - 12 * sm((frame - 240) / 50)
+        def ab(x) = 0.8 * SG * sqrt(pi / 2) / LL * (er((x + LL / 2) / (SG * sqrt(2))) - er((x - LL / 2) / (SG * sqrt(2))))
+        peak = ab(0)
+        rect name pa at (14, 14) size (320, 272) { fill #ffffff stroke #dbdbdb 1.2 solid radius 2 }
+        rect name pb at (346, 14) size (400, 272) { fill #ffffff stroke #dbdbdb 1.2 solid radius 2 }
+        # 왼쪽: 1 sigma 외곽이 쓸고 간 모양
+        U = 8.6
+        O = (174, 150)
+        H = (U * LL / 2, 0)
+        R = U * SG
+        polygon name body points concat([O - H + polar(R, pi / 2 + pi * i / 24) for i in range(25)], [O + H + polar(R, -pi / 2 + pi * i / 24) for i in range(25)]) opacity 0.1 + 0.75 * peak { fill #0b2a5b stroke transparent 0 solid }
+        circle name st center O radius R { fill transparent stroke #7f7f7f 1.4 solid stroke-dash 4 3 }
+        line name dimL from O + (0, 52) - H to O + (0, 52) + H { stroke #1f6fd1 2 solid }
+        line name dA from O + (0, 46) - H to O + (0, 58) - H { stroke #1f6fd1 1.6 solid }
+        line name dB from O + (0, 46) + H to O + (0, 58) + H { stroke #1f6fd1 1.6 solid }
+        # 오른쪽: 이동 방향 단면
+        Q = (546, 246)
+        def pt(x) = Q + (U * x, -215 * ab(x))
+        line name ax from (360, 246) to (732, 246) { stroke #808080 1.2 solid }
+        polygon name fillc points [pt(-21 + 42 * i / 96) for i in range(97)] { fill #2e9a4a fill-opacity 0.25 stroke transparent 0 solid }
+        polyline name ref points [Q + (U * (-8 + 16 * i / 60), -215 * 0.8 * exp(-0.5 * ((-8 + 16 * i / 60) / SG) ** 2)) for i in range(61)] { fill transparent stroke #7f7f7f 1.4 solid stroke-dash 4 3 }
+        polyline name cur points [pt(-21 + 42 * i / 96) for i in range(97)] { fill transparent stroke #2e9a4a 2.4 solid }
+        publish Lp = LL - 0.05 * (1 - sm((frame - 30) / 180))
+        publish pk = peak
+        publish an = (LL / SG) ** 2
+        publish ar = 0.8 * SG * sqrt(2 * pi)
+      }
+      text name ta at 28 22 size 300 22 { stroke transparent 0 solid fill transparent text-padding 0 content "이동 길이 \\(\\|\\mathbf v'\\|t_e\\)" font "Pretendard" 13 #0c0c0c left valign middle math auto font-weight 500 }
+      text name tb at 360 22 size 372 22 { stroke transparent 0 solid fill transparent text-padding 0 content "이동 방향 단면 \\(\\bar\\alpha\\)" font "Pretendard" 13 #0c0c0c left valign middle math auto font-weight 500 }
+      text name l1 at 74 216 size 200 20 { stroke transparent 0 solid fill transparent text-padding 0 content "{@Lp:1} px" font "Pretendard" 13 #1f6fd1 center valign middle }
+      text name l2 at 28 256 size 300 20 { stroke transparent 0 solid fill transparent text-padding 0 content "\\(a\\,t_e^2\\) = {@an:1}" font "Pretendard" 12 #3b3838 left valign middle math auto }
+      text name r1 at 360 50 size 150 20 { stroke transparent 0 solid fill transparent text-padding 0 content "봉우리 {@pk:3}" font "Pretendard" 12 #2e9a4a left valign middle }
+      text name r2 at 360 70 size 150 20 { stroke transparent 0 solid fill transparent text-padding 0 content "넓이 {@ar:2}" font "Pretendard" 12 #3b3838 left valign middle }
+      text name r3 at 612 70 size 124 20 { stroke transparent 0 solid fill transparent text-padding 0 content "정지 가우시안" font "Pretendard" 12 #7f7f7f left valign middle }
+    }
+    animate {
+      @fps 30
+      @range 0f 300f
+    }
+  }
+}
