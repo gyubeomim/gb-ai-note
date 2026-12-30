@@ -1,0 +1,428 @@
+crim 0.1
+deck "ReaDy-Go code review" {
+  look {
+    code1 = "    bb_mins = self.gsplat.means - torch.sqrt(torch.diagonal(self.gsplat.covs, dim1=1, dim2=2))\n    bb_maxs = self.gsplat.means + torch.sqrt(torch.diagonal(self.gsplat.covs, dim1=1, dim2=2))\n... 299\n        bb_min_keep = bb_min[mask]\n        bb_size_keep = bb_size[mask]\n        if self.th_gs_density is not None:\n            bb_opacity_keep = bb_opacity[mask]\n        if len(bb_min_keep) > 0:\n... 306\n            for axis_mask in axes_mask:\n                vertices = bb_min_keep + axis_mask[None, :] * bb_size_keep\n... 316\n                if self.th_gs_density is None:\n                    self.non_navigable_grid[vertex_index[:,0], vertex_index[:,1], vertex_index[:,2]] = True\n                else:\n                    # To avoid double counting, we use a visited mask\n                    unvisited_mask = ~visited[vertex_index[:,0], vertex_index[:,1], vertex_index[:,2]]\n                    vertex_index = vertex_index[unvisited_mask]\n                    if vertex_index.shape[0] > 0:\n                        self.non_navigable_grid[vertex_index[:,0], vertex_index[:,1], vertex_index[:,2]] += bb_opacity_keep[in_grid][unvisited_mask].squeeze(-1)\n                        visited[vertex_index[:,0], vertex_index[:,1], vertex_index[:,2]] = True\n... 371\nif self.th_gs_density is not None:\n    self.non_navigable_grid = self.non_navigable_grid >= (self.th_gs_density * (self.cell_sizes[0] * self.cell_sizes[1] * self.cell_sizes[2]))"
+    code2 = "        current_step_size = self.step_size * scale\n... 247\n            dist = d * current_step_size\n            beta = (dist / self.wheelbase) * np.tan(steer)\n... 250\n            if abs(beta) < 0.001:\n                next_x = x + dist * np.cos(yaw)\n                next_y = y + dist * np.sin(yaw)\n                next_yaw = yaw\n            else:\n                radius = dist / beta\n                cx = x - np.sin(yaw) * radius\n                cy = y + np.cos(yaw) * radius\n                next_yaw = (yaw + beta) % (2.0 * np.pi)\n                next_x = cx + np.sin(next_yaw) * radius\n                next_y = cy - np.cos(next_yaw) * radius\n... 265\n            if d > 0:\n                added_cost += step_cost\n... 272\n            added_cost += self.cost_steer * abs(steer)\n... 275\n            if scale < 1.0:\n                added_cost += step_cost * 2.0\n... 294\nreturn node.cost + (d * self.cost_heuristic) #+ (yaw_diff * 0.1)"
+    code3 = "human_points = human_gs.means\nhuman_covs_inv = human_gs.covs_inv\n... 991\n    inv_covariance_trace = torch.diagonal(human_covs_inv, dim1=-2, dim2=-1).sum(axis=-1)\n    q = torch.quantile(inv_covariance_trace, 0.75)\n    certain_indices = inv_covariance_trace >= q  # Allow ties so we don't drop all points when traces are identical\n    certain_points = human_points[certain_indices]\n... 998\ndownsampled_points = voxel_downsample(certain_points, voxel_size=0.05)\n... 1061\n        mask = (z > 0.1) & (u >= 0) & (u < W) & (v >= 0) & (v < H)\n\n        visible_points = downsampled_points[mask]\n... 1133\n    all_obs_solid = get_dense_obstacle_from_points(all_obs, density=0.05)\n\n    all_obs_inflated = inflate_obstacle_points(\n        all_obs_solid,\n        human_linear_vel=human_linear_vel[human_frame_idx] if human_frame_idx < len(human_linear_vel) else 0.0,\n        human_yaw=human_yaw[human_frame_idx] if human_frame_idx < len(human_yaw) else human_yaw[-1],\n    )"
+    code4 = "def inflate_obstacle_points(points: np.ndarray, human_linear_vel, human_yaw) -> np.ndarray:\n    \"\"\"Inflates obstacle points along the human's moving direction to force avoidance.\"\"\"\n    if len(points) == 0:\n        return points\n\n    inflated_list = [points]\n\n    min_inflation_radius = 0.2\n\n    # Inflate along human heading (2 seconds of lookahead)\n    dir_inflation = human_linear_vel * 2.0\n    dir_num_layers = round(dir_inflation / min_inflation_radius)\n    radii_human_dir = np.linspace(min_inflation_radius, dir_inflation, dir_num_layers)\n\n    for r in radii_human_dir:\n        # Human moving direction\n        dx = r * np.cos(human_yaw)\n        dy = r * np.sin(human_yaw)\n\n        new_points = points + np.array([dx, dy, 0])\n        inflated_list.append(new_points)\n\n    return np.vstack(inflated_list)"
+    code5 = "v_ref = torch.sqrt(vx_ref**2 + vy_ref**2)\n... 28\nif 'yaw' in desired_state and desired_state['yaw'] is not None:\n... 33\n    omega_ref = torch.tensor(0.0, device=self.device)\n... 50\ne_x = torch.cos(theta) * (x_ref - x) + torch.sin(theta) * (y_ref - y)\ne_y = -torch.sin(theta) * (x_ref - x) + torch.cos(theta) * (y_ref - y)\n\ne_theta = theta_ref - theta\ne_theta = torch.atan2(torch.sin(e_theta), torch.cos(e_theta))\n\n# Robust Kanayama-style control law\nv = v_ref * torch.cos(e_theta) + self.kx * e_x\nomega = omega_ref + self.ky * e_y * torch.exp(-e_theta**2/self.ktheta) + self.ktheta * e_theta\n\nv = torch.clamp(v, -self.vmax, self.vmax)\nomega = torch.clamp(omega, -self.omegamax, self.omegamax)\n\nreturn v, omega"
+  }
+  slide cover "ReaDy-Go code review" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 90 200 size 1100 64 { content "ReaDy-Go code review" font "Pretendard" 44 #1f3864 left valign middle }
+      text name sub at 90 280 size 1100 40 { content "점유 지도, Hybrid A* expert planner, 추종 제어기" font "Pretendard" 26 #3b3838 left valign middle }
+      text name from at 90 380 size 1100 160 { content "저장소 : github.com/syeon-yoo/ready-go\ncommit : dc3befb (2026-09-04)\n라이선스 : MIT License, Copyright (c) 2026 Seungyeon Yoo\nREADME에 따르면 Splat-Nav, HUGS, PriorMDM, SOUS VIDE, Vid2Sim의 코드를 바탕으로 한다.\n식 번호는 노트의 번호이다. 원본 코드를 읽기만 했고 실행해 보지는 않았다." font "Pretendard" 19 #3b3838 left valign top line-height 1.6 }
+    }
+  }
+  slide chain "Call chain" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "1. Call chain" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      rect name box0 at 40 96 size 340 124 { fill #fbe2d3 stroke #3b4a66 1.5 solid radius 6 }
+      text name num0 at 54 104 size 80 26 { content "3.1" font "Pretendard" 16 #7f7f7f left valign middle }
+      text name fn0 at 54 128 size 316 30 { content "run_simulation()" font "Pretendard" 19 #1f3864 left valign middle }
+      text name at0 at 54 157 size 316 24 { content "run_ReaDyGo.py:987" font "Pretendard" 14 #7f7f7f left valign middle }
+      text name what0 at 54 183 size 316 28 { content "사람 가우시안에서 점을 고름" font "Pretendard" 17 #3b3838 left valign middle }
+      rect name box1 at 40 296 size 340 124 { fill #fbe2d3 stroke #3b4a66 1.5 solid radius 6 }
+      text name num1 at 54 304 size 80 26 { content "3.2" font "Pretendard" 16 #7f7f7f left valign middle }
+      text name fn1 at 54 328 size 316 30 { content "inflate_obstacle_points()" font "Pretendard" 19 #1f3864 left valign middle }
+      text name at1 at 54 357 size 316 24 { content "run_ReaDyGo.py:473" font "Pretendard" 14 #7f7f7f left valign middle }
+      text name what1 at 54 383 size 316 28 { content "진행 방향으로 2 s 확장" font "Pretendard" 17 #3b3838 left valign middle }
+      rect name box2 at 470 96 size 340 124 { fill #dae3f3 stroke #3b4a66 1.5 solid radius 6 }
+      text name num2 at 484 104 size 80 26 { content "2.1" font "Pretendard" 16 #7f7f7f left valign middle }
+      text name fn2 at 484 128 size 316 30 { content "create_navigable_grid()" font "Pretendard" 19 #1f3864 left valign middle }
+      text name at2 at 484 157 size 316 24 { content "grid_utils.py:211" font "Pretendard" 14 #7f7f7f left valign middle }
+      text name what2 at 484 183 size 316 28 { content "장면 가우시안의 점유 격자" font "Pretendard" 17 #3b3838 left valign middle }
+      rect name box3 at 470 296 size 340 124 { fill #dae3f3 stroke #3b4a66 1.5 solid radius 6 }
+      text name num3 at 484 304 size 80 26 { content "" font "Pretendard" 16 #7f7f7f left valign middle }
+      text name fn3 at 484 328 size 316 30 { content "generate_path()" font "Pretendard" 19 #1f3864 left valign middle }
+      text name at3 at 484 357 size 316 24 { content "hybrid_astar.py:110" font "Pretendard" 14 #7f7f7f left valign middle }
+      text name what3 at 484 383 size 316 28 { content "Hybrid A*로 경로 탐색" font "Pretendard" 17 #3b3838 left valign middle }
+      rect name box4 at 470 496 size 340 124 { fill #dae3f3 stroke #3b4a66 1.5 solid radius 6 }
+      text name num4 at 484 504 size 80 26 { content "2.2" font "Pretendard" 16 #7f7f7f left valign middle }
+      text name fn4 at 484 528 size 316 30 { content "_get_neighbors()" font "Pretendard" 19 #1f3864 left valign middle }
+      text name at4 at 484 557 size 316 24 { content "hybrid_astar.py:231" font "Pretendard" 14 #7f7f7f left valign middle }
+      text name what4 at 484 583 size 316 28 { content "motion primitive로 확장" font "Pretendard" 17 #3b3838 left valign middle }
+      rect name box5 at 900 296 size 340 124 { fill #e2f0d9 stroke #3b4a66 1.5 solid radius 6 }
+      text name num5 at 914 304 size 80 26 { content "4.1" font "Pretendard" 16 #7f7f7f left valign middle }
+      text name fn5 at 914 328 size 316 30 { content "compute_control()" font "Pretendard" 19 #1f3864 left valign middle }
+      text name at5 at 914 357 size 316 24 { content "tracking_controller.py:17" font "Pretendard" 14 #7f7f7f left valign middle }
+      text name what5 at 914 383 size 316 28 { content "경로를 따라가는 v, ω" font "Pretendard" 17 #3b3838 left valign middle }
+      rect name box6 at 900 496 size 340 124 { fill #e2f0d9 stroke #3b4a66 1.5 solid radius 6 }
+      text name num6 at 914 504 size 80 26 { content "" font "Pretendard" 16 #7f7f7f left valign middle }
+      text name fn6 at 914 528 size 316 30 { content "step()" font "Pretendard" 19 #1f3864 left valign middle }
+      text name at6 at 914 557 size 316 24 { content "differential_drive.py:36" font "Pretendard" 14 #7f7f7f left valign middle }
+      text name what6 at 914 583 size 316 28 { content "unicycle 모델로 이동" font "Pretendard" 17 #3b3838 left valign middle }
+      text name al0 at 222 245 size 190 26 { content "사람 점" font "Pretendard" 15 #7f7f7f left valign middle }
+      arrow name a0 from 210 224 to 210 292 { stroke #3b4a66 2.5 solid head arrow }
+      text name al1 at 374 324 size 102 26 { content "장애물" font "Pretendard" 15 #7f7f7f center valign middle }
+      arrow name a1 from 384 358 to 466 358 { stroke #3b4a66 2.5 solid head arrow }
+      text name al2 at 652 245 size 190 26 { content "2D 지도" font "Pretendard" 15 #7f7f7f left valign middle }
+      arrow name a2 from 640 224 to 640 292 { stroke #3b4a66 2.5 solid head arrow }
+      text name al3 at 652 445 size 190 26 { content "노드 확장" font "Pretendard" 15 #7f7f7f left valign middle }
+      arrow name a3 from 640 424 to 640 492 { stroke #3b4a66 2.5 solid head arrow }
+      text name al4 at 804 324 size 102 26 { content "경로" font "Pretendard" 15 #7f7f7f center valign middle }
+      arrow name a4 from 814 358 to 896 358 { stroke #3b4a66 2.5 solid head arrow }
+      text name al5 at 1082 445 size 190 26 { content "v, ω" font "Pretendard" 15 #7f7f7f left valign middle }
+      arrow name a5 from 1070 424 to 1070 492 { stroke #3b4a66 2.5 solid head arrow }
+      rect name lg0 at 40 684 size 22 16 { fill #dae3f3 stroke #3b4a66 1 solid }
+      text name lgt0 at 72 678 size 180 28 { content "정적 장면과 탐색" font "Pretendard" 15 #7f7f7f left valign middle }
+      rect name lg1 at 260 684 size 22 16 { fill #fbe2d3 stroke #3b4a66 1 solid }
+      text name lgt1 at 292 678 size 180 28 { content "움직이는 사람" font "Pretendard" 15 #7f7f7f left valign middle }
+      rect name lg2 at 480 684 size 22 16 { fill #e2f0d9 stroke #3b4a66 1 solid }
+      text name lgt2 at 512 678 size 180 28 { content "로봇의 행동" font "Pretendard" 15 #7f7f7f left valign middle }
+    }
+  }
+  slide code11 "Opacity filtering" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.1. Occupancy grid → Opacity filtering" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code1 code python file "grid_utils.py::create_navigable_grid()" from 229 }
+      text name say at 800 128 size 440 60 { content "장면 가우시안이 닿은 복셀을 점유로 표시한다.\n옅은 가우시안만 있는 복셀은 빈 공간으로 둔다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 202 size 440 80 { content "\\(\\mathrm{occ}(\\mathcal V) = \\Big[\\sum_{i:\\,\\mathcal E_i\\cap\\mathcal V\\neq\\emptyset} o_i > \\tau\\Big]\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 292 size 440 145 { content "covs : \\(\\boldsymbol\\Sigma_i \\in \\mathbb R^{3\\times 3}\\)\nbb_opacity_keep : \\(o_i\\), 가우시안의 불투명도\nnon_navigable_grid : 90×170×17 격자\n공개된 장면 설정은 th_gs_density가 None이라\n317행만 실행되고 이 필터는 꺼져 있다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "initialization/grid_utils.py#L229" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code12 "Bounding box L229-230, 306-307" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.1. Occupancy grid → Bounding box" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code1 code python file "grid_utils.py::create_navigable_grid()" from 229 mark "229-230, 306-307" }
+      text name say at 800 128 size 440 60 { content "타원체 대신 1σ 타원체를 감싸는 상자를 쓰고\n상자의 꼭짓점 8개가 들어간 복셀을 표시한다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 202 size 440 54 { content "\\(\\mathbf b_i^{\\pm} = \\boldsymbol\\mu_i \\pm \\sqrt{\\mathrm{diag}(\\boldsymbol\\Sigma_i)}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name eq2 at 800 266 size 440 54 { content "\\(\\mathbf v = \\mathbf b_i^{-} + \\mathbf m \\odot (\\mathbf b_i^{+} - \\mathbf b_i^{-})\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 330 size 440 145 { content "bb_mins, bb_maxs : \\(\\mathbf b_i^{-},\\ \\mathbf b_i^{+} \\in \\mathbb R^3\\)\naxis_mask : \\(\\mathbf m \\in \\{0, 1\\}^3\\), 꼭짓점 하나\nvertices : \\(\\mathbf v\\), 복셀 번호로 반올림한다(311행)\n상자가 복셀보다 크면 긴 축을 반씩 나누어 복셀보다\n작아졌을 때 표시한다(294, 336행)." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "initialization/grid_utils.py#L229-L230" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code13 "Accumulated opacity L320-324" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.1. Occupancy grid → Accumulated opacity" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code1 code python file "grid_utils.py::create_navigable_grid()" from 229 mark "320-324" }
+      text name say at 800 277 size 440 60 { content "불투명도를 더하는 줄이지만 합이 되지 않는다.\n한 번의 반복에서 복셀마다 하나만 더해진다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 351 size 440 54 { content "\\(g_{\\mathcal V} \\leftarrow g_{\\mathcal V} + o_j\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name eq2 at 800 415 size 440 80 { content "\\(g_{\\mathcal V} \\leftarrow g_{\\mathcal V} + \\sum_{i} o_i\\quad \\text{(식 (2)의 뜻)}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 505 size 440 145 { content "0.2, 0.3, 0.4가 함께 들어오는 경우를 PyTorch로\n계산해 보면 0.9가 아니라 0.4이다.\nvisited는 분할 한 단계마다 새로 만들지만(305행)\n가우시안을 구분하지 않는다. 같은 단계에서 먼저\n표시된 복셀에는 다른 가우시안이 더해지지 않는다." font "Pretendard" 18 #3b3838 left valign top line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "initialization/grid_utils.py#L320-L324" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code14 "Threshold L371-372" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.1. Occupancy grid → Threshold" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code1 code python file "grid_utils.py::create_navigable_grid()" from 229 mark "371-372" }
+      text name say at 800 425 size 440 60 { content "임계값은 불투명도의 합이 아니라 밀도로 받는다.\n복셀의 부피를 곱한 값과 비교한다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 499 size 440 54 { content "\\(\\tau = \\rho_{\\mathrm{th}}\\,\\Delta x\\,\\Delta y\\,\\Delta z\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 563 size 440 87 { content "th_gs_density : \\(\\rho_{\\mathrm{th}}\\), 1 m³당 불투명도\ncell_sizes : \\(\\Delta x, \\Delta y, \\Delta z\\), 모두 0.1 m\n\\(\\tau = 0.3\\)으로 하려면 300을 넣어야 한다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "initialization/grid_utils.py#L371-L372" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code21 "Node expansion" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.2. Motion primitives → Node expansion" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code2 code python file "hybrid_astar.py::_get_neighbors(), _calc_cost()" from 240 }
+      text name say at 800 128 size 440 60 { content "노드 하나에서 이동 거리 3가지와 조향각 3가지를\n조합하여 다음 상태를 만든다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 202 size 440 54 { content "\\((x, y, \\theta) \\rightarrow (x', y', \\theta')\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 266 size 440 145 { content "scale : 1, 0.666, 0.333. 속도가 아니라 거리에 곱한다\nsteer : \\(\\delta \\in \\{-45^\\circ, 0^\\circ, 45^\\circ\\}\\)\nd : 전진이면 1, 후진이면 -1\n후진은 비용이 거리의 10,000배이고 방향을 바꿀 때\n50,000이 더해져 사실상 쓰이지 않는다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "expert_planner/hybrid_astar.py#L240" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code22 "Turning angle L240, 247-248" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.2. Motion primitives → Turning angle" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code2 code python file "hybrid_astar.py::_get_neighbors(), _calc_cost()" from 240 mark "240, 247-248" }
+      text name say at 800 128 size 440 30 { content "이동 거리와 조향각으로 회전한 각도를 구한다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 172 size 440 54 { content "\\(d \\in \\{0.3,\\ 0.2,\\ 0.1\\}\\ \\mathrm m\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name eq2 at 800 236 size 440 80 { content "\\(\\beta = \\dfrac{d}{L}\\tan\\delta\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 326 size 440 87 { content "dist : \\(d\\), 부호가 있는 이동 거리\nwheelbase : \\(L\\) = 0.3 m\n\\(d\\) = 0.3 m, \\(\\delta\\) = 45°이면 \\(\\beta\\) = 1 rad이다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "expert_planner/hybrid_astar.py#L240" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code23 "Next state L250-260" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.2. Motion primitives → Next state" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code2 code python file "hybrid_astar.py::_get_neighbors(), _calc_cost()" from 240 mark "250-260" }
+      text name say at 800 226 size 440 60 { content "회전 중심을 구하고 그 둘레로 β만큼 돌린다.\n거의 직진이면 직선으로 옮긴다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 300 size 440 80 { content "\\(r = \\dfrac{d}{\\beta},\\quad \\theta' = \\theta + \\beta\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name eq2 at 800 390 size 440 120 { content "\\(\\begin{bmatrix} x' \\\\ y' \\end{bmatrix} = \\begin{bmatrix} x - r\\sin\\theta + r\\sin\\theta' \\\\ y + r\\cos\\theta - r\\cos\\theta' \\end{bmatrix}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 520 size 440 58 { content "cx, cy : 회전 중심, \\((x - r\\sin\\theta,\\ y + r\\cos\\theta)\\)\n충돌은 이렇게 구한 끝점에서만 검사한다(299행)." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "expert_planner/hybrid_astar.py#L250-L260" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code24 "Cost and priority L265-276, 294" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.2. Motion primitives → Cost and priority" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code2 code python file "hybrid_astar.py::_get_neighbors(), _calc_cost()" from 240 mark "265-276, 294" }
+      text name say at 800 332 size 440 60 { content "지나온 비용에 거리와 조향각을 더하고,\n목표까지의 거리를 더해 우선순위로 쓴다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 406 size 440 54 { content "\\(g(n') = g(n) + d + |\\delta| + 2d\\,[d < 0.3]\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name eq2 at 800 470 size 440 54 { content "\\(f(n) = g(n) + 1.6\\,\\lVert\\mathbf p_n - \\mathbf p_{\\mathrm{goal}}\\rVert\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 534 size 440 116 { content "step_cost : \\(d\\), node.cost : \\(g(n)\\)\n\\(2d\\)는 논문 설명에 없는 항으로, 느린 primitive를\n덜 고르게 한다. 휴리스틱의 계수가 1보다 커서\n찾은 경로가 최단이라는 보장은 없다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "expert_planner/hybrid_astar.py#L265-L276" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code31 "Human points" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "3.1. Human obstacle → Human points" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code3 code python file "run_ReaDyGo.py::run_simulation()" from 987 }
+      text name say at 800 128 size 440 60 { content "사람 가우시안의 중심에서 장애물 영역을 만든다.\n매 시점에 점을 고르고, 재계획할 때 영역을 넓힌다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name notes at 800 202 size 440 145 { content "means : \\(\\boldsymbol\\mu_i\\), N×3\ncovs_inv : \\(\\boldsymbol\\Sigma_i^{-1}\\), N×3×3\nu, v, z : 점을 투영한 픽셀과 depth. 카메라의 화각\n안에 있는 점만 남긴다(1061행)\nall_obs_inflated : M×3. 1140행에서 지도에 더한다" font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "run_ReaDyGo.py#L987" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code32 "Gaussian selection L991-994" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "3.1. Human obstacle → Gaussian selection" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code3 code python file "run_ReaDyGo.py::run_simulation()" from 987 mark "991-994" }
+      text name say at 800 180 size 440 30 { content "공분산 역행렬의 trace가 큰 25%만 남긴다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 224 size 440 80 { content "\\(c_i = \\mathrm{tr}(\\boldsymbol\\Sigma_i^{-1}) = \\sum_{k=1}^{3}\\dfrac{1}{\\sigma_{i,k}^2}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name eq2 at 800 314 size 440 54 { content "\\(\\mathcal K = \\{\\, i : c_i \\ge Q_{0.75}(c) \\,\\}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 378 size 440 87 { content "논문은 \\(\\mathrm{tr}(\\boldsymbol\\Sigma_i)\\)가 75 백분위수를 넘는 것을 버려\n75%를 남긴다. 기준도 다르다. \\(c_i\\)는 가장 짧은 축이\n결정하므로 넓고 납작한 가우시안도 남는다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "run_ReaDyGo.py#L991-L994" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code33 "Hull and velocity L1133-1139" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "3.1. Human obstacle → Hull and velocity" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code3 code python file "run_ReaDyGo.py::run_simulation()" from 987 mark "1133-1139" }
+      text name say at 800 367 size 440 60 { content "점들의 convex hull을 0.05 m 간격으로 채우고\n사람의 속력과 방향을 함께 넘긴다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 441 size 440 54 { content "\\(\\mathcal H = \\mathrm{fill}\\big(\\mathrm{conv}\\{\\boldsymbol\\mu_i\\}\\big)\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 505 size 440 145 { content "all_obs_solid : \\(\\mathcal H\\), 바닥에 투영한 점\nhuman_linear_vel, human_yaw : \\(v_h,\\ \\psi_h\\)\n점에서 추정한 값이 아니라 사람 플래너가 만든\n궤적을 미분한 정답이다(780행). 궤적이 끝난 뒤에는\n속력을 0으로 둔다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "run_ReaDyGo.py#L1133-L1139" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code41 "Two-second lookahead" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "3.2. Constant-velocity inflation → Two-second lookahead" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code4 code python file "run_ReaDyGo.py::inflate_obstacle_points()" from 473 }
+      text name say at 800 128 size 440 60 { content "사람이 지금 속도로 계속 걷는다고 보고\n2 s 동안 지나갈 자리를 장애물로 만든다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 202 size 440 54 { content "\\(\\mathcal O = \\mathcal H \\cup \\bigcup_{m=1}^{M}\\big(\\mathcal H + r_m\\mathbf u\\big)\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name eq2 at 800 266 size 440 54 { content "\\(\\mathbf u = [\\,\\cos\\psi_h\\ \\ \\sin\\psi_h\\ \\ 0\\,]^\\top\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 330 size 440 87 { content "points : \\(\\mathcal H\\), N×3\nhuman_yaw : \\(\\psi_h\\), 걷는 방향\n반환값 : \\(\\mathcal O\\), (M+1)N×3" font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "run_ReaDyGo.py#L473" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code42 "Number of copies L483-485" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "3.2. Constant-velocity inflation → Number of copies" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code4 code python file "run_ReaDyGo.py::inflate_obstacle_points()" from 473 mark "483-485" }
+      text name say at 800 304 size 440 30 { content "2 s 동안 걷는 거리를 약 0.2 m 간격으로 나눈다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 348 size 440 80 { content "\\(M = \\mathrm{round}\\Big(\\dfrac{2v_h}{0.2}\\Big)\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name eq2 at 800 438 size 440 54 { content "\\(r_1 = 0.2,\\ \\ldots,\\ r_M = 2v_h\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 502 size 440 87 { content "dir_inflation : \\(2v_h\\), 2 s 동안 걷는 거리\nradii_human_dir : \\(r_m\\)\n\\(v_h\\) = 0.8 m/s이면 1.6 m까지 8번 복사한다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "run_ReaDyGo.py#L483-L485" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code43 "Shifted copies L487-495" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "3.2. Constant-velocity inflation → Shifted copies" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code4 code python file "run_ReaDyGo.py::inflate_obstacle_points()" from 473 mark "487-495" }
+      text name say at 800 375 size 440 30 { content "점 전체를 걷는 방향으로 옮긴 복사본을 쌓는다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 419 size 440 54 { content "\\(\\mathbf p_i^{(m)} = \\mathbf p_i + r_m\\,\\mathbf u\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 483 size 440 29 { content "new_points : \\(\\mathbf p_i^{(m)}\\), N×3" font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      ellipse name h0 at 810 560 size 74 74 { fill #f4b183 stroke #c55a11 1.5 solid }
+      ellipse name h1 at 872 560 size 74 74 { fill #fbe2d3 stroke #c55a11 1 solid }
+      ellipse name h2 at 934 560 size 74 74 { fill #fbe2d3 stroke #c55a11 1 solid }
+      ellipse name h3 at 996 560 size 74 74 { fill #fbe2d3 stroke #c55a11 1 solid }
+      ellipse name h4 at 1058 560 size 74 74 { fill #fbe2d3 stroke #c55a11 1 solid }
+      arrow name dir from 847 597 to 1178 597 { stroke #1f3864 2 solid head arrow }
+      text name hl at 810 528 size 74 28 { content "\\(\\mathcal H\\)" font "Pretendard" 18 #1f3864 center valign middle math auto }
+      text name hm at 1026 528 size 140 28 { content "\\(\\mathcal H + r_m\\mathbf u\\)" font "Pretendard" 18 #1f3864 center valign middle math auto }
+      text name ul at 1182 582 size 30 30 { content "\\(\\mathbf u\\)" font "Pretendard" 19 #1f3864 left valign middle math auto }
+      text name link at 400 680 size 840 24 { content "run_ReaDyGo.py#L487-L495" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code51 "Kanayama-style control" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "4.1. Tracking controller → Kanayama-style control" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code5 code python file "tracking_controller.py::compute_control()" from 25 }
+      text name say at 800 128 size 440 60 { content "경로의 다음 점과 로봇의 상태를 비교하여\n속도와 각속도를 정한다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 202 size 440 54 { content "\\(v = v_{\\mathrm{ref}}\\cos e_\\theta + k_x e_x\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name eq2 at 800 266 size 440 54 { content "\\(\\omega = \\omega_{\\mathrm{ref}} + k_y e_y e^{-e_\\theta^2/k_\\theta} + k_\\theta e_\\theta\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 330 size 440 87 { content "입력 : 상태 \\((x, y, \\theta)\\)와 기준 위치, 속도, yaw\n출력 : \\(v,\\ \\omega\\), 스칼라 두 개\nkx, ky, ktheta : \\(k_x = 3,\\ k_y = 3,\\ k_\\theta = 2\\)" font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "expert_planner/dynamics/tracking_controller.py#L25" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code52 "Error in robot frame L50-54" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "4.1. Tracking controller → Error in robot frame" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code5 code python file "tracking_controller.py::compute_control()" from 25 mark "50-54" }
+      text name say at 800 232 size 440 60 { content "위치 에러를 로봇 좌표계로 돌리고\n각도 에러는 -π와 π 사이로 감싼다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 306 size 440 92 { content "\\(\\begin{bmatrix} e_x \\\\ e_y \\end{bmatrix} = \\begin{bmatrix} \\cos\\theta & \\sin\\theta \\\\ -\\sin\\theta & \\cos\\theta \\end{bmatrix}\\begin{bmatrix} x_{\\mathrm{ref}} - x \\\\ y_{\\mathrm{ref}} - y \\end{bmatrix}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name eq2 at 800 408 size 440 54 { content "\\(e_\\theta = \\mathrm{wrap}(\\theta_{\\mathrm{ref}} - \\theta)\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 472 size 440 58 { content "e_x : 앞쪽 에러, e_y : 왼쪽 에러\n로봇의 회전행렬 \\(\\mathbf R(\\theta)\\)의 전치를 곱한 것이다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "expert_planner/dynamics/tracking_controller.py#L50-L54" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code53 "Control law L57-58" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "4.1. Tracking controller → Control law" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code5 code python file "tracking_controller.py::compute_control()" from 25 mark "57-58" }
+      text name say at 800 300 size 440 60 { content "노트의 식 (5)와 부호와 gain이 같다.\n옆으로 벗어난 양은 각속도로만 줄인다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 374 size 440 54 { content "\\(v = v_{\\mathrm{ref}}\\cos e_\\theta + k_x e_x\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name eq2 at 800 438 size 440 54 { content "\\(\\omega = \\omega_{\\mathrm{ref}} + k_y e_y e^{-e_\\theta^2/k_\\theta} + k_\\theta e_\\theta\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 502 size 440 87 { content "run_ReaDyGo.py는 yaw를 함께 넘기므로 28행의\n갈래로 들어가 \\(\\omega_{\\mathrm{ref}}\\)가 0이 된다. 곡선에서도\n회전은 다음 점과의 에러로만 만들어진다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "expert_planner/dynamics/tracking_controller.py#L57-L58" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code54 "Saturation L60-61" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "4.1. Tracking controller → Saturation" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code5 code python file "tracking_controller.py::compute_control()" from 25 mark "60-61" }
+      text name say at 800 397 size 440 30 { content "로봇의 한계로 자른다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 441 size 440 54 { content "\\(|v| \\le 0.75\\ \\mathrm{m/s},\\quad |\\omega| \\le 1.2\\ \\mathrm{rad/s}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 505 size 440 145 { content "사람과의 거리로 정한 비율 \\(s\\)를 기준 속도와 여기서\n나온 \\(v\\)에 모두 곱한다(run_ReaDyGo.py 1251, 1257행).\n\\(s\\)는 2.2 m 안에서 0.5까지 줄고 0.4 m 안에서 0이다.\n재계획할 때 경로의 속도도 3.2 m 안에서 미리\n줄인다(1163행). 결과가 정답 행동으로 저장된다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "expert_planner/dynamics/tracking_controller.py#L60-L61" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide table20 "5. Differences from the paper" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "5. Differences from the paper" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      rect name head at 40 100 size 1200 40 { fill #1f3864 }
+      text name t0_0 at 52 100 size 170 40 { content "항목" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      text name t0_1 at 242 100 size 360 40 { content "논문" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      text name t0_2 at 622 100 size 410 40 { content "코드" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      text name t0_3 at 1052 100 size 180 40 { content "위치" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      line name rule1 from 40 215 to 1240 215 { stroke #bfbfbf 1 solid }
+      text name t1_0 at 52 140 size 170 75 { content "점유 표시" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t1_1 at 242 140 size 360 75 { content "1σ 타원체가 닿은 복셀" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t1_2 at 622 140 size 410 75 { content "1σ 타원체를 감싸는 축 정렬 상자가 닿은 복셀" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t1_3 at 1052 140 size 180 75 { content "grid_utils.py:229" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      line name rule2 from 40 290 to 1240 290 { stroke #bfbfbf 1 solid }
+      text name t2_0 at 52 215 size 170 75 { content "불투명도 필터" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t2_1 at 242 215 size 360 75 { content "복셀에 닿은 가우시안의 합 \\(\\sum_i o_i\\)" font "Pretendard" 17 #111111 left valign middle math auto line-height 1.4 }
+      text name t2_2 at 622 215 size 410 75 { content "함께 들어온 것 중 하나만 더한다" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t2_3 at 1052 215 size 180 75 { content "grid_utils.py:323" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      line name rule3 from 40 365 to 1240 365 { stroke #bfbfbf 1 solid }
+      text name t3_0 at 52 290 size 170 75 { content "필터의 사용" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t3_1 at 242 290 size 360 75 { content "바닥 근처의 노이즈를 거르는 데 사용" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t3_2 at 622 290 size 410 75 { content "공개된 장면(outside)에서는 꺼져 있다" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t3_3 at 1052 290 size 180 75 { content "run_ReaDyGo.py:520" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      line name rule4 from 40 440 to 1240 440 { stroke #bfbfbf 1 solid }
+      text name t4_0 at 52 365 size 170 75 { content "primitive" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t4_1 at 242 365 size 360 75 { content "속도 세 단계와 조향 세 단계" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t4_2 at 622 365 size 410 75 { content "이동 거리만 세 단계, 경로에 적는 속도는 모두 1.0 m/s" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t4_3 at 1052 365 size 180 75 { content "hybrid_astar.py:159" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      line name rule5 from 40 515 to 1240 515 { stroke #bfbfbf 1 solid }
+      text name t5_0 at 52 440 size 170 75 { content "비용" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t5_1 at 242 440 size 360 75 { content "길이, 조향, 목표까지의 휴리스틱" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t5_2 at 622 440 size 410 75 { content "느린 primitive에 \\(2d\\)를 더한다" font "Pretendard" 17 #111111 left valign middle math auto line-height 1.4 }
+      text name t5_3 at 1052 440 size 180 75 { content "hybrid_astar.py:275" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      line name rule6 from 40 590 to 1240 590 { stroke #bfbfbf 1 solid }
+      text name t6_0 at 52 515 size 170 75 { content "사람 가우시안" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t6_1 at 242 515 size 360 75 { content "\\(\\mathrm{tr}(\\boldsymbol\\Sigma)\\)가 큰 25%를 버린다" font "Pretendard" 17 #111111 left valign middle math auto line-height 1.4 }
+      text name t6_2 at 622 515 size 410 75 { content "\\(\\mathrm{tr}(\\boldsymbol\\Sigma^{-1})\\)가 큰 25%만 남긴다" font "Pretendard" 17 #111111 left valign middle math auto line-height 1.4 }
+      text name t6_3 at 1052 515 size 180 75 { content "run_ReaDyGo.py:991" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      line name rule7 from 40 665 to 1240 665 { stroke #bfbfbf 1 solid }
+      text name t7_0 at 52 590 size 170 75 { content "사람의 속도" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t7_1 at 242 590 size 360 75 { content "등속 예측. 속도를 얻는 방법은 없음" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t7_2 at 622 590 size 410 75 { content "사람 플래너가 만든 정답 궤적의 속도" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t7_3 at 1052 590 size 180 75 { content "run_ReaDyGo.py:1137" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+    }
+  }
+  slide table21 "6. Summary" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "6. Summary" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      rect name head at 40 100 size 1200 40 { fill #1f3864 }
+      text name t0_0 at 52 100 size 60 40 { content "절" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      text name t0_1 at 132 100 size 570 40 { content "식" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      text name t0_2 at 722 100 size 270 40 { content "함수" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      text name t0_3 at 1012 100 size 220 40 { content "줄" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      line name rule1 from 40 215 to 1240 215 { stroke #bfbfbf 1 solid }
+      text name t1_0 at 52 140 size 60 75 { content "2.1" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t1_1 at 132 140 size 570 75 { content "(2)  \\(\\mathrm{occ}(\\mathcal V) = \\big[\\sum_i o_i > \\tau\\big]\\)" font "Pretendard" 17 #111111 left valign middle math auto line-height 1.4 }
+      text name t1_2 at 722 140 size 270 75 { content "create_navigable_grid()" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t1_3 at 1012 140 size 220 75 { content "grid_utils.py:229–372" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      line name rule2 from 40 290 to 1240 290 { stroke #bfbfbf 1 solid }
+      text name t2_0 at 52 215 size 60 75 { content "2.2" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t2_1 at 132 215 size 570 75 { content "(3)  \\(\\beta = \\frac{d}{L}\\tan\\delta,\\ \\ \\theta' = \\theta+\\beta\\)" font "Pretendard" 17 #111111 left valign middle math auto line-height 1.4 }
+      text name t2_2 at 722 215 size 270 75 { content "_get_neighbors()" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t2_3 at 1012 215 size 220 75 { content "hybrid_astar.py:240–260" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      line name rule3 from 40 365 to 1240 365 { stroke #bfbfbf 1 solid }
+      text name t3_0 at 52 290 size 60 75 { content "2.2" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t3_1 at 132 290 size 570 75 { content "(4)  \\(g(n') = g(n)+d+|\\delta|+2d\\,[d<0.3]\\)" font "Pretendard" 17 #111111 left valign middle math auto line-height 1.4 }
+      text name t3_2 at 722 290 size 270 75 { content "_get_neighbors()" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t3_3 at 1012 290 size 220 75 { content "hybrid_astar.py:263–276" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      line name rule4 from 40 440 to 1240 440 { stroke #bfbfbf 1 solid }
+      text name t4_0 at 52 365 size 60 75 { content "2.2" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t4_1 at 132 365 size 570 75 { content "(4)  \\(f(n) = g(n)+1.6\\,\\lVert\\mathbf p_n-\\mathbf p_{\\mathrm{goal}}\\rVert\\)" font "Pretendard" 17 #111111 left valign middle math auto line-height 1.4 }
+      text name t4_2 at 722 365 size 270 75 { content "_calc_cost()" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t4_3 at 1012 365 size 220 75 { content "hybrid_astar.py:292–294" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      line name rule5 from 40 515 to 1240 515 { stroke #bfbfbf 1 solid }
+      text name t5_0 at 52 440 size 60 75 { content "3.1" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t5_1 at 132 440 size 570 75 { content "\\(\\mathcal K = \\{ i : \\mathrm{tr}(\\boldsymbol\\Sigma_i^{-1}) \\ge Q_{0.75} \\}\\)" font "Pretendard" 17 #111111 left valign middle math auto line-height 1.4 }
+      text name t5_2 at 722 440 size 270 75 { content "run_simulation()" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t5_3 at 1012 440 size 220 75 { content "run_ReaDyGo.py:991–994" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      line name rule6 from 40 590 to 1240 590 { stroke #bfbfbf 1 solid }
+      text name t6_0 at 52 515 size 60 75 { content "3.2" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t6_1 at 132 515 size 570 75 { content "\\(\\mathcal O = \\mathcal H \\cup \\bigcup_m (\\mathcal H + r_m\\mathbf u),\\ \\ r_M = 2v_h\\)" font "Pretendard" 17 #111111 left valign middle math auto line-height 1.4 }
+      text name t6_2 at 722 515 size 270 75 { content "inflate_obstacle_points()" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t6_3 at 1012 515 size 220 75 { content "run_ReaDyGo.py:483–495" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      line name rule7 from 40 665 to 1240 665 { stroke #bfbfbf 1 solid }
+      text name t7_0 at 52 590 size 60 75 { content "4.1" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t7_1 at 132 590 size 570 75 { content "(5)  \\(v = v_{\\mathrm{ref}}\\cos e_\\theta + k_x e_x,\\ \\ \\omega = \\ldots\\)" font "Pretendard" 17 #111111 left valign middle math auto line-height 1.4 }
+      text name t7_2 at 722 590 size 270 75 { content "compute_control()" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t7_3 at 1012 590 size 220 75 { content "tracking_controller.py:50–61" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+    }
+  }
+}

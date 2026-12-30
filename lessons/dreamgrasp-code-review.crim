@@ -1,0 +1,362 @@
+crim 0.1
+deck "DreamGrasp code review" {
+  look {
+    code1 = "L288-289  1,000번째에 가우시안을 물체별로 나눈다\nL291-293  사용할 loss의 종류를 정한다\nL295-299  1,000 이후 짝수: 기준 이미지와 Zero123\nL300-303  1,000 이후 홀수: 물체별 텍스트 SDS\nL314-322  기준 이미지의 loss를 더한다\nL324-329  Zero123의 loss를 더한다\nL331-335  텍스트 SDS의 loss를 더한다\nL342-353  gradient를 구하고 가우시안의 수를 조절한다\nL355-356  파라미터를 업데이트한다\nL358-362  100번마다 물체별 카메라를 다시 놓는다"
+    code2 = "L301-314  렌더링을 256×256으로 바꾸어 latent를 얻는다\nL315-317  기준 이미지마다 상대 포즈를 조건으로 만든다\nL319-329  정해 둔 순서에서 t를 가져온다\nL334-335  latent에 노이즈를 더한다\nL337-340  조건 없는 예측과 있는 예측을 구한다\nL343-346  두 예측을 guidance로 합친다\nL347-348  노이즈와의 차이에 w(t)를 곱한다\nL354-355  uniform: 기준 이미지의 수로 나눈다\nL357-366  angle: 기준 시점과의 각도를 구한다\nL367-368  angle: 각도의 역수로 가중치를 만든다\nL372-374  이 gradient를 갖는 loss를 만든다"
+    code3 = "L748      이미지마다 따로 계산한다\nL749-753  보이는 물체만 남기고 픽셀 수를 센다\nL754      픽셀의 특징을 물체별로 나눈다\nL755      물체마다 특징의 평균을 구한다\nL756-759  특징이 퍼진 정도로 temperature를 정한다\nL760      자기 물체의 평균과의 유사도를 더한다\nL761-765  모든 물체와의 유사도를 합쳐 log를 구한다\nL766      두 값의 차이를 loss에 더한다"
+    code4 = "L717-723  중심 800개와 합에 쓸 8,000개를 뽑는다\nL724      가우시안의 값과 gradient를 구한다\nL725      특징을 가중합하여 F*를 구한다\nL726      F*의 자코비안을 구한다\nL727      정규화한 F의 자코비안으로 바꾼다\nL730      방향별 비용의 역수를 대각행렬로 둔다\nL731-732  밀도의 gradient에서 법선을 얻는다\nL733      법선을 첫 열로 하는 회전 행렬을 만든다\nL734      세 행렬을 곱해 G의 역행렬을 만든다\nL737-739  법선이 불분명한 중심을 뺀다\nL741      대각합을 구해 평균한다"
+    code5 = "L262-263  기준 이미지마다 특징을 렌더링한다\nL265-270  모든 물체가 보이는 이미지를 대표로 고른다\nL272      대표 이미지에서 물체별 평균 특징을 구한다\nL273      가우시안을 물체별로 나눈다\nL276-280  다른 이미지의 물체별 평균 특징을 구한다\nL281-282  두 목록을 일대일로 맞춘다\nL283      맞춘 순서대로 mask의 번호를 바꾼다"
+  }
+  slide cover "DreamGrasp code review" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 90 200 size 1100 64 { content "DreamGrasp code review" font "Pretendard" 44 #1f3864 left valign middle }
+      text name sub at 90 280 size 1100 40 { content "두 장의 이미지로 학습하는 loss와 물체 분할" font "Pretendard" 26 #3b3838 left valign middle }
+      text name from at 90 380 size 1100 128 { content "저장소 : github.com/yhun96/DreamGrasp_Public\ncommit : 79d5dcf (2026-04-28)\n라이선스 : 없음. 원문 대신 줄 번호와 요약만 실었다.\n원본 코드를 읽기만 했고 실행해 보지는 않았다." font "Pretendard" 19 #3b3838 left valign top line-height 1.6 }
+    }
+  }
+  slide chain "Call chain" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "1. Call chain" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      rect name box0 at 40 140 size 340 124 { fill #e2f0d9 stroke #3b4a66 1.5 solid radius 6 }
+      text name num0 at 54 148 size 80 26 { content "2.1" font "Pretendard" 16 #7f7f7f left valign middle }
+      text name fn0 at 54 172 size 316 30 { content "training_step()" font "Pretendard" 19 #1f3864 left valign middle }
+      text name at0 at 54 201 size 316 24 { content "dreamgrasp.py:285" font "Pretendard" 14 #7f7f7f left valign middle }
+      text name what0 at 54 227 size 316 28 { content "loss를 골라 더함" font "Pretendard" 17 #3b3838 left valign middle }
+      rect name box1 at 470 140 size 340 124 { fill #dae3f3 stroke #3b4a66 1.5 solid radius 6 }
+      text name num1 at 484 148 size 80 26 { content "2.2" font "Pretendard" 16 #7f7f7f left valign middle }
+      text name fn1 at 484 172 size 316 30 { content "__call__()" font "Pretendard" 19 #1f3864 left valign middle }
+      text name at1 at 484 201 size 316 24 { content "stable_zero123_…:290" font "Pretendard" 14 #7f7f7f left valign middle }
+      text name what1 at 484 227 size 316 28 { content "기준 이미지 여러 장의 SDS" font "Pretendard" 17 #3b3838 left valign middle }
+      rect name box2 at 900 140 size 340 124 { fill #dae3f3 stroke #3b4a66 1.5 solid radius 6 }
+      text name num2 at 914 148 size 80 26 { content "2.3" font "Pretendard" 16 #7f7f7f left valign middle }
+      text name fn2 at 914 172 size 316 30 { content "mask_contrastive_loss()" font "Pretendard" 19 #1f3864 left valign middle }
+      text name at2 at 914 201 size 316 24 { content "dreamgrasp.py:743" font "Pretendard" 14 #7f7f7f left valign middle }
+      text name what2 at 914 227 size 316 28 { content "mask로 특징을 학습" font "Pretendard" 17 #3b3838 left valign middle }
+      rect name box3 at 900 390 size 340 124 { fill #dae3f3 stroke #3b4a66 1.5 solid radius 6 }
+      text name num3 at 914 398 size 80 26 { content "2.4" font "Pretendard" 16 #7f7f7f left valign middle }
+      text name fn3 at 914 422 size 316 30 { content "feature_gradient_loss()" font "Pretendard" 19 #1f3864 left valign middle }
+      text name at3 at 914 451 size 316 24 { content "dreamgrasp.py:715" font "Pretendard" 14 #7f7f7f left valign middle }
+      text name what3 at 914 477 size 316 28 { content "표면을 따라 특징을 고르게" font "Pretendard" 17 #3b3838 left valign middle }
+      rect name box4 at 470 390 size 340 124 { fill #fbe2d3 stroke #3b4a66 1.5 solid radius 6 }
+      text name num4 at 484 398 size 80 26 { content "2.5" font "Pretendard" 16 #7f7f7f left valign middle }
+      text name fn4 at 484 422 size 316 30 { content "segment_instances()" font "Pretendard" 19 #1f3864 left valign middle }
+      text name at4 at 484 451 size 316 24 { content "dreamgrasp.py:258" font "Pretendard" 14 #7f7f7f left valign middle }
+      text name what4 at 484 477 size 316 28 { content "가우시안을 물체별로 나눔" font "Pretendard" 17 #3b3838 left valign middle }
+      text name al0 at 374 168 size 102 26 { content "매번" font "Pretendard" 15 #7f7f7f center valign middle }
+      arrow name a0 from 384 202 to 466 202 { stroke #3b4a66 2.5 solid head arrow }
+      text name al1 at 804 168 size 102 26 { content "500번부터" font "Pretendard" 15 #7f7f7f center valign middle }
+      arrow name a1 from 814 202 to 896 202 { stroke #3b4a66 2.5 solid head arrow }
+      text name al2 at 1082 314 size 190 26 { content "같은 iteration" font "Pretendard" 15 #7f7f7f left valign middle }
+      arrow name a2 from 1070 268 to 1070 386 { stroke #3b4a66 2.5 solid head arrow }
+      text name al3 at 804 418 size 102 26 { content "1,000번째" font "Pretendard" 15 #7f7f7f center valign middle }
+      arrow name a3 from 896 452 to 814 452 { stroke #3b4a66 2.5 solid head arrow }
+      rect name lg0 at 40 684 size 22 16 { fill #e2f0d9 stroke #3b4a66 1 solid }
+      text name lgt0 at 72 678 size 180 28 { content "학습 순서" font "Pretendard" 15 #7f7f7f left valign middle }
+      rect name lg1 at 260 684 size 22 16 { fill #dae3f3 stroke #3b4a66 1 solid }
+      text name lgt1 at 292 678 size 180 28 { content "loss" font "Pretendard" 15 #7f7f7f left valign middle }
+      rect name lg2 at 480 684 size 22 16 { fill #fbe2d3 stroke #3b4a66 1 solid }
+      text name lgt2 at 512 678 size 180 28 { content "분할" font "Pretendard" 15 #7f7f7f left valign middle }
+    }
+  }
+  slide code11 "Losses" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.1. Training loop → Losses" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code1 code text file "dreamgrasp.py::training_step() 요약" }
+      text name say at 800 128 size 440 30 { content "iteration에 따라 세 종류의 loss를 골라 더한다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 172 size 440 90 { content "\\(\\begin{aligned}\\mathcal L_{\\mathrm{coarse}} &= \\lambda_r L_{\\mathrm{render}} + \\lambda_z L_{\\mathrm{Zero123}} \\\\ &\\quad + \\lambda_c L_{CC} + \\lambda_s L_{SIFR}\\end{aligned}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 272 size 440 87 { content "기준 이미지 : \\(L_{\\mathrm{render}},\\ L_{CC},\\ L_{SIFR}\\)\n\\(L_{CC}\\)와 \\(L_{SIFR}\\)은 500번부터 1,000번 전까지만\n가중치가 0이 아니다. 위는 논문의 식 (11)이다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "DreamGrasp/system/dreamgrasp.py" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code12 "Alternation" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.1. Training loop → Alternation" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code1 code text file "dreamgrasp.py::training_step() 요약" mark "3-4" }
+      text name say at 800 180 size 440 30 { content "물체별로 나눈 뒤에는 두 묶음을 번갈아 쓴다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 224 size 440 90 { content "\\(\\begin{aligned}\\text{even} &: L_{\\mathrm{render}},\\ L_{\\mathrm{Zero123}},\\ L_{\\mathrm{instance}} \\\\ \\text{odd} &: L_{\\mathrm{instance\\ SDS}}\\end{aligned}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 324 size 440 58 { content "논문의 식 (13)은 네 loss를 한 번에 더한다.\n코드는 2,000번을 1,000번씩 나누어 쓴다." font "Pretendard" 18 #3b3838 left valign top line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "DreamGrasp/system/dreamgrasp.py" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code21 "SDS" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.2. Multi-view Zero123 → SDS" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code2 code text file "stable_zero123_multiview_guidance.py::__call__() 요약" }
+      text name say at 800 128 size 440 60 { content "기준 이미지마다 노이즈를 예측해 gradient를 더한다.\n기준 이미지는 두 장 이상이다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 202 size 440 80 { content "\\(\\nabla L = \\sum_j w(t)\\big(\\hat\\epsilon_z(I_j,\\Delta\\mathbf X_j)-\\epsilon\\big)\\nabla\\pi_{\\mathbf X}(\\mathcal G)\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 292 size 440 116 { content "\\(I_j\\) : 기준 이미지\n\\(\\Delta\\mathbf X_j\\) : 기준 시점에서 본 상대 포즈\n\\(w(t) = 1-\\bar\\alpha_t\\)\n위는 논문의 식 (9)를 줄여 쓴 것이다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "DreamGrasp/models/guidance/stable_zero123_multiview_guidance.py" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code22 "Guidance" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.2. Multi-view Zero123 → Guidance" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code2 code text file "stable_zero123_multiview_guidance.py::__call__() 요약" mark "6" }
+      text name say at 800 258 size 440 30 { content "조건이 있는 예측 쪽으로 3배 밀어낸다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 302 size 440 54 { content "\\(\\hat\\epsilon = \\epsilon_u + 3\\,(\\epsilon_c-\\epsilon_u) = 3\\epsilon_c-2\\epsilon_u\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 366 size 440 58 { content "논문은 \\((1+s)\\epsilon_c-s\\,\\epsilon_u\\)로 쓰고 \\(s=3\\)이라 한다.\n코드의 식은 논문의 정의로 \\(s=2\\)이다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "DreamGrasp/models/guidance/stable_zero123_multiview_guidance.py" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code23 "Angle weight" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.2. Multi-view Zero123 → Angle weight" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code2 code text file "stable_zero123_multiview_guidance.py::__call__() 요약" mark "9-10" }
+      text name say at 800 333 size 440 30 { content "렌더링 시점에 가까운 기준 이미지를 더 믿는다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 377 size 440 86 { content "\\(\\begin{aligned}\\cos\\theta_j &= \\sin e_j\\sin e \\\\ &\\quad +\\cos e_j\\cos e\\cos(a_j-a)\\end{aligned}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name eq2 at 800 473 size 440 80 { content "\\(\\mathbf w = \\dfrac{[\\theta_1^{-1}\\ \\ \\theta_2^{-1}]^\\top}{\\lVert[\\theta_1^{-1}\\ \\ \\theta_2^{-1}]^\\top\\rVert}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 563 size 440 87 { content "\\(e,\\ a\\) : 고도와 방위각\n합이 아니라 크기가 1이므로 가중치의 합은\n1에서 1.41 사이이다. 논문에는 이 가중치가 없다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "DreamGrasp/models/guidance/stable_zero123_multiview_guidance.py" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code24 "Gradient as a loss" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.2. Multi-view Zero123 → Gradient as a loss" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code2 code text file "stable_zero123_multiview_guidance.py::__call__() 요약" mark "11" }
+      text name say at 800 389 size 440 30 { content "미분하면 원하는 gradient가 나오는 loss를 만든다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 433 size 440 80 { content "\\(L = \\tfrac12\\lVert\\mathbf z-(\\mathbf z-\\mathbf g)_{\\mathrm{detach}}\\rVert^2,\\quad \\dfrac{\\partial L}{\\partial\\mathbf z} = \\mathbf g\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 523 size 440 87 { content "\\(\\mathbf z\\) : 렌더링의 latent\n\\(\\mathbf g\\) : 7–10번째 줄에서 구한 gradient\n실제로는 batch의 크기로 한 번 더 나눈다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "DreamGrasp/models/guidance/stable_zero123_multiview_guidance.py" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code31 "Softmax over instances" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.3. Contrastive loss → Softmax over instances" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code3 code text file "dreamgrasp.py::mask_contrastive_loss() 요약" }
+      text name say at 800 128 size 440 60 { content "같은 물체의 픽셀끼리 특징을 모으고\n다른 물체의 픽셀과는 떨어뜨린다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 202 size 440 80 { content "\\(L_{CC} = \\sum_{j,k}\\sum_{\\mathbf f}-\\log\\dfrac{\\exp(\\mathbf f^\\top\\bar{\\mathbf f}_{j,k}/\\psi_k)}{\\sum_l\\exp(\\mathbf f^\\top\\bar{\\mathbf f}_{j,l}/\\psi_l)}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 292 size 440 87 { content "\\(\\mathbf f\\) : 렌더링한 단위 벡터, 3차원\n\\(\\bar{\\mathbf f}_{j,k}\\) : 이미지 \\(j\\)에서 물체 \\(k\\)의 평균\n논문의 식 (10)이다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "DreamGrasp/system/dreamgrasp.py" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code32 "Temperature" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.3. Contrastive loss → Temperature" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code3 code text file "dreamgrasp.py::mask_contrastive_loss() 요약" mark "5" }
+      text name say at 800 232 size 440 60 { content "특징이 많이 퍼진 물체일수록 값을 키워\n느슨하게 비교한다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 306 size 440 80 { content "\\(\\psi_k = \\mathrm{clip}\\Big(\\dfrac{10\\sum\\lVert\\mathbf f-\\bar{\\mathbf f}_k\\rVert}{N_k\\log(N_k+100)},\\ 0.1,\\ 1\\Big)\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 396 size 440 58 { content "\\(N_k\\) : 물체 \\(k\\)의 픽셀 수\n\\(\\psi_k\\)로는 gradient를 보내지 않는다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "DreamGrasp/system/dreamgrasp.py" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code33 "Normalization" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.3. Contrastive loss → Normalization" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code3 code text file "dreamgrasp.py::mask_contrastive_loss() 요약" mark "6-8" }
+      text name say at 800 258 size 440 30 { content "분자와 분모의 log를 따로 더해 뺀다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 302 size 440 80 { content "\\(\\dfrac{1}{WHN}\\sum\\Big[\\log\\sum_l e^{\\mathbf f^\\top\\bar{\\mathbf f}_l/\\psi_l}-\\dfrac{\\mathbf f^\\top\\bar{\\mathbf f}_k}{\\psi_k}\\Big]\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 392 size 440 87 { content "\\(W,\\ H\\) : 이미지의 크기, \\(N\\) : 물체의 수\n논문은 더하기만 하고 가중치가 0.001이다.\n코드는 \\(WHN\\)으로 나누고 가중치가 1,000이다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "DreamGrasp/system/dreamgrasp.py" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code41 "Surface smoothness" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.4. SIFR → Surface smoothness" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code4 code text file "dreamgrasp.py::feature_gradient_loss() 요약" }
+      text name say at 800 128 size 440 30 { content "표면을 따라 특징이 변하면 비용을 준다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 172 size 440 80 { content "\\(L_{SIFR} = \\sum_i\\mathrm{tr}\\big(\\mathbf J_i^\\top\\mathbf J_i\\,\\mathbf G_i^{-1}\\big),\\quad \\mathbf J = \\dfrac{\\partial\\mathcal F}{\\partial\\mathbf x}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 262 size 440 87 { content "\\(\\mathcal F(\\mathbf x)\\) : 위치 \\(\\mathbf x\\)에서의 단위 특징 벡터\n논문의 식 (4)이다. 코드는 모든 가우시안의 합\n대신 무작위로 뽑은 800개의 평균을 쓴다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "DreamGrasp/system/dreamgrasp.py" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code42 "Feature field" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.4. SIFR → Feature field" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code4 code text file "dreamgrasp.py::feature_gradient_loss() 요약" mark "2-4" }
+      text name say at 800 154 size 440 30 { content "가우시안을 더해 만든 특징을 위치로 미분한다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 198 size 440 80 { content "\\(\\mathcal F^* = \\sum_i g_i\\,\\sigma_i\\,\\mathbf f_i,\\quad g_i = e^{-\\frac12\\mathbf d_i^\\top\\boldsymbol\\Sigma_i^{-1}\\mathbf d_i}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name eq2 at 800 288 size 440 80 { content "\\(\\dfrac{\\partial\\mathcal F^*}{\\partial\\mathbf x} = -\\sum_i g_i\\,\\sigma_i\\,\\mathbf f_i\\,\\mathbf d_i^\\top\\boldsymbol\\Sigma_i^{-1}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 378 size 440 87 { content "\\(\\mathbf d_i = \\mathbf x-\\boldsymbol\\mu_i\\), \\(\\sigma_i\\) : 불투명도\n논문의 식 (3)에는 지수의 음의 부호가 없다.\n코드에는 있다 (gaussian_base.py 129행)." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "DreamGrasp/system/dreamgrasp.py" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code43 "Unit-vector derivative" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.4. SIFR → Unit-vector derivative" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code4 code text file "dreamgrasp.py::feature_gradient_loss() 요약" mark "5" }
+      text name say at 800 232 size 440 30 { content "길이를 1로 만드는 연산까지 미분한다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 276 size 440 80 { content "\\(\\mathbf J = \\dfrac{1}{\\lVert\\mathcal F^*\\rVert}\\big(\\mathbf I-\\mathcal F\\mathcal F^\\top\\big)\\dfrac{\\partial\\mathcal F^*}{\\partial\\mathbf x}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 366 size 440 87 { content "특징과 나란한 변화는 없어지고\n방향이 바뀌는 성분만 남는다.\ngaussian_base.py 161–171행에서 계산한다." font "Pretendard" 18 #3b3838 left valign top line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "DreamGrasp/system/dreamgrasp.py" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code44 "Metric" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.4. SIFR → Metric" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code4 code text file "dreamgrasp.py::feature_gradient_loss() 요약" mark "6-9" }
+      text name say at 800 258 size 440 30 { content "법선 방향의 변화에는 1/100만 비용을 준다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 302 size 440 54 { content "\\(\\mathbf G^{-1} = \\mathbf R\\,\\mathrm{diag}(\\tfrac{1}{100},1,1)\\,\\mathbf R^\\top\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name eq2 at 800 366 size 440 80 { content "\\(\\mathbf R = [\\mathbf n\\ \\ \\mathbf t_1\\ \\ \\mathbf t_2],\\quad \\mathbf n = \\dfrac{\\nabla\\rho}{\\lVert\\nabla\\rho\\rVert}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 456 size 440 58 { content "\\(\\rho = \\sum_i g_i\\sigma_i\\) : 밀도\n\\(\\mathbf t_1,\\ \\mathbf t_2\\) : 표면의 접선. 외적으로 만든다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "DreamGrasp/system/dreamgrasp.py" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code45 "Trace" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.4. SIFR → Trace" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code4 code text file "dreamgrasp.py::feature_gradient_loss() 요약" mark "10-11" }
+      text name say at 800 363 size 440 30 { content "방향별 변화의 제곱을 비용에 맞추어 더한다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 407 size 440 54 { content "\\(\\tfrac{1}{100}\\lVert\\mathbf J\\mathbf n\\rVert^2+\\lVert\\mathbf J\\mathbf t_1\\rVert^2+\\lVert\\mathbf J\\mathbf t_2\\rVert^2\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 471 size 440 87 { content "코드는 \\(\\mathbf G^{-1}\\mathbf J^\\top\\mathbf J\\)의 대각합을 구한다. 곱하는\n순서가 식 (4)와 다르지만 대각합은 같다.\n\\(\\lVert\\nabla\\rho\\rVert\\)가 0.01 이하인 중심은 뺀다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "DreamGrasp/system/dreamgrasp.py" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code51 "Classification" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.5. Instance segmentation → Classification" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code5 code text file "dreamgrasp.py::segment_instances() 요약" mark "3-4" }
+      text name say at 800 180 size 440 60 { content "1,000번째에 한 번 실행한다. 가우시안의 특징을\n물체별 평균 특징과 비교해 나눈다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 254 size 440 54 { content "\\(\\mathbf f_i^\\top\\mathbf f^k > 0.9,\\quad \\sigma_i > 0.9\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 318 size 440 116 { content "\\(\\mathbf f^k\\) : 대표 이미지에서 물체 \\(k\\)의 평균 특징\n불투명도의 조건은 논문에 없다. 어느 물체에도\n속하지 않은 가우시안은 이때 지운다\n(gaussian_base.py 1040–1045행)." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "DreamGrasp/system/dreamgrasp.py" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code52 "Label matching" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.5. Instance segmentation → Label matching" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code5 code text file "dreamgrasp.py::segment_instances() 요약" mark "5-7" }
+      text name say at 800 232 size 440 30 { content "이미지마다 다른 물체 번호를 하나로 맞춘다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 276 size 440 80 { content "\\(\\hat s_j = \\arg\\min_s\\sum_k\\lVert\\mathbf f^k-\\mathbf f_{j,s(k)}\\rVert\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 366 size 440 87 { content "\\(\\mathbf f_{j,l}\\) : 이미지 \\(j\\)에서 물체 \\(l\\)의 평균 특징\n모든 순서 중 거리의 합이 가장 작은 것을 고른다.\n논문 C.1절의 식과 같다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "DreamGrasp/system/dreamgrasp.py" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide table18 "3. Differences from the paper" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "3. Differences from the paper" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      rect name head at 40 100 size 1200 40 { fill #1f3864 }
+      text name t0_0 at 52 100 size 160 40 { content "항목" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      text name t0_1 at 232 100 size 330 40 { content "논문" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      text name t0_2 at 582 100 size 370 40 { content "코드" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      text name t0_3 at 972 100 size 260 40 { content "위치" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      line name rule1 from 40 215 to 1240 215 { stroke #bfbfbf 1 solid }
+      text name t1_0 at 52 140 size 160 75 { content "Zero123의 합" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t1_1 at 232 140 size 330 75 { content "같은 비중으로 더함" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t1_2 at 582 140 size 370 75 { content "각도의 역수로 만든 가중치" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t1_3 at 972 140 size 260 75 { content "stable_zero123_…:367" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      line name rule2 from 40 290 to 1240 290 { stroke #bfbfbf 1 solid }
+      text name t2_0 at 52 215 size 160 75 { content "Guidance" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t2_1 at 232 215 size 330 75 { content "\\((1+s)\\epsilon_c-s\\,\\epsilon_u,\\ s=3\\)" font "Pretendard" 17 #111111 left valign middle math auto line-height 1.4 }
+      text name t2_2 at 582 215 size 370 75 { content "같은 식으로 쓰면 \\(s=2\\)" font "Pretendard" 17 #111111 left valign middle math auto line-height 1.4 }
+      text name t2_3 at 972 215 size 260 75 { content "stable_zero123_…:344" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      line name rule3 from 40 365 to 1240 365 { stroke #bfbfbf 1 solid }
+      text name t3_0 at 52 290 size 160 75 { content "\\(L_{CC}\\)의 크기" font "Pretendard" 17 #111111 left valign middle math auto line-height 1.4 }
+      text name t3_1 at 232 290 size 330 75 { content "픽셀의 합, 가중치 0.001" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t3_2 at 582 290 size 370 75 { content "\\(WHN\\)으로 나눔, 가중치 1,000" font "Pretendard" 17 #111111 left valign middle math auto line-height 1.4 }
+      text name t3_3 at 972 290 size 260 75 { content "dreamgrasp.py:760" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      line name rule4 from 40 440 to 1240 440 { stroke #bfbfbf 1 solid }
+      text name t4_0 at 52 365 size 160 75 { content "\\(L_{CC}\\)의 gradient" font "Pretendard" 17 #111111 left valign middle math auto line-height 1.4 }
+      text name t4_1 at 232 365 size 330 75 { content "특징에만 전달" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t4_2 at 582 365 size 370 75 { content "위치, 크기, 불투명도에도 전달" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t4_3 at 972 365 size 260 75 { content "gsplat_unified.py:199" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      line name rule5 from 40 515 to 1240 515 { stroke #bfbfbf 1 solid }
+      text name t5_0 at 52 440 size 160 75 { content "\\(L_{SIFR}\\)의 합" font "Pretendard" 17 #111111 left valign middle math auto line-height 1.4 }
+      text name t5_1 at 232 440 size 330 75 { content "모든 가우시안" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t5_2 at 582 440 size 370 75 { content "무작위 800개의 평균" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t5_3 at 972 440 size 260 75 { content "dreamgrasp.py:717" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      line name rule6 from 40 590 to 1240 590 { stroke #bfbfbf 1 solid }
+      text name t6_0 at 52 515 size 160 75 { content "지수의 부호" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t6_1 at 232 515 size 330 75 { content "식 (3)에 음의 부호가 없음" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t6_2 at 582 515 size 370 75 { content "음의 부호가 있음" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t6_3 at 972 515 size 260 75 { content "gaussian_base.py:129" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      line name rule7 from 40 665 to 1240 665 { stroke #bfbfbf 1 solid }
+      text name t7_0 at 52 590 size 160 75 { content "물체 분할" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t7_1 at 232 590 size 330 75 { content "유사도 0.9 이상" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t7_2 at 582 590 size 370 75 { content "유사도와 불투명도 모두 0.9 초과" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t7_3 at 972 590 size 260 75 { content "gaussian_base.py:1040" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+    }
+  }
+  slide table19 "4. Summary" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "4. Summary" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      rect name head at 40 100 size 1200 40 { fill #1f3864 }
+      text name t0_0 at 52 100 size 50 40 { content "절" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      text name t0_1 at 122 100 size 540 40 { content "식" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      text name t0_2 at 682 100 size 250 40 { content "함수" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      text name t0_3 at 952 100 size 280 40 { content "줄" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      line name rule1 from 40 232 to 1240 232 { stroke #bfbfbf 1 solid }
+      text name t1_0 at 52 140 size 50 92 { content "2.1" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t1_1 at 122 140 size 540 92 { content "짝수와 홀수 iteration에 loss를 번갈아 사용" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t1_2 at 682 140 size 250 92 { content "training_step()" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t1_3 at 952 140 size 280 92 { content "dreamgrasp.py:291–303" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      line name rule2 from 40 324 to 1240 324 { stroke #bfbfbf 1 solid }
+      text name t2_0 at 52 232 size 50 92 { content "2.2" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t2_1 at 122 232 size 540 92 { content "\\(\\sum_j w_j\\,w(t)(\\hat\\epsilon_j-\\epsilon)\\)" font "Pretendard" 18 #111111 left valign middle math auto line-height 1.4 }
+      text name t2_2 at 682 232 size 250 92 { content "__call__()" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t2_3 at 952 232 size 280 92 { content "stable_zero123_…:343–374" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      line name rule3 from 40 416 to 1240 416 { stroke #bfbfbf 1 solid }
+      text name t3_0 at 52 324 size 50 92 { content "2.3" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t3_1 at 122 324 size 540 92 { content "\\(-\\log\\mathrm{softmax}(\\mathbf f^\\top\\bar{\\mathbf f}_k/\\psi_k)\\)" font "Pretendard" 18 #111111 left valign middle math auto line-height 1.4 }
+      text name t3_2 at 682 324 size 250 92 { content "mask_contrastive_loss()" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t3_3 at 952 324 size 280 92 { content "dreamgrasp.py:754–766" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      line name rule4 from 40 508 to 1240 508 { stroke #bfbfbf 1 solid }
+      text name t4_0 at 52 416 size 50 92 { content "2.4" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t4_1 at 122 416 size 540 92 { content "\\(\\mathrm{tr}(\\mathbf J^\\top\\mathbf J\\,\\mathbf G^{-1})\\)" font "Pretendard" 18 #111111 left valign middle math auto line-height 1.4 }
+      text name t4_2 at 682 416 size 250 92 { content "feature_gradient_loss()" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t4_3 at 952 416 size 280 92 { content "dreamgrasp.py:724–741" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      line name rule5 from 40 600 to 1240 600 { stroke #bfbfbf 1 solid }
+      text name t5_0 at 52 508 size 50 92 { content "2.5" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t5_1 at 122 508 size 540 92 { content "\\(\\mathbf f_i^\\top\\mathbf f^k>0.9,\\ \\sigma_i>0.9\\)" font "Pretendard" 18 #111111 left valign middle math auto line-height 1.4 }
+      text name t5_2 at 682 508 size 250 92 { content "segment_instances()" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t5_3 at 952 508 size 280 92 { content "dreamgrasp.py:262–283" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+    }
+  }
+}

@@ -1,0 +1,440 @@
+crim 0.1
+deck "Gaussian Splatting SLAM (MonoGS) code review" {
+  look {
+    code1 = "L57     렌더링한 이미지에 노출 a, b를 적용한다\nL58-60  단안이면 색 오차만, 아니면 depth 오차도 쓴다\nL68     관측 색의 세 채널 합이 0.01을 넘는 픽셀만 고른다\nL69     프레임마다 구해 둔 엣지 마스크와 겹친다\nL70     남은 픽셀의 색 차이에 렌더링 불투명도를 곱한다\nL71     모든 채널과 픽셀에 대해 평균을 낸다\nL77     λ를 설정에서 읽는다. 없으면 0.95이다\nL82-83  센서 depth가 있고 불투명도가 0.95를 넘는 픽셀을 고른다\nL87     고른 픽셀에서 depth의 L1 오차를 구한다\nL88     색 오차와 depth 오차를 λ로 섞는다"
+    code2 = "mat33 dpC_drho = mat33::identity();\nmat33 dpC_dtheta = -mat33::skew_symmetric(t);\n... 283\n    dL_dt[i] = dL_dtx * c_rho.x + dL_dty * c_rho.y + dL_dtz * c_rho.z;\n    dL_dt[i + 3] = dL_dtx * c_theta.x + dL_dty * c_theta.y + dL_dtz * c_theta.z;\n... 299\nfloat dL_dW00 = J[0][0] * dL_dT00;\nfloat dL_dW01 = J[0][0] * dL_dT01;\nfloat dL_dW02 = J[0][0] * dL_dT02;\nfloat dL_dW10 = J[1][1] * dL_dT10;\nfloat dL_dW11 = J[1][1] * dL_dT11;\nfloat dL_dW12 = J[1][1] * dL_dT12;\nfloat dL_dW20 = J[0][2] * dL_dT00 + J[1][2] * dL_dT10;\nfloat dL_dW21 = J[0][2] * dL_dT01 + J[1][2] * dL_dT11;\nfloat dL_dW22 = J[0][2] * dL_dT02 + J[1][2] * dL_dT12;\n... 329\nmat33 n_W1_x = -mat33::skew_symmetric(c1);\nmat33 n_W2_x = -mat33::skew_symmetric(c2);\nmat33 n_W3_x = -mat33::skew_symmetric(c3);\n... 334\ndL_dtheta.x = dot(dL_dWc1, n_W1_x.cols[0]) + dot(dL_dWc2, n_W2_x.cols[0]) +\n            dot(dL_dWc3, n_W3_x.cols[0]);\n... 341\ndL_dtau[6 * idx + 3] += dL_dtheta.x;"
+    code3 = "float alpha = 1.0f * m_w;\nfloat beta = -m_hom.x * m_w * m_w;\nfloat gamma = -m_hom.y * m_w * m_w;\n\nfloat a = proj_raw[0];\nfloat b = proj_raw[5];\nfloat c = proj_raw[10];\nfloat d = proj_raw[14];\nfloat e = proj_raw[11];\n... 479\nfloat3 p_C = T_CW * m;\nmat33 dp_C_d_rho = mat33::identity();\nmat33 dp_C_d_theta = -mat33::skew_symmetric(p_C);\n\nfloat3 d_proj_dp_C1 = make_float3(alpha * a, 0.f, beta * e);\nfloat3 d_proj_dp_C2 = make_float3(0.f, alpha * b, gamma * e);\n\nfloat3 d_proj_dp_C1_d_rho = dp_C_d_rho.transpose() * d_proj_dp_C1; // x.T A = A.T x\nfloat3 d_proj_dp_C2_d_rho = dp_C_d_rho.transpose() * d_proj_dp_C2;\nfloat3 d_proj_dp_C1_d_theta = dp_C_d_theta.transpose() * d_proj_dp_C1;\nfloat3 d_proj_dp_C2_d_theta = dp_C_d_theta.transpose() * d_proj_dp_C2;\n... 508\n    dL_dt[i] = dL_dmean2D[idx].x * dmean2D_dtau[i].x + dL_dmean2D[idx].y * dmean2D_dtau[i].y;\n... 511\n    dL_dtau[6 * idx + i] += dL_dt[i];"
+    code4 = "L205-207  이동량 기준 두 개와 겹침 기준을 설정에서 읽는다\nL209-213  현재 프레임과 마지막 키프레임의 포즈를 준비한다\nL214      상대 포즈의 이동 벡터 길이를 잰다\nL215-216  두 이동량 기준에 depth 중앙값을 곱해 각각 비교한다\nL218-223  보이는 가우시안의 합집합과 교집합 크기를 센다\nL224      교집합을 합집합으로 나눈다\nL225      이동량과 겹침을 묶어 키프레임인지 정한다\nL421-432  윈도우가 덜 찼으면 프레임 간격과 겹침만 본다\nL433-434  단일 스레드 모드이면 프레임 간격도 함께 요구한다"
+    code5 = "L231      새 키프레임을 윈도우 맨 앞에 넣는다\nL236-246  앞의 두 장을 뺀 키프레임마다 새 키프레임과의 OC를 구한다\nL247-253  기준을 읽는다. 설정에 없거나 초기화 전이면 0.4이다\nL254-255  OC가 기준 이하이면 후보에 넣는다\nL257-259  후보 가운데 가장 오래된 한 장만 뺀다\nL262      그래도 정해진 크기를 넘을 때만 아래를 계산한다\nL265-277  키프레임마다 다른 키프레임까지 거리의 역수를 더한다\nL278-280  새 키프레임까지 거리의 제곱근을 곱한다\nL282-284  점수가 가장 큰 한 장을 뺀다"
+    code6 = "L168-198  윈도우의 모든 키프레임을 렌더링해 loss를 더한다\nL200-227  윈도우 밖의 키프레임을 무작위로 두 장 골라 더한다\nL229      모든 가우시안의 세 축 크기를 가져온다\nL230      축 크기와 세 축 평균의 차이에 절댓값을 씌운다\nL231      그 차이를 평균 내고 10을 곱해 loss에 더한다\nL244-275  prune으로 부르면 가우시안을 지우고 업데이트 없이 끝낸다\nL286-305  정해진 주기마다 densify나 불투명도 리셋을 한다\nL307-311  가우시안과 키프레임 변수를 Adam으로 한 스텝 옮긴다\nL313-317  앞쪽 키프레임의 포즈에 증분을 적용한다"
+  }
+  slide cover "Gaussian Splatting SLAM (MonoGS) code review" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 90 200 size 1100 64 { content "Gaussian Splatting SLAM (MonoGS) code review" font "Pretendard" 44 #1f3864 left valign middle }
+      text name sub at 90 280 size 1100 40 { content "트래킹 loss, 포즈 gradient, 키프레임 윈도우, 매핑" font "Pretendard" 26 #3b3838 left valign middle }
+      text name from at 90 380 size 1100 192 { content "저장소 : github.com/muskie82/MonoGS\ncommit : 6c9254c (2024-05-13)\n라이선스 : MonoGS는 Imperial College 라이선스가 배포를 금지해 코드를 싣지 않고 요약한다.\nrasterizer : Gaussian-Splatting License (Inria, MPII), 비상업 연구용. 원본 줄을 싣는다.\n원본 코드는 읽기만 하고 실행하지 않았다. 포즈 gradient의 식은 따로 옮겨 적어 유한 차분과 비교했다.\n논문의 식은 노트 3–6절에 옮겨 둔 것을 기준으로 했다." font "Pretendard" 19 #3b3838 left valign top line-height 1.6 }
+    }
+  }
+  slide chain "Call chain" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "1. Call chain" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      rect name box0 at 40 96 size 340 124 { fill #eeeeee stroke #3b4a66 1.5 solid radius 6 }
+      text name num0 at 54 104 size 80 26 { content "note 10.5" font "Pretendard" 16 #7f7f7f left valign middle }
+      text name fn0 at 54 128 size 316 30 { content "tracking()" font "Pretendard" 19 #1f3864 left valign middle }
+      text name at0 at 54 157 size 316 24 { content "slam_frontend.py:128" font "Pretendard" 14 #7f7f7f left valign middle }
+      text name what0 at 54 183 size 316 28 { content "렌더링과 Adam을 최대 100회" font "Pretendard" 17 #3b3838 left valign middle }
+      rect name box1 at 470 96 size 340 124 { fill #dae3f3 stroke #3b4a66 1.5 solid radius 6 }
+      text name num1 at 484 104 size 80 26 { content "2.1" font "Pretendard" 16 #7f7f7f left valign middle }
+      text name fn1 at 484 128 size 316 30 { content "get_loss_tracking()" font "Pretendard" 19 #1f3864 left valign middle }
+      text name at1 at 484 157 size 316 24 { content "slam_utils.py:56" font "Pretendard" 14 #7f7f7f left valign middle }
+      text name what1 at 484 183 size 316 28 { content "색과 depth의 L1 오차" font "Pretendard" 17 #3b3838 left valign middle }
+      rect name box2 at 900 96 size 340 124 { fill #fbe2d3 stroke #3b4a66 1.5 solid radius 6 }
+      text name num2 at 914 104 size 80 26 { content "3.1" font "Pretendard" 16 #7f7f7f left valign middle }
+      text name fn2 at 914 128 size 316 30 { content "computeCov2DCUDA()" font "Pretendard" 19 #1f3864 left valign middle }
+      text name at2 at 914 157 size 316 24 { content "backward.cu:150" font "Pretendard" 14 #7f7f7f left valign middle }
+      text name what2 at 914 183 size 316 28 { content "공분산을 거친 포즈 gradient" font "Pretendard" 17 #3b3838 left valign middle }
+      rect name box3 at 900 296 size 340 124 { fill #fbe2d3 stroke #3b4a66 1.5 solid radius 6 }
+      text name num3 at 914 304 size 80 26 { content "3.2" font "Pretendard" 16 #7f7f7f left valign middle }
+      text name fn3 at 914 328 size 316 30 { content "preprocessCUDA()" font "Pretendard" 19 #1f3864 left valign middle }
+      text name at3 at 914 357 size 316 24 { content "backward.cu:419" font "Pretendard" 14 #7f7f7f left valign middle }
+      text name what3 at 914 383 size 316 28 { content "중심을 거친 포즈 gradient" font "Pretendard" 17 #3b3838 left valign middle }
+      rect name box4 at 470 296 size 340 124 { fill #eeeeee stroke #3b4a66 1.5 solid radius 6 }
+      text name num4 at 484 304 size 80 26 { content "note 10.4" font "Pretendard" 16 #7f7f7f left valign middle }
+      text name fn4 at 484 328 size 316 30 { content "update_pose()" font "Pretendard" 19 #1f3864 left valign middle }
+      text name at4 at 484 357 size 316 24 { content "pose_utils.py:76" font "Pretendard" 14 #7f7f7f left valign middle }
+      text name what4 at 484 383 size 316 28 { content "Exp(τ)를 왼쪽에 곱한다" font "Pretendard" 17 #3b3838 left valign middle }
+      rect name box5 at 40 296 size 340 124 { fill #dae3f3 stroke #3b4a66 1.5 solid radius 6 }
+      text name num5 at 54 304 size 80 26 { content "4.1" font "Pretendard" 16 #7f7f7f left valign middle }
+      text name fn5 at 54 328 size 316 30 { content "is_keyframe()" font "Pretendard" 19 #1f3864 left valign middle }
+      text name at5 at 54 357 size 316 24 { content "slam_frontend.py:198" font "Pretendard" 14 #7f7f7f left valign middle }
+      text name what5 at 54 383 size 316 28 { content "이동량과 겹침으로 판단" font "Pretendard" 17 #3b3838 left valign middle }
+      rect name box6 at 40 496 size 340 124 { fill #dae3f3 stroke #3b4a66 1.5 solid radius 6 }
+      text name num6 at 54 504 size 80 26 { content "4.2" font "Pretendard" 16 #7f7f7f left valign middle }
+      text name fn6 at 54 528 size 316 30 { content "add_to_window()" font "Pretendard" 19 #1f3864 left valign middle }
+      text name at6 at 54 557 size 316 24 { content "slam_frontend.py:227" font "Pretendard" 14 #7f7f7f left valign middle }
+      text name what6 at 54 583 size 316 28 { content "윈도우에서 키프레임을 뺀다" font "Pretendard" 17 #3b3838 left valign middle }
+      rect name box7 at 470 496 size 340 124 { fill #e2f0d9 stroke #3b4a66 1.5 solid radius 6 }
+      text name num7 at 484 504 size 80 26 { content "5.1" font "Pretendard" 16 #7f7f7f left valign middle }
+      text name fn7 at 484 528 size 316 30 { content "map()" font "Pretendard" 19 #1f3864 left valign middle }
+      text name at7 at 484 557 size 316 24 { content "slam_backend.py:142" font "Pretendard" 14 #7f7f7f left valign middle }
+      text name what7 at 484 583 size 316 28 { content "가우시안과 포즈를 함께 최적화" font "Pretendard" 17 #3b3838 left valign middle }
+      rect name box8 at 900 496 size 340 124 { fill #eeeeee stroke #3b4a66 1.5 solid radius 6 }
+      text name num8 at 914 504 size 80 26 { content "note 10.11" font "Pretendard" 16 #7f7f7f left valign middle }
+      text name fn8 at 914 528 size 316 30 { content "push_to_frontend()" font "Pretendard" 19 #1f3864 left valign middle }
+      text name at8 at 914 557 size 316 24 { content "slam_backend.py:355" font "Pretendard" 14 #7f7f7f left valign middle }
+      text name what8 at 914 583 size 316 28 { content "지도와 포즈를 돌려준다" font "Pretendard" 17 #3b3838 left valign middle }
+      text name al0 at 374 124 size 102 26 { content "I, D, O" font "Pretendard" 15 #7f7f7f center valign middle }
+      arrow name a0 from 384 158 to 466 158 { stroke #3b4a66 2.5 solid head arrow }
+      text name al1 at 804 124 size 102 26 { content "backward" font "Pretendard" 15 #7f7f7f center valign middle }
+      arrow name a1 from 814 158 to 896 158 { stroke #3b4a66 2.5 solid head arrow }
+      arrow name a2 from 1070 224 to 1070 292 { stroke #3b4a66 2.5 solid head arrow }
+      text name al3 at 804 324 size 102 26 { content "Adam" font "Pretendard" 15 #7f7f7f center valign middle }
+      arrow name a3 from 896 358 to 814 358 { stroke #3b4a66 2.5 solid head arrow }
+      text name al4 at 374 324 size 102 26 { content "수렴하면" font "Pretendard" 15 #7f7f7f center valign middle }
+      arrow name a4 from 466 358 to 384 358 { stroke #3b4a66 2.5 solid head arrow }
+      text name al5 at 222 445 size 190 26 { content "키프레임이면" font "Pretendard" 15 #7f7f7f left valign middle }
+      arrow name a5 from 210 424 to 210 492 { stroke #3b4a66 2.5 solid head arrow }
+      text name al6 at 374 524 size 102 26 { content "윈도우" font "Pretendard" 15 #7f7f7f center valign middle }
+      arrow name a6 from 384 558 to 466 558 { stroke #3b4a66 2.5 solid head arrow }
+      arrow name a7 from 814 558 to 896 558 { stroke #3b4a66 2.5 solid head arrow }
+      rect name lg0 at 40 684 size 22 16 { fill #dae3f3 stroke #3b4a66 1 solid }
+      text name lgt0 at 72 678 size 180 28 { content "frontend" font "Pretendard" 15 #7f7f7f left valign middle }
+      rect name lg1 at 260 684 size 22 16 { fill #fbe2d3 stroke #3b4a66 1 solid }
+      text name lgt1 at 292 678 size 180 28 { content "rasterizer backward" font "Pretendard" 15 #7f7f7f left valign middle }
+      rect name lg2 at 480 684 size 22 16 { fill #e2f0d9 stroke #3b4a66 1 solid }
+      text name lgt2 at 512 678 size 180 28 { content "backend" font "Pretendard" 15 #7f7f7f left valign middle }
+      rect name lg3 at 700 684 size 22 16 { fill #eeeeee stroke #3b4a66 1 solid }
+      text name lgt3 at 732 678 size 180 28 { content "이 덱에서 다루지 않음" font "Pretendard" 15 #7f7f7f left valign middle }
+    }
+  }
+  slide code11 "Photometric and geometric" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.1. Tracking loss → Photometric and geometric" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code1 code text file "slam_utils.py::get_loss_tracking() 요약" }
+      text name say at 800 128 size 440 60 { content "렌더링 결과를 관측 이미지와 비교해\n스칼라 loss 하나를 만든다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 202 size 440 54 { content "\\(E = \\lambda\\,E_{pho} + (1-\\lambda)\\,E_{geo}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 266 size 440 116 { content "입력 image : \\(I \\in \\mathbb R^{3\\times H\\times W}\\), 렌더링한 색\n입력 depth, opacity : \\(D, O \\in \\mathbb R^{1\\times H\\times W}\\)\n출력 : \\(E \\in \\mathbb R\\)\n단안에서는 \\(E = E_{pho}\\)이다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "utils/slam_utils.py" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code12 "Photometric residual" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.1. Tracking loss → Photometric residual" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code1 code text file "slam_utils.py::get_loss_tracking() 요약" mark "1,3-6" }
+      text name say at 800 128 size 440 60 { content "노출을 맞춘 이미지와 관측 이미지의 차이를\n엣지 픽셀에서만 잰다. 논문의 식 (7)이다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 202 size 440 54 { content "\\(\\hat I = e^{a}\\,I + b\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name eq2 at 800 266 size 440 80 { content "\\(E_{pho} = \\dfrac{1}{3HW}\\sum_{\\mathbf u} M_{\\mathbf u}\\,O_{\\mathbf u}\\,\\big\\|\\hat I_{\\mathbf u}-\\bar I_{\\mathbf u}\\big\\|_1\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 356 size 440 116 { content "\\(\\mathbf u\\) : 픽셀, \\(M\\) : 엣지 마스크와 밝기 조건(68–69행)\n분모에는 마스크로 빠진 픽셀도 들어간다.\nrasterizer의 backward는 \\(O\\)의 gradient를 쓰지 않아\n(__init__.py:108–138) \\(O\\)는 가중치로만 작용한다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "utils/slam_utils.py" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code13 "Geometric residual" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.1. Tracking loss → Geometric residual" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code1 code text file "slam_utils.py::get_loss_tracking() 요약" mark "7-10" }
+      text name say at 800 285 size 440 60 { content "센서 depth가 있으면 depth 오차를 더한다.\n논문의 식 (12)와 같은 꼴이다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 359 size 440 80 { content "\\(E_{geo} = \\dfrac{1}{HW}\\sum_{\\mathbf u} M^D_{\\mathbf u}\\,\\big|D_{\\mathbf u}-\\bar D_{\\mathbf u}\\big|\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 449 size 440 87 { content "\\(M^D\\) : \\(\\bar D > 0.01\\)이고 \\(O > 0.95\\)인 픽셀\n\\(\\lambda\\) : 논문은 0.9이다. TUM RGB-D와 EuRoC 설정은\n0.9이고, Replica 설정에는 값이 없어 0.95가 쓰인다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "utils/slam_utils.py" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code21 "Two paths" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "3.1. Pose gradient via covariance → Two paths" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code2 code cpp file "backward.cu::computeCov2DCUDA()" from 277 }
+      text name say at 800 128 size 440 60 { content "2차원 공분산의 gradient를 포즈까지 전파한다.\n경로는 \\(\\mathbf J\\)와 \\(\\mathbf W\\) 두 개이다." font "Pretendard" 20 #c00000 left valign top math auto line-height 1.4 }
+      text name eq1 at 800 202 size 440 80 { content "\\(\\dfrac{\\partial E}{\\partial\\boldsymbol\\Sigma_I} \\;\\to\\; \\Big(\\dfrac{\\partial E}{\\partial\\mathbf J},\\ \\dfrac{\\partial E}{\\partial\\mathbf W}\\Big) \\;\\to\\; \\dfrac{\\partial E}{\\partial\\boldsymbol\\tau}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 292 size 440 116 { content "t : \\(\\boldsymbol\\mu_C \\in \\mathbb R^3\\), 카메라 좌표계의 중심\ndL_dT : \\(\\partial E/\\partial(\\mathbf J\\mathbf W) \\in \\mathbb R^{2\\times 3}\\)\n출력 dL_dtau : \\(\\partial E/\\partial\\boldsymbol\\tau \\in \\mathbb R^6\\), 가우시안마다 하나\n\\(\\boldsymbol\\tau = (\\boldsymbol\\rho, \\boldsymbol\\theta)\\), 이동이 먼저이다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "submodules/diff-gaussian-rasterization/cuda_rasterizer/backward.cu#L277" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code22 "Through J L277-284" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "3.1. Pose gradient via covariance → Through J" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code2 code cpp file "backward.cu::computeCov2DCUDA()" from 277 mark "277-284" }
+      text name say at 800 128 size 440 60 { content "\\(\\mathbf J\\)는 \\(\\boldsymbol\\mu_C\\)의 함수이므로 \\(\\boldsymbol\\mu_C\\)의 gradient에\n포즈 자코비안을 곱한다." font "Pretendard" 20 #c00000 left valign top math auto line-height 1.4 }
+      text name eq1 at 800 202 size 440 80 { content "\\(\\dfrac{\\mathcal D\\boldsymbol\\mu_C}{\\mathcal D\\mathbf T_{CW}} = \\begin{bmatrix}\\mathbf I & -\\boldsymbol\\mu_C^\\times\\end{bmatrix}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name eq2 at 800 292 size 440 80 { content "\\(\\dfrac{\\partial E}{\\partial\\boldsymbol\\tau} \\mathrel{+}= \\dfrac{\\partial E}{\\partial\\boldsymbol\\mu_C}\\begin{bmatrix}\\mathbf I & -\\boldsymbol\\mu_C^\\times\\end{bmatrix}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 382 size 440 87 { content "dL_dtx, dL_dty, dL_dtz : \\(\\partial E/\\partial\\boldsymbol\\mu_C\\) (269–271행)\nc_rho, c_theta : 두 블록의 i번째 열\n왼쪽 섭동 \\(\\mathrm{Exp}(\\boldsymbol\\tau)\\,\\mathbf T_{CW}\\)를 기준으로 한다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "submodules/diff-gaussian-rasterization/cuda_rasterizer/backward.cu#L277-L284" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code23 "Gradient of W L299-307" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "3.1. Pose gradient via covariance → Gradient of W" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code2 code cpp file "backward.cu::computeCov2DCUDA()" from 277 mark "299-307" }
+      text name say at 800 248 size 440 60 { content "\\(\\mathbf J\\mathbf W\\)의 gradient에 \\(\\mathbf J^\\top\\)를 곱한다.\n\\(\\mathbf J\\)의 0인 원소는 식에서 빠져 있다." font "Pretendard" 20 #c00000 left valign top math auto line-height 1.4 }
+      text name eq1 at 800 322 size 440 80 { content "\\(\\dfrac{\\partial E}{\\partial\\mathbf W} = \\mathbf J^\\top\\,\\dfrac{\\partial E}{\\partial(\\mathbf J\\mathbf W)}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 412 size 440 29 { content "J[r][c] : \\(\\mathbf J\\)의 r행 c열 (0부터)" font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name w0 at 800 491 size 100 30 { content "\\(\\partial E/\\partial\\mathbf W\\)" font "Pretendard" 19 #111111 left valign middle math auto }
+      rect name w00 at 906 455 size 90 32 { fill #dae3f3 stroke #3b4a66 1 solid }
+      text name w00t at 906 455 size 90 32 { content "dL_dW00" font "Pretendard" 15 #111111 center valign middle }
+      rect name w01 at 998 455 size 90 32 { fill #dae3f3 stroke #3b4a66 1 solid }
+      text name w01t at 998 455 size 90 32 { content "dL_dW01" font "Pretendard" 15 #111111 center valign middle }
+      rect name w02 at 1090 455 size 90 32 { fill #dae3f3 stroke #3b4a66 1 solid }
+      text name w02t at 1090 455 size 90 32 { content "dL_dW02" font "Pretendard" 15 #111111 center valign middle }
+      rect name w10 at 906 489 size 90 32 { fill #fbe2d3 stroke #3b4a66 1 solid }
+      text name w10t at 906 489 size 90 32 { content "dL_dW10" font "Pretendard" 15 #111111 center valign middle }
+      rect name w11 at 998 489 size 90 32 { fill #fbe2d3 stroke #3b4a66 1 solid }
+      text name w11t at 998 489 size 90 32 { content "dL_dW11" font "Pretendard" 15 #111111 center valign middle }
+      rect name w12 at 1090 489 size 90 32 { fill #fbe2d3 stroke #3b4a66 1 solid }
+      text name w12t at 1090 489 size 90 32 { content "dL_dW12" font "Pretendard" 15 #111111 center valign middle }
+      rect name w20 at 906 523 size 90 32 { fill #e2f0d9 stroke #3b4a66 1 solid }
+      text name w20t at 906 523 size 90 32 { content "dL_dW20" font "Pretendard" 15 #111111 center valign middle }
+      rect name w21 at 998 523 size 90 32 { fill #e2f0d9 stroke #3b4a66 1 solid }
+      text name w21t at 998 523 size 90 32 { content "dL_dW21" font "Pretendard" 15 #111111 center valign middle }
+      rect name w22 at 1090 523 size 90 32 { fill #e2f0d9 stroke #3b4a66 1 solid }
+      text name w22t at 1090 523 size 90 32 { content "dL_dW22" font "Pretendard" 15 #111111 center valign middle }
+      text name link at 400 680 size 840 24 { content "submodules/diff-gaussian-rasterization/cuda_rasterizer/backward.cu#L299-L307" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code24 "Rotation of W L329-341" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "3.1. Pose gradient via covariance → Rotation of W" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code2 code cpp file "backward.cu::computeCov2DCUDA()" from 277 mark "329-341" }
+      text name say at 800 309 size 440 60 { content "\\(\\mathbf W\\)의 열마다 skew 행렬을 곱해 더한다.\n회전 성분에만 더한다." font "Pretendard" 20 #c00000 left valign top math auto line-height 1.4 }
+      text name eq1 at 800 383 size 440 80 { content "\\(\\dfrac{\\mathcal D\\mathbf W_{:,k}}{\\mathcal D\\boldsymbol\\theta} = -\\mathbf W_{:,k}^\\times\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name eq2 at 800 473 size 440 80 { content "\\(\\dfrac{\\partial E}{\\partial\\boldsymbol\\theta} \\mathrel{+}= -\\sum_{k=1}^{3}\\Big(\\dfrac{\\partial E}{\\partial\\mathbf W_{:,k}}\\Big)^{\\!\\top}\\mathbf W_{:,k}^\\times\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 563 size 440 87 { content "c1, c2, c3 : \\(\\mathbf W\\)의 열 (309–311행)\ndL_dWc1 : \\(\\partial E/\\partial\\mathbf W_{:,1}\\)\ny, z 성분은 336–339행에서 같은 방법으로 구한다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "submodules/diff-gaussian-rasterization/cuda_rasterizer/backward.cu#L329-L341" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code31 "Projected mean" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "3.2. Pose gradient via mean → Projected mean" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code3 code cpp file "backward.cu::preprocessCUDA()" from 465 }
+      text name say at 800 128 size 440 60 { content "이미지 위 중심의 gradient를 포즈까지 전파해\n3.1의 결과에 더한다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 202 size 440 80 { content "\\(\\dfrac{\\partial E}{\\partial\\boldsymbol\\tau} \\mathrel{+}= \\dfrac{\\partial E}{\\partial\\boldsymbol\\mu_I}\\,\\dfrac{\\partial\\boldsymbol\\mu_I}{\\partial\\boldsymbol\\mu_C}\\begin{bmatrix}\\mathbf I & -\\boldsymbol\\mu_C^\\times\\end{bmatrix}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 292 size 440 145 { content "입력 dL_dmean2D : \\(\\partial E/\\partial\\boldsymbol\\mu_I \\in \\mathbb R^2\\), NDC 단위\nm_hom : \\((x_h, y_h, z_h, w)\\), \\(w = Z_C\\)\np_C : \\(\\boldsymbol\\mu_C = \\mathbf T_{CW}\\boldsymbol\\mu_W\\)\n출력 dL_dtau : 가우시안마다 \\(\\mathbb R^6\\). 카메라 하나의 값은\n모두 더해 만든다(__init__.py:152)." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "submodules/diff-gaussian-rasterization/cuda_rasterizer/backward.cu#L465" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code32 "Projection Jacobian L465-473, 483-484" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "3.2. Pose gradient via mean → Projection Jacobian" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code3 code cpp file "backward.cu::preprocessCUDA()" from 465 mark "465-473, 483-484" }
+      text name say at 800 128 size 440 30 { content "NDC 좌표를 \\(\\boldsymbol\\mu_C\\)로 미분한 두 행이다." font "Pretendard" 20 #c00000 left valign top math auto line-height 1.4 }
+      text name eq1 at 800 172 size 440 138 { content "\\(\\dfrac{\\partial\\boldsymbol\\mu_I}{\\partial\\boldsymbol\\mu_C} = \\begin{bmatrix} \\dfrac{P_{11}}{w} & 0 & -\\dfrac{x_h}{w^2} \\\\ 0 & \\dfrac{P_{22}}{w} & -\\dfrac{y_h}{w^2} \\end{bmatrix}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 320 size 440 145 { content "a, b : 프로젝션 행렬의 \\(P_{11},\\ P_{22}\\). e : \\(P_{43} = 1\\)\n\\(x_h = P_{11}X_C + P_{13}Z_C\\)이므로 셋째 열에\n\\(P_{13}/w,\\ P_{23}/w\\)가 더 필요하다. 주점이 이미지\n중심에 있을 때만 0이다. TUM fr1 설정에서는\n\\(c_y = 255.3,\\ H = 480\\)이라 \\(P_{23} = 0.064\\)이다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "submodules/diff-gaussian-rasterization/cuda_rasterizer/backward.cu#L465-L473" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code33 "Pose Jacobian L479-481, 486-511" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "3.2. Pose gradient via mean → Pose Jacobian" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code3 code cpp file "backward.cu::preprocessCUDA()" from 465 mark "479-481, 486-511" }
+      text name say at 800 251 size 440 60 { content "두 행에 포즈 자코비안을 곱하고\n\\(\\partial E/\\partial\\boldsymbol\\mu_I\\)와 내적해 6개 성분을 만든다." font "Pretendard" 20 #c00000 left valign top math auto line-height 1.4 }
+      text name eq1 at 800 325 size 440 80 { content "\\(\\dfrac{\\partial\\boldsymbol\\mu_I}{\\partial\\boldsymbol\\tau} = \\dfrac{\\partial\\boldsymbol\\mu_I}{\\partial\\boldsymbol\\mu_C}\\begin{bmatrix}\\mathbf I & -\\boldsymbol\\mu_C^\\times\\end{bmatrix}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name eq2 at 800 415 size 440 80 { content "\\(\\dfrac{\\partial E}{\\partial\\boldsymbol\\tau} \\mathrel{+}= \\dfrac{\\partial E}{\\partial\\boldsymbol\\mu_I}\\,\\dfrac{\\partial\\boldsymbol\\mu_I}{\\partial\\boldsymbol\\tau}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 505 size 440 145 { content "d_proj_dp_C1 : 앞 장의 첫 행을 열벡터로 둔 값이라\n자코비안을 전치해 왼쪽에 곱한다.\ndmean2D_dtau : \\(\\partial\\boldsymbol\\mu_I/\\partial\\boldsymbol\\tau \\in \\mathbb R^{2\\times 6}\\) (491–504행)\n렌더링 depth의 gradient는 자코비안의 셋째 행만\n곱해 더한다(518–528행)." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "submodules/diff-gaussian-rasterization/cuda_rasterizer/backward.cu#L479-L481" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code41 "Inputs" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "4.1. Keyframe selection → Inputs" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code4 code text file "slam_frontend.py::is_keyframe() 요약" }
+      text name say at 800 128 size 440 60 { content "트래킹이 끝난 프레임을 마지막 키프레임과 비교해\n키프레임으로 등록할지 정한다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 202 size 440 54 { content "\\(t_{ij} = \\big\\|\\,\\mathrm{trans}(\\mathbf T_{C_iW}\\,\\mathbf T_{C_jW}^{-1})\\,\\big\\|_2\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name eq2 at 800 266 size 440 80 { content "\\(IOU_{cov}(i,j) = \\dfrac{|\\mathcal G^v_i\\cap\\mathcal G^v_j|}{|\\mathcal G^v_i\\cup\\mathcal G^v_j|}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 356 size 440 145 { content "\\(i,\\ j\\) : 현재 프레임, 마지막 키프레임\n\\(\\mathcal G^v_i\\) : n_touched가 0보다 큰 가우시안 (414행)\n\\(\\hat D_i\\) : 불투명도가 0.95를 넘는 픽셀의\ndepth 중앙값 (195행)\n마지막 두 줄은 이 함수를 부른 run()에 있다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "utils/slam_frontend.py" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code42 "Decision" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "4.1. Keyframe selection → Decision" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code4 code text file "slam_frontend.py::is_keyframe() 요약" mark "4,7" }
+      text name say at 800 206 size 440 60 { content "겹침이 줄어도 최소 이동을 넘어야 한다.\n이동이 충분히 크면 겹침은 보지 않는다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 280 size 440 54 { content "\\((IOU_{cov} < kf_{cov}\\ \\wedge\\ t_{ij} > kf_{min}\\,\\hat D_i)\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name eq2 at 800 344 size 440 54 { content "\\(\\vee\\ \\ t_{ij} > kf_m\\,\\hat D_i\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 408 size 440 87 { content "TUM : \\(kf_{cov}=0.9,\\ kf_{min}=0.05,\\ kf_m=0.08\\)\nReplica : \\(0.95,\\ 0.02,\\ 0.04\\)\n논문의 조건에는 \\(kf_{min}\\)이 없다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "utils/slam_frontend.py" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code51 "Two rules" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "4.2. Window management → Two rules" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code5 code text file "slam_frontend.py::add_to_window() 요약" }
+      text name say at 800 128 size 440 60 { content "새 키프레임을 넣고 겹침이 작은 것을 먼저 뺀다.\n그래도 넘치면 거리 점수로 한 장을 뺀다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name notes at 800 202 size 440 145 { content "입력 window : 키프레임 번호, 최신이 앞에 온다\n입력 occ_aware_visibility : 키프레임마다\n가우시안이 보이는지 나타내는 벡터\n출력 : 새 윈도우와 뺀 키프레임 번호\n가장 최근 두 장은 어느 규칙으로도 빼지 않는다." font "Pretendard" 18 #3b3838 left valign top line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "utils/slam_frontend.py" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code52 "Overlap coefficient" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "4.2. Window management → Overlap coefficient" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code5 code text file "slam_frontend.py::add_to_window() 요약" mark "2-5" }
+      text name say at 800 154 size 440 60 { content "새 키프레임과 겹침이 작은 키프레임을 찾아\n가장 오래된 한 장을 뺀다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 228 size 440 80 { content "\\(OC_{cov}(i,j) = \\dfrac{|\\mathcal G^v_i\\cap\\mathcal G^v_j|}{\\min(|\\mathcal G^v_i|,\\,|\\mathcal G^v_j|)}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name eq2 at 800 318 size 440 54 { content "\\(OC_{cov}(i,j) \\le kf_c \\;\\Rightarrow\\; j\\ \\text{is a candidate}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 382 size 440 87 { content "\\(i\\) : 새 키프레임, \\(j\\) : 윈도우의 키프레임\nTUM 설정은 \\(kf_c = 0.3\\)이다. Replica 설정에는\n값이 없어 0.4가 쓰인다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "utils/slam_frontend.py" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code53 "Distance score" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "4.2. Window management → Distance score" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code5 code text file "slam_frontend.py::add_to_window() 요약" mark "6-9" }
+      text name say at 800 258 size 440 60 { content "새 키프레임에서 멀고 다른 키프레임과 가까울수록\n점수가 크다. DSO의 규칙과 같다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 332 size 440 80 { content "\\(s_i = \\sqrt{d_{i0}}\\,\\sum_{j\\ne i}\\dfrac{1}{d_{ij}+10^{-6}}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 422 size 440 116 { content "\\(d_{ij}\\) : 두 키프레임 사이의 거리\n\\(0\\) : 새 키프레임\n합에는 가장 최근 두 장을 넣지 않는다.\nTUM은 8장, Replica는 10장을 넘을 때 계산한다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "utils/slam_frontend.py" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code61 "Joint optimization" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "5.1. Mapping → Joint optimization" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code6 code text file "slam_backend.py::map() 요약" }
+      text name say at 800 128 size 440 60 { content "윈도우의 키프레임으로 가우시안과 포즈를\n함께 최적화한다. 논문의 식 (11)이다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 202 size 440 80 { content "\\(E_{map} = \\sum_{k\\in\\mathcal W_k\\cup\\mathcal W_r}E^k + 10\\,\\bar E_{iso}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 292 size 440 116 { content "\\(E^k\\) : 키프레임 \\(k\\)의 색(과 depth) 오차. 엣지\n마스크와 불투명도 가중은 쓰지 않는다.\n\\(\\mathcal W_k\\) : 윈도우, \\(\\mathcal W_r\\) : 과거 키프레임 두 장\n최적화 변수 : \\(\\mathcal G\\), 노출 \\(a, b\\), 포즈 증분 \\(\\boldsymbol\\tau_k\\)" font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "utils/slam_backend.py" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code62 "Isotropic loss" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "5.1. Mapping → Isotropic loss" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code6 code text file "slam_backend.py::map() 요약" mark "3-5" }
+      text name say at 800 180 size 440 60 { content "세 축의 크기가 평균에서 벗어난 만큼 벌점을 준다.\n논문의 식 (10)은 합이고 코드는 평균이다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 254 size 440 80 { content "\\(E_{iso} = \\sum_{i=1}^{|\\mathcal G|}\\big\\|\\mathbf s_i-\\tilde s_i\\mathbf 1\\big\\|_1\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name eq2 at 800 344 size 440 80 { content "\\(\\bar E_{iso} = \\dfrac{1}{3|\\mathcal G|}\\,E_{iso}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 434 size 440 116 { content "\\(\\mathbf s_i \\in \\mathbb R^3\\) : exp를 거친 축 크기\n\\(\\tilde s_i\\) : 세 축의 평균\n가우시안 하나의 가중치는 \\(10/(3|\\mathcal G|)\\)이라\n지도가 커질수록 작아진다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "utils/slam_backend.py" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code63 "Pose update" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "5.1. Mapping → Pose update" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code6 code text file "slam_backend.py::map() 요약" mark "8-9" }
+      text name say at 800 311 size 440 60 { content "윈도우 앞쪽 키프레임만 포즈를 옮긴다.\n첫 프레임은 고정해 기준으로 삼는다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 385 size 440 54 { content "\\(\\mathbf T^k_{CW} \\leftarrow \\mathrm{Exp}(\\boldsymbol\\tau_k)\\,\\mathbf T^k_{CW},\\quad k < N_{pose}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 449 size 440 145 { content "\\(k\\) : 윈도우에서 최신부터 센 순서 (0부터)\n\\(N_{pose}\\) : pose_window. TUM 3, Replica 5\n단안 초기화의 BA는 윈도우 크기보다 하나 적은\n포즈를 옵티마이저에 넣지만(427–429행), 여기서는\n앞쪽 \\(N_{pose}\\)장에만 적용한다(148, 313행)." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "utils/slam_backend.py" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide table20 "6. Differences from the paper" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "6. Differences from the paper" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      rect name head at 40 100 size 1200 40 { fill #1f3864 }
+      text name t0_0 at 52 100 size 160 40 { content "항목" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      text name t0_1 at 232 100 size 310 40 { content "논문" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      text name t0_2 at 562 100 size 420 40 { content "코드" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      text name t0_3 at 1002 100 size 230 40 { content "위치" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      line name rule1 from 40 228 to 1240 228 { stroke #bfbfbf 1 solid }
+      text name t1_0 at 52 140 size 160 88 { content "등방성 loss" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t1_1 at 232 140 size 310 88 { content "모든 가우시안의 합에 \\(\\lambda_{iso}=10\\)을 곱한다" font "Pretendard" 17 #111111 left valign middle math auto line-height 1.4 }
+      text name t1_2 at 562 140 size 420 88 { content "원소 \\(3|\\mathcal G|\\)개의 평균에 10을 곱한다" font "Pretendard" 17 #111111 left valign middle math auto line-height 1.4 }
+      text name t1_3 at 1002 140 size 230 88 { content "slam_backend.py:229–231" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      line name rule2 from 40 316 to 1240 316 { stroke #bfbfbf 1 solid }
+      text name t2_0 at 52 228 size 160 88 { content "매핑하는 포즈" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t2_1 at 232 228 size 310 88 { content "윈도우의 모든 키프레임" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t2_2 at 562 228 size 420 88 { content "앞쪽 pose_window장만 옮긴다" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t2_3 at 1002 228 size 230 88 { content "slam_backend.py:313–317" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      line name rule3 from 40 404 to 1240 404 { stroke #bfbfbf 1 solid }
+      text name t3_0 at 52 316 size 160 88 { content "키프레임 조건" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t3_1 at 232 316 size 310 88 { content "\\(IOU_{cov} < kf_{cov}\\) 또는 \\(t_{ij} > kf_m\\hat D_i\\)" font "Pretendard" 17 #111111 left valign middle math auto line-height 1.4 }
+      text name t3_2 at 562 316 size 420 88 { content "IOU 조건에 최소 이동 \\(kf_{min}\\hat D_i\\)를 함께 요구한다" font "Pretendard" 17 #111111 left valign middle math auto line-height 1.4 }
+      text name t3_3 at 1002 316 size 230 88 { content "slam_frontend.py:225" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      line name rule4 from 40 492 to 1240 492 { stroke #bfbfbf 1 solid }
+      text name t4_0 at 52 404 size 160 88 { content "윈도우에서 제거" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t4_1 at 232 404 size 310 88 { content "\\(OC_{cov} < kf_c\\)인 키프레임" font "Pretendard" 17 #111111 left valign middle math auto line-height 1.4 }
+      text name t4_2 at 562 404 size 420 88 { content "\\(\\le\\)로 비교하고, 한 번에 가장 오래된 한 장만 뺀다" font "Pretendard" 17 #111111 left valign middle math auto line-height 1.4 }
+      text name t4_3 at 1002 404 size 230 88 { content "slam_frontend.py:254–259" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      line name rule5 from 40 580 to 1240 580 { stroke #bfbfbf 1 solid }
+      text name t5_0 at 52 492 size 160 88 { content "중심의 포즈 gradient" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t5_1 at 232 492 size 310 88 { content "\\(\\frac{\\partial\\boldsymbol\\mu_I}{\\partial\\boldsymbol\\mu_C}\\)에 포즈 자코비안을 곱한다" font "Pretendard" 17 #111111 left valign middle math auto line-height 1.4 }
+      text name t5_2 at 562 492 size 420 88 { content "\\(P_{13}, P_{23}\\) 항이 없어 주점이 이미지 중심이 아니면\n\\(\\rho_z, \\theta_x, \\theta_y\\)가 어긋난다" font "Pretendard" 17 #111111 left valign middle math auto line-height 1.4 }
+      text name t5_3 at 1002 492 size 230 88 { content "backward.cu:483–484" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      line name rule6 from 40 668 to 1240 668 { stroke #bfbfbf 1 solid }
+      text name t6_0 at 52 580 size 160 88 { content "SH 색의 포즈 gradient" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t6_1 at 232 580 size 310 88 { content "노트 3절의 세 경로에 없는 항이다" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t6_2 at 562 580 size 420 88 { content "더하는 항의 부호와 좌표계가 직접 유도한 식과 다르다. 기본 설정(SH 0차)에서는 0이다" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t6_3 at 1002 580 size 230 88 { content "backward.cu:141–143" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+    }
+  }
+  slide table21 "7. Summary" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "7. Summary" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      rect name head at 40 100 size 1200 40 { fill #1f3864 }
+      text name t0_0 at 52 100 size 60 40 { content "절" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      text name t0_1 at 132 100 size 540 40 { content "식" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      text name t0_2 at 692 100 size 250 40 { content "함수" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      text name t0_3 at 962 100 size 270 40 { content "줄" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      line name rule1 from 40 228 to 1240 228 { stroke #bfbfbf 1 solid }
+      text name t1_0 at 52 140 size 60 88 { content "2.1" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t1_1 at 132 140 size 540 88 { content "\\(E=\\lambda E_{pho}+(1-\\lambda)E_{geo}\\)" font "Pretendard" 18 #111111 left valign middle math auto line-height 1.4 }
+      text name t1_2 at 692 140 size 250 88 { content "get_loss_tracking()" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t1_3 at 962 140 size 270 88 { content "slam_utils.py:57–88" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      line name rule2 from 40 316 to 1240 316 { stroke #bfbfbf 1 solid }
+      text name t2_0 at 52 228 size 60 88 { content "3.1" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t2_1 at 132 228 size 540 88 { content "\\(\\mathcal D\\mathbf W_{:,k}/\\mathcal D\\boldsymbol\\theta=-\\mathbf W_{:,k}^\\times\\)" font "Pretendard" 18 #111111 left valign middle math auto line-height 1.4 }
+      text name t2_2 at 692 228 size 250 88 { content "computeCov2DCUDA()" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t2_3 at 962 228 size 270 88 { content "backward.cu:277–343" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      line name rule3 from 40 404 to 1240 404 { stroke #bfbfbf 1 solid }
+      text name t3_0 at 52 316 size 60 88 { content "3.2" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t3_1 at 132 316 size 540 88 { content "\\(\\mathcal D\\boldsymbol\\mu_C/\\mathcal D\\mathbf T_{CW}=[\\,\\mathbf I\\ \\ -\\boldsymbol\\mu_C^\\times\\,]\\)" font "Pretendard" 18 #111111 left valign middle math auto line-height 1.4 }
+      text name t3_2 at 692 316 size 250 88 { content "preprocessCUDA()" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t3_3 at 962 316 size 270 88 { content "backward.cu:465–512" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      line name rule4 from 40 492 to 1240 492 { stroke #bfbfbf 1 solid }
+      text name t4_0 at 52 404 size 60 88 { content "4.1" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t4_1 at 132 404 size 540 88 { content "\\((IOU_{cov}<kf_{cov}\\wedge t_{ij}>kf_{min}\\hat D_i)\\vee t_{ij}>kf_m\\hat D_i\\)" font "Pretendard" 18 #111111 left valign middle math auto line-height 1.4 }
+      text name t4_2 at 692 404 size 250 88 { content "is_keyframe()" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t4_3 at 962 404 size 270 88 { content "slam_frontend.py:205–225" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      line name rule5 from 40 580 to 1240 580 { stroke #bfbfbf 1 solid }
+      text name t5_0 at 52 492 size 60 88 { content "4.2" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t5_1 at 132 492 size 540 88 { content "\\(OC_{cov}\\le kf_c,\\quad s_i=\\sqrt{d_{i0}}\\sum_{j\\ne i}1/(d_{ij}+\\epsilon)\\)" font "Pretendard" 18 #111111 left valign middle math auto line-height 1.4 }
+      text name t5_2 at 692 492 size 250 88 { content "add_to_window()" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t5_3 at 962 492 size 270 88 { content "slam_frontend.py:231–284" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      line name rule6 from 40 668 to 1240 668 { stroke #bfbfbf 1 solid }
+      text name t6_0 at 52 580 size 60 88 { content "5.1" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t6_1 at 132 580 size 540 88 { content "\\(\\sum_kE^k+\\frac{10}{3|\\mathcal G|}\\sum_i\\lVert\\mathbf s_i-\\tilde s_i\\mathbf 1\\rVert_1\\)" font "Pretendard" 18 #111111 left valign middle math auto line-height 1.4 }
+      text name t6_2 at 692 580 size 250 88 { content "map()" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t6_3 at 962 580 size 270 88 { content "slam_backend.py:168–317" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+    }
+  }
+}

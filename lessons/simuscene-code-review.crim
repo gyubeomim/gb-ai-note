@@ -1,0 +1,405 @@
+crim 0.1
+deck "SimuScene code review" {
+  look {
+    code1 = "x_canon = canon @ R.T  # (V, 3) — pre-rotated, unscaled\n... 460\nlog_s_init = math.log(max(float(init_s), 1e-6))\nlog_s_init_t = torch.tensor(log_s_init, dtype=torch.float32, device=device)\n... 475\ndef _asym_chamfer_only(t_v, log_s_v):\n    s_v = torch.exp(log_s_v)\n    x_curr = s_v * x_canon + t_v  # (V, 3)\n    d = torch.cdist(target, x_curr, p=2,\n                    compute_mode=\"donot_use_mm_for_euclid_dist\")\n    return d.min(dim=1).values.mean()\n... 482\ndef _full_loss(t_v, log_s_v):\n    chamfer = _asym_chamfer_only(t_v, log_s_v)\n    reg = scale_reg_lambda * (log_s_v - log_s_init_t) ** 2\n    return chamfer + reg, float(chamfer.item()), float(reg.item())\n... 493\nfor _ in range(n_iter):\n    loss, _, _ = _full_loss(t_param, log_s)\n    opt.zero_grad()\n    loss.backward()\n    opt.step()"
+    code2 = "        deepest_pen = None\n        for pen in selected_pen_list:\n            weight = pen.depth\n            push_vec += pen.normal * weight\n            total_weight += weight\n            max_depth = max(max_depth, pen.depth)\n            has_ground = has_ground or pen.is_ground_like\n            has_object = has_object or pen.counts_as_obj_like\n            if deepest_pen is None or pen.depth > deepest_pen.depth:\n                deepest_pen = pen\n... 875\n        push_norm = np.linalg.norm(push_vec)\n        if push_norm < 1e-10:\n            push_dir = deepest_pen.normal / np.linalg.norm(deepest_pen.normal)\n        else:\n            push_dir = push_vec / push_norm\n... 896\n    push_amount = max_depth + 0.007  # 7mm margin (2mm + 5mm extra)\nadjustment = push_dir * push_amount\n... 900\naddr = mapping[\"joint_qposadr\"][name]\ndata.qpos[addr:addr + 3] += adjustment\ntotal_adjustments[name] += adjustment\nif has_object:\n    obj_obj_adjustments[name] += adjustment"
+    code3 = "for name in list(self._pending_freeze):\n    if name in contacted_objects:\n... 1030\n        self.frozen_names.add(name)\n        self._zero_object_velocity(name)\n... 1044\n        if name not in self._first_contact_time:\n            self._first_contact_time[name] = sim_time\n... 1048\n        time_since_first = sim_time - self._first_contact_time[name]\n\n        if time_since_first < config.freeze_grace_period:\n... 1055\n                    speed = self._compute_effective_speed(name)\n                    if speed > config.rollback_speed_threshold:\n                        addr = mapping[\"joint_qposadr\"][name]\n                        data.qpos[addr:addr + 7] = self._pre_step_qpos[addr:addr + 7]\n                        self._zero_object_velocity(name)\n... 1061\n            continue  # Don't freeze yet\n... 1066\n    if self._pre_step_qpos is not None and name in mapping[\"joint_qposadr\"]:\n        addr = mapping[\"joint_qposadr\"][name]\n        data.qpos[addr:addr + 7] = self._pre_step_qpos[addr:addr + 7]\n        self._zero_object_velocity(name)"
+    code4 = "l2c_orig = _build_l2c(R1, T1, s1)\n... 150\ndisplacement = l2c_settled[:3, 3] - l2c_orig[:3, 3]\ndisp_mag = float(np.linalg.norm(displacement))\nD_g = float(np.dot(displacement, gravity_p3d))\nlateral = displacement - D_g * gravity_p3d\nlateral_mag = float(np.linalg.norm(lateral))\n... 174\nR_sim = R_settled @ R_orig.T\nrot_deg = _rotation_matrix_angle_deg(R_sim)\n... 186\nelif rot_deg < self.cfg.rotation_accept_deg:\n    bucket = \"accept\"\n    R_new = R_sim @ R1\n    T_new = 0.5 * (T1 + l2c_settled[:3, 3])\n... 191\nelif rot_deg <= self.cfg.rotation_reject_deg:\n    # SLERP 0.5 between R1 and R_settled\n... 194\n    R2 = R_sim @ R1\n... 197\n    R_new = slerp([0.5]).as_matrix()[0]\n    T_new = 0.5 * (T1 + l2c_settled[:3, 3])\n... 202\n    bucket = \"fallback\"\n    R_new = R1\n    T_new = T1"
+    code5 = "gravity_ratio = abs(D_g_gate) / disp_gate_mag if disp_gate_mag > 1e-12 else 0.0\n... 224\napply_scale = (\n    bucket not in (\"fallback\", \"skip\")\n    and lateral_gate_mag <= self.cfg.lateral_displacement_threshold\n    and gravity_ratio >= self.cfg.gravity_alignment_for_scale\n    and disp_gate_mag >= self.cfg.min_displacement\n)\n... 235\n    l2c_inv = np.linalg.inv(l2c_orig)\n    canonical_verts = (l2c_inv[:3, :3] @ (world_verts - l2c_orig[:3, 3]).T).T\n    B_canon = canonical_verts.max(axis=0) - canonical_verts.min(axis=0)\n... 239\n    gravity_local_R1 = R1.T @ gravity_p3d\n    axis_idx = int(np.argmax(np.abs(gravity_local_R1)))\n... 242\n    if B_canon[axis_idx] > 1e-6:\n        delta_s = float(D_g / B_canon[axis_idx])\n        new_s_k = s1[axis_idx] + delta_s\n        min_scale = s1[axis_idx] * self.cfg.min_scale_ratio\n        if new_s_k < min_scale:\n... 251\n            new_s_k = min_scale\n        if new_s_k > 1e-6:\n            s_new[axis_idx] = new_s_k"
+    code6 = "def should_attempt_resample(self, stretch_result) -> bool:\n    if not bool(getattr(stretch_result, \"did_stretch\", False)):\n        return False\n    axis = getattr(stretch_result, \"adjusted_axis\", None)\n    delta_s = getattr(stretch_result, \"delta_s\", None)\n    s_new = getattr(stretch_result, \"s_new\", None)\n    if axis is None or delta_s is None or s_new is None:\n        return False\n    try:\n        new_axis_scale = float(np.asarray(s_new, dtype=np.float64).reshape(3)[int(axis)])\n        orig_axis_scale = new_axis_scale - float(delta_s)\n        if abs(orig_axis_scale) < 1e-12:\n            return False\n        return abs(float(delta_s)) / abs(orig_axis_scale) >= self.min_stretch_ratio"
+    code7 = "mesh = trimesh.load(str(mesh_path), force=\"mesh\", process=False)\nverts = np.asarray(mesh.vertices, dtype=np.float64)\nM = np.asarray(l2c_settled, dtype=np.float64) @ np.linalg.inv(np.asarray(l2c_initial, dtype=np.float64))\nverts_h = np.hstack([verts, np.ones((verts.shape[0], 1), dtype=np.float64)])\nposed = (M @ verts_h.T).T[:, :3]\n\ng = np.asarray(gravity_p3d, dtype=np.float64)\ng = g / (np.linalg.norm(g) + 1e-12)\nheights = posed @ (-g)\nmin_h = float(heights.min())\nmax_h = float(heights.max())\ncutoff = min_h + (max_h - min_h) * (float(self.cfg.height_pct) / 100.0)\nidx = np.where(heights <= cutoff)[0]\nif len(idx) == 0:\n    idx = np.array([int(np.argmin(heights))])\nreturn posed[idx]"
+  }
+  slide cover "SimuScene code review" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 90 200 size 1100 64 { content "SimuScene code review" font "Pretendard" 44 #1f3864 left valign middle }
+      text name sub at 90 280 size 1100 40 { content "배치, 진단 시뮬레이션, 형상 보정" font "Pretendard" 26 #3b3838 left valign middle }
+      text name from at 90 380 size 1100 128 { content "저장소 : github.com/snuvclab/SimuScene\ncommit : a7e1dd6 (2026-12-07)\n라이선스 : CC BY-NC 4.0\n원본 코드를 읽기만 했고 실행해 보지는 않았다." font "Pretendard" 19 #3b3838 left valign top line-height 1.6 }
+    }
+  }
+  slide chain "Call chain" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "1. Call chain" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      rect name box0 at 40 140 size 340 124 { fill #e2f0d9 stroke #3b4a66 1.5 solid radius 6 }
+      text name num0 at 54 148 size 80 26 { content "2.1" font "Pretendard" 16 #7f7f7f left valign middle }
+      text name fn0 at 54 172 size 316 30 { content "align_translation_scale_gd()" font "Pretendard" 19 #1f3864 left valign middle }
+      text name at0 at 54 201 size 316 24 { content "initial_alignment.py:405" font "Pretendard" 14 #7f7f7f left valign middle }
+      text name what0 at 54 227 size 316 28 { content "스케일과 이동 정렬" font "Pretendard" 17 #3b3838 left valign middle }
+      rect name box1 at 470 140 size 340 124 { fill #dae3f3 stroke #3b4a66 1.5 solid radius 6 }
+      text name num1 at 484 148 size 80 26 { content "2.2" font "Pretendard" 16 #7f7f7f left valign middle }
+      text name fn1 at 484 172 size 316 30 { content "resolve()" font "Pretendard" 19 #1f3864 left valign middle }
+      text name at1 at 484 201 size 316 24 { content "penetration_resolver.py:554" font "Pretendard" 14 #7f7f7f left valign middle }
+      text name what1 at 484 227 size 316 28 { content "파묻힌 물체를 밀어냄" font "Pretendard" 17 #3b3838 left valign middle }
+      rect name box2 at 900 140 size 340 124 { fill #dae3f3 stroke #3b4a66 1.5 solid radius 6 }
+      text name num2 at 914 148 size 80 26 { content "2.3" font "Pretendard" 16 #7f7f7f left valign middle }
+      text name fn2 at 914 172 size 316 30 { content "_handle_freeze()" font "Pretendard" 19 #1f3864 left valign middle }
+      text name at2 at 914 201 size 316 24 { content "simulator.py:972" font "Pretendard" 14 #7f7f7f left valign middle }
+      text name what2 at 914 227 size 316 28 { content "낙하한 물체를 고정" font "Pretendard" 17 #3b3838 left valign middle }
+      rect name box3 at 900 390 size 340 124 { fill #fbe2d3 stroke #3b4a66 1.5 solid radius 6 }
+      text name num3 at 914 398 size 80 26 { content "2.4, 2.5" font "Pretendard" 16 #7f7f7f left valign middle }
+      text name fn3 at 914 422 size 316 30 { content "apply()" font "Pretendard" 19 #1f3864 left valign middle }
+      text name at3 at 914 451 size 316 24 { content "stretcher.py:118" font "Pretendard" 14 #7f7f7f left valign middle }
+      text name what3 at 914 477 size 316 28 { content "변위만큼 늘리거나 줄임" font "Pretendard" 17 #3b3838 left valign middle }
+      rect name box4 at 470 390 size 340 124 { fill #fbe2d3 stroke #3b4a66 1.5 solid radius 6 }
+      text name num4 at 484 398 size 80 26 { content "2.6" font "Pretendard" 16 #7f7f7f left valign middle }
+      text name fn4 at 484 422 size 316 30 { content "should_attempt_resample()" font "Pretendard" 19 #1f3864 left valign middle }
+      text name at4 at 484 451 size 316 24 { content "resample_integration.py:95" font "Pretendard" 14 #7f7f7f left valign middle }
+      text name what4 at 484 477 size 316 28 { content "다시 생성할지 판정" font "Pretendard" 17 #3b3838 left valign middle }
+      rect name box5 at 40 390 size 340 124 { fill #fbe2d3 stroke #3b4a66 1.5 solid radius 6 }
+      text name num5 at 54 398 size 80 26 { content "2.7" font "Pretendard" 16 #7f7f7f left valign middle }
+      text name fn5 at 54 422 size 316 30 { content "_lowest_points()" font "Pretendard" 19 #1f3864 left valign middle }
+      text name at5 at 54 451 size 316 24 { content "resample_integration.py:426" font "Pretendard" 14 #7f7f7f left valign middle }
+      text name what5 at 54 477 size 316 28 { content "잘라낼 범위를 넓힘" font "Pretendard" 17 #3b3838 left valign middle }
+      text name al0 at 374 168 size 102 26 { content "초기 포즈" font "Pretendard" 15 #7f7f7f center valign middle }
+      arrow name a0 from 384 202 to 466 202 { stroke #3b4a66 2.5 solid head arrow }
+      text name al1 at 804 168 size 102 26 { content "낙하" font "Pretendard" 15 #7f7f7f center valign middle }
+      arrow name a1 from 814 202 to 896 202 { stroke #3b4a66 2.5 solid head arrow }
+      text name al2 at 1082 314 size 190 26 { content "l2c_settled" font "Pretendard" 15 #7f7f7f left valign middle }
+      arrow name a2 from 1070 268 to 1070 386 { stroke #3b4a66 2.5 solid head arrow }
+      text name al3 at 804 418 size 102 26 { content "delta_s" font "Pretendard" 15 #7f7f7f center valign middle }
+      arrow name a3 from 896 452 to 814 452 { stroke #3b4a66 2.5 solid head arrow }
+      text name al4 at 374 418 size 102 26 { content "0.15 이상" font "Pretendard" 15 #7f7f7f center valign middle }
+      arrow name a4 from 466 452 to 384 452 { stroke #3b4a66 2.5 solid head arrow }
+      rect name lg0 at 40 684 size 22 16 { fill #e2f0d9 stroke #3b4a66 1 solid }
+      text name lgt0 at 72 678 size 180 28 { content "배치" font "Pretendard" 15 #7f7f7f left valign middle }
+      rect name lg1 at 260 684 size 22 16 { fill #dae3f3 stroke #3b4a66 1 solid }
+      text name lgt1 at 292 678 size 180 28 { content "진단" font "Pretendard" 15 #7f7f7f left valign middle }
+      rect name lg2 at 480 684 size 22 16 { fill #fbe2d3 stroke #3b4a66 1 solid }
+      text name lgt2 at 512 678 size 180 28 { content "보정" font "Pretendard" 15 #7f7f7f left valign middle }
+    }
+  }
+  slide code11 "One-sided chamfer" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.1. Initial alignment → One-sided chamfer" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code1 code python file "initial_alignment.py::align_translation_scale_gd()" from 447 }
+      text name say at 800 128 size 440 30 { content "회전을 고정하고 스케일과 이동만 Adam으로 맞춘다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 172 size 440 54 { content "\\(\\mathcal L^{(k)} = \\mathcal L_{\\mathrm{align}}(s,\\mathbf t) + \\lambda\\,(\\log s - \\log s_0)^2\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 236 size 440 116 { content "canon : \\(\\mathbf v\\), 카메라에서 보이는 정점\ntarget : \\(\\mathbf y\\), depth에서 얻은 점. 최대 2,000개\nlog_s : \\(\\log s\\), \\(s\\)가 양수로 유지된다\n설정 파일은 100번 반복, \\(\\lambda = 0.1\\)이다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "simuscene/fitter/fdp/initial_alignment.py#L447" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code12 "One-sided chamfer L475-480" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.1. Initial alignment → One-sided chamfer" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code1 code python file "initial_alignment.py::align_translation_scale_gd()" from 447 mark "475-480" }
+      text name say at 800 234 size 440 60 { content "관측점마다 가장 가까운 정점까지의 거리를 구해\n평균한다. 논문의 식 (15)와 같다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 308 size 440 80 { content "\\(\\dfrac{1}{|\\mathcal P|}\\sum_{\\mathbf y\\in\\mathcal P}\\min_{\\mathbf v}\\lVert \\mathbf y-(s\\mathbf R\\mathbf v+\\mathbf t)\\rVert_2\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 398 size 440 58 { content "d : 관측점 × 정점 크기의 거리 행렬\nx_canon : 447행에서 미리 회전한 \\(\\mathbf R\\mathbf v\\)" font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "simuscene/fitter/fdp/initial_alignment.py#L475-L480" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code13 "Scale prior L460-461, 482-485" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.1. Initial alignment → Scale prior" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code1 code python file "initial_alignment.py::align_translation_scale_gd()" from 447 mark "460-461, 482-485" }
+      text name say at 800 214 size 440 30 { content "스케일이 출발점에서 멀어지면 비용을 더한다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 258 size 440 54 { content "\\(\\lambda\\,(\\log s-\\log s_0)^2,\\quad s_0 = \\rho_k\\,s^{\\mathrm{init}}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 322 size 440 87 { content "\\(\\rho_k\\) : 0.5, 0.75, 1.0, 1.25\n논문의 식 (16)은 \\(\\rho_k\\)를 곱하지 않은 \\(s^{\\mathrm{init}}\\)을\n기준으로 한다. 코드는 출발점마다 기준이 다르다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "simuscene/fitter/fdp/initial_alignment.py#L460-L461" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code21 "One push" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.2. Penetration resolution → One push" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code2 code python file "sequential/core/penetration_resolver.py::resolve()" from 862 }
+      text name say at 800 128 size 440 60 { content "접촉 법선 방향으로 물체를 밀어낸다.\n겹침이 없어질 때까지 최대 200번 반복한다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 202 size 440 54 { content "\\(\\mathbf t \\leftarrow \\mathbf t + (\\delta + 7\\,\\mathrm{mm})\\,\\mathbf n\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 266 size 440 116 { content "pen.depth : \\(d_c\\), 접촉 \\(c\\)의 관통 깊이\npen.normal : \\(\\mathbf n_c\\), 물체를 밀어낼 방향\nselected_pen_list : 바닥과 벽의 접촉. 없으면\n이미 놓은 물체와의 접촉 (447–450행)" font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "simuscene/sim/sequential/core/penetration_resolver.py#L862" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code22 "Weighted normal L863-867" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.2. Penetration resolution → Weighted normal" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code2 code python file "sequential/core/penetration_resolver.py::resolve()" from 862 mark "863-867" }
+      text name say at 800 148 size 440 60 { content "깊이 파묻힌 접촉의 법선일수록 크게 더한다.\n이동 거리에는 가장 깊은 값을 쓴다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 222 size 440 80 { content "\\(\\mathbf p = \\sum_c d_c\\,\\mathbf n_c\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name eq2 at 800 312 size 440 54 { content "\\(\\delta = \\max_c d_c\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 376 size 440 58 { content "push_vec : \\(\\mathbf p\\)\nmax_depth : \\(\\delta\\)" font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "simuscene/sim/sequential/core/penetration_resolver.py#L863-L867" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code23 "Push distance L875-879, 896-897" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.2. Penetration resolution → Push distance" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code2 code python file "sequential/core/penetration_resolver.py::resolve()" from 862 mark "875-879, 896-897" }
+      text name say at 800 352 size 440 30 { content "방향을 단위 벡터로 만들고 7 mm를 더해 민다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 396 size 440 80 { content "\\(\\mathbf n = \\dfrac{\\mathbf p}{\\lVert\\mathbf p\\rVert}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 486 size 440 116 { content "법선이 서로 상쇄되면 가장 깊은 접촉을 쓴다.\n7 mm의 여유는 이어지는 낙하에서 상쇄된다.\n물체 접촉으로 민 양은 904행에서 따로 더하고\n0.3 m를 넘으면 표시를 남긴다 (1023행)." font "Pretendard" 18 #3b3838 left valign top line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "simuscene/sim/sequential/core/penetration_resolver.py#L875-L879" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code31 "Grace period" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.3. Freeze on contact → Grace period" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code3 code python file "sequential/core/simulator.py::_handle_freeze()" from 1014 }
+      text name say at 800 128 size 440 60 { content "떨어진 물체를 받침 위에 고정한다.\n고정한 위치까지의 이동이 진단에 쓰인다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 202 size 440 54 { content "\\(\\Delta\\mathbf t^{\\mathrm{grv}} = \\mathbf t^{\\mathrm{settled}}-\\mathbf t^{\\mathrm{pen}}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 266 size 440 87 { content "sim_time : 시뮬레이션 시각, 간격은 1/480초\nqpos : 위치 3개와 쿼터니언 4개\nfrozen_names : 고정이 끝난 물체" font "Pretendard" 18 #3b3838 left valign top line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "simuscene/sim/sequential/core/simulator.py#L1014" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code32 "Grace period L1044-1050" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.3. Freeze on contact → Grace period" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code3 code python file "sequential/core/simulator.py::_handle_freeze()" from 1014 mark "1044-1050" }
+      text name say at 800 240 size 440 30 { content "첫 접촉부터 3초 동안은 고정하지 않는다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name notes at 800 284 size 440 87 { content "freeze_grace_period : 3.0 (SEQ_FREEZE_GRACE)\n논문은 첫 접촉 프레임에서 멈춘다. 공개 설정은\n그 뒤에 자세가 조금 더 안정되도록 둔다." font "Pretendard" 18 #3b3838 left valign top line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "simuscene/sim/sequential/core/simulator.py#L1044-L1050" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code33 "Rollback L1055-1059" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.3. Freeze on contact → Rollback" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code3 code python file "sequential/core/simulator.py::_handle_freeze()" from 1014 mark "1055-1059" }
+      text name say at 800 370 size 440 60 { content "유예 중 빠르게 움직이면 직전 스텝으로 되돌린다.\n튕기거나 미끄러지는 동작이 억제된다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 444 size 440 54 { content "\\(\\lVert\\mathbf v\\rVert + r\\,\\lVert\\boldsymbol\\omega\\rVert > 0.03\\ \\mathrm{m/s}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 508 size 440 116 { content "speed : 위 식의 왼쪽 값\n\\(r\\) : bounding box 대각선의 절반 (769행)\n유예가 끝나고 닿으면 1066–1069행에서 되돌린 뒤\n다음 접촉에서 1030행이 물체를 고정한다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "simuscene/sim/sequential/core/simulator.py#L1055-L1059" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code41 "Displacement" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.4. Pose after diagnosis → Displacement" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code4 code python file "stretcher.py::apply()" from 147 }
+      text name say at 800 128 size 440 60 { content "시뮬레이션 전후의 포즈를 비교해\n보정한 회전과 이동을 정한다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name notes at 800 202 size 440 116 { content "l2c_orig : 관통 해소 전의 포즈\nl2c_settled : 낙하를 마친 포즈\ngravity_p3d : \\(\\hat{\\mathbf g}\\), 중력 방향의 단위 벡터\nR1, T1 : \\(\\mathbf R^{\\mathrm{pre}},\\ \\mathbf t^{\\mathrm{pre}}\\)" font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "simuscene/sim/sequential/sequential/stretcher.py#L147" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code42 "Displacement L150-154" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.4. Pose after diagnosis → Displacement" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code4 code python file "stretcher.py::apply()" from 147 mark "150-154" }
+      text name say at 800 166 size 440 60 { content "관통 해소와 낙하로 움직인 양을 더해\n중력 방향 성분을 구한다. 식 (8)의 분자이다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 240 size 440 54 { content "\\(\\Delta\\mathbf t = \\Delta\\mathbf t^{\\mathrm{pen}}+\\Delta\\mathbf t^{\\mathrm{grv}}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name eq2 at 800 304 size 440 54 { content "\\(D_g = \\hat{\\mathbf g}^\\top\\Delta\\mathbf t\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 368 size 440 87 { content "D_g > 0 : 떠 있던 물체가 내려감\nD_g < 0 : 파묻힌 물체가 올라감\nlateral : 중력에 수직인 나머지 이동" font "Pretendard" 18 #3b3838 left valign top line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "simuscene/sim/sequential/sequential/stretcher.py#L150-L154" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code43 "Averaged pose L186-204" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.4. Pose after diagnosis → Averaged pose" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code4 code python file "stretcher.py::apply()" from 147 mark "186-204" }
+      text name say at 800 335 size 440 30 { content "이동은 전후 위치의 중간값을 쓴다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 379 size 440 54 { content "\\(\\mathbf t' = \\mathbf t^{\\mathrm{pre}}+\\tfrac12\\Delta\\mathbf t\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 443 size 440 116 { content "중력 방향으로만 움직였으면 논문의\n\\(\\tfrac12\\eta\\,\\ell\\,\\hat{\\mathbf u}\\)와 같다. 옆으로 밀린 양도 절반이 들어간다.\n회전 변화가 30° 미만이면 그대로 받아들이고,\n45°까지는 절반만, 넘으면 원래 포즈를 쓴다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "simuscene/sim/sequential/sequential/stretcher.py#L186-L204" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code51 "Stretch" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.5. Gravity-axis stretch → Stretch" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code5 code python file "stretcher.py::apply()" from 218 }
+      text name say at 800 128 size 440 60 { content "중력과 가장 나란한 축의 스케일을 바꾸어\n물체가 받침에 닿게 한다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 202 size 440 80 { content "\\(s_a \\leftarrow s_a\\,(1+\\eta),\\quad \\eta = \\dfrac{D_g}{\\ell}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 292 size 440 87 { content "s1 : \\(\\mathbf s\\), 정준 좌표축마다의 스케일\nB_canon : \\(\\mathbf B\\), 정준 메시의 변의 길이\n\\(\\ell = s_a B_a\\) : 고른 축 방향의 길이" font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "simuscene/sim/sequential/sequential/stretcher.py#L218" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code52 "Conditions L218, 224-229" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.5. Gravity-axis stretch → Conditions" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code5 code python file "stretcher.py::apply()" from 218 mark "218, 224-229" }
+      text name say at 800 128 size 440 30 { content "낙하가 주로 아래쪽일 때만 스케일을 바꾼다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 172 size 440 54 { content "\\(\\lvert D_g^{\\mathrm{gate}}\\rvert\\,/\\,\\lVert\\Delta\\mathbf t^{\\mathrm{gate}}\\rVert \\ge 0.5\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 236 size 440 87 { content "옆 이동은 0.3 m 이하, 전체 이동은 5 mm 이상\n여기서는 관통 해소를 뺀 낙하만의 변위를 쓴다.\n논문에는 이 조건들이 없다." font "Pretendard" 18 #3b3838 left valign top line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "simuscene/sim/sequential/sequential/stretcher.py#L218" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code53 "Axis and scale L239-253" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.5. Gravity-axis stretch → Axis and scale" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code5 code python file "stretcher.py::apply()" from 218 mark "239-253" }
+      text name say at 800 335 size 440 60 { content "중력을 물체의 좌표계로 옮겨 축을 고르고\n변위를 변의 길이로 나누어 스케일에 더한다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 409 size 440 54 { content "\\(a = \\arg\\max_k \\big\\lvert(\\mathbf R^{\\mathrm{pre}\\top}\\hat{\\mathbf g})_k\\big\\rvert\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name eq2 at 800 473 size 440 80 { content "\\(s_a + \\dfrac{D_g}{B_a} = s_a\\Big(1+\\dfrac{D_g}{s_a B_a}\\Big) = s_a(1+\\eta)\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 563 size 440 87 { content "\\(D_g\\)는 관통 해소까지 더한 2.4절의 값이다.\n논문은 OBB의 축, 코드는 정준 좌표축을 쓴다.\n줄일 때는 원래의 절반까지만 허용한다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "simuscene/sim/sequential/sequential/stretcher.py#L239-L253" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code61 "Threshold L104-108" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.6. Resampling decision → Threshold" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code6 code python file "resample_integration.py::should_attempt_resample()" from 95 mark "104-108" }
+      text name say at 800 290 size 440 60 { content "변위가 물체 높이의 15% 이상이면\n늘리는 대신 형상을 다시 생성한다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 364 size 440 80 { content "\\(\\rho = \\dfrac{\\lvert\\Delta s\\rvert}{s_a} = \\dfrac{\\lvert D_g\\rvert}{s_a B_a} \\ge 0.15\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 454 size 440 116 { content "delta_s : \\(\\Delta s = D_g/B_a\\)\norig_axis_scale : \\(s_a\\), 바꾸기 전의 스케일\n2.5절의 조건을 통과하지 못하면 delta_s가 없어\n\\(\\rho\\)가 커도 다시 생성하지 않는다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "simuscene/sim/sequential/sequential/resample_integration.py#L104-L108" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code71 "Lowest vertices" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.7. Auxiliary crop mask → Lowest vertices" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code7 code python file "resample_integration.py::_lowest_points()" from 433 }
+      text name say at 800 128 size 440 60 { content "낙하한 물체의 가장 아래쪽 정점을 고른다.\n이 점들로 보조 mask \\(M'\\)를 만든다." font "Pretendard" 20 #c00000 left valign top math auto line-height 1.4 }
+      text name eq1 at 800 202 size 440 54 { content "\\(\\mathbf x' = \\mathbf T^{\\mathrm{settled}}\\,(\\mathbf T^{\\mathrm{init}})^{-1}\\,\\mathbf x\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 266 size 440 87 { content "verts : \\(\\mathbf x\\), 처음 포즈의 정점\nM : 관통 해소와 낙하로 생긴 강체 변환\nposed : \\(\\mathbf x'\\), 낙하를 마친 정점" font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "simuscene/sim/sequential/sequential/resample_integration.py#L433" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code72 "Lowest vertices L441-445" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.7. Auxiliary crop mask → Lowest vertices" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code7 code python file "resample_integration.py::_lowest_points()" from 433 mark "441-445" }
+      text name say at 800 285 size 440 30 { content "전체 높이의 아래 0.5%에 있는 정점만 남긴다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 329 size 440 54 { content "\\(h = -\\hat{\\mathbf g}^\\top\\mathbf x' \\le h_{\\min}+0.005\\,(h_{\\max}-h_{\\min})\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 393 size 440 87 { content "점을 이미지에 투영하고 (398행) 반지름 8 px의\n원을 mask에 더한다 (325행). 물체가 닿아야 할\n바닥까지 잘라낸 이미지에 포함된다." font "Pretendard" 18 #3b3838 left valign top line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "simuscene/sim/sequential/sequential/resample_integration.py#L441-L445" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide table20 "3. Differences from the paper" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "3. Differences from the paper" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      rect name head at 40 100 size 1200 40 { fill #1f3864 }
+      text name t0_0 at 52 100 size 160 40 { content "항목" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      text name t0_1 at 232 100 size 290 40 { content "논문" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      text name t0_2 at 542 100 size 430 40 { content "코드" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      text name t0_3 at 992 100 size 240 40 { content "위치" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      line name rule1 from 40 215 to 1240 215 { stroke #bfbfbf 1 solid }
+      text name t1_0 at 52 140 size 160 75 { content "스케일 prior의 기준" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t1_1 at 232 140 size 290 75 { content "\\(\\log s^{\\mathrm{init}}\\), 식 (16)" font "Pretendard" 17 #111111 left valign middle math auto line-height 1.4 }
+      text name t1_2 at 542 140 size 430 75 { content "출발점마다 다른 \\(\\log(\\rho_k s^{\\mathrm{init}})\\)" font "Pretendard" 17 #111111 left valign middle math auto line-height 1.4 }
+      text name t1_3 at 992 140 size 240 75 { content "initial_alignment.py:460" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      line name rule2 from 40 290 to 1240 290 { stroke #bfbfbf 1 solid }
+      text name t2_0 at 52 215 size 160 75 { content "0.3 m 제한" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t2_1 at 232 215 size 290 75 { content "누적 이동 전체" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t2_2 at 542 215 size 430 75 { content "물체 사이의 접촉으로 민 양만" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t2_3 at 992 215 size 240 75 { content "penetration_resolver.py:903" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      line name rule3 from 40 365 to 1240 365 { stroke #bfbfbf 1 solid }
+      text name t3_0 at 52 290 size 160 75 { content "풀지 못한 물체" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t3_1 at 232 290 size 290 75 { content "진단과 보정을 생략" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t3_2 at 542 290 size 430 75 { content "결과에 표시만 하고 그대로 진행" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t3_3 at 992 290 size 240 75 { content "runner.py:1434" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      line name rule4 from 40 440 to 1240 440 { stroke #bfbfbf 1 solid }
+      text name t4_0 at 52 365 size 160 75 { content "진단이 끝나는 때" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t4_1 at 232 365 size 290 75 { content "첫 접촉" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t4_2 at 542 365 size 430 75 { content "첫 접촉에서 3초가 지난 뒤의 접촉" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t4_3 at 992 365 size 240 75 { content "simulator.py:1050" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      line name rule5 from 40 515 to 1240 515 { stroke #bfbfbf 1 solid }
+      text name t5_0 at 52 440 size 160 75 { content "이동" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t5_1 at 232 440 size 290 75 { content "\\(\\tfrac12\\eta\\,\\ell\\,\\hat{\\mathbf u}\\)" font "Pretendard" 17 #111111 left valign middle math auto line-height 1.4 }
+      text name t5_2 at 542 440 size 430 75 { content "전후 위치의 중간값. 옆 이동의 절반도 포함" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t5_3 at 992 440 size 240 75 { content "stretcher.py:189" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      line name rule6 from 40 590 to 1240 590 { stroke #bfbfbf 1 solid }
+      text name t6_0 at 52 515 size 160 75 { content "늘리는 축" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t6_1 at 232 515 size 290 75 { content "OBB의 축" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t6_2 at 542 515 size 430 75 { content "중력과 가장 나란한 정준 좌표축" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t6_3 at 992 515 size 240 75 { content "stretcher.py:240" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      line name rule7 from 40 665 to 1240 665 { stroke #bfbfbf 1 solid }
+      text name t7_0 at 52 590 size 160 75 { content "보정의 조건" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t7_1 at 232 590 size 290 75 { content "\\(\\rho\\) 하나" font "Pretendard" 17 #111111 left valign middle math auto line-height 1.4 }
+      text name t7_2 at 542 590 size 430 75 { content "회전, 옆 이동, 최소 변위, 중력 방향 비율" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t7_3 at 992 590 size 240 75 { content "stretcher.py:224" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+    }
+  }
+  slide table21 "4. Summary" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "4. Summary" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      rect name head at 40 100 size 1200 40 { fill #1f3864 }
+      text name t0_0 at 52 100 size 50 40 { content "절" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      text name t0_1 at 122 100 size 470 40 { content "식" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      text name t0_2 at 612 100 size 290 40 { content "함수" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      text name t0_3 at 922 100 size 310 40 { content "줄" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      line name rule1 from 40 215 to 1240 215 { stroke #bfbfbf 1 solid }
+      text name t1_0 at 52 140 size 50 75 { content "2.1" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t1_1 at 122 140 size 470 75 { content "\\(\\frac{1}{|\\mathcal P|}\\sum_{\\mathbf y}\\min_{\\mathbf v}\\lVert\\mathbf y-(s\\mathbf R\\mathbf v+\\mathbf t)\\rVert+\\lambda(\\log\\frac{s}{s_0})^2\\)" font "Pretendard" 17 #111111 left valign middle math auto line-height 1.4 }
+      text name t1_2 at 612 140 size 290 75 { content "align_translation_scale_gd()" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t1_3 at 922 140 size 310 75 { content "initial_alignment.py:475–485" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      line name rule2 from 40 290 to 1240 290 { stroke #bfbfbf 1 solid }
+      text name t2_0 at 52 215 size 50 75 { content "2.2" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t2_1 at 122 215 size 470 75 { content "\\(\\mathbf t\\leftarrow\\mathbf t+(\\delta+7\\,\\mathrm{mm})\\,\\mathbf n\\)" font "Pretendard" 17 #111111 left valign middle math auto line-height 1.4 }
+      text name t2_2 at 612 215 size 290 75 { content "resolve()" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t2_3 at 922 215 size 310 75 { content "penetration_resolver.py:863–901" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      line name rule3 from 40 365 to 1240 365 { stroke #bfbfbf 1 solid }
+      text name t3_0 at 52 290 size 50 75 { content "2.3" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t3_1 at 122 290 size 470 75 { content "첫 접촉에서 3초가 지난 뒤 고정" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t3_2 at 612 290 size 290 75 { content "_handle_freeze()" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t3_3 at 922 290 size 310 75 { content "simulator.py:1044–1069" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      line name rule4 from 40 440 to 1240 440 { stroke #bfbfbf 1 solid }
+      text name t4_0 at 52 365 size 50 75 { content "2.4" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t4_1 at 122 365 size 470 75 { content "\\(D_g=\\hat{\\mathbf g}^\\top(\\Delta\\mathbf t^{\\mathrm{pen}}+\\Delta\\mathbf t^{\\mathrm{grv}})\\)" font "Pretendard" 17 #111111 left valign middle math auto line-height 1.4 }
+      text name t4_2 at 612 365 size 290 75 { content "apply()" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t4_3 at 922 365 size 310 75 { content "stretcher.py:150–204" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      line name rule5 from 40 515 to 1240 515 { stroke #bfbfbf 1 solid }
+      text name t5_0 at 52 440 size 50 75 { content "2.5" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t5_1 at 122 440 size 470 75 { content "\\(s_a\\leftarrow s_a+D_g/B_a\\)" font "Pretendard" 17 #111111 left valign middle math auto line-height 1.4 }
+      text name t5_2 at 612 440 size 290 75 { content "apply()" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t5_3 at 922 440 size 310 75 { content "stretcher.py:239–253" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      line name rule6 from 40 590 to 1240 590 { stroke #bfbfbf 1 solid }
+      text name t6_0 at 52 515 size 50 75 { content "2.6" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t6_1 at 122 515 size 470 75 { content "\\(\\rho=\\lvert\\Delta s\\rvert/s_a\\ge0.15\\)" font "Pretendard" 17 #111111 left valign middle math auto line-height 1.4 }
+      text name t6_2 at 612 515 size 290 75 { content "should_attempt_resample()" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t6_3 at 922 515 size 310 75 { content "resample_integration.py:104–108" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      line name rule7 from 40 665 to 1240 665 { stroke #bfbfbf 1 solid }
+      text name t7_0 at 52 590 size 50 75 { content "2.7" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t7_1 at 122 590 size 470 75 { content "\\(M'\\) : \\(M\\)에 가장 아래쪽 정점의 투영을 더함" font "Pretendard" 17 #111111 left valign middle math auto line-height 1.4 }
+      text name t7_2 at 612 590 size 290 75 { content "_lowest_points()" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t7_3 at 922 590 size 310 75 { content "resample_integration.py:433–448" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+    }
+  }
+}

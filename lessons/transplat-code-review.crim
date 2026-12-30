@@ -1,0 +1,383 @@
+crim 0.1
+deck "TranSplat code review" {
+  look {
+    code1 = "mask = d['mask_visib_crop']\n... 82\ncoord_img = d['obj_coord']\nkey_img = self.model.infer_mlp(coord_img[..., :3], class_idx)\nshape = key_img.shape[:-1]\nkey_img_ = key_img.view(*shape, 3, -1).mean(dim=-1)\nkey_img_ /= torch.abs(key_img_).max() + 1e-9\nkey_img_.mul_(0.5).add_(0.5)\nif mask is not None:\n    key_img_[~mask] = 0.\nkey_img_ = key_img_*255\nkey_img_ = key_img_.detach().cpu().numpy()\n\ncv2.imwrite(os.path.join(mask_folder, f\"{d['img_id']:06d}_{obj_name}.png\"),key_img_)"
+    code2 = "control = batch[\"jpg\"]\nmasks = batch['mask']\nmasked_images = batch['maksed_image']\n... 325\nmasked_latent = model.get_first_stage_encoding(model.encode_first_stage(masked_images))\ncond = {\"c_concat\": [control], \"c_crossattn\": [model.get_learned_conditioning(batch[\"txt\"])], \"mask\": [masks], \"masked_latent\": [masked_latent]}\n... 330\nuc_cross = model.get_unconditional_conditioning(num)\nuc_full = {\"c_concat\": [control], \"c_crossattn\": [uc_cross], \"mask\": [masks], \"masked_latent\": [masked_latent]}\n... 333\nsamples_cfg, intermediates = sampler.sample(\n                    opt.steps,\n                    num,\n                    shape,\n                    cond,\n                    verbose=False,\n                    eta=opt.eta,\n                    unconditional_guidance_scale=opt.scale,\n                    unconditional_conditioning=uc_full,\n            )\nx_samples_ddim = model.decode_first_stage(samples_cfg)\npredicted_image = (einops.rearrange(x_samples_ddim, 'b c h w -> b h w c') * 127.5 + 127.5).cpu().numpy().clip(0, 255).astype(np.uint8)"
+    code3 = "    mask = np.stack((batch[\"mask_visib\"][index]>0, batch[\"mask_visib\"][index]>0,batch[\"mask_visib\"][index]>0), axis = -1)\n    MASK = np.sum(predicted_image_np>50, axis=-1)\n    mask__ = np.stack((MASK!=0, MASK!=0,MASK!=0), axis = -1)\n    only_object = np.zeros((H,W,4))\n    only_object[y:y+h, x:x+w,:3] =predicted_image_np*mask*mask__\n    only_object[y:y+h, x:x+w,3] = mask[:,:,0]*255*mask__[:,:,0]\n... 371\n    mask_ = np.stack((only_object[:,:,3]>0, only_object[:,:,3]>0,only_object[:,:,3]>0), axis = -1)\n    only_object_[:,:,:3] = batch[\"origin_image\"][index][:,:,:3]*mask_\n    only_object_[:,:,3] = only_object[:,:,3]\n    full_only_object_ = full_only_object_+only_object_\n    full_only_object = full_only_object+only_object\n    MASK = np.stack([full_only_object_[:,:,3]>0,full_only_object_[:,:,3]>0,full_only_object_[:,:,3]>0], axis = -1)\n    full_color = full_only_object[:,:,:3]*MASK+batch[\"origin_image\"][index]*(1-MASK)\n    index +=1\ncv2.imwrite(outpath_[k], full_only_object)\ncv2.imwrite(outpath___[k], full_color)"
+    code4 = "viewpoint_cam = viewpoint_stack.pop(randint(0, len(viewpoint_stack)-1))\n... 86\nrender_pkg = render(viewpoint_cam, gaussians, pipe, bg)\nimage, surf_image, viewspace_point_tensor, visibility_filter, radii = render_pkg[\"render\"], render_pkg[\"surf\"], render_pkg[\"viewspace_points\"], render_pkg[\"visibility_filter\"], render_pkg[\"radii\"]\n... 90\ngt_image = viewpoint_cam.original_image.cuda()\ngt_surf_image = viewpoint_cam.original_surf_image.cuda()\n... 93\nLl1 = l1_loss(image, gt_image)\nLl1_ = l1_loss(surf_image, gt_surf_image)\nloss =  0.5*((1.0 - opt.lambda_dssim) * Ll1 + opt.lambda_dssim * (1.0 - ssim(image, gt_image)))\nloss += 0.5*((1.0 - opt.lambda_dssim) * Ll1_ + opt.lambda_dssim * (1.0 - ssim(surf_image, gt_surf_image)))\nloss.backward()\n... 130\n    if iteration < opt.iterations:\n        gaussians.optimizer.step()\n        gaussians.optimizer.zero_grad(set_to_none = True)"
+    code5 = "for idx, view in enumerate(tqdm(views, desc=\"Rendering progress\")):\n    render_result = render(view, gaussians, pipeline, background)\n    rendering = render_result[\"render\"]\n    depth_map = render_result[\"depth_map\"]\n    weight_map = render_result[\"weight_map\"]\n    surf_map = render_result[\"surf\"]\n... 97\n    gt = view.original_image[0:3, :, :]\n    gt_depth = view.depth\n    mask = gt_depth>0\n    pixels += torch.sum(mask)\n    diff +=mseloss(gt_depth[mask], depth_map[mask])\n    diff_ +=mseloss_(gt_depth[mask], depth_map[mask])\n... 120\ndiff = diff / pixels\ndiff_ = torch.sqrt(diff_ / pixels)"
+  }
+  slide cover "TranSplat code review" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 90 200 size 1100 64 { content "TranSplat code review" font "Pretendard" 44 #1f3864 left valign middle }
+      text name sub at 90 280 size 1100 40 { content "Surface embedding을 만들고 3DGS에 함께 학습시키는 코드" font "Pretendard" 26 #3b3838 left valign middle }
+      text name from at 90 380 size 1100 128 { content "저장소 : github.com/jeongyun0609/TranSplat\ncommit : ce53b4f (2025-11-24)\n라이선스 : 저장소와 stage_0은 MIT, stage_2는 Gaussian-Splatting License\n원본 코드를 읽기만 했고 실행해 보지는 않았다." font "Pretendard" 19 #3b3838 left valign top line-height 1.6 }
+    }
+  }
+  slide chain "Call chain" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "1. Call chain" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      rect name box0 at 40 140 size 340 124 { fill #dae3f3 stroke #3b4a66 1.5 solid radius 6 }
+      text name num0 at 54 148 size 80 26 { content "2.1" font "Pretendard" 16 #7f7f7f left valign middle }
+      text name fn0 at 54 172 size 316 30 { content "infer()" font "Pretendard" 19 #1f3864 left valign middle }
+      text name at0 at 54 201 size 316 24 { content "save_emb.py:83" font "Pretendard" 14 #7f7f7f left valign middle }
+      text name what0 at 54 227 size 316 28 { content "정답 embedding 이미지" font "Pretendard" 17 #3b3838 left valign middle }
+      rect name box1 at 470 140 size 340 124 { fill #dae3f3 stroke #3b4a66 1.5 solid radius 6 }
+      text name num1 at 484 148 size 80 26 { content "2.2" font "Pretendard" 16 #7f7f7f left valign middle }
+      text name fn1 at 484 172 size 316 30 { content "추론 스크립트" font "Pretendard" 19 #1f3864 left valign middle }
+      text name at1 at 484 201 size 316 24 { content "test_TRansPose.py:321" font "Pretendard" 14 #7f7f7f left valign middle }
+      text name what1 at 484 227 size 316 28 { content "diffusion으로 embedding 생성" font "Pretendard" 17 #3b3838 left valign middle }
+      rect name box2 at 900 140 size 340 124 { fill #dae3f3 stroke #3b4a66 1.5 solid radius 6 }
+      text name num2 at 914 148 size 80 26 { content "2.3" font "Pretendard" 16 #7f7f7f left valign middle }
+      text name fn2 at 914 172 size 316 30 { content "추론 스크립트" font "Pretendard" 19 #1f3864 left valign middle }
+      text name at2 at 914 201 size 316 24 { content "test_TRansPose.py:364" font "Pretendard" 14 #7f7f7f left valign middle }
+      text name what2 at 914 227 size 316 28 { content "원본 이미지에 합성" font "Pretendard" 17 #3b3838 left valign middle }
+      rect name box3 at 900 390 size 340 124 { fill #eeeeee stroke #3b4a66 1.5 solid radius 6 }
+      text name num3 at 914 398 size 80 26 { content "" font "Pretendard" 16 #7f7f7f left valign middle }
+      text name fn3 at 914 422 size 316 30 { content "분할 스크립트" font "Pretendard" 19 #1f3864 left valign middle }
+      text name at3 at 914 451 size 316 24 { content "json_make_with_bg.py:152" font "Pretendard" 14 #7f7f7f left valign middle }
+      text name what3 at 914 477 size 316 28 { content "학습과 테스트로 나눔" font "Pretendard" 17 #3b3838 left valign middle }
+      rect name box4 at 470 390 size 340 124 { fill #fbe2d3 stroke #3b4a66 1.5 solid radius 6 }
+      text name num4 at 484 398 size 80 26 { content "3.1" font "Pretendard" 16 #7f7f7f left valign middle }
+      text name fn4 at 484 422 size 316 30 { content "training()" font "Pretendard" 19 #1f3864 left valign middle }
+      text name at4 at 484 451 size 316 24 { content "train.py:86" font "Pretendard" 14 #7f7f7f left valign middle }
+      text name what4 at 484 477 size 316 28 { content "RGB와 embedding을 함께 학습" font "Pretendard" 17 #3b3838 left valign middle }
+      rect name box5 at 40 390 size 340 124 { fill #fbe2d3 stroke #3b4a66 1.5 solid radius 6 }
+      text name num5 at 54 398 size 80 26 { content "3.2" font "Pretendard" 16 #7f7f7f left valign middle }
+      text name fn5 at 54 422 size 316 30 { content "render_set()" font "Pretendard" 19 #1f3864 left valign middle }
+      text name at5 at 54 451 size 316 24 { content "render.py:91" font "Pretendard" 14 #7f7f7f left valign middle }
+      text name what5 at 54 477 size 316 28 { content "depth 평가" font "Pretendard" 17 #3b3838 left valign middle }
+      text name al0 at 374 168 size 102 26 { content "학습 정답" font "Pretendard" 15 #7f7f7f center valign middle }
+      arrow name a0 from 384 202 to 466 202 { stroke #3b4a66 2.5 solid head arrow }
+      text name al1 at 804 168 size 102 26 { content "조각 이미지" font "Pretendard" 15 #7f7f7f center valign middle }
+      arrow name a1 from 814 202 to 896 202 { stroke #3b4a66 2.5 solid head arrow }
+      text name al2 at 1082 314 size 190 26 { content "SurfEmb, remove_bg" font "Pretendard" 15 #7f7f7f left valign middle }
+      arrow name a2 from 1070 268 to 1070 386 { stroke #3b4a66 2.5 solid head arrow }
+      text name al3 at 804 418 size 102 26 { content ".json" font "Pretendard" 15 #7f7f7f center valign middle }
+      arrow name a3 from 896 452 to 814 452 { stroke #3b4a66 2.5 solid head arrow }
+      text name al4 at 374 418 size 102 26 { content "가우시안" font "Pretendard" 15 #7f7f7f center valign middle }
+      arrow name a4 from 466 452 to 384 452 { stroke #3b4a66 2.5 solid head arrow }
+      rect name lg0 at 40 684 size 22 16 { fill #dae3f3 stroke #3b4a66 1 solid }
+      text name lgt0 at 72 678 size 180 28 { content "embedding 생성" font "Pretendard" 15 #7f7f7f left valign middle }
+      rect name lg1 at 260 684 size 22 16 { fill #fbe2d3 stroke #3b4a66 1 solid }
+      text name lgt1 at 292 678 size 180 28 { content "3DGS" font "Pretendard" 15 #7f7f7f left valign middle }
+      rect name lg2 at 480 684 size 22 16 { fill #eeeeee stroke #3b4a66 1 solid }
+      text name lgt2 at 512 678 size 180 28 { content "이름만 언급하는 파일" font "Pretendard" 15 #7f7f7f left valign middle }
+    }
+  }
+  slide code11 "Embedding image" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.1. Ground truth embedding → Embedding image" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code1 code python file "save_emb.py::infer()" from 80 }
+      text name say at 800 128 size 440 60 { content "물체 표면의 좌표를 임베딩 벡터로 바꾸고\n3채널 이미지로 저장한다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 202 size 440 54 { content "\\(\\mathbf x \\in \\mathbb R^3\\ \\rightarrow\\ \\mathbf e \\in \\mathbb R^{12}\\ \\rightarrow\\ \\mathbf s \\in [0,1]^3\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 266 size 440 174 { content "coord_img : \\([224, 224, 4]\\), 픽셀에 보이는 표면의\n물체 좌표. 물체를 감싸는 구의 반지름이 1이다\nclass_idx : 물체의 카테고리 번호\nkey_img_ : \\([224, 224, 3]\\), 정답 이미지\n이 이미지로 2.2절의 diffusion 모델을 학습한다.\n학습 스크립트는 저장소에 없다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "stage_0/SurfEmb/surfemb/scripts/save_emb.py#L80" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code12 "Key model L83-85" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.1. Ground truth embedding → Key model" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code1 code python file "save_emb.py::infer()" from 80 mark "83-85" }
+      text name say at 800 186 size 440 60 { content "카테고리마다 하나씩 있는 MLP에 좌표를 넣고\n12개의 값을 4개씩 평균한다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 260 size 440 54 { content "\\(\\mathbf e = f_c(\\mathbf x) \\in \\mathbb R^{12}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name eq2 at 800 324 size 440 72 { content "\\(\\bar e_k = \\frac14\\sum_{j=1}^{4} e_{4(k-1)+j},\\quad k=1,2,3\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 406 size 440 58 { content "infer_mlp : \\(f_c\\), SurfEmb의 key 모델\nkey_img : \\(\\mathbf e\\), key_img_ : \\(\\bar{\\mathbf e}\\)" font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "stage_0/SurfEmb/surfemb/scripts/save_emb.py#L83-L85" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code13 "Normalization L86-87" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.1. Ground truth embedding → Normalization" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code1 code python file "save_emb.py::infer()" from 80 mark "86-87" }
+      text name say at 800 243 size 440 30 { content "절댓값의 최대로 나누고 0–1로 옮긴다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 287 size 440 84 { content "\\(s_k = \\frac12\\left(\\frac{\\bar e_k}{\\max_{\\mathbf u,\\,l}\\,\\lvert\\bar e_l(\\mathbf u)\\rvert}+1\\right)\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 381 size 440 145 { content "\\(\\mathbf u\\) : 잘라낸 이미지의 모든 픽셀\n최댓값을 물체마다 고정하지 않고 이미지마다\n구한다. 값이 0.40인 점은 최댓값이 0.80이면\n0.75, 최댓값이 0.40이면 1.00으로 저장된다.\n따라서 같은 점의 정답이 시점마다 달라질 수 있다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "stage_0/SurfEmb/surfemb/scripts/save_emb.py#L86-L87" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code14 "Mask L88-91, 93" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.1. Ground truth embedding → Mask" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code1 code python file "save_emb.py::infer()" from 80 mark "88-91, 93" }
+      text name say at 800 282 size 440 30 { content "물체 바깥을 0으로 지우고 8비트로 저장한다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 326 size 440 54 { content "\\(\\mathbf s(\\mathbf u) = \\mathbf 0\\quad (\\mathbf u \\notin \\text{mask})\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 390 size 440 145 { content "mask : 다른 물체에 가려진 부분까지 포함한\n물체 전체의 영역 (pose_auxs.py:34–39)\n지우는 순서가 86행보다 늦다. 물체 바깥의\n좌표는 0이므로 (renderer.py:96) \\(f_c(\\mathbf 0)\\)도\n86행의 최댓값에 들어간다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "stage_0/SurfEmb/surfemb/scripts/save_emb.py#L88-L91" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code21 "Conditional diffusion" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.2. Embedding generation → Conditional diffusion" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code2 code python file "test_TRansPose.py::main" from 321 }
+      text name say at 800 128 size 440 60 { content "물체 조각마다 RGB, mask, 카테고리 문장을\n조건으로 embedding 이미지를 생성한다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name notes at 800 202 size 440 232 { content "jpg : \\(\\mathbf I\\), 잘라낸 RGB \\([B, 3, 256, 256]\\)\nmask : \\(\\mathbf m\\), 물체 mask \\([B, 1, 32, 32]\\)\nmaksed_image : \\(\\mathbf I\\odot\\mathbf m\\) \\([B, 3, 256, 256]\\)\ntxt : 카테고리 문장\npredicted_image : \\(\\hat{\\mathbf S}\\) \\([B, 256, 256, 3]\\)\n\\(B\\) : 한 번에 처리하는 물체 조각의 수\n시점과 물체마다 따로 생성하며, 시점 사이의\n일관성을 맞추는 항은 없다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "stage_1/test_TRansPose.py#L321" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code22 "Conditions L321-326" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.2. Embedding generation → Conditions" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code2 code python file "test_TRansPose.py::main" from 321 mark "321-326" }
+      text name say at 800 128 size 440 60 { content "mask를 곱한 RGB를 latent로 바꾸고\n네 가지 조건을 묶는다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 202 size 440 54 { content "\\(\\mathbf z_{\\mathrm{in}} = [\\,\\mathbf z_t;\\ \\mathbf m;\\ \\mathcal E(\\mathbf I\\odot\\mathbf m)\\,] \\in \\mathbb R^{9\\times32\\times32}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 266 size 440 145 { content "masked_latent : \\(\\mathcal E(\\mathbf I\\odot\\mathbf m)\\), VAE의 latent 4채널\n\\(\\mathbf z_t\\) : 노이즈가 섞인 latent 4채널\nc_concat : \\(\\mathbf I\\), ControlNet의 입력\nc_crossattn : 문장, cross-attention의 입력\n9채널로 이어 붙이는 줄은 cldm.py:809이다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "stage_1/test_TRansPose.py#L321-L326" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code23 "Guided sampling L330-342" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.2. Embedding generation → Guided sampling" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code2 code python file "test_TRansPose.py::main" from 321 mark "330-342" }
+      text name say at 800 267 size 440 60 { content "문장이 있을 때와 없을 때의 노이즈 차이를\n6배로 키워 DDIM으로 50 step 진행한다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 341 size 440 54 { content "\\(\\tilde{\\boldsymbol\\epsilon} = \\boldsymbol\\epsilon_\\varnothing + s\\,(\\boldsymbol\\epsilon_c - \\boldsymbol\\epsilon_\\varnothing),\\quad s = 6\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 405 size 440 174 { content "uc_full : 빈 문장만 다르고 RGB, mask는 같은\n조건. 위 식은 ddim_hacked.py:192에 있다\nopt.steps, opt.scale, opt.eta : 기본값 50, 6, 0\n시작 노이즈는 매번 새로 뽑고 seed는 정하지\n않는다. 269행의 negative prompt는 만들기만\n하고 sampler에 넘기지 않는다." font "Pretendard" 18 #3b3838 left valign top line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "stage_1/test_TRansPose.py#L330-L342" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code24 "Decoding L343-344" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.2. Embedding generation → Decoding" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code2 code python file "test_TRansPose.py::main" from 321 mark "343-344" }
+      text name say at 800 484 size 440 30 { content "latent를 이미지로 되돌리고 0–255로 바꾼다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 528 size 440 54 { content "\\(\\hat{\\mathbf S} = \\mathrm{clip}\\big(127.5\\,\\mathcal D(\\mathbf z_0) + 127.5,\\ 0,\\ 255\\big)\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 592 size 440 58 { content "samples_cfg : \\(\\mathbf z_0\\), \\([B, 4, 32, 32]\\)\ndecode_first_stage : VAE의 decoder \\(\\mathcal D\\)" font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "stage_1/test_TRansPose.py#L343-L344" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code31 "Two output images" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.3. Composition → Two output images" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code3 code python file "test_TRansPose.py::main" from 364 }
+      text name say at 800 128 size 440 60 { content "생성한 조각을 원본 이미지의 자리에 붙여\n파일 두 개로 저장한다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name notes at 800 202 size 440 174 { content "predicted_image_np : \\(\\hat{\\mathbf S}\\), 물체 조각 \\([h, w, 3]\\)\norigin_image : \\(\\mathbf I_{\\mathrm{RGB}}\\), 원본 이미지\noutpath_ : remove_bg 폴더. 물체만 남긴 RGBA,\n3.2절의 평가 mask로 쓰인다\noutpath___ : SurfEmb 폴더. 3.1절에서 학습하는\n정답 \\(\\mathbf I_{\\mathrm{Surf}}\\)" font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "stage_1/test_TRansPose.py#L364" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code32 "Alpha L364-369" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.3. Composition → Alpha" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code3 code python file "test_TRansPose.py::main" from 364 mark "364-369" }
+      text name say at 800 128 size 440 60 { content "물체 mask 안에서 생성한 값이 한 채널이라도\n50을 넘는 픽셀만 남긴다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 202 size 440 54 { content "\\(A(\\mathbf p) = [\\,m(\\mathbf p) > 0\\,]\\,[\\,\\max_k \\hat S_k(\\mathbf p) > 50\\,]\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 266 size 440 116 { content "mask : \\(m\\), 데이터셋이 제공하는 물체 mask\nMASK : 50을 넘는 채널의 수. 0이 아니면 남긴다\n모델이 세 채널을 모두 어둡게 생성한 픽셀은\n물체 안이라도 지워진다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "stage_1/test_TRansPose.py#L364-L369" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code33 "Background L376-380" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.3. Composition → Background" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code3 code python file "test_TRansPose.py::main" from 364 mark "376-380" }
+      text name say at 800 372 size 440 30 { content "물체 바깥은 원본 RGB로 채운다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 416 size 440 54 { content "\\(\\mathbf I_{\\mathrm{Surf}} = A\\,\\hat{\\mathbf S} + (1-A)\\,\\mathbf I_{\\mathrm{RGB}}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 480 size 440 145 { content "full_only_object : \\(A\\,\\hat{\\mathbf S}\\)와 알파 채널\nMASK : \\(A\\). 376행에서 새로 만든다\n배경이 RGB와 같으므로 유리 뒤의 배경은\n두 loss에서 모두 시점마다 변한다. 식 (4)의\n\\(b_v\\)가 두 loss에 같이 나오는 이유다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "stage_1/test_TRansPose.py#L376-L380" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code41 "Two images" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "3.1. Joint optimization → Two images" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code4 code python file "stage_2/train.py::training()" from 78 }
+      text name say at 800 128 size 440 60 { content "RGB와 embedding을 한 번에 렌더링하고\n각각 정답과 비교한다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 202 size 440 54 { content "\\(\\mathcal L = \\tfrac12\\,\\mathcal L_{\\mathrm{RGB}} + \\tfrac12\\,\\mathcal L_{\\mathrm{Surf}}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 266 size 440 116 { content "image, gt_image : \\(\\hat I_{\\mathrm{RGB}},\\ I_{\\mathrm{RGB}}\\)\nsurf_image, gt_surf_image : \\(\\hat I_{\\mathrm{Surf}},\\ I_{\\mathrm{Surf}}\\)\n크기는 모두 \\([3, H, W]\\)이다.\n정답 \\(I_{\\mathrm{Surf}}\\)는 2.3절에서 만든 이미지다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "stage_2/train.py#L78" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code42 "Shared opacity L86-87" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "3.1. Joint optimization → Shared opacity" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code4 code python file "stage_2/train.py::training()" from 78 mark "86-87" }
+      text name say at 800 163 size 440 60 { content "SH만 두 벌이고 불투명도와 투과율은\n두 이미지가 함께 쓴다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 237 size 440 80 { content "\\(C_{\\mathrm{RGB}} = \\sum_j c_{\\mathrm{RGB},j}\\,\\alpha_j T_j\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name eq2 at 800 327 size 440 80 { content "\\(C_{\\mathrm{Surf}} = \\sum_j c_{\\mathrm{Surf},j}\\,\\alpha_j T_j\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 417 size 440 145 { content "shs, shs_surf를 따로 넘기고 위치, 불투명도,\n크기, 회전은 하나만 넘긴다\n(gaussian_renderer/__init__.py:92–102).\n누적하는 줄은 확인하지 못함. rasterizer의\n소스가 저장소에 없다." font "Pretendard" 18 #3b3838 left valign top line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "stage_2/train.py#L86-L87" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code43 "Loss L93-96" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "3.1. Joint optimization → Loss" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code4 code python file "stage_2/train.py::training()" from 78 mark "93-96" }
+      text name say at 800 302 size 440 30 { content "두 이미지에 같은 loss를 절반씩 준다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 346 size 440 76 { content "\\(\\begin{aligned}\\mathcal L_X =\\ &(1-\\lambda)\\,\\lvert\\hat I_X - I_X\\rvert\\\\ &+ \\lambda\\,\\big(1-\\mathrm{SSIM}(\\hat I_X, I_X)\\big)\\end{aligned}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 432 size 440 87 { content "Ll1, Ll1_ : L1 loss (픽셀과 채널의 평균)\nlambda_dssim : \\(\\lambda = 0.2\\)\n식 (3)의 D-SSIM은 코드에서 1 − SSIM이다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "stage_2/train.py#L93-L96" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code44 "Gradient of opacity L97, 131" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "3.1. Joint optimization → Gradient of opacity" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code4 code python file "stage_2/train.py::training()" from 78 mark "97, 131" }
+      text name say at 800 371 size 440 30 { content "두 loss의 gradient가 같은 불투명도로 모인다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 415 size 440 80 { content "\\(\\frac{\\partial\\mathcal L}{\\partial\\alpha_j} = \\frac12\\frac{\\partial\\mathcal L_{\\mathrm{RGB}}}{\\partial\\alpha_j} + \\frac12\\frac{\\partial\\mathcal L_{\\mathrm{Surf}}}{\\partial\\alpha_j}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 505 size 440 145 { content "식 (4)의 모델(가우시안 하나, 제곱 에러)에서\nRGB만 쓰면 \\(\\alpha = 1-\\tau\\), embedding만 쓰면\n\\(\\alpha = 1\\), 함께 쓰면 \\(\\alpha^* = 1-\\tau/2\\)이다.\n코드는 L1과 SSIM을 쓰므로 이 값이 그대로\n나오지는 않는다. (\\(\\tau\\) : 유리의 투과율)" font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "stage_2/train.py#L97" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code51 "Rendered depth" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "3.2. Depth evaluation → Rendered depth" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code5 code python file "render.py::render_set()" from 90 }
+      text name say at 800 128 size 440 60 { content "시점마다 depth를 렌더링하여\n정답 depth와 비교한다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 202 size 440 80 { content "\\(D = \\frac{\\sum_j d_j\\,\\alpha_j T_j}{\\sum_j \\alpha_j T_j}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 292 size 440 145 { content "depth_map : \\(D\\), rasterizer의 출력\nweight_map : 이름으로 보면 분모로 보인다.\n이 파일에서는 쓰지 않는다\n식 (2)의 나눗셈이 rasterizer 안에 있는지는\n확인하지 못함. 소스가 저장소에 없다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "stage_2/render.py#L90" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code52 "Valid pixels L98-100" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "3.2. Depth evaluation → Valid pixels" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code5 code python file "render.py::render_set()" from 90 mark "98-100" }
+      text name say at 800 316 size 440 30 { content "정답 depth가 0보다 큰 픽셀만 쓴다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 360 size 440 54 { content "\\(\\Omega = \\{\\,\\mathbf p \\mid D^*(\\mathbf p) > 0,\\ A(\\mathbf p) > 0\\,\\}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 424 size 440 145 { content "gt_depth : \\(D^*\\) [m]. 파일을 읽을 때 remove_bg의\n알파 \\(A\\)를 곱해 둔 값이다\n(dataset_readers.py:223–233)\n\\(A\\)는 2.3절에서 모델의 출력으로 만든 mask다.\n모델이 어둡게 생성한 픽셀은 평가에서 빠진다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "stage_2/render.py#L98-L100" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code53 "MAE and RMSE L101-102, 120-121" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "3.2. Depth evaluation → MAE and RMSE" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code5 code python file "render.py::render_set()" from 90 mark "101-102, 120-121" }
+      text name say at 800 285 size 440 30 { content "모든 시점의 픽셀을 한데 모아 평균한다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 329 size 440 72 { content "\\(\\mathrm{MAE} = \\frac{1}{\\lvert\\Omega\\rvert}\\sum_{\\mathbf p\\in\\Omega}\\lvert D^* - D\\rvert\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name eq2 at 800 411 size 440 84 { content "\\(\\mathrm{RMSE} = \\sqrt{\\frac{1}{\\lvert\\Omega\\rvert}\\sum_{\\mathbf p\\in\\Omega}(D^* - D)^2}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 505 size 440 145 { content "mseloss : 이름과 달리 L1 loss의 합 (77행)\nmseloss_ : 제곱 에러의 합 (78행)\npixels : \\(\\lvert\\Omega\\rvert\\)\n학습 시점과 테스트 시점은 따로 평균한다\n(134, 137행)." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "stage_2/render.py#L101-L102" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide table20 "4. Differences from the paper" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "4. Differences from the paper" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      rect name head at 40 100 size 1200 40 { fill #1f3864 }
+      text name t0_0 at 52 100 size 200 40 { content "항목" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      text name t0_1 at 272 100 size 330 40 { content "논문" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      text name t0_2 at 622 100 size 350 40 { content "코드" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      text name t0_3 at 992 100 size 240 40 { content "위치" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      line name rule1 from 40 232 to 1240 232 { stroke #bfbfbf 1 solid }
+      text name t1_0 at 52 140 size 200 92 { content "diffusion의 학습 범위" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t1_1 at 272 140 size 330 92 { content "UNet을 고정하고 ControlNet만 학습" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t1_2 at 622 140 size 350 92 { content "UNet, ControlNet, 텍스트 인코더에 rank 64 LoRA를 붙이고 가중치를 읽는다. 배포한 가중치에 LoRA가 있는지는 확인하지 못함" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t1_3 at 992 140 size 240 92 { content "test_TRansPose.py:214–232" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      line name rule2 from 40 324 to 1240 324 { stroke #bfbfbf 1 solid }
+      text name t2_0 at 52 232 size 200 92 { content "정답 embedding의 정규화" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t2_1 at 272 232 size 330 92 { content "설명 없음" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t2_2 at 622 232 size 350 92 { content "잘라낸 이미지마다 최댓값으로 나눈다" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t2_3 at 992 232 size 240 92 { content "save_emb.py:86" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      line name rule3 from 40 416 to 1240 416 { stroke #bfbfbf 1 solid }
+      text name t3_0 at 52 324 size 200 92 { content "embedding 이미지의 배경" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t3_1 at 272 324 size 330 92 { content "설명 없음" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t3_2 at 622 324 size 350 92 { content "원본 RGB를 그대로 둔다" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t3_3 at 992 324 size 240 92 { content "test_TRansPose.py:377" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      line name rule4 from 40 508 to 1240 508 { stroke #bfbfbf 1 solid }
+      text name t4_0 at 52 416 size 200 92 { content "평가하는 픽셀" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t4_1 at 272 416 size 330 92 { content "설명 없음" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t4_2 at 622 416 size 350 92 { content "정답 depth가 있고, 생성한 embedding의 알파가 0보다 큰 픽셀" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t4_3 at 992 416 size 240 92 { content "dataset_readers.py:223–233,\nrender.py:99" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      line name rule5 from 40 600 to 1240 600 { stroke #bfbfbf 1 solid }
+      text name t5_0 at 52 508 size 200 92 { content "실제 데이터의 분할" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t5_1 at 272 508 size 330 92 { content "시퀀스마다 학습 52장, 테스트 53장" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t5_2 at 622 508 size 350 92 { content "12장마다 1장을 읽어 학습 3, 테스트 1의 비율로 나눈다" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t5_3 at 992 508 size 240 92 { content "json_make_with_bg.py:153, 176" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+    }
+  }
+  slide table21 "5. Summary" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "5. Summary" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      rect name head at 40 100 size 1200 40 { fill #1f3864 }
+      text name t0_0 at 52 100 size 60 40 { content "절" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      text name t0_1 at 132 100 size 540 40 { content "식" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      text name t0_2 at 692 100 size 230 40 { content "함수" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      text name t0_3 at 942 100 size 290 40 { content "줄" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      line name rule1 from 40 232 to 1240 232 { stroke #bfbfbf 1 solid }
+      text name t1_0 at 52 140 size 60 92 { content "2.1" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t1_1 at 132 140 size 540 92 { content "\\(s_k = \\frac12\\big(\\bar e_k/\\max\\lvert\\bar e\\rvert+1\\big)\\)" font "Pretendard" 18 #111111 left valign middle math auto line-height 1.4 }
+      text name t1_2 at 692 140 size 230 92 { content "infer()" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t1_3 at 942 140 size 290 92 { content "save_emb.py:83–90" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      line name rule2 from 40 324 to 1240 324 { stroke #bfbfbf 1 solid }
+      text name t2_0 at 52 232 size 60 92 { content "2.2" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t2_1 at 132 232 size 540 92 { content "\\(\\mathbf z_{\\mathrm{in}} = [\\mathbf z_t;\\,\\mathbf m;\\,\\mathcal E(\\mathbf I\\odot\\mathbf m)],\\ \\ \\tilde{\\boldsymbol\\epsilon} = \\boldsymbol\\epsilon_\\varnothing+s(\\boldsymbol\\epsilon_c-\\boldsymbol\\epsilon_\\varnothing)\\)" font "Pretendard" 18 #111111 left valign middle math auto line-height 1.4 }
+      text name t2_2 at 692 232 size 230 92 { content "추론 스크립트" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t2_3 at 942 232 size 290 92 { content "test_TRansPose.py:321–344" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      line name rule3 from 40 416 to 1240 416 { stroke #bfbfbf 1 solid }
+      text name t3_0 at 52 324 size 60 92 { content "2.3" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t3_1 at 132 324 size 540 92 { content "\\(\\mathbf I_{\\mathrm{Surf}} = A\\,\\hat{\\mathbf S}+(1-A)\\,\\mathbf I_{\\mathrm{RGB}}\\)" font "Pretendard" 18 #111111 left valign middle math auto line-height 1.4 }
+      text name t3_2 at 692 324 size 230 92 { content "추론 스크립트" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t3_3 at 942 324 size 290 92 { content "test_TRansPose.py:364–380" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      line name rule4 from 40 508 to 1240 508 { stroke #bfbfbf 1 solid }
+      text name t4_0 at 52 416 size 60 92 { content "3.1" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t4_1 at 132 416 size 540 92 { content "\\(\\mathcal L = \\frac12\\mathcal L_{\\mathrm{RGB}}+\\frac12\\mathcal L_{\\mathrm{Surf}}\\), 식 (3)" font "Pretendard" 18 #111111 left valign middle math auto line-height 1.4 }
+      text name t4_2 at 692 416 size 230 92 { content "training()" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t4_3 at 942 416 size 290 92 { content "train.py:86–97" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      line name rule5 from 40 600 to 1240 600 { stroke #bfbfbf 1 solid }
+      text name t5_0 at 52 508 size 60 92 { content "3.2" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t5_1 at 132 508 size 540 92 { content "\\(\\mathrm{MAE} = \\frac{1}{|\\Omega|}\\sum_{\\Omega}|D^*-D|\\)" font "Pretendard" 18 #111111 left valign middle math auto line-height 1.4 }
+      text name t5_2 at 692 508 size 230 92 { content "render_set()" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t5_3 at 942 508 size 290 92 { content "render.py:98–102, 120–121" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+    }
+  }
+}

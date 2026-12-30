@@ -1,0 +1,401 @@
+crim 0.1
+deck "ExCellGen code review" {
+  look {
+    code1 = "coarse_offset_voxels = (offset_voxels // self.fine_coarse_ratio).int()\ncoarse_offset_voxels = torch.unique(coarse_offset_voxels, dim=0)\n... 817\nupsampled_coarse_offset_voxels = self.fine_coarse_ratio * coarse_offset_voxels\n... 819\nstate_coord = upsampled_coarse_offset_voxels\n... 821\nstate_feat = torch.randn(\n    (state_coord.shape[0], self.z_dim), device=state_coord.device\n)\n... 835\ncond_feat = torch.ones((state_coord.shape[0], 1), device=state_coord.device)"
+    code2 = "    p_occs = torch.sigmoid(out.F[:, 0])\n... 167\n    q_occs = (\n        all_infusion_rates * all_infusion_feat\n        + (1.0 - all_infusion_rates) * p_occs\n    )\n... 195\n    mu_p = out.F[:, 1:]\n    z = self._interpolate(sparse_embedding, out.C.float())\n... 201\n    mu_q = ((1 - all_infusion_rates.view(-1, 1)) * mu_p) + (\n        all_infusion_rates.view(-1, 1) * z\n    )\n... 241\n    voxel_losses = bernoulli_kl(q_occs, p_occs)\n... 247\ntotal_voxel_loss = voxel_losses.mean()\n... 253\nstacked_embedding_loss = q_occs * gaussian_kl(mu_q, mu_p, all_sigmas)\n\nembedding_loss = stacked_embedding_loss.mean()\n... 261\ntotal_loss = total_voxel_loss + (self.embedding_loss_weight * embedding_loss)"
+    code3 = "if mode_seeking:\n    occ = out.F[:, 0] > 0.0\n... 156\n    p = torch.sigmoid(out.F[:, 0])\n    if self.variance_adapter is not None:\n        p = self.variance_adapter(p)\n... 161\n    occ = torch.bernoulli(p).bool()\n    next_coord = out.C[occ]\n    mu = out.F[occ, 1:]\n    next_feat = mu + torch.tensor(sigma).to(mu.device) * torch.randn_like(mu)\n... 198\n            next_coord_coarse = (\n                next_coord.int() // state.fine_coarse_ratio[batch_idx]\n            ).int()\n... 209\n            filter_mask = chamfer_dist.squeeze(0) <= limit_coarse_distance\n            s_next_coords.append(next_coord[filter_mask])\n            s_next_feats.append(next_feat[filter_mask])"
+    code4 = "X_occ, Y_occ = X[..., 0].reshape(*X.shape[:-2], -1), Y[..., 0].reshape(\n    *Y.shape[:-2], -1\n)\nX_lat, Y_lat = X[..., 1:], Y[..., 1:]\nD = X_lat.shape[-1]\n... 32\n    X_lat[..., : D // 2], Y_lat[..., : D // 2] = F.normalize(\n        X_lat[..., : D // 2], dim=-1\n    ), F.normalize(Y_lat[..., : D // 2], dim=-1)\n    X_lat[..., D // 2 :], Y_lat[..., D // 2 :] = F.normalize(\n        X_lat[..., D // 2 :], dim=-1\n    ), F.normalize(Y_lat[..., D // 2 :], dim=-1)\n... 43\nintersection_counts = torch.mm(X_occ, Y_occ.T)\n... 54\n    dist_occ = 1.0 - efficient_cdist_prod(X_occ, Y_occ) / X_occ.shape[-1]\n    dist_lat = (\n        1.0 - efficient_cdist_prod(X_lat, Y_lat) / (2.0) / intersection_counts\n    )\n    dist = dist_occ * (1 - w) + dist_lat * w"
+    code5 = "for itr in range(1, num_iters + 1):\n... 222\n    nns, dists, dists_occ, dists_lat = get_NNs_Dists(\n        dist_fn,\n        torch.cat([state_patch_occ, state_patch_feat], dim=-1),\n        torch.cat([ref_patch_occ, ref_patch_feat], dim=-1),\n        alpha=alpha,\n        b=chunk_size,\n    )\n... 237\n    if itr < num_iters - 1:\n... 249\n        occ_votes = scatter(ref_patch_occ[nns].view(-1), unique_coord_invmap)\n        tot_count = scatter(\n            torch.ones_like(ref_patch_occ[nns].view(-1)), unique_coord_invmap\n        )\n        feat_mean = scatter(\n            ref_patch_feat[nns].reshape(-1, current_feat.shape[-1]),\n            unique_coord_invmap,\n            dim=0,\n            reduce=\"mean\",\n        )\n... 262\n        selected = occ_votes > tot_count // 2\n        current_coord = unique_coord[selected]\n        current_feat = feat_mean[selected]"
+    code6 = "    if patch_parameters.limit_geometry_dist > 0.0:\n        coord_closest_dist = efficient_cdist(\n            current_coord.float(), init_coord.float()\n        ).min(1)[0]\n        closest_mask = coord_closest_dist < patch_parameters.limit_geometry_dist\n        current_coord = current_coord[closest_mask]\n        current_feat = current_feat[closest_mask]\n... 283\nelse:\n    current_feat = ref_feat[nns]\n    current_coord = current_coord\n... 287\n    new_coords.append(current_coord)\n    new_feats.append(current_feat)\n    new_ref_coords.append(ref_coord[nns])"
+    code7 = "gaussian_voxels = world_to_voxel(\n    filtered_gaussians.means, bbox_min, bbox_max, self.voxel_res\n).int()\n... 216\nref_voxels, ref_count = torch.unique(gaussian_voxels, dim=0, return_counts=True)\nref_prefix_sum = torch.cat(\n    [\n        torch.tensor([0], dtype=torch.int, device=ref_count.device),\n        torch.cumsum(ref_count, dim=0),\n    ]\n)  # EXCLUSIVE prefixsum\n... 245\ninvmap_to_ref = invmap_to_ref[n_ref_voxels:]\n... 261\ncounts_in_new = ref_count[invmap_to_ref]\n... 291\nall_new_gaussian_indices = (\n    all_new_gaussian_indices - repeated_at_new + repeated_at_ref\n)\n... 302\nfiltered_gaussians = filtered_gaussians.filter(all_new_gaussian_indices)\nfiltered_voxel_pos = world_to_voxel(\n    filtered_gaussians.means, bbox_min, bbox_max, self.voxel_res\n)\nrel_pos = filtered_voxel_pos - filtered_voxel_pos.int()\n\nnew_pos = rel_pos + all_new_gaussian_voxels\nnew_pos = voxel_to_world(new_pos, bbox_min, bbox_max, self.voxel_res)\nfiltered_gaussians.means = new_pos"
+  }
+  slide cover "ExCellGen code review" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 90 200 size 1100 64 { content "ExCellGen code review" font "Pretendard" 44 #1f3864 left valign middle }
+      text name sub at 90 280 size 1100 40 { content "복셀 생성, 학습 loss, patch consistency" font "Pretendard" 26 #3b3838 left valign middle }
+      text name from at 90 380 size 1100 128 { content "저장소 : github.com/clementjambon/excellgen, excellgen-gca\ncommit : 0095b16 (2026-03-30), e7eb0b0 (2026-03-22)\n라이선스 : excellgen은 pyproject.toml에 MIT로 표기(LICENSE 파일은 없음), excellgen-gca는 MIT\n원본 코드를 읽기만 했고 실행해 보지는 않았다." font "Pretendard" 19 #3b3838 left valign top line-height 1.6 }
+    }
+  }
+  slide chain "Call chain" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "1. Call chain" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      rect name box0 at 40 140 size 340 124 { fill #e2f0d9 stroke #3b4a66 1.5 solid radius 6 }
+      text name num0 at 54 148 size 80 26 { content "2.1" font "Pretendard" 16 #7f7f7f left valign middle }
+      text name fn0 at 54 172 size 316 30 { content "prepare_state_s0()" font "Pretendard" 19 #1f3864 left valign middle }
+      text name at0 at 54 201 size 316 24 { content "fine_stage_dataset.py:798" font "Pretendard" 14 #7f7f7f left valign middle }
+      text name what0 at 54 227 size 316 28 { content "거친 복셀로 초기 상태" font "Pretendard" 17 #3b3838 left valign middle }
+      rect name box1 at 470 140 size 340 124 { fill #e2f0d9 stroke #3b4a66 1.5 solid radius 6 }
+      text name num1 at 484 148 size 80 26 { content "2.2" font "Pretendard" 16 #7f7f7f left valign middle }
+      text name fn1 at 484 172 size 316 30 { content "compute_probs()" font "Pretendard" 19 #1f3864 left valign middle }
+      text name at1 at 484 201 size 316 24 { content "gca_latent_losses.py:71" font "Pretendard" 14 #7f7f7f left valign middle }
+      text name what1 at 484 227 size 316 28 { content "정답을 섞은 분포" font "Pretendard" 17 #3b3838 left valign middle }
+      rect name box2 at 900 140 size 340 124 { fill #dae3f3 stroke #3b4a66 1.5 solid radius 6 }
+      text name num2 at 914 148 size 80 26 { content "2.3" font "Pretendard" 16 #7f7f7f left valign middle }
+      text name fn2 at 914 172 size 316 30 { content "transition()" font "Pretendard" 19 #1f3864 left valign middle }
+      text name at2 at 914 201 size 316 24 { content "fine_stage_transition.py:121" font "Pretendard" 14 #7f7f7f left valign middle }
+      text name what2 at 914 227 size 316 28 { content "다음 복셀을 샘플링" font "Pretendard" 17 #3b3838 left valign middle }
+      rect name box3 at 900 390 size 340 124 { fill #fbe2d3 stroke #3b4a66 1.5 solid radius 6 }
+      text name num3 at 914 398 size 80 26 { content "2.4" font "Pretendard" 16 #7f7f7f left valign middle }
+      text name fn3 at 914 422 size 316 30 { content "sparse_distance()" font "Pretendard" 19 #1f3864 left valign middle }
+      text name at3 at 914 451 size 316 24 { content "exact_search.py:19" font "Pretendard" 14 #7f7f7f left valign middle }
+      text name what3 at 914 477 size 316 28 { content "patch 사이의 거리" font "Pretendard" 17 #3b3838 left valign middle }
+      rect name box4 at 470 390 size 340 124 { fill #fbe2d3 stroke #3b4a66 1.5 solid radius 6 }
+      text name num4 at 484 398 size 80 26 { content "2.5" font "Pretendard" 16 #7f7f7f left valign middle }
+      text name fn4 at 484 422 size 316 30 { content "exact_search()" font "Pretendard" 19 #1f3864 left valign middle }
+      text name at4 at 484 451 size 316 24 { content "exact_search.py:181" font "Pretendard" 14 #7f7f7f left valign middle }
+      text name what4 at 484 477 size 316 28 { content "투표로 복셀을 고침" font "Pretendard" 17 #3b3838 left valign middle }
+      rect name box5 at 40 390 size 340 124 { fill #fbe2d3 stroke #3b4a66 1.5 solid radius 6 }
+      text name num5 at 54 398 size 80 26 { content "2.6" font "Pretendard" 16 #7f7f7f left valign middle }
+      text name fn5 at 54 422 size 316 30 { content "process_gaussians()" font "Pretendard" 19 #1f3864 left valign middle }
+      text name at5 at 54 451 size 316 24 { content "grown_voxels.py:175" font "Pretendard" 14 #7f7f7f left valign middle }
+      text name what5 at 54 477 size 316 28 { content "가우시안을 복사" font "Pretendard" 17 #3b3838 left valign middle }
+      text name al0 at 374 168 size 102 26 { content "학습" font "Pretendard" 15 #7f7f7f center valign middle }
+      arrow name a0 from 384 202 to 466 202 { stroke #3b4a66 2.5 solid head arrow }
+      text name al1 at 804 168 size 102 26 { content "가중치" font "Pretendard" 15 #7f7f7f center valign middle }
+      arrow name a1 from 814 202 to 896 202 { stroke #3b4a66 2.5 solid head arrow }
+      text name al2 at 1082 314 size 190 26 { content "7+1번" font "Pretendard" 15 #7f7f7f left valign middle }
+      arrow name a2 from 1070 268 to 1070 386 { stroke #3b4a66 2.5 solid head arrow }
+      text name al3 at 804 418 size 102 26 { content "거리" font "Pretendard" 15 #7f7f7f center valign middle }
+      arrow name a3 from 896 452 to 814 452 { stroke #3b4a66 2.5 solid head arrow }
+      text name al4 at 374 418 size 102 26 { content "대응" font "Pretendard" 15 #7f7f7f center valign middle }
+      arrow name a4 from 466 452 to 384 452 { stroke #3b4a66 2.5 solid head arrow }
+      rect name lg0 at 40 684 size 22 16 { fill #e2f0d9 stroke #3b4a66 1 solid }
+      text name lgt0 at 72 678 size 180 28 { content "학습" font "Pretendard" 15 #7f7f7f left valign middle }
+      rect name lg1 at 260 684 size 22 16 { fill #dae3f3 stroke #3b4a66 1 solid }
+      text name lgt1 at 292 678 size 180 28 { content "생성" font "Pretendard" 15 #7f7f7f left valign middle }
+      rect name lg2 at 480 684 size 22 16 { fill #fbe2d3 stroke #3b4a66 1 solid }
+      text name lgt2 at 512 678 size 180 28 { content "patch와 복사" font "Pretendard" 15 #7f7f7f left valign middle }
+    }
+  }
+  slide code11 "Upsampled voxels" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.1. Initial state → Upsampled voxels" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code1 code python file "fine_stage_dataset.py::prepare_state_s0()" from 813 }
+      text name say at 800 128 size 440 30 { content "거친 복셀마다 고운 복셀 하나를 놓고 시작한다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 172 size 440 54 { content "\\(\\mathbf V^0 = \\{\\,4\\lfloor\\mathbf p/4\\rfloor \\mid \\mathbf p\\in\\mathbf V\\,\\}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 236 size 440 116 { content "offset_voxels : \\(\\mathbf V\\), 학습 조각의 복셀\nfine_coarse_ratio : \\(64/16 = 4\\)\n64칸을 모두 채우지 않고 모서리 한 칸만 채운다.\n생성할 때는 사용자의 복셀로 같은 계산을 한다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "excellgen-gca/src/fast_gca/datasets/fine_stage_dataset.py#L813" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code12 "Random features L821-835" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.1. Initial state → Random features" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code1 code python file "fine_stage_dataset.py::prepare_state_s0()" from 813 mark "821-835" }
+      text name say at 800 271 size 440 30 { content "특징은 표준 정규분포에서 뽑는다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 315 size 440 54 { content "\\(\\mathbf z^0_{\\mathbf p}\\sim\\mathcal N(\\mathbf 0,\\mathbf I),\\quad \\mathbf z\\in\\mathbb R^8\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 379 size 440 87 { content "cond_feat : 조건이 있는 자리를 나타내는 1\n조건은 모든 step에서 현재 상태에 더해진다\n(394행). dropout은 주석으로 막혀 있다 (356–358행)." font "Pretendard" 18 #3b3838 left valign top line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "excellgen-gca/src/fast_gca/datasets/fine_stage_dataset.py#L821-L835" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code21 "Infusion" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.2. Infusion loss → Infusion" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code2 code python file "gca_latent_losses.py::compute_probs(), compute_loss()" from 163 }
+      text name say at 800 128 size 440 60 { content "예측에 정답을 조금 섞은 분포를 만들고\n예측이 그 분포를 따라가게 한다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 202 size 440 54 { content "\\(\\mathcal L_t = D_{KL}(q_o\\,\\Vert\\,p_o)+\\lambda_z\\,q_o\\,D_{KL}(q_z\\,\\Vert\\,p_z)\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 266 size 440 87 { content "p_occs, mu_p : 신경망의 예측 \\(\\lambda,\\ \\boldsymbol\\mu\\)\nq_occs, mu_q : 정답을 섞은 값\n보충 자료의 식 (4)이다. \\(\\lambda_z = 0.01\\)" font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "excellgen-gca/src/fast_gca/models/components/gca_latent_losses.py#L163" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code22 "Mixing the answer L163-203" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.2. Infusion loss → Mixing the answer" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code2 code python file "gca_latent_losses.py::compute_probs(), compute_loss()" from 163 mark "163-203" }
+      text name say at 800 128 size 440 30 { content "점유와 특징을 같은 비율로 정답에 가깝게 한다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 172 size 440 54 { content "\\(q_o = (1-\\alpha^t)\\,\\lambda+\\alpha^t\\,\\mathbb 1[\\mathbf p\\in X]\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name eq2 at 800 236 size 440 54 { content "\\(\\boldsymbol\\mu_q = (1-\\alpha^t)\\,\\boldsymbol\\mu+\\alpha^t\\,\\mathbf z^X\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 300 size 440 87 { content "all_infusion_feat : 정답이면 1, 아니면 0\nz : \\(\\mathbf z^X\\), 정답의 특징. 정답에 없으면 \\(\\mathbf 0\\)\n\\(\\alpha^t = 0.1+0.03\\,t\\). 보충 자료의 식 (2), (3)이다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "excellgen-gca/src/fast_gca/models/components/gca_latent_losses.py#L163-L203" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code23 "KL divergence L241-261" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.2. Infusion loss → KL divergence" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code2 code python file "gca_latent_losses.py::compute_probs(), compute_loss()" from 163 mark "241-261" }
+      text name say at 800 417 size 440 30 { content "두 KL을 이웃 복셀에 대해 평균해 더한다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 461 size 440 80 { content "\\(D_{KL}(q_z\\,\\Vert\\,p_z) = \\dfrac{\\lVert\\boldsymbol\\mu_q-\\boldsymbol\\mu\\rVert^2}{2\\sigma^2}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 551 size 440 87 { content "논문은 이웃 복셀에 대해 더하고 코드는 평균한다.\n\\(\\sigma\\) : 표준편차로 쓴다. \\(\\mathbf z\\)의 노이즈도 \\(\\sigma\\boldsymbol\\epsilon\\)이다\n(fine_stage_transition.py 370행)." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "excellgen-gca/src/fast_gca/models/components/gca_latent_losses.py#L241-L261" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code31 "One step" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.3. Transition → One step" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code3 code python file "fine_stage_transition.py::transition()" from 151 }
+      text name say at 800 128 size 440 30 { content "이웃 복셀마다 채울지 정하고 특징을 뽑는다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 172 size 440 54 { content "\\(o_{\\mathbf p}\\sim\\mathrm{Ber}(\\lambda_{\\mathbf p})\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name eq2 at 800 236 size 440 54 { content "\\(\\mathbf z_{\\mathbf p}\\sim\\mathcal N(\\boldsymbol\\mu_{\\mathbf p},\\ \\sigma^2\\mathbf I)\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 300 size 440 87 { content "out.F의 첫 열 : 점유의 logit, 나머지 : \\(\\boldsymbol\\mu\\)\n이웃은 L1 거리 2 이하인 25칸이다.\n학습은 5번, 생성은 7번 반복한다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "excellgen-gca/src/fast_gca/models/fine_stage_transition.py#L151" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code32 "Sampling L156-164" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.3. Transition → Sampling" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code3 code python file "fine_stage_transition.py::transition()" from 151 mark "156-164" }
+      text name say at 800 190 size 440 30 { content "확률이 0이나 1에 붙지 않도록 조정해 뽑는다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 234 size 440 54 { content "\\(\\lambda' = \\sqrt{1-4v}\\,\\lambda+\\tfrac12\\big(1-\\sqrt{1-4v}\\big)\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 298 size 440 87 { content "\\(v = 10^{-4}\\) : 분산의 하한 (min_variance)\nsigma : 코드의 기본값은 \\(10^{-1-0.01t}\\)\n보충 자료는 \\(e^{-1-0.01t}\\)라고 쓴다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "excellgen-gca/src/fast_gca/models/fine_stage_transition.py#L156-L164" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code33 "Mode seeking L151-152" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.3. Transition → Mode seeking" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code3 code python file "fine_stage_transition.py::transition()" from 151 mark "151-152" }
+      text name say at 800 128 size 440 30 { content "마지막 한 번은 확률이 높은 복셀만 남긴다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 172 size 440 54 { content "\\(\\mathrm{logit} > 0\\ \\Leftrightarrow\\ \\lambda > 0.5\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 236 size 440 58 { content "특징은 뽑지 않고 \\(\\boldsymbol\\mu\\)를 그대로 쓴다\n(154행)." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "excellgen-gca/src/fast_gca/models/fine_stage_transition.py#L151-L152" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code34 "Coarse limit L198-211" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.3. Transition → Coarse limit" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code3 code python file "fine_stage_transition.py::transition()" from 151 mark "198-211" }
+      text name say at 800 376 size 440 30 { content "조건으로 준 복셀에서 먼 복셀은 지운다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 420 size 440 54 { content "\\(\\min_{\\mathbf c}\\lVert\\lfloor\\mathbf p/4\\rfloor-\\mathbf c\\rVert^2\\le 1\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 484 size 440 87 { content "\\(\\mathbf c\\) : 거친 해상도의 조건 복셀\n조건 복셀 안과 면을 맞댄 6칸까지만 남는다.\n논문과 보충 자료에는 이 단계가 없다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "excellgen-gca/src/fast_gca/models/fine_stage_transition.py#L198-L211" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code41 "Weighted sum" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.4. Patch distance → Weighted sum" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code4 code python file "exact_search.py::sparse_distance()" from 24 }
+      text name say at 800 128 size 440 30 { content "5×5×5 patch 두 개의 거리를 구한다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 172 size 440 54 { content "\\(d = (1-w)\\,d_{\\mathrm{occ}}+w\\,d_{\\mathrm{feat}},\\quad w=0.5\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 236 size 440 87 { content "X_occ, Y_occ : 점유 \\(O\\), X_lat, Y_lat : 특징 \\(F\\)\n논문의 식 (3)이다. 모든 예시 patch와의 거리를\n행렬곱으로 한 번에 계산한다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "excellgen/src/sprim/patch/exact_search.py#L24" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code42 "Normalization L32-37" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.4. Patch distance → Normalization" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code4 code python file "exact_search.py::sparse_distance()" from 24 mark "32-37" }
+      text name say at 800 252 size 440 30 { content "색상 4개와 DINO 4개를 따로 단위 벡터로 만든다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 296 size 440 54 { content "\\(\\langle F_e,F_g\\rangle = \\cos_{\\mathrm{color}}+\\cos_{\\mathrm{DINO}}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 360 size 440 58 { content "D : 특징의 차원 8\n같은 특징끼리의 내적은 2가 된다." font "Pretendard" 18 #3b3838 left valign top line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "excellgen/src/sprim/patch/exact_search.py#L32-L37" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code43 "Occupancy and feature L43-58" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.4. Patch distance → Occupancy and feature" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code4 code python file "exact_search.py::sparse_distance()" from 24 mark "43-58" }
+      text name say at 800 368 size 440 30 { content "겹치는 복셀이 많고 특징이 비슷할수록 가깝다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 412 size 440 80 { content "\\(d_{\\mathrm{occ}} = 1-\\dfrac{\\sum O_e O_g}{125}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name eq2 at 800 502 size 440 80 { content "\\(d_{\\mathrm{feat}} = 1-\\dfrac{\\sum O_e O_g\\langle F_e,F_g\\rangle}{2\\sum O_e O_g}\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 592 size 440 58 { content "intersection_counts : \\(\\sum O_e O_g\\)\n예시에만 있는 복셀은 거리에 나타나지 않는다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "excellgen/src/sprim/patch/exact_search.py#L43-L58" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code51 "Search and vote" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.5. Patch consistency → Search and vote" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code5 code python file "exact_search.py::exact_search()" from 214 }
+      text name say at 800 128 size 440 60 { content "비슷한 예시 patch를 겹쳐 놓고\n다수결로 복셀을 고친다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 202 size 440 54 { content "\\(\\phi(\\mathbf p) = \\arg\\min_{\\mathbf q}\\ d\\big(P_E(\\mathbf q),P(\\mathbf p)\\big)\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 266 size 440 87 { content "nns : \\(\\phi(\\mathbf p)\\), 가장 가까운 예시 복셀 \\(\\mathbf q\\)의 번호\n논문의 식 (4)이다. 근사하지 않고 모두 비교한다.\n7번 중 앞의 5번만 투표한다 (237행)." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "excellgen/src/sprim/patch/exact_search.py#L214" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code52 "Voting L249-264" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.5. Patch consistency → Voting" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code5 code python file "exact_search.py::exact_search()" from 214 mark "249-264" }
+      text name say at 800 362 size 440 30 { content "제안의 절반이 넘으면 채우고 아니면 비운다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 406 size 440 80 { content "\\(v(\\mathbf r) = \\dfrac{1}{|\\mathcal P(\\mathbf r)|}\\sum_{\\mathbf p}\\tilde O_{\\mathbf p}(\\mathbf r) > 0.5\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 496 size 440 116 { content "\\(\\mathcal P(\\mathbf r)\\) : \\(\\mathbf r\\)을 덮는 patch들\n논문의 특징은 점유된 제안만 평균한다. 코드는\n빈 제안의 \\(\\mathbf 0\\)도 넣지만 방향은 같고\n다음 비교에서 다시 정규화한다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "excellgen/src/sprim/patch/exact_search.py#L249-L264" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code61 "Expansion limit L271-277" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.5. Patch consistency → Expansion limit" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code6 code python file "exact_search.py::exact_search()" from 271 mark "271-277" }
+      text name say at 800 128 size 440 30 { content "처음 복셀에서 멀리 늘어나지 못하게 한다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 172 size 440 54 { content "\\(\\min_{\\mathbf q}\\lVert\\mathbf r-\\mathbf q\\rVert^2 < 2\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 236 size 440 116 { content "논문은 \\(\\lambda_{\\mathrm{patch}}=2\\)를 거리라고 설명한다.\nefficient_cdist는 거리의 제곱이므로 실제로는\n\\(\\sqrt2\\)보다 가까운 면을 맞댄 6칸만 허용한다.\n0으로 두면 제한이 없어진다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "excellgen/src/sprim/patch/exact_search.py#L271-L277" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code62 "Last iterations L283-289" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.5. Patch consistency → Last iterations" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code6 code python file "exact_search.py::exact_search()" from 271 mark "283-289" }
+      text name say at 800 287 size 440 30 { content "마지막 두 번은 복셀을 고치지 않는다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 331 size 440 54 { content "\\(F(\\mathbf p)\\leftarrow F_E\\big(\\phi(\\mathbf p)\\big)\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 395 size 440 58 { content "예시의 특징을 섞지 않고 그대로 가져온다.\n이때의 \\(\\phi(\\mathbf p)\\)로 가우시안을 복사한다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "excellgen/src/sprim/patch/exact_search.py#L283-L289" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code71 "Copy by voxel" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.6. Copying the Gaussians → Copy by voxel" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code7 code python file "grown_voxels.py::process_gaussians()" from 199 }
+      text name say at 800 128 size 440 60 { content "새 복셀마다 예시의 복셀 하나를 정하고\n그 안의 가우시안을 모두 복사한다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name notes at 800 202 size 440 116 { content "ref_count : 예시 복셀마다의 가우시안 수\ninvmap_to_ref : 새 복셀이 고른 예시 복셀\n가우시안을 복셀의 순서로 정렬해 두었으므로\n시작 위치와 개수만으로 번호를 만들 수 있다." font "Pretendard" 18 #3b3838 left valign top line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "excellgen/src/sprim/inverse/grown_voxels.py#L199" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide code72 "Shift by voxel L302-310" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "2.6. Copying the Gaussians → Shift by voxel" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      text name src at 40 92 size 736 560 { content $code7 code python file "grown_voxels.py::process_gaussians()" from 199 mark "302-310" }
+      text name say at 800 426 size 440 30 { content "복셀 안의 상대 위치는 두고 복셀만 옮긴다." font "Pretendard" 20 #c00000 left valign top line-height 1.4 }
+      text name eq1 at 800 470 size 440 54 { content "\\(\\mathbf x' = \\mathbf p+\\big(\\mathbf x-\\lfloor\\mathbf x\\rfloor\\big)\\)" font "Pretendard" 23 #111111 left valign middle math auto }
+      text name notes at 800 534 size 440 116 { content "\\(\\mathbf x\\) : 복셀 단위로 쓴 가우시안의 중심\n\\(\\mathbf p\\) : 새 복셀의 좌표\n회전, 스케일, 색상은 그대로 두고 추가로\n최적화하지 않는다." font "Pretendard" 18 #3b3838 left valign top math auto line-height 1.5 }
+      text name link at 400 680 size 840 24 { content "excellgen/src/sprim/inverse/grown_voxels.py#L302-L310" font "Pretendard" 13 #7f7f7f right valign middle }
+    }
+  }
+  slide table20 "3. Differences from the paper" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "3. Differences from the paper" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      rect name head at 40 100 size 1200 40 { fill #1f3864 }
+      text name t0_0 at 52 100 size 160 40 { content "항목" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      text name t0_1 at 232 100 size 310 40 { content "논문, 보충 자료" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      text name t0_2 at 562 100 size 380 40 { content "코드" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      text name t0_3 at 962 100 size 270 40 { content "위치" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      line name rule1 from 40 215 to 1240 215 { stroke #bfbfbf 1 solid }
+      text name t1_0 at 52 140 size 160 75 { content "확장 제한" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t1_1 at 232 140 size 310 75 { content "거리 2" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t1_2 at 562 140 size 380 75 { content "거리의 제곱 < 2, 즉 \\(\\sqrt2\\) 미만" font "Pretendard" 17 #111111 left valign middle math auto line-height 1.4 }
+      text name t1_3 at 962 140 size 270 75 { content "exact_search.py:272" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      line name rule2 from 40 290 to 1240 290 { stroke #bfbfbf 1 solid }
+      text name t2_0 at 52 215 size 160 75 { content "Patch 반복" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t2_1 at 232 215 size 310 75 { content "7번 모두 투표" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t2_2 at 562 215 size 380 75 { content "5번 투표, 2번은 특징만 교체" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t2_3 at 962 215 size 270 75 { content "exact_search.py:237" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      line name rule3 from 40 365 to 1240 365 { stroke #bfbfbf 1 solid }
+      text name t3_0 at 52 290 size 160 75 { content "Loss" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t3_1 at 232 290 size 310 75 { content "이웃 복셀의 합" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t3_2 at 562 290 size 380 75 { content "이웃 복셀의 평균" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t3_3 at 962 290 size 270 75 { content "gca_latent_losses.py:247" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      line name rule4 from 40 440 to 1240 440 { stroke #bfbfbf 1 solid }
+      text name t4_0 at 52 365 size 160 75 { content "\\(\\sigma^t\\)" font "Pretendard" 17 #111111 left valign middle math auto line-height 1.4 }
+      text name t4_1 at 232 365 size 310 75 { content "\\(e^{-1-0.01t}\\), 0.368에서 시작" font "Pretendard" 17 #111111 left valign middle math auto line-height 1.4 }
+      text name t4_2 at 562 365 size 380 75 { content "\\(10^{-1-0.01t}\\), 0.1에서 시작" font "Pretendard" 17 #111111 left valign middle math auto line-height 1.4 }
+      text name t4_3 at 962 365 size 270 75 { content "scheduler.py:12" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      line name rule5 from 40 515 to 1240 515 { stroke #bfbfbf 1 solid }
+      text name t5_0 at 52 440 size 160 75 { content "\\(\\mathcal N(\\cdot,\\sigma^t\\mathbf I)\\)" font "Pretendard" 17 #111111 left valign middle math auto line-height 1.4 }
+      text name t5_1 at 232 440 size 310 75 { content "\\(\\sigma^t\\)가 분산의 자리" font "Pretendard" 17 #111111 left valign middle math auto line-height 1.4 }
+      text name t5_2 at 562 440 size 380 75 { content "\\(\\sigma^t\\)를 표준편차로 사용" font "Pretendard" 17 #111111 left valign middle math auto line-height 1.4 }
+      text name t5_3 at 962 440 size 270 75 { content "kl.py:43" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      line name rule6 from 40 590 to 1240 590 { stroke #bfbfbf 1 solid }
+      text name t6_0 at 52 515 size 160 75 { content "학습률" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t6_1 at 232 515 size 310 75 { content "\\(5\\times10^{-4}\\)" font "Pretendard" 17 #111111 left valign middle math auto line-height 1.4 }
+      text name t6_2 at 562 515 size 380 75 { content "\\(5\\times10^{-5}\\)" font "Pretendard" 17 #111111 left valign middle math auto line-height 1.4 }
+      text name t6_3 at 962 515 size 270 75 { content "template_fine=1_….yaml" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      line name rule7 from 40 665 to 1240 665 { stroke #bfbfbf 1 solid }
+      text name t7_0 at 52 590 size 160 75 { content "먼 복셀 제거" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t7_1 at 232 590 size 310 75 { content "언급 없음" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t7_2 at 562 590 size 380 75 { content "조건 복셀과 그 이웃만 남김" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+      text name t7_3 at 962 590 size 270 75 { content "fine_stage_transition.py:209" font "Pretendard" 17 #111111 left valign middle line-height 1.4 }
+    }
+  }
+  slide table21 "4. Summary" {
+    scene {
+      canvas #ffffff size 1280 720 exact
+      text name title at 40 26 size 1000 40 { content "4. Summary" font "Pretendard" 26 #333333 left valign middle }
+      rect name badge at 1090 30 size 150 32 { fill #548235 radius 4 }
+      text name badge_label at 1090 30 size 150 32 { content "CODE REVIEW" font "Pretendard" 15 #ffffff center valign middle }
+      rect name head at 40 100 size 1200 40 { fill #1f3864 }
+      text name t0_0 at 52 100 size 50 40 { content "절" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      text name t0_1 at 122 100 size 500 40 { content "식" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      text name t0_2 at 642 100 size 250 40 { content "함수" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      text name t0_3 at 912 100 size 320 40 { content "줄" font "Pretendard" 17 #ffffff left valign middle line-height 1.4 }
+      line name rule1 from 40 228 to 1240 228 { stroke #bfbfbf 1 solid }
+      text name t1_0 at 52 140 size 50 88 { content "2.1" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t1_1 at 122 140 size 500 88 { content "\\(\\mathbf V^0 = 4\\lfloor\\mathbf V/4\\rfloor\\)" font "Pretendard" 18 #111111 left valign middle math auto line-height 1.4 }
+      text name t1_2 at 642 140 size 250 88 { content "prepare_state_s0()" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t1_3 at 912 140 size 320 88 { content "fine_stage_dataset.py:813–835" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      line name rule2 from 40 316 to 1240 316 { stroke #bfbfbf 1 solid }
+      text name t2_0 at 52 228 size 50 88 { content "2.2" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t2_1 at 122 228 size 500 88 { content "\\(q = (1-\\alpha^t)\\,p+\\alpha^t X\\)" font "Pretendard" 18 #111111 left valign middle math auto line-height 1.4 }
+      text name t2_2 at 642 228 size 250 88 { content "compute_probs()" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t2_3 at 912 228 size 320 88 { content "gca_latent_losses.py:163–261" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      line name rule3 from 40 404 to 1240 404 { stroke #bfbfbf 1 solid }
+      text name t3_0 at 52 316 size 50 88 { content "2.3" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t3_1 at 122 316 size 500 88 { content "\\(o\\sim\\mathrm{Ber}(\\lambda),\\ \\mathbf z\\sim\\mathcal N(\\boldsymbol\\mu,\\sigma^2\\mathbf I)\\)" font "Pretendard" 18 #111111 left valign middle math auto line-height 1.4 }
+      text name t3_2 at 642 316 size 250 88 { content "transition()" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t3_3 at 912 316 size 320 88 { content "fine_stage_transition.py:151–211" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      line name rule4 from 40 492 to 1240 492 { stroke #bfbfbf 1 solid }
+      text name t4_0 at 52 404 size 50 88 { content "2.4" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t4_1 at 122 404 size 500 88 { content "\\((1-w)\\,d_{\\mathrm{occ}}+w\\,d_{\\mathrm{feat}}\\)" font "Pretendard" 18 #111111 left valign middle math auto line-height 1.4 }
+      text name t4_2 at 642 404 size 250 88 { content "sparse_distance()" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t4_3 at 912 404 size 320 88 { content "exact_search.py:24–58" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      line name rule5 from 40 580 to 1240 580 { stroke #bfbfbf 1 solid }
+      text name t5_0 at 52 492 size 50 88 { content "2.5" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t5_1 at 122 492 size 500 88 { content "\\(v(\\mathbf r)>0.5\\)" font "Pretendard" 18 #111111 left valign middle math auto line-height 1.4 }
+      text name t5_2 at 642 492 size 250 88 { content "exact_search()" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t5_3 at 912 492 size 320 88 { content "exact_search.py:214–289" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      line name rule6 from 40 668 to 1240 668 { stroke #bfbfbf 1 solid }
+      text name t6_0 at 52 580 size 50 88 { content "2.6" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t6_1 at 122 580 size 500 88 { content "\\(\\mathbf x' = \\mathbf p+(\\mathbf x-\\lfloor\\mathbf x\\rfloor)\\)" font "Pretendard" 18 #111111 left valign middle math auto line-height 1.4 }
+      text name t6_2 at 642 580 size 250 88 { content "process_gaussians()" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+      text name t6_3 at 912 580 size 320 88 { content "grown_voxels.py:199–310" font "Pretendard" 18 #111111 left valign middle line-height 1.4 }
+    }
+  }
+}
